@@ -163,6 +163,7 @@ def run_collect_stage(
     x_items: list[dict[str, Any]] = []
     x_report: dict[str, Any] = {"status": "skipped", "message": "已通过 --skip-x 跳过 X 通道", "found": 0}
     if not skip_x:
+        print("[stage1] connecting Brave CDP for X collection...", file=sys.stderr, flush=True)
         x_items, x_report = collect_x_candidates(
             sources_cfg,
             queries_cfg,
@@ -170,10 +171,14 @@ def run_collect_stage(
             max_queries=6 if not bootstrap else 4,
             max_creators=10 if not bootstrap else 6,
         )
+        print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
+    print("[stage1] collecting public sources (CC0 lists + GitHub)...", file=sys.stderr, flush=True)
     pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
+    print(f"[stage1] public done: cc0={pub_report.get('cc0_found')} gh={pub_report.get('github_found')} errs={len(pub_report.get('errors',[]))}", file=sys.stderr, flush=True)
     raw = x_items + pub_items
 
+    print(f"[stage1] verifying up to {max_candidates} candidates concurrently...", file=sys.stderr, flush=True)
     kept, rejected = prepare_candidates(
         raw,
         existing_games=existing_games,

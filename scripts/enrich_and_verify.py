@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -103,7 +105,7 @@ def _default_url_opener(url: str, timeout: int) -> tuple[int, str, str]:
 
 def check_url_live(
     url: str,
-    timeout: int = 12,
+    timeout: int = 8,
     opener: Callable[[str, int], tuple[int, str, str]] | None = None,
 ) -> tuple[bool, int, str]:
     norm = normalize_url(url)
@@ -254,22 +256,32 @@ def prepare_candidates(
         filtered.append(item)
 
     filtered.sort(key=_priority_score, reverse=True)
+    probe_pool = filtered[: max_candidates * 2]
 
-    kept: list[dict[str, Any]] = []
-    for item in filtered:
-        if len(kept) >= max_candidates:
-            break
+    def _probe_one(item: dict[str, Any]) -> tuple[dict[str, Any], bool, int, str]:
         ok_live, http_code, live_reason = checker(item["play_url"])
-        if not ok_live:
-            rejected.append({"play_url": item["play_url"], "title": item.get("title", ""), "reason": live_reason})
-            continue
-        item["http_status"] = http_code
-        if fetch_readme and item.get("repo_url") and not item.get("readme_excerpt"):
-            stars, excerpt = fetch_github_repo_meta(item["repo_url"])
+        if ok_live and fetch_readme and item.get("repo_url") and not item.get("readme_excerpt"):
+            stars, excerpt = fetch_github_repo_meta(item["repo_url"], timeout=8)
             if stars > int(item.get("stars") or 0):
                 item["stars"] = stars
             if excerpt:
                 item["readme_excerpt"] = excerpt
+        return item, ok_live, http_code, live_reason
+
+    kept: list[dict[str, Any]] = []
+    if len(probe_pool) <= 3:
+        probed = [_probe_one(it) for it in probe_pool]
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            probed = list(ex.map(_probe_one, probe_pool))
+
+    for item, ok_live, http_code, live_reason in probed:
+        if len(kept) >= max_candidates:
+            break
+        if not ok_live:
+            rejected.append({"play_url": item["play_url"], "title": item.get("title", ""), "reason": live_reason})
+            continue
+        item["http_status"] = http_code
         kept.append(item)
 
     return kept, rejected

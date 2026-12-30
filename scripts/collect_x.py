@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 import re
+import sys
 import urllib.parse
 from typing import Any, Callable
 
@@ -260,6 +261,7 @@ def collect_x_candidates(
                 # 1. Multi-language keyword search (Latest tab)
                 for q in x_queries:
                     report["queries_run"] += 1
+                    print(f"[x] query {report['queries_run']}/{len(x_queries)}: {q[:50]}", file=sys.stderr, flush=True)
                     search_url = f"https://x.com/search?q={urllib.parse.quote(q)}&src=typed_query&f=live"
                     page.goto(search_url, wait_until="domcontentloaded", timeout=20000)
                     page.wait_for_timeout(random.randint(2000, 3200))
@@ -284,6 +286,7 @@ def collect_x_candidates(
                 # 2. Tracked creators recent posts
                 for handle in creator_list:
                     report["creators_checked"] += 1
+                    print(f"[x] creator {report['creators_checked']}/{len(creator_list)}: @{handle}", file=sys.stderr, flush=True)
                     profile_url = f"https://x.com/{urllib.parse.quote(handle)}"
                     page.goto(profile_url, wait_until="domcontentloaded", timeout=20000)
                     page.wait_for_timeout(random.randint(1800, 2800))
