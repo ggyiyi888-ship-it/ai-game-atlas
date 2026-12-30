@@ -16,7 +16,7 @@ if str(_THIS_ROOT) not in sys.path:
     sys.path.insert(0, str(_THIS_ROOT))
 
 from scripts.build_site import build_site
-from scripts.capture_gifs import ensure_game_hd_media, ensure_game_preview
+from scripts.capture_gifs import ensure_game_hd_media, ensure_game_preview, is_valid_mp4
 from scripts.collect_public import collect_from_cc0_lists, collect_public_candidates
 from scripts.collect_x import collect_x_candidates
 from scripts.common import (
@@ -261,6 +261,31 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
     }
 
 
+def _has_valid_preview_video(root: Path, norm: dict[str, Any]) -> bool:
+    vid_rel = str(norm.get("preview_video") or "").strip().lstrip("/")
+    if not vid_rel:
+        return False
+    return is_valid_mp4(root / "docs" / vid_rel)
+
+
+def _cleanup_skipped_media(root: Path, norm: dict[str, Any]) -> None:
+    docs_root = (root / "docs").resolve()
+    for key in ("preview_video", "preview_poster", "gif"):
+        rel = str(norm.get(key) or "").strip().lstrip("/")
+        if not rel or rel == "assets/no-preview.svg":
+            continue
+        target = (root / "docs" / rel).resolve()
+        try:
+            target.relative_to(docs_root)
+        except ValueError:
+            continue
+        if target.exists() and target.is_file():
+            try:
+                target.unlink()
+            except OSError:
+                pass
+
+
 def run_commit_batch(
     root: Path,
     batch_path: Path,
@@ -344,13 +369,25 @@ def run_commit_batch(
                         print(f"[media] fast {done_cnt}/{len(fast_items)}", file=sys.stderr, flush=True)
         for idx, n in enumerate(slow_items, 1):
             print(f"[media] page {idx}/{len(slow_items)} {n['id']} ...", file=sys.stderr, flush=True)
-            vid_rel, pos_rel = ensure_game_hd_media(n, assets_dir)
-            n["preview_video"] = vid_rel
-            n["preview_poster"] = pos_rel
-            if pos_rel:
-                n["gif"] = pos_rel
+            try:
+                vid_rel, pos_rel = ensure_game_hd_media(n, assets_dir)
+                n["preview_video"] = vid_rel
+                n["preview_poster"] = pos_rel
+                if pos_rel:
+                    n["gif"] = pos_rel
+            except Exception:
+                n["preview_video"] = ""
+                n["preview_poster"] = ""
 
+    skipped_no_video = 0
     for norm in to_add:
+        if not skip_gifs and not _has_valid_preview_video(root, norm):
+            _cleanup_skipped_media(root, norm)
+            mark_seen(norm, seen, "no_video")
+            skipped_no_video += 1
+            print(f"[media] skip {norm['id']}: no valid preview video", file=sys.stderr, flush=True)
+            continue
+
         if not norm.get("gif"):
             norm["gif"] = "assets/no-preview.svg"
 
@@ -382,6 +419,7 @@ def run_commit_batch(
         "run_at": _now_iso(),
         "published_added": published_added,
         "open_source_added": open_source_added,
+        "skipped_no_video": skipped_no_video,
         "total_active": site_stats["active_count"],
         "patrol": patrol_stats,
         "x_status": x_status or "unspecified",
@@ -397,6 +435,7 @@ def run_commit_batch(
     return {
         "published_added": published_added,
         "open_source_added": open_source_added,
+        "skipped_no_video": skipped_no_video,
         "pending_added": 0,
         "site_stats": site_stats,
         "patrol": patrol_stats,

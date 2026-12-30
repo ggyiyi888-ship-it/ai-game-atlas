@@ -3,6 +3,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from scripts.daily_pipeline import SAFE_GIT_STAGE_PATHS, _safe_git_sync_and_push, run_commit_batch
 
 
@@ -86,6 +87,110 @@ class TestDailyPipeline(unittest.TestCase):
             res = _safe_git_sync_and_push(repo, "data: update readme")
             self.assertTrue(res["committed"], res)
             self.assertTrue(res["pushed"], res)
+
+    def test_commit_batch_skips_entries_without_valid_preview_video(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ["config", "data", "docs/assets/media"]:
+                (root / d).mkdir(parents=True, exist_ok=True)
+            (root / "config/creators.json").write_text("[]", encoding="utf-8")
+            (root / "config/sources.json").write_text("{}", encoding="utf-8")
+            (root / "data/games.json").write_text("[]", encoding="utf-8")
+            (root / "data/pending.json").write_text("[]", encoding="utf-8")
+            (root / "data/seen.json").write_text('{"urls":{},"repos":{},"tweets":{}}', encoding="utf-8")
+            (root / "data/run-log.json").write_text("[]", encoding="utf-8")
+
+            batch = root / "batch.json"
+            batch.write_text(
+                json.dumps(
+                    [
+                        {
+                            "id": "good-vid",
+                            "title": "Good Video Game",
+                            "title_zh": "有视频游戏",
+                            "play_url": "https://good.example.com",
+                            "is_open_source": False,
+                            "summary_zh": "正常视频",
+                            "how_it_was_made": "Canvas",
+                            "status": "active",
+                        },
+                        {
+                            "id": "poster-only",
+                            "title": "Poster Only Game",
+                            "title_zh": "无视频游戏",
+                            "play_url": "https://poster.example.com",
+                            "is_open_source": False,
+                            "summary_zh": "只有封面图",
+                            "how_it_was_made": "Canvas",
+                            "status": "active",
+                        },
+                        {
+                            "id": "corrupt-mp4",
+                            "title": "Corrupt MP4 Game",
+                            "title_zh": "坏视频游戏",
+                            "play_url": "https://corrupt.example.com",
+                            "is_open_source": False,
+                            "summary_zh": "坏掉的视频",
+                            "how_it_was_made": "Canvas",
+                            "status": "active",
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            def fake_media(game, assets_dir):
+                media_dir = assets_dir / "media"
+                media_dir.mkdir(parents=True, exist_ok=True)
+                gid = game["id"]
+                if gid == "good-vid":
+                    mp4 = media_dir / f"{gid}.mp4"
+                    poster = media_dir / f"{gid}.webp"
+                    subprocess.run(
+                        [
+                            "ffmpeg",
+                            "-y",
+                            "-f",
+                            "lavfi",
+                            "-i",
+                            "testsrc2=size=320x180:duration=1.0",
+                            "-c:v",
+                            "libx264",
+                            "-pix_fmt",
+                            "yuv420p",
+                            str(mp4),
+                        ],
+                        check=True,
+                        capture_output=True,
+                    )
+                    poster.write_bytes(b"1" * 1024)
+                    return f"assets/media/{gid}.mp4", f"assets/media/{gid}.webp"
+                if gid == "poster-only":
+                    poster = media_dir / f"{gid}.webp"
+                    poster.write_bytes(b"1" * 1024)
+                    return "", f"assets/media/{gid}.webp"
+                # corrupt-mp4: returns path to invalid mp4 bytes
+                mp4 = media_dir / f"{gid}.mp4"
+                mp4.write_bytes(b"not-an-mp4" * 300)
+                return f"assets/media/{gid}.mp4", ""
+
+            with patch("scripts.daily_pipeline.ensure_game_hd_media", side_effect=fake_media):
+                res = run_commit_batch(root, batch, review_mode=False, skip_gifs=False, do_push=False)
+
+            self.assertEqual(res["published_added"], 1)
+            self.assertEqual(res["skipped_no_video"], 2)
+            saved_games = json.loads((root / "data/games.json").read_text(encoding="utf-8"))
+            self.assertEqual([g["id"] for g in saved_games], ["good-vid"])
+
+            seen = json.loads((root / "data/seen.json").read_text(encoding="utf-8"))
+            self.assertEqual(seen["urls"]["https://good.example.com"], "accepted")
+            self.assertEqual(seen["urls"]["https://poster.example.com"], "no_video")
+            self.assertEqual(seen["urls"]["https://corrupt.example.com"], "no_video")
+
+            # Orphaned files for skipped items should be cleaned up
+            self.assertFalse((root / "docs/assets/media/poster-only.webp").exists())
+            self.assertFalse((root / "docs/assets/media/corrupt-mp4.mp4").exists())
+            self.assertTrue((root / "docs/assets/media/good-vid.mp4").exists())
 
 
 if __name__ == "__main__":
