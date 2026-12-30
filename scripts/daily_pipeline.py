@@ -291,15 +291,20 @@ def run_commit_batch(
     published_added = 0
     open_source_added = 0
     assets_dir = root / "docs" / "assets"
+    to_add: list[dict[str, Any]] = []
     for item in entries:
-        if published_added >= max_new:
+        if len(to_add) >= max_new:
             break
-        if is_duplicate(item, games, seen):
+        if is_duplicate(item, games + to_add, seen):
             continue
         norm = _normalize_approved_entry(item, used_ids, today)
         if not norm["play_url"]:
             continue
+        to_add.append(norm)
+
+    for idx, norm in enumerate(to_add, 1):
         if not skip_gifs and not norm.get("gif"):
+            print(f"[gif] {idx}/{len(to_add)} {norm['id']} ...", file=sys.stderr, flush=True)
             norm["gif"] = ensure_game_preview(norm, assets_dir)
         elif not norm.get("gif"):
             norm["gif"] = "assets/no-preview.svg"
