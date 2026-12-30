@@ -2,7 +2,15 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image, ImageDraw
-from scripts.capture_gifs import compress_frames_to_gif, compress_frames_to_mp4, ensure_game_preview
+from scripts.capture_gifs import (
+    build_slideshow_mp4,
+    compress_frames_to_gif,
+    compress_frames_to_mp4,
+    ensure_game_preview,
+    extract_github_readme_media,
+    is_bad_capture_page,
+    is_blank_or_uniform_image,
+)
 
 
 class TestCaptureGifs(unittest.TestCase):
@@ -65,6 +73,55 @@ class TestCaptureGifs(unittest.TestCase):
             self.assertTrue(ok)
             self.assertTrue(mp4_out.exists() and mp4_out.stat().st_size > 2000)
             self.assertTrue(poster_out.exists() and poster_out.stat().st_size > 500)
+
+    def test_bad_capture_page_blocks_cloudflare_and_login_walls(self):
+        self.assertTrue(is_bad_capture_page("Just a moment...", "Performing security verification Ray ID Cloudflare"))
+        self.assertTrue(is_bad_capture_page("Claude", "Sign in to Claude to view this artifact"))
+        self.assertFalse(is_bad_capture_page("OpenFront RTS", "Play multiplayer real-time strategy in browser"))
+
+    def test_blank_or_uniform_image_detects_white_and_black_screens(self):
+        with tempfile.TemporaryDirectory() as td:
+            p_white = Path(td) / "white.png"
+            p_black = Path(td) / "black.png"
+            p_game = Path(td) / "game.png"
+            Image.new("RGB", (320, 180), (255, 255, 255)).save(p_white)
+            Image.new("RGB", (320, 180), (0, 0, 0)).save(p_black)
+            im = Image.new("RGB", (320, 180), (30, 80, 140))
+            ImageDraw.Draw(im).rectangle([40, 30, 260, 150], fill=(240, 140, 40))
+            im.save(p_game)
+            self.assertTrue(is_blank_or_uniform_image(p_white))
+            self.assertTrue(is_blank_or_uniform_image(p_black))
+            self.assertFalse(is_blank_or_uniform_image(p_game))
+
+    def test_extract_github_readme_media_resolves_relative_and_skips_badges(self):
+        md = """
+        ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+        ![Demo](docs/gameplay.gif)
+        <img src="./screenshots/battle.png" />
+        https://github.com/user-attachments/assets/abc12345-def6-7890-abcd-ef1234567890
+        """
+        media = extract_github_readme_media("https://github.com/alice/mygame", fetcher=lambda u: md)
+        self.assertEqual(media["gifs"], ["https://raw.githubusercontent.com/alice/mygame/main/docs/gameplay.gif"])
+        self.assertEqual(media["images"], ["https://raw.githubusercontent.com/alice/mygame/main/screenshots/battle.png"])
+        self.assertEqual(len(media["videos"]), 1)
+        self.assertEqual(media["og_image"], "https://opengraph.githubassets.com/1/alice/mygame")
+
+    def test_build_slideshow_mp4_from_official_screenshots(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            shots = []
+            for idx, col in enumerate([(30, 110, 190), (190, 90, 40), (40, 160, 100)]):
+                im = Image.new("RGB", (640, 360), col)
+                ImageDraw.Draw(im).ellipse([120 + idx * 40, 80, 360 + idx * 40, 280], fill=(240, 230, 120))
+                p = td_path / f"shot_{idx}.png"
+                im.save(p)
+                shots.append(p)
+            mp4 = td_path / "slide.mp4"
+            poster = td_path / "slide.webp"
+            ok = build_slideshow_mp4(shots, mp4, poster)
+            self.assertTrue(ok)
+            self.assertTrue(mp4.exists() and mp4.stat().st_size > 2000)
+            self.assertTrue(poster.exists() and poster.stat().st_size > 500)
 
 
 if __name__ == "__main__":

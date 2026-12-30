@@ -1,13 +1,286 @@
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import tempfile
+import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from PIL import Image
+
+from scripts.common import extract_github_repo
+
+BAD_CAPTURE_MARKERS = (
+    "performing security verification",
+    "just a moment...",
+    "attention required! | cloudflare",
+    "verify you are human",
+    "checking your browser",
+    "enable javascript and cookies to continue",
+    "ray id:",
+    "sign in to claude",
+    "log in to claude",
+    "continue with google",
+    "deployment_not_found",
+    "404 not found",
+    "page not found",
+    "access denied",
+)
+
+BADGE_HOST_TOKENS = (
+    "shields.io",
+    "badgen.net",
+    "badge.fury.io",
+    "codecov.io",
+    "travis-ci.",
+    "github.com/workflows",
+    "star-history.com",
+    "buymeacoffee.com",
+    "ko-fi.com",
+    "patreon.com",
+    "discord.com",
+    "opencollective.com",
+)
+
+
+def is_bad_capture_page(title: str, body_text: str) -> bool:
+    blob = f"{title or ''} {body_text or ''}".lower()
+    if any(m in blob for m in BAD_CAPTURE_MARKERS):
+        return True
+    if "cloudflare" in blob and ("security" in blob or "bot" in blob or "ray id" in blob):
+        return True
+    return False
+
+
+def is_blank_or_uniform_image(img_path: Path) -> bool:
+    if not img_path.exists():
+        return True
+    try:
+        with Image.open(img_path) as im:
+            rgb = im.convert("RGB").resize((80, 45))
+            px = list(rgb.getdata())
+            total = max(1, len(px))
+            white_ratio = sum(1 for r, g, b in px if r > 240 and g > 240 and b > 240) / total
+            black_ratio = sum(1 for r, g, b in px if r < 15 and g < 15 and b < 15) / total
+            return white_ratio > 0.84 or black_ratio > 0.94
+    except Exception:
+        return True
+
+
+def _resolve_repo_url(raw_src: str, owner_repo: str, branch: str) -> str:
+    s = (raw_src or "").strip().strip("<>\"'")
+    if not s or s.startswith("data:") or s.startswith("#"):
+        return ""
+    if s.startswith(("http://", "https://")):
+        # Convert github.com/u/r/blob/branch/path -> raw.githubusercontent.com
+        m = re.match(r"^https?://github\.com/([^/]+/[^/]+)/blob/([^/]+)/(.+)$", s)
+        if m:
+            return f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
+        return s
+    cleaned = s.lstrip("./").lstrip("/")
+    return f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{cleaned}"
+
+
+def extract_github_readme_media(
+    repo_url: str | None,
+    fetcher: Callable[[str], str] | None = None,
+) -> dict[str, Any]:
+    norm = extract_github_repo(repo_url)
+    empty = {"videos": [], "gifs": [], "images": [], "og_image": ""}
+    if not norm:
+        return empty
+    owner_repo = norm.replace("https://github.com/", "")
+    og_image = f"https://opengraph.githubassets.com/1/{owner_repo}"
+
+    def _default_fetch(url: str) -> str:
+        req = urllib.request.Request(url, headers={"User-Agent": "ai-game-atlas/1.2"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            return resp.read(120000).decode("utf-8", errors="ignore")
+
+    fetch = fetcher or _default_fetch
+    md = ""
+    used_branch = "main"
+    for branch in ("main", "master"):
+        for fname in ("README.md", "readme.md"):
+            try:
+                md = fetch(f"https://raw.githubusercontent.com/{owner_repo}/{branch}/{fname}")
+                if md:
+                    used_branch = branch
+                    break
+            except Exception:
+                continue
+        if md:
+            break
+
+    if not md:
+        return {"videos": [], "gifs": [], "images": [], "og_image": og_image}
+
+    raw_urls: list[str] = []
+    # Markdown images ![alt](url)
+    for m in re.findall(r"!\[[^\]]*\]\(([^)\s]+)", md):
+        raw_urls.append(m)
+    # HTML <img src="..."> and <video src="..."> / <source src="...">
+    for m in re.findall(r"<(?:img|video|source)[^>]+src=[\"']([^\"']+)[\"']", md, flags=re.I):
+        raw_urls.append(m)
+    # Bare GitHub user-attachments or direct video/gif URLs
+    for m in re.findall(r"https?://github\.com/user-attachments/assets/[a-zA-Z0-9-]+", md):
+        raw_urls.append(m)
+    for m in re.findall(r"https?://[^\s)\"'>]+\.(?:mp4|webm|gif)(?:\?[^\s)\"'>]*)?", md, flags=re.I):
+        raw_urls.append(m)
+
+    videos: list[str] = []
+    gifs: list[str] = []
+    images: list[str] = []
+    seen_u: set[str] = set()
+
+    for r in raw_urls:
+        full = _resolve_repo_url(r, owner_repo, used_branch)
+        if not full or full in seen_u:
+            continue
+        low = full.lower()
+        if any(b in low for b in BADGE_HOST_TOKENS) or low.endswith(".svg") or "badge" in low:
+            continue
+        seen_u.add(full)
+        if "user-attachments/assets/" in low or re.search(r"\.(?:mp4|webm)(?:\?|$)", low):
+            videos.append(full)
+        elif re.search(r"\.gif(?:\?|$)", low):
+            gifs.append(full)
+        elif re.search(r"\.(?:png|jpe?g|webp)(?:\?|$)", low):
+            images.append(full)
+
+    return {"videos": videos, "gifs": gifs, "images": images, "og_image": og_image}
+
+
+def extract_itch_gallery_media(
+    itch_url: str,
+    fetcher: Callable[[str], str] | None = None,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {"gifs": [], "images": []}
+    if not itch_url or "itch.io" not in itch_url.lower():
+        return out
+    try:
+        if fetcher:
+            raw_html = fetcher(itch_url)
+        else:
+            req = urllib.request.Request(itch_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw_html = resp.read(300000).decode("utf-8", errors="ignore")
+    except Exception:
+        return out
+
+    # Extract screenshot gallery links & large itch.zone images
+    seen: set[str] = set()
+    # Full screenshot links inside screenshot_list
+    for u in re.findall(r'href="(https://img\.itch\.zone/[^"]+)"', raw_html):
+        if u not in seen and "avatar" not in u.lower():
+            seen.add(u)
+            if ".gif" in u.lower():
+                out["gifs"].append(u)
+            else:
+                out["images"].append(u)
+    for u in re.findall(r'src="(https://img\.itch\.zone/[^"]+)"', raw_html):
+        if u not in seen and "avatar" not in u.lower() and "/32x32" not in u and "/50x50" not in u:
+            seen.add(u)
+            if ".gif" in u.lower():
+                out["gifs"].append(u)
+            else:
+                out["images"].append(u)
+    return out
+
+
+def build_slideshow_mp4(
+    image_paths: list[Path],
+    mp4_path: Path,
+    poster_path: Path,
+    seconds_per_slide: float = 1.1,
+    max_bytes: int = 340000,
+) -> bool:
+    ffmpeg = _find_binary("ffmpeg")
+    if not ffmpeg or len(image_paths) < 2:
+        return False
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Normalize slides to clean 640x360 letterboxed/cropped frames
+    slides = image_paths[:4]
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        norm_slides: list[Path] = []
+        for idx, sp in enumerate(slides):
+            try:
+                with Image.open(sp) as im:
+                    rgb = im.convert("RGB")
+                    # Center-crop to 16:9 and resize to 640x360
+                    tw, th = 640, 360
+                    src_ratio = rgb.width / max(1, rgb.height)
+                    dst_ratio = tw / th
+                    if src_ratio > dst_ratio:
+                        new_w = int(rgb.height * dst_ratio)
+                        left = max(0, (rgb.width - new_w) // 2)
+                        rgb = rgb.crop((left, 0, left + new_w, rgb.height))
+                    else:
+                        new_h = int(rgb.width / dst_ratio)
+                        top = max(0, (rgb.height - new_h) // 2)
+                        rgb = rgb.crop((0, top, rgb.width, top + new_h))
+                    rgb = rgb.resize((tw, th), Image.Resampling.LANCZOS)
+                    out_slide = td_path / f"s_{idx:02d}.png"
+                    rgb.save(out_slide)
+                    norm_slides.append(out_slide)
+                    if idx == 0:
+                        rgb.save(poster_path, format="WEBP", quality=82)
+            except Exception:
+                continue
+
+        if len(norm_slides) < 2:
+            return False
+
+        # Build ffmpeg xfade slideshow filtergraph
+        inputs: list[str] = []
+        for sp in norm_slides:
+            inputs.extend(["-loop", "1", "-t", str(seconds_per_slide + 0.3), "-i", str(sp)])
+
+        fade_dur = 0.3
+        filters: list[str] = []
+        for i in range(len(norm_slides)):
+            filters.append(f"[{i}:v]fps=15,format=yuv420p,setsar=1[v{i}]")
+
+        cur = "[v0]"
+        for i in range(1, len(norm_slides)):
+            offset = round(i * seconds_per_slide, 2)
+            nxt = f"[x{i}]" if i < len(norm_slides) - 1 else "[vout]"
+            filters.append(f"{cur}[v{i}]xfade=transition=fade:duration={fade_dur}:offset={offset}{nxt}")
+            cur = nxt
+
+        cmd = [
+            ffmpeg,
+            "-y",
+            "-loglevel",
+            "error",
+            *inputs,
+            "-filter_complex",
+            ";".join(filters),
+            "-map",
+            "[vout]",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "27",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(mp4_path),
+        ]
+        r = subprocess.run(cmd, capture_output=True, timeout=35)
+        if r.returncode == 0 and mp4_path.exists() and mp4_path.stat().st_size > 2000:
+            return True
+    return False
 
 GIF_PRESETS = [
     (360, 8, 96),
@@ -310,9 +583,12 @@ def capture_page_to_hd_preview(
     mp4_path: Path,
     poster_path: Path,
     max_bytes: int = 340000,
-    timeout_ms: int = 12000,
+    timeout_ms: int = 20000,
 ) -> tuple[bool, bool]:
     if not play_url:
+        return False, False
+    # Never screenshot a raw GitHub code repository page as a gameplay preview
+    if extract_github_repo(play_url):
         return False, False
     try:
         from playwright.sync_api import sync_playwright
@@ -335,29 +611,42 @@ def capture_page_to_hd_preview(
                     context = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
                     page = context.new_page()
                     page.goto(play_url, wait_until="domcontentloaded", timeout=timeout_ms)
-                    page.wait_for_timeout(2600)
+                    page.wait_for_timeout(3200)
+
+                    # Guard: refuse Cloudflare / anti-bot / login wall pages immediately (never bypass)
+                    title = ""
+                    body_txt = ""
+                    try:
+                        title = page.title() or ""
+                        body_txt = (page.inner_text("body") or "")[:1200]
+                    except Exception:
+                        pass
+                    if is_bad_capture_page(title, body_txt):
+                        return False, False
+
                     try:
                         page.mouse.click(640, 360)
                     except Exception:
                         pass
-                    page.wait_for_timeout(400)
+                    page.wait_for_timeout(500)
 
                     for i in range(12):
                         fp = td_path / f"cap_{i:02d}.png"
-                        page.screenshot(path=str(fp), timeout=5000)
+                        page.screenshot(path=str(fp), timeout=6000)
                         frames.append(fp)
-                        page.wait_for_timeout(160)
+                        page.wait_for_timeout(170)
                 finally:
                     browser.close()
         except Exception:
             pass
 
-        if len(frames) >= 4:
-            ok_mp4 = compress_frames_to_mp4(frames, mp4_path, poster_path, fps=8, max_bytes=max_bytes)
+        valid_frames = [f for f in frames if not is_blank_or_uniform_image(f)]
+        if len(valid_frames) >= 4:
+            ok_mp4 = compress_frames_to_mp4(valid_frames, mp4_path, poster_path, fps=8, max_bytes=max_bytes)
             return ok_mp4, poster_path.exists() and poster_path.stat().st_size > 500
-        if frames:
+        if valid_frames:
             try:
-                with Image.open(frames[0]) as im:
+                with Image.open(valid_frames[0]) as im:
                     rgb = im.convert("RGB")
                     rgb.thumbnail((640, 360), Image.Resampling.LANCZOS)
                     rgb.save(poster_path, format="WEBP", quality=82)
@@ -367,32 +656,117 @@ def capture_page_to_hd_preview(
     return False, False
 
 
-def ensure_game_hd_media(game: dict[str, Any], assets_dir: Path) -> tuple[str, str]:
+def _download_images_to_dir(urls: list[str], dest_dir: Path, limit: int = 4) -> list[Path]:
+    saved: list[Path] = []
+    for idx, u in enumerate(urls):
+        if len(saved) >= limit:
+            break
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                raw = resp.read(4 * 1024 * 1024)
+            if len(raw) < 1500:
+                continue
+            p = dest_dir / f"dl_{idx:02d}.img"
+            p.write_bytes(raw)
+            with Image.open(p) as im:
+                if im.width < 180 or im.height < 100:
+                    continue
+            if not is_blank_or_uniform_image(p):
+                saved.append(p)
+        except Exception:
+            continue
+    return saved
+
+
+def _try_media_urls_to_hd(
+    media: dict[str, Any],
+    mp4_path: Path,
+    poster_path: Path,
+) -> tuple[bool, bool]:
+    # 1. Embedded videos (.mp4 / user-attachments)
+    for vu in (media.get("videos") or [])[:3]:
+        if clip_video_to_hd_preview(vu, mp4_path, poster_path):
+            return True, poster_path.exists() and poster_path.stat().st_size > 400
+    # 2. Embedded animated GIFs -> transcode to smooth 640p H.264 MP4
+    for gu in (media.get("gifs") or [])[:3]:
+        if clip_video_to_hd_preview(gu, mp4_path, poster_path):
+            return True, poster_path.exists() and poster_path.stat().st_size > 400
+    # 3. Multiple screenshots -> smooth xfade MP4 slideshow; single -> crisp 640p WebP
+    imgs = list(media.get("images") or [])
+    if imgs:
+        with tempfile.TemporaryDirectory() as td:
+            dls = _download_images_to_dir(imgs, Path(td), limit=4)
+            if len(dls) >= 2 and build_slideshow_mp4(dls, mp4_path, poster_path):
+                return True, poster_path.exists() and poster_path.stat().st_size > 400
+            if dls:
+                try:
+                    with Image.open(dls[0]) as im:
+                        rgb = im.convert("RGB")
+                        rgb.thumbnail((640, 360), Image.Resampling.LANCZOS)
+                        rgb.save(poster_path, format="WEBP", quality=82)
+                    return False, poster_path.exists() and poster_path.stat().st_size > 400
+                except Exception:
+                    pass
+    return False, False
+
+
+def ensure_game_hd_media(game: dict[str, Any], assets_dir: Path, force_refresh: bool = False) -> tuple[str, str]:
     gid = str(game.get("id") or "game").strip()
     media_dir = assets_dir / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
     mp4_path = media_dir / f"{gid}.mp4"
     poster_path = media_dir / f"{gid}.webp"
 
-    if mp4_path.exists() and mp4_path.stat().st_size > 2000:
+    if not force_refresh and mp4_path.exists() and mp4_path.stat().st_size > 2000:
         poster_rel = f"assets/media/{gid}.webp" if poster_path.exists() and poster_path.stat().st_size > 400 else ""
         return f"assets/media/{gid}.mp4", poster_rel
 
+    if force_refresh:
+        for p in (mp4_path, poster_path):
+            if p.exists():
+                p.unlink()
+
+    # 1. Direct official video_url (X / CC0)
     video_url = str(game.get("video_url") or "").strip()
     if video_url and clip_video_to_hd_preview(video_url, mp4_path, poster_path):
         poster_rel = f"assets/media/{gid}.webp" if poster_path.exists() and poster_path.stat().st_size > 400 else ""
         return f"assets/media/{gid}.mp4", poster_rel
 
+    # 2. itch.io gallery (GIFs / multi-screenshot slideshow MP4)
+    play_url = str(game.get("play_url") or "").strip()
+    if "itch.io" in play_url.lower():
+        itch_media = extract_itch_gallery_media(play_url)
+        ok_m, ok_p = _try_media_urls_to_hd(itch_media, mp4_path, poster_path)
+        if ok_m or ok_p:
+            return (f"assets/media/{gid}.mp4" if ok_m else ""), (f"assets/media/{gid}.webp" if ok_p else "")
+
+    # 3. GitHub README official gameplay video / GIF / screenshot slideshow (prioritized for GitHub repos)
+    repo_url = str(game.get("repo_url") or "") or (play_url if extract_github_repo(play_url) else "")
+    gh_media = extract_github_readme_media(repo_url) if repo_url else {}
+    if gh_media and (gh_media.get("videos") or gh_media.get("gifs")):
+        ok_m, ok_p = _try_media_urls_to_hd(gh_media, mp4_path, poster_path)
+        if ok_m:
+            return f"assets/media/{gid}.mp4", (f"assets/media/{gid}.webp" if ok_p else "")
+
+    # 4. Headless browser Playwright capture (guarded against Cloudflare/login/blank screens)
+    ok_mp4, ok_poster = capture_page_to_hd_preview(play_url, mp4_path, poster_path)
+    if ok_mp4 or ok_poster:
+        return (f"assets/media/{gid}.mp4" if ok_mp4 else ""), (f"assets/media/{gid}.webp" if ok_poster else "")
+
+    # 5. Fallback to GitHub README screenshots slideshow / Social Preview OG card (never a Cloudflare wall!)
+    if gh_media:
+        ok_m, ok_p = _try_media_urls_to_hd({"images": gh_media.get("images") or []}, mp4_path, poster_path)
+        if ok_m or ok_p:
+            return (f"assets/media/{gid}.mp4" if ok_m else ""), (f"assets/media/{gid}.webp" if ok_p else "")
+        og = str(gh_media.get("og_image") or "")
+        if og and download_cover_to_webp(og, poster_path, max_bytes=140000):
+            return "", f"assets/media/{gid}.webp"
+
+    # 6. Direct cover image_url fallback
     image_url = str(game.get("image_url") or "").strip()
     if image_url and download_cover_to_webp(image_url, poster_path, max_bytes=120000):
         return "", f"assets/media/{gid}.webp"
-
-    play_url = str(game.get("play_url") or "").strip()
-    ok_mp4, ok_poster = capture_page_to_hd_preview(play_url, mp4_path, poster_path)
-    vid_rel = f"assets/media/{gid}.mp4" if ok_mp4 else ""
-    pos_rel = f"assets/media/{gid}.webp" if ok_poster else ""
-    if vid_rel or pos_rel:
-        return vid_rel, pos_rel
 
     return "", ensure_game_preview(game, assets_dir)
 
