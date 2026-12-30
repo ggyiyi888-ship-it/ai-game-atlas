@@ -22,5 +22,17 @@
       "archived": 0
     },
     "x_status": "cdp_unreachable"
+  },
+  {
+    "run_at": "2026-12-31T00:55:15",
+    "published_added": 115,
+    "open_source_added": 41,
+    "total_active": 168,
+    "patrol": {
+      "checked": 0,
+      "failed": 0,
+      "archived": 0
+    },
+    "x_status": "skipped"
   }
 ]

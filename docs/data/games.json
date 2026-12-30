@@ -1,5 +1,3487 @@
 [
   {
+    "id": "ruin-circuit",
+    "title": "Ruin Circuit",
+    "title_zh": "Ruin Circuit 机甲对决",
+    "play_url": "https://ruin-circuit.vercel.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/chongdashu/status/2132032608813093243",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@chongdashu",
+    "author_url": "https://x.com/chongdashu",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "开头像普通的第一人称射击，跑着跑着就坐进了机甲。用 Unreal Engine 5.9、Meshy、Blender 和 ElevenLabs 做成，浏览器里玩，要先下载约 276 MB。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：It starts like a regular first-person shooter, then you board a mech. Made with Unreal Engine 5.9, Meshy, Blender and ElevenLabs; plays in the browser after a download of about 276",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/ruin-circuit.gif",
+    "likes": 3514,
+    "stars": 0,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "serpent-s-sun-a-huge-bronze-age-mmorpg-world",
+    "title": "Serpent's Sun — a huge Bronze Age MMORPG world",
+    "title_zh": "Serpent's Sun 青铜时代大型网游世界",
+    "play_url": "https://www.spawn.co/@izkimar/serpent-s-sun",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/Izkimar/status/2127835103841681724",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@Izkimar",
+    "author_url": "https://x.com/Izkimar",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "大到作者自己逛了 10 多个小时还没走完的 MMORPG：像晨风遇上野蛮人柯南，建在坠落星际文明废墟上的青铜时代世界，没有主线、没有引导，组队挑个方向就出发；Fable 5.2 + Spawn 做的，浏览器里能玩",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An MMORPG world so big its author has explored it for 10+ hours and barely scratched the surface: Morrowind meets Conan in a Bronze Age world built on a fallen star-age civilizatio",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/serpent-s-sun-a-huge-bronze-age-mmorpg-world.gif",
+    "likes": 3332,
+    "stars": 0,
+    "posted_at": "2026-12-02",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "starglade",
+    "title": "Starglade",
+    "title_zh": "Starglade 竞技场对战",
+    "play_url": "https://kevintngo.github.io/starglade-astra",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/kevin_t_ngo/status/2132577679430037902",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@kevin_t_ngo",
+    "author_url": "https://x.com/kevin_t_ngo",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "其他",
+    "summary_zh": "GPT-6.3 Astra + three.js + fal 做的竞技场对战游戏，电脑和手机浏览器都能玩。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A battle arena game made with GPT-6.3 Astra, three.js and fal, playable in the browser on desktop and mobile. | GPT-6.3 Astra + three.js + fal 做的竞技场对战游戏，电脑和手机浏览器都能玩。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/starglade.gif",
+    "likes": 3279,
+    "stars": 0,
+    "posted_at": "2026-12-15",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "metro-mayhem",
+    "title": "Metro Mayhem",
+    "title_zh": "Metro Mayhem 多人破坏游戏",
+    "play_url": "https://www.spawn.co/@grummz/metro-mayhem",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/Grummz/status/2132241246118871444",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@Grummz",
+    "author_url": "https://x.com/Grummz",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "为了验证 Matt Shumer 那个游戏是不是「造假」，作者自己在 Spawn 上用 Astra 6.3 做了一遍：没有一次成型，一个上午的单次会话里迭代了 4.5 小时，做出多人联机、完全破坏、会动的电车，最后还加了一艘巨型飞艇；只用了 16% 的额度。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：To check whether Matt Shumer's game was \"faked\", the creator built his own on Spawn with Astra 6.3. Not one-shot: 4.5 hours of iteration in a single morning session gave him multip",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/metro-mayhem.gif",
+    "likes": 2419,
+    "stars": 0,
+    "posted_at": "2026-12-14",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "ashen-bell-iii-caerwyn",
+    "title": "Ashen Bell III: Caerwyn",
+    "title_zh": "Ashen Bell III · Caerwyn 中世纪开放世界",
+    "play_url": "https://ashen-bell-iii.tokengremlin.chatgpt.site",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/TokenGremlin/status/2133285790893633568",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@TokenGremlin",
+    "author_url": "https://x.com/TokenGremlin",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "三条提示词、1 小时 19 分钟做出的中世纪开放世界 RPG，灵感来自《巫师 3》：骑马、剑斗、两个任务、多个结局，还能骑龙飞过全城。整个游戏是一个 51.72 MB 的 HTML 文件。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An open-world medieval RPG inspired by The Witcher 3, from three prompts in 1 hour 19 minutes: horse riding, sword combat, two quests, multiple endings and a dragon to fly over the",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/ashen-bell-iii-caerwyn.gif",
+    "likes": 1618,
+    "stars": 0,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "neon-coast-a-cop-chase-racer-in-a-seaside-town",
+    "title": "Neon Coast — a cop-chase racer in a seaside town",
+    "title_zh": "Neon Coast 海滨小镇警匪追车",
+    "play_url": "https://meshy.land/g/neon-coast-diy57ugzvugx",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/IndieRoom_/status/2127679719244181962",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@IndieRoom_",
+    "author_url": "https://x.com/IndieRoom_",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "GTA 6 发售后做的警匪追车赛车：海滨小镇、12 辆车、警察在后面追、3 圈计时；用 Fable 5.2 和 Meshy Agent 做了约 10 小时、花 170 美元，没有手工建模",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A cop-chase racer made after GTA 6 came out: a seaside town, 12 cars, cops on your tail and 3 timed laps. Built with Fable 5.2 and Meshy Agent in about 10 hours for $170, with no h",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/neon-coast-a-cop-chase-racer-in-a-seaside-town.gif",
+    "likes": 1582,
+    "stars": 0,
+    "posted_at": "2026-12-09",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "goku-four-star-road",
+    "title": "Goku: Four-Star Road",
+    "title_zh": "Goku: Four-Star Road 悟空：四星之路",
+    "play_url": "https://app.usecrayon.ai/play/76dbd04f-0684-4486-8cc4-eae0585295e8",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/aniketjart/status/2121793239175119279",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@aniketjart",
+    "author_url": "https://x.com/aniketjart",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "照着龙珠红缎带军篇做的同人动作游戏，three.js 写的，目前能玩前两张地图",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A fan action game based on Dragon Ball's Red Ribbon Army saga, built with three.js. A work in progress; the first two maps are playable. | 照着龙珠红缎带军篇做的同人动作游戏，three.js 写的，目前能玩前两张地图",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/goku-four-star-road.gif",
+    "likes": 1369,
+    "stars": 0,
+    "posted_at": "2026-11-15",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "rain-in-the-rice-valley",
+    "title": "Rain in the Rice Valley",
+    "title_zh": "Rain in the Rice Valley 雨中稻谷",
+    "play_url": "https://rain-in-the-rice-valley.cheekycress64.chatgpt.site",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/Alokkolala/status/2132355877118349410",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@Alokkolala",
+    "author_url": "https://x.com/Alokkolala",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "下着雨的日本乡间，走在稻田和绣球花旁。作者说只给了 Astra 6.3 一句简单的提示词。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A rainy Japanese countryside to walk through, past rice fields and hydrangeas. The creator says it took just one simple prompt to Astra 6.3. | 下着雨的日本乡间，走在稻田和绣球花旁。作者说只给了 Astra 6.3 一",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/rain-in-the-rice-valley.gif",
+    "likes": 1261,
+    "stars": 0,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "hollowcore-an-anime-bullet-hell-shooter",
+    "title": "HOLLOWCORE — an anime bullet-hell shooter",
+    "title_zh": "HOLLOWCORE 程序化关卡的动漫弹幕射击",
+    "play_url": "https://kevintngo.github.io/hollowcore",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/kevin_t_ngo/status/2129620714445844975",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@kevin_t_ngo",
+    "author_url": "https://x.com/kevin_t_ngo",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "用 fal 和 Fable 5.2 做的动漫风弹幕射击，关卡程序化生成，每局都不一样，浏览器直接玩",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An anime bullet-hell shooter with procedural levels, made with fal and Fable 5.2. Every run is different; play it in the browser. | 用 fal 和 Fable 5.2 做的动漫风弹幕射击，关卡程序化生成，每局都不一样，浏览器直接",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [
+      "源码 https://github.com/kevintngo/hollowcore"
+    ],
+    "gif": "assets/gifs/hollowcore-an-anime-bullet-hell-shooter.gif",
+    "likes": 1122,
+    "stars": 0,
+    "posted_at": "2026-12-07",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "above-the-forgotten-kingdom",
+    "title": "Above the Forgotten Kingdom",
+    "title_zh": "Above the Forgotten Kingdom 骑龙飞行",
+    "play_url": "https://github.com/pradeepxkapoor/above-the-forgotten-kingdom",
+    "repo_url": "https://github.com/pradeepxkapoor/above-the-forgotten-kingdom",
+    "is_open_source": true,
+    "post_url": "https://x.com/pradeepXkapoor/status/2132774197252464838",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@pradeepXkapoor",
+    "author_url": "https://x.com/pradeepXkapoor",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "WebGL2"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "给 Windows 做的演示游戏，试试画面能推到多高：骑龙飞行，用 C# 和 Direct3D shader 写成，1080p 下约 54 帧，只能在 Windows 上运行。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Above the Forgotten Kingdom **[Download the Windows game (ZIP, 21 MB)](https://github.com/pradeepxkapoor/above-the-forgotten-kingdom/releases/download/v2.0.0/Above-the-Forgotten-",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/above-the-forgotten-kingdom.gif",
+    "likes": 1040,
+    "stars": 0,
+    "posted_at": "2026-12-16",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "under-the-hood",
+    "title": "Under the Hood",
+    "title_zh": "Under the Hood",
+    "play_url": "https://underthehood.games",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/uthgames/status/2136850048415572408",
+    "source_channel": "cc0:awesome-opus-5.6",
+    "author": "@uthgames",
+    "author_url": "https://x.com/uthgames",
+    "models": [
+      "Claude Opus 5.6",
+      "GPT / Codex"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "用练习筹码体验虚拟赌场。原作用 Codex 搭建，再用 Opus 5.6 改进。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Explore a virtual casino with practice chips. Built with Codex and refined with Opus 5.6. | 用练习筹码体验虚拟赌场。原作用 Codex 搭建，再用 Opus 5.6 改进。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/under-the-hood.gif",
+    "likes": 994,
+    "stars": 0,
+    "posted_at": "2026-12-27",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "aphelion-station-a-quake-3-inspired-arena-shoote",
+    "title": "Aphelion Station — a Quake 3-inspired arena shooter",
+    "title_zh": "Aphelion Station 空间站竞技场射击",
+    "play_url": "https://aphelion.pplx.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/AravSrinivas/status/2127435993674641499",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@AravSrinivas",
+    "author_url": "https://x.com/AravSrinivas",
+    "models": [
+      "Claude Fable 5.2",
+      "Gemini"
+    ],
+    "tech_stack": [
+      "WebGL2"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "受 Quake 3 启发的浏览器竞技场射击：在空间站里一路打到露天甲板，四种能量武器；等离子弹、轨道炮光束、火箭尾焰、闪电和弹痕都是实时着色器。Perplexity 多 Agent 模式做的，Fable 5.2 当总指挥、Gemini Neon 当子 Agent，总花费约 1240 美元",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A browser arena shooter: fight armed guards through a space station and out onto its open decks with four energy weapons. Plasma bolts, a rail beam, rocket trails, arc lightning an",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/aphelion-station-a-quake-3-inspired-arena-shoote.gif",
+    "likes": 700,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "truco-argentino-pampa-arcade",
+    "title": "Truco Argentino: Pampa Arcade",
+    "title_zh": "Truco Argentino: Pampa Arcade 80 年代街机风纸牌",
+    "play_url": "https://truco-argentino-pampa-arcade.firt.chatgpt.site",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/maxifirtman/status/2131502071002063281",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@maxifirtman",
+    "author_url": "https://x.com/maxifirtman",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "一句提示词、persistent 模式做的阿根廷 Truco 纸牌游戏。12 分钟做完，其中还自己打了 1200 局来测试；手机、平板、电脑都能玩。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：The Argentine card game Truco with an '80s arcade look, from a single prompt in Persistent mode. It took 12 minutes, including 1,200 self-played test games. Works on phones, tablet",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/truco-argentino-pampa-arcade.gif",
+    "likes": 637,
+    "stars": 0,
+    "posted_at": "2026-12-13",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "mori-tsuki-a-spearfishing-game",
+    "title": "Mori-tsuki: a spearfishing game",
+    "title_zh": "Mori-tsuki 鱼叉捕鱼游戏",
+    "play_url": "https://claude.ai/artifact/X7xKcMxVJjjoCZ9ZSYyFUa",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/nachat_dayo/status/2102773498037023140",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@nachat_dayo",
+    "author_url": "https://x.com/nachat_dayo",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "用鱼叉扎鱼的游戏，一句提示词基本做完，后面只修了 bug 和微调，用掉 3000 日元套餐的 16%",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A spearfishing game that was nearly done from one prompt; the rest was bug fixes and tweaks. Used 16% of a 3,000-yen plan. | 用鱼叉扎鱼的游戏，一句提示词基本做完，后面只修了 bug 和微调，用掉 3000 日元套餐的 16%",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/mori-tsuki-a-spearfishing-game.gif",
+    "likes": 619,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "asgard-sunwing",
+    "title": "Asgard — Sunwing",
+    "title_zh": "Asgard — Sunwing 阿斯加德飞行模拟",
+    "play_url": "https://app.usecrayon.ai/play/f4568d04-8de3-4553-b925-be558373ecc0",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/aniketjart/status/2132272999688737101",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@aniketjart",
+    "author_url": "https://x.com/aniketjart",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "用 6.3 Astra、three.js 和 Crayon 做的阿斯加德飞行模拟游戏，花了 4 小时。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An Asgard flying sim made with 6.3 Astra, three.js and Crayon in 4 hours. | 用 6.3 Astra、three.js 和 Crayon 做的阿斯加德飞行模拟游戏，花了 4 小时。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/asgard-sunwing.gif",
+    "likes": 619,
+    "stars": 0,
+    "posted_at": "2026-12-14",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "a-marble-madness-inspired-webgl-game-we-built-fo",
+    "title": "A Marble Madness-inspired WebGL game we built for Netlify",
+    "title_zh": "A Marble Madness-inspired WebGL game we built for Netlify",
+    "play_url": "https://5-million-devs.netlify.com",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=42212644",
+    "source_channel": "show_hn",
+    "author": "@franck",
+    "author_url": "https://news.ycombinator.com/user?id=franck",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "A Marble Madness-inspired WebGL game we built for Netlify",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A Marble Madness-inspired WebGL game we built for Netlify | Hello HN! We’re a small creative studio specializing in real-time 3D experiences. Netlify approached us to design and bu",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/a-marble-madness-inspired-webgl-game-we-built-fo.gif",
+    "likes": 616,
+    "stars": 0,
+    "posted_at": "2024-11-22",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "qq-speed-racer-crossfire-map-and-more",
+    "title": "QQ Speed racer, CrossFire map and more",
+    "title_zh": "QQ 飞车同人 3D 与穿越火线运输船",
+    "play_url": "https://claude-opus-5-5-qqfeiche3d.pages.dev",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/riba2534/status/2102657259197403463",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@riba2534",
+    "author_url": "https://x.com/riba2534",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "三个一句提示词做的网页 3D 游戏：QQ 飞车同人、穿越火线运输船地图和鹈鹕骑车，代码和提示词都开源了",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Three browser 3D games, one prompt each: a QQ Speed fan racer, the CrossFire transport-ship map and a pelican on a bike. Code and prompts are open source. | 三个一句提示词做的网页 3D 游戏：QQ 飞车",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [
+      "穿越火线 https://claude-opus-5-5-cf-transport-ship.pages.dev/",
+      "鹈鹕骑车 https://claude-opus-5-5.riba2534.cn/",
+      "源码 https://github.com/riba2534/claude-opus-5-5-demo"
+    ],
+    "gif": "assets/gifs/qq-speed-racer-crossfire-map-and-more.webp",
+    "likes": 587,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dino-reskinned",
+    "title": "Dino, Reskinned",
+    "title_zh": "Dino, Reskinned 换皮版 Chrome 小恐龙",
+    "play_url": "https://dino-reskinned.vercel.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/danmana/status/2102855299413516678",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@danmana",
+    "author_url": "https://x.com/danmana",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "经典 Chrome 小恐龙游戏的重新设计版，用 Opus 5.5 xhigh 做的",
+    "how_it_was_made": "作者公开了制作说明/技术特点：The classic Chrome Dino game with a twist, made with Opus 5.5 on xhigh. | 经典 Chrome 小恐龙游戏的重新设计版，用 Opus 5.5 xhigh 做的",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dino-reskinned.gif",
+    "likes": 576,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "corvin-56",
+    "title": "Corvin ’56",
+    "title_zh": "Corvin ’56 1956 年匈牙利革命",
+    "play_url": "https://1956.litbase.hu",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/bella_artur/status/2131719671632306414",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@bella_artur",
+    "author_url": "https://x.com/bella_artur",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "让它做一个关于 1956 年匈牙利革命的游戏，一次做成。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A game about the 1956 Hungarian revolution, made in one shot. | 让它做一个关于 1956 年匈牙利革命的游戏，一次做成。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/corvin-56.gif",
+    "likes": 567,
+    "stars": 0,
+    "posted_at": "2026-12-13",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "snowdrift-a-high-speed-drifting-game",
+    "title": "Snowdrift — a high-speed drifting game",
+    "title_zh": "Snowdrift 高速漂移赛车",
+    "play_url": "https://benchmarks.zzz.link/drifting-game/2026-11-30",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/ExponentLabs_/status/2127326828301894088",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@ExponentLabs_",
+    "author_url": "https://x.com/ExponentLabs_",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "雪地赛道上的高速赛车漂移游戏，电脑和手机浏览器都能玩；Claude Code + Fable 5.2 做的",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A high-speed racing and drifting game on snowy tracks that runs in desktop and mobile browsers. Built with Claude Code and Fable 5.2. | 雪地赛道上的高速赛车漂移游戏，电脑和手机浏览器都能玩；Claude Code + Fab",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/snowdrift-a-high-speed-drifting-game.gif",
+    "likes": 557,
+    "stars": 0,
+    "posted_at": "2026-12-02",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "storm-passage",
+    "title": "Storm Passage",
+    "title_zh": "Storm Passage 驾小船穿过风暴",
+    "play_url": "https://storm-passage.pages.dev",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/0xGoldTooth/status/2132183321002029304",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@0xGoldTooth",
+    "author_url": "https://x.com/0xGoldTooth",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "Astra 6.3 的持续模式一次做成，完全可以玩。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：One-shotted by Astra 6.3 in persistent mode, and fully playable. | Astra 6.3 的持续模式一次做成，完全可以玩。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [
+      "源码 https://github.com/0xGoldTooth/storm-passage"
+    ],
+    "gif": "assets/gifs/storm-passage.gif",
+    "likes": 530,
+    "stars": 0,
+    "posted_at": "2026-12-14",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "evenfall-the-first-night",
+    "title": "Evenfall: The First Night",
+    "title_zh": "Evenfall: The First Night",
+    "play_url": "https://github.com/RezAIT00/evenfall",
+    "repo_url": "https://github.com/rezait00/evenfall",
+    "is_open_source": true,
+    "post_url": "https://x.com/RezAIT00/status/2136076932391333959",
+    "source_channel": "cc0:awesome-opus-5.6",
+    "author": "@RezAIT00",
+    "author_url": "https://x.com/RezAIT00",
+    "models": [
+      "Claude Opus 5.6",
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "在 Unreal Engine 角色扮演游戏中，找出谁锁住了太阳，让百年来的第一个夜晚降临。由 Opus 5.6 和 Astra 6.3 共同制作。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# EVENFALL: THE FIRST NIGHT **[Download for Windows, part 1](https://github.com/RezAIT00/evenfall/releases/download/v1.0.0/Evenfall-Windows-1-of-2.zip)** · **[part 2](https://githu",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/evenfall-the-first-night.gif",
+    "likes": 286,
+    "stars": 0,
+    "posted_at": "2026-12-25",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "i-made-a-mahjong-browser-game",
+    "title": "I made a Mahjong browser game",
+    "title_zh": "I made a Mahjong browser game",
+    "play_url": "https://www.jongmah.com",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=25246179",
+    "source_channel": "show_hn",
+    "author": "@jessym",
+    "author_url": "https://news.ycombinator.com/user?id=jessym",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "益智/解谜",
+    "summary_zh": "I made a Mahjong browser game",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/i-made-a-mahjong-browser-game.gif",
+    "likes": 252,
+    "stars": 0,
+    "posted_at": "2020-11-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "cryptbound",
+    "title": "Cryptbound",
+    "title_zh": "Cryptbound Unity 一次成型试作",
+    "play_url": "https://github.com/keijiro/astra-cryptbound",
+    "repo_url": "https://github.com/keijiro/astra-cryptbound",
+    "is_open_source": true,
+    "post_url": "https://x.com/_kzr/status/2132026125111230725",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@_kzr",
+    "author_url": "https://x.com/_kzr",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "用和以前一样的提示词测试 GPT-6.3 Astra，素材由 Unity CLI 的 Generator 生成。作者觉得它很擅长搭场景和做画面，是他做过的一次成型试作里最好看的；游戏设计则比较平庸。提示词和资料都在仓库里。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Cryptbound <img src=\"Docs/Screenshots/Guardian.jpg\" width=\"500\" alt=\"A knight faces the Granite Watcher in the torchlit crypt\"> Cryptbound is a third-person dungeon crawler built",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/cryptbound.gif",
+    "likes": 218,
+    "stars": 0,
+    "posted_at": "2026-12-13",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "hearthsim-an-ai-and-game-simulator-for-hearthsto",
+    "title": "HearthSim, an AI and game simulator for Hearthstone Heroes of Warcraft",
+    "title_zh": "HearthSim, an AI and game simulator for Hearthstone Heroes of Warcraft",
+    "play_url": "https://github.com/oyachai/HearthSim",
+    "repo_url": "https://github.com/oyachai/hearthsim",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=8020102",
+    "source_channel": "show_hn",
+    "author": "@oyachai",
+    "author_url": "https://news.ycombinator.com/user?id=oyachai",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "HearthSim, an AI and game simulator for Hearthstone Heroes of Warcraft",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/hearthsim-an-ai-and-game-simulator-for-hearthsto.gif",
+    "likes": 115,
+    "stars": 0,
+    "posted_at": "2014-07-11",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "a-minimal-working-rust-sdl2-wasm-browser-game",
+    "title": "A minimal working Rust / SDL2 / WASM browser game",
+    "title_zh": "A minimal working Rust / SDL2 / WASM browser game",
+    "play_url": "https://github.com/awwsmm/hello-rust-sdl2-wasm",
+    "repo_url": "https://github.com/awwsmm/hello-rust-sdl2-wasm",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=39001572",
+    "source_channel": "show_hn",
+    "author": "@awwsmm",
+    "author_url": "https://news.ycombinator.com/user?id=awwsmm",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "WASM / Rust"
+    ],
+    "genre": "其他",
+    "summary_zh": "A minimal working Rust / SDL2 / WASM browser game",
+    "how_it_was_made": "基于 WASM / Rust 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/a-minimal-working-rust-sdl2-wasm-browser-game.gif",
+    "likes": 82,
+    "stars": 0,
+    "posted_at": "2024-01-15",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "i-made-a-puzzle-game-with-three-js",
+    "title": "I made a puzzle game with Three.js",
+    "title_zh": "I made a puzzle game with Three.js",
+    "play_url": "https://www.thomasfriday.com/cuboid",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=36602531",
+    "source_channel": "show_hn",
+    "author": "@thomasfriday",
+    "author_url": "https://news.ycombinator.com/user?id=thomasfriday",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "I made a puzzle game with Three.js",
+    "how_it_was_made": "基于 Three.js 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/i-made-a-puzzle-game-with-three-js.gif",
+    "likes": 82,
+    "stars": 0,
+    "posted_at": "2023-07-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "gamedex-my-collection-of-three-js-game-dev-exper",
+    "title": "Gamedex, my collection of Three.js game dev experiments",
+    "title_zh": "Gamedex, my collection of Three.js game dev experiments",
+    "play_url": "https://github.com/SuboptimalEng/gamedex",
+    "repo_url": "https://github.com/suboptimaleng/gamedex",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=30328344",
+    "source_channel": "show_hn",
+    "author": "@SuboptimalEng",
+    "author_url": "https://news.ycombinator.com/user?id=SuboptimalEng",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Gamedex, my collection of Three.js game dev experiments",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# 👾 Three.js Games Hello world! My internet name is Suboptimal and I am an Indian software engineer. This is the repo where I keep track of my Three.js game dev experiments. I also",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/gamedex-my-collection-of-three-js-game-dev-exper.gif",
+    "likes": 66,
+    "stars": 0,
+    "posted_at": "2022-02-14",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "junkyard-titan",
+    "title": "Junkyard Titan",
+    "title_zh": "Junkyard Titan Unreal 游戏",
+    "play_url": "https://github.com/anstapnever/junkyard-titan",
+    "repo_url": "https://github.com/anstapnever/junkyard-titan",
+    "is_open_source": true,
+    "post_url": "https://x.com/anstapnever/status/2132548744600248796",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@anstapnever",
+    "author_url": "https://x.com/anstapnever",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "3.5 小时做出来的 Unreal 游戏，用到 Unreal、Tripo 和 Blender；里面的机器人、汽车和石头都是 Tripo 生成的。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<p align=\"center\"> <img src=\"docs/banner.jpg\" alt=\"Junkyard Titan: a playable Unreal Engine 5.9 game built by GPT-6.3 Astra with every model made in Tripo\"> </p> <p align=\"center\">",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/junkyard-titan.gif",
+    "likes": 49,
+    "stars": 0,
+    "posted_at": "2026-12-16",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "minimal-game-with-procedural-graphics-in-javascr",
+    "title": "Minimal game with procedural graphics in JavaScript/GLSL",
+    "title_zh": "Minimal game with procedural graphics in JavaScript/GLSL",
+    "play_url": "https://github.com/westoncb/under-game",
+    "repo_url": "https://github.com/westoncb/under-game",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=18650379",
+    "source_channel": "show_hn",
+    "author": "@westoncb",
+    "author_url": "https://news.ycombinator.com/user?id=westoncb",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "WebGL2",
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Minimal game with procedural graphics in JavaScript/GLSL",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Minimal game with procedural graphics in JavaScript/GLSL",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/minimal-game-with-procedural-graphics-in-javascr.gif",
+    "likes": 34,
+    "stars": 0,
+    "posted_at": "2018-12-10",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "parrothunt-threejs-webgl-game-with-node-js-back",
+    "title": "ParrotHunt – ThreeJS WebGL Game with Node.js Back End",
+    "title_zh": "ParrotHunt – ThreeJS WebGL Game with Node.js Back End",
+    "play_url": "https://github.com/Lallassu/ParrotHunt",
+    "repo_url": "https://github.com/lallassu/parrothunt",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=9294801",
+    "source_channel": "show_hn",
+    "author": "@nergal",
+    "author_url": "https://news.ycombinator.com/user?id=nergal",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "genre": "其他",
+    "summary_zh": "ParrotHunt – ThreeJS WebGL Game with Node.js Back End",
+    "how_it_was_made": "基于 Three.js + WebGL2 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/parrothunt-threejs-webgl-game-with-node-js-back.gif",
+    "likes": 32,
+    "stars": 0,
+    "posted_at": "2015-03-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dominus-multiplayer-browser-strategy-game-made-w",
+    "title": "Dominus – Multiplayer browser strategy game made with Meteor",
+    "title_zh": "Dominus – Multiplayer browser strategy game made with Meteor",
+    "play_url": "http://dominusgame.net",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=7865844",
+    "source_channel": "show_hn",
+    "author": "@dan335",
+    "author_url": "https://news.ycombinator.com/user?id=dan335",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Dominus – Multiplayer browser strategy game made with Meteor",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Dominus – Multiplayer browser strategy game made with Meteor",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dominus-multiplayer-browser-strategy-game-made-w.gif",
+    "likes": 32,
+    "stars": 0,
+    "posted_at": "2014-06-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "tincan",
+    "title": "TINCAN",
+    "title_zh": "TINCAN",
+    "play_url": "https://cest.itch.io/tincan",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://cest.itch.io/tincan",
+    "source_channel": "itch:open-source",
+    "author": "@cest",
+    "author_url": "https://cest.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "单文件"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "TINCAN [Free] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：TINCAN [Free] [Windows] [macOS] [Linux] | Refit. Roll out. Survive the next wave. A single-file, offline-friendly top-down tank roguelite. | itch.io tag:open-source",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/tincan.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2026-12-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "l1ttl3-paws",
+    "title": "L1ttl3 Paws",
+    "title_zh": "L1ttl3 Paws",
+    "play_url": "https://killedbyapixel.itch.io/l1ttl3-paws",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://killedbyapixel.itch.io/l1ttl3-paws",
+    "source_channel": "itch:js13k",
+    "author": "@killedbyapixel",
+    "author_url": "https://killedbyapixel.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "Canvas 2D",
+      "js13k 极限代码",
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "L1ttl3 Paws [Free] [Action]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：L1ttl3 Paws [Free] [Action] | Cat hill jumping with procedural art and levels | itch.io tag:js13k",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/l1ttl3-paws.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2025-09-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "friday-night-funkin",
+    "title": "Friday Night Funkin'",
+    "title_zh": "Friday Night Funkin'",
+    "play_url": "https://ninja-muffin24.itch.io/funkin",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://ninja-muffin24.itch.io/funkin",
+    "source_channel": "itch:open-source",
+    "author": "@ninja-muffin24",
+    "author_url": "https://ninja-muffin24.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Friday Night Funkin' [Free] [Rhythm] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 独立代码游戏 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/friday-night-funkin.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2020-10-18",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "open-saber",
+    "title": "Open Saber",
+    "title_zh": "Open Saber",
+    "play_url": "https://leandrodreamer.itch.io/open-saber",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://leandrodreamer.itch.io/open-saber",
+    "source_channel": "itch:open-source",
+    "author": "@leandrodreamer",
+    "author_url": "https://leandrodreamer.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Open Saber [Free] [Rhythm] [Windows] [Linux] [Android]",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 独立代码游戏 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/open-saber.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2023-09-07",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "genomeia",
+    "title": "Genomeia",
+    "title_zh": "Genomeia",
+    "play_url": "https://genomeia-project.itch.io/genomeia",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://genomeia-project.itch.io/genomeia",
+    "source_channel": "itch:open-source",
+    "author": "@genomeia-project",
+    "author_url": "https://genomeia-project.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Genomeia [Free] [Simulation] [Windows] [Linux] [Android]",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 独立代码游戏 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/genomeia.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2026-05-07",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "earth-modded",
+    "title": "Earth Modded",
+    "title_zh": "Earth Modded",
+    "play_url": "https://www.spawn.co/@spawn/earth-modded",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@spawn/earth-modded",
+    "source_channel": "spawn",
+    "author": "@spawn",
+    "author_url": "https://www.spawn.co/@spawn",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "AI browser game hosted on Spawn.co by @spawn: Earth Modded",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/earth-modded.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "underground-warfare",
+    "title": "Underground Warfare",
+    "title_zh": "Underground Warfare",
+    "play_url": "https://www.spawn.co/@retro/underground-warfare",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@retro/underground-warfare",
+    "source_channel": "spawn",
+    "author": "@retro",
+    "author_url": "https://www.spawn.co/@retro",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "AI browser game hosted on Spawn.co by @retro: Underground Warfare",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/underground-warfare.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "shogun-s-fate",
+    "title": "Shogun S Fate",
+    "title_zh": "Shogun S Fate",
+    "play_url": "https://www.spawn.co/@poisoncode/shogun-s-fate",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@poisoncode/shogun-s-fate",
+    "source_channel": "spawn",
+    "author": "@poisoncode",
+    "author_url": "https://www.spawn.co/@poisoncode",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "AI browser game hosted on Spawn.co by @poisoncode: Shogun S Fate",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/shogun-s-fate.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "eat-the-world",
+    "title": "Eat The World",
+    "title_zh": "Eat The World",
+    "play_url": "https://www.spawn.co/@justin013pro/eat-the-world",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@justin013pro/eat-the-world",
+    "source_channel": "spawn",
+    "author": "@justin013pro",
+    "author_url": "https://www.spawn.co/@justin013pro",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "AI browser game hosted on Spawn.co by @justin013pro: Eat The World",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/eat-the-world.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "tidefall",
+    "title": "Tidefall",
+    "title_zh": "海隙 Tidefall",
+    "play_url": "https://github.com/win4r/Tidefall",
+    "repo_url": "https://github.com/win4r/tidefall",
+    "is_open_source": true,
+    "post_url": "https://x.com/AISuperDomain/status/2133179750399320086",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@AISuperDomain",
+    "author_url": "https://x.com/AISuperDomain",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "用 Godot 4 做的单人 3D 科幻冒险，带着机器狗阿七在群岛上追查一段求救声。作者先让 Codex 连续跑了 20 小时，又跑了约 9 小时才完成。可下载 macOS 和 Windows 版。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# 海隙 · Tidefall **AI超元域 制作** · 单人 3D 科幻冒险 · 中文配音与字幕 · 支持离线游玩 > 勘测机坠海前十一秒，白礁站收到了你的求救。录音里还有一声口哨，两短一长。那是妈妈教你叫阿七回家的声音。 **[下载 macOS 版](https://github.com/win4r/Tidefall/releases/downloa",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/tidefall.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "the-day-you-were-born",
+    "title": "The Day You Were Born",
+    "title_zh": "The Day You Were Born",
+    "play_url": "https://www.spawn.co/@robot/the-day-you-were-born",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@robot/the-day-you-were-born",
+    "source_channel": "spawn",
+    "author": "@robot",
+    "author_url": "https://www.spawn.co/@robot",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @robot: The Day You Were Born",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/the-day-you-were-born.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dont-drop-the-soap",
+    "title": "Dont Drop The Soap",
+    "title_zh": "Dont Drop The Soap",
+    "play_url": "https://www.spawn.co/@kohei/dont-drop-the-soap",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@kohei/dont-drop-the-soap",
+    "source_channel": "spawn",
+    "author": "@kohei",
+    "author_url": "https://www.spawn.co/@kohei",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @kohei: Dont Drop The Soap",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dont-drop-the-soap.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "streamer-brawl",
+    "title": "Streamer Brawl",
+    "title_zh": "Streamer Brawl",
+    "play_url": "https://www.spawn.co/@hitbox/streamer-brawl",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@hitbox/streamer-brawl",
+    "source_channel": "spawn",
+    "author": "@hitbox",
+    "author_url": "https://www.spawn.co/@hitbox",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @hitbox: Streamer Brawl",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/streamer-brawl.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "leccy-life-london",
+    "title": "Leccy Life London",
+    "title_zh": "Leccy Life London",
+    "play_url": "https://www.spawn.co/@wifi/leccy-life-london",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@wifi/leccy-life-london",
+    "source_channel": "spawn",
+    "author": "@wifi",
+    "author_url": "https://www.spawn.co/@wifi",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @wifi: Leccy Life London",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/leccy-life-london.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "shoguns-return",
+    "title": "Shoguns Return",
+    "title_zh": "Shoguns Return",
+    "play_url": "https://www.spawn.co/@gaba/shoguns-return",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@gaba/shoguns-return",
+    "source_channel": "spawn",
+    "author": "@gaba",
+    "author_url": "https://www.spawn.co/@gaba",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "AI browser game hosted on Spawn.co by @gaba: Shoguns Return",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/shoguns-return.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "beer-league-27",
+    "title": "Beer League 27",
+    "title_zh": "Beer League 27",
+    "play_url": "https://www.spawn.co/@smallzero/beer-league-27",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@smallzero/beer-league-27",
+    "source_channel": "spawn",
+    "author": "@smallzero",
+    "author_url": "https://www.spawn.co/@smallzero",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @smallzero: Beer League 27",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/beer-league-27.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "real-american-football",
+    "title": "Real American Football",
+    "title_zh": "Real American Football",
+    "play_url": "https://www.spawn.co/@whoami/real-american-football",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@whoami/real-american-football",
+    "source_channel": "spawn",
+    "author": "@whoami",
+    "author_url": "https://www.spawn.co/@whoami",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "AI browser game hosted on Spawn.co by @whoami: Real American Football",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/real-american-football.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "hightrick-show-off",
+    "title": "Hightrick Show Off",
+    "title_zh": "Hightrick Show Off",
+    "play_url": "https://www.spawn.co/@enfeul/hightrick-show-off",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@enfeul/hightrick-show-off",
+    "source_channel": "spawn",
+    "author": "@enfeul",
+    "author_url": "https://www.spawn.co/@enfeul",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @enfeul: Hightrick Show Off",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/hightrick-show-off.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "rustshock",
+    "title": "Rustshock",
+    "title_zh": "Rustshock",
+    "play_url": "https://www.spawn.co/@fracture/rustshock",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@fracture/rustshock",
+    "source_channel": "spawn",
+    "author": "@fracture",
+    "author_url": "https://www.spawn.co/@fracture",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "WASM / Rust"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @fracture: Rustshock",
+    "how_it_was_made": "基于 WASM / Rust 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/rustshock.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "escape-from-stranglethorn",
+    "title": "Escape From Stranglethorn",
+    "title_zh": "Escape From Stranglethorn",
+    "play_url": "https://www.spawn.co/@izkimar/escape-from-stranglethorn",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@izkimar/escape-from-stranglethorn",
+    "source_channel": "spawn",
+    "author": "@izkimar",
+    "author_url": "https://www.spawn.co/@izkimar",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @izkimar: Escape From Stranglethorn",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/escape-from-stranglethorn.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "chief-keef-vs-new-jersey",
+    "title": "Chief Keef Vs New Jersey",
+    "title_zh": "Chief Keef Vs New Jersey",
+    "play_url": "https://www.spawn.co/@retro/chief-keef-vs-new-jersey",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@retro/chief-keef-vs-new-jersey",
+    "source_channel": "spawn",
+    "author": "@retro",
+    "author_url": "https://www.spawn.co/@retro",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @retro: Chief Keef Vs New Jersey",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/chief-keef-vs-new-jersey.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "breakaway-flight-lab",
+    "title": "Breakaway Flight Lab",
+    "title_zh": "Breakaway Flight Lab",
+    "play_url": "https://www.spawn.co/@rainbowsix/breakaway-flight-lab",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@rainbowsix/breakaway-flight-lab",
+    "source_channel": "spawn",
+    "author": "@rainbowsix",
+    "author_url": "https://www.spawn.co/@rainbowsix",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "AI browser game hosted on Spawn.co by @rainbowsix: Breakaway Flight Lab",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/breakaway-flight-lab.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "70cc-bikelife-killhaven",
+    "title": "70cc Bikelife Killhaven",
+    "title_zh": "70cc Bikelife Killhaven",
+    "play_url": "https://www.spawn.co/@silcas/70cc-bikelife-killhaven",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@silcas/70cc-bikelife-killhaven",
+    "source_channel": "spawn",
+    "author": "@silcas",
+    "author_url": "https://www.spawn.co/@silcas",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "AI browser game hosted on Spawn.co by @silcas: 70cc Bikelife Killhaven",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/70cc-bikelife-killhaven.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "win7-simulator",
+    "title": "Win7 Simulator",
+    "title_zh": "Win7 Simulator",
+    "play_url": "https://www.spawn.co/@bigyahu/win7-simulator",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@bigyahu/win7-simulator",
+    "source_channel": "spawn",
+    "author": "@bigyahu",
+    "author_url": "https://www.spawn.co/@bigyahu",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "AI browser game hosted on Spawn.co by @bigyahu: Win7 Simulator",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/win7-simulator.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "optimized",
+    "title": "Optimized",
+    "title_zh": "Optimized",
+    "play_url": "https://www.spawn.co/@lwchine/optimized",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@lwchine/optimized",
+    "source_channel": "spawn",
+    "author": "@lwchine",
+    "author_url": "https://www.spawn.co/@lwchine",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @lwchine: Optimized",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/optimized.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "osiedle-zuraw",
+    "title": "Osiedle Zuraw",
+    "title_zh": "Osiedle Zuraw",
+    "play_url": "https://www.spawn.co/@szimons/osiedle-zuraw",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@szimons/osiedle-zuraw",
+    "source_channel": "spawn",
+    "author": "@szimons",
+    "author_url": "https://www.spawn.co/@szimons",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @szimons: Osiedle Zuraw",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/osiedle-zuraw.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "last-light-of-vesta",
+    "title": "Last Light Of Vesta",
+    "title_zh": "Last Light Of Vesta",
+    "play_url": "https://www.spawn.co/@innoshade/last-light-of-vesta",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@innoshade/last-light-of-vesta",
+    "source_channel": "spawn",
+    "author": "@innoshade",
+    "author_url": "https://www.spawn.co/@innoshade",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @innoshade: Last Light Of Vesta",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/last-light-of-vesta.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "rainbow-fall",
+    "title": "Rainbow Fall",
+    "title_zh": "Rainbow Fall",
+    "play_url": "https://www.spawn.co/@0xpixelalchemy/rainbow-fall",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@0xpixelalchemy/rainbow-fall",
+    "source_channel": "spawn",
+    "author": "@0xpixelalchemy",
+    "author_url": "https://www.spawn.co/@0xpixelalchemy",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "其他",
+    "summary_zh": "AI browser game hosted on Spawn.co by @0xpixelalchemy: Rainbow Fall",
+    "how_it_was_made": "基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/rainbow-fall.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "scrappys-story",
+    "title": "Scrappys Story",
+    "title_zh": "Scrappys Story",
+    "play_url": "https://www.spawn.co/@aao/scrappys-story",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@aao/scrappys-story",
+    "source_channel": "spawn",
+    "author": "@aao",
+    "author_url": "https://www.spawn.co/@aao",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "AI browser game hosted on Spawn.co by @aao: Scrappys Story",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/scrappys-story.gif",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "cobb-can-move",
+    "title": "COBB CAN MOVE",
+    "title_zh": "COBB CAN MOVE",
+    "play_url": "https://abho.itch.io/cobb-can-move",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://abho.itch.io/cobb-can-move",
+    "source_channel": "itch:procedural",
+    "author": "@abho",
+    "author_url": "https://abho.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "COBB CAN MOVE [Free] [Survival] [Windows]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：COBB CAN MOVE [Free] [Survival] [Windows] | A horror game where the rules change. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/cobb-can-move.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2025-06-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "plant-daddy",
+    "title": "plant daddy",
+    "title_zh": "plant daddy",
+    "play_url": "https://overfull.itch.io/plantdaddy",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://overfull.itch.io/plantdaddy",
+    "source_channel": "itch:procedural",
+    "author": "@overfull",
+    "author_url": "https://overfull.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "plant daddy [Free] [Simulation] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：plant daddy [Free] [Simulation] [Windows] [macOS] [Linux] | grow plants in your sunny apartment! | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/plant-daddy.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2019-12-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "nonogueram",
+    "title": "Nonogueram",
+    "title_zh": "Nonogueram",
+    "play_url": "https://jawdandev.itch.io/nonogueram",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://jawdandev.itch.io/nonogueram",
+    "source_channel": "itch:procedural",
+    "author": "@jawdandev",
+    "author_url": "https://jawdandev.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Nonogueram [Free] [Puzzle] [Windows] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Nonogueram [Free] [Puzzle] [Windows] [Linux] | Fast-paced Procedural Picross Puzzle Roguelike | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/nonogueram.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-03-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "34-endless-rally",
+    "title": "−34° Endless Rally",
+    "title_zh": "−34° Endless Rally",
+    "play_url": "https://imperatoranton.itch.io/minus-34",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://imperatoranton.itch.io/minus-34",
+    "source_channel": "itch:procedural",
+    "author": "@imperatoranton",
+    "author_url": "https://imperatoranton.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "−34° Endless Rally [Free] [Racing]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：−34° Endless Rally [Free] [Racing] | how far can you actually get in an endless rally? | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/34-endless-rally.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-12-21",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "forget-the-brakes",
+    "title": "Forget The Brakes!",
+    "title_zh": "Forget The Brakes!",
+    "play_url": "https://fonserbc.itch.io/forget-the-brakes",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://fonserbc.itch.io/forget-the-brakes",
+    "source_channel": "itch:procedural",
+    "author": "@fonserbc",
+    "author_url": "https://fonserbc.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Forget The Brakes! [Free] [Action] [Windows] [macOS] [Linux] [Android]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Forget The Brakes! [Free] [Action] [Windows] [macOS] [Linux] [Android] | We'll be Multi-Track Drifting | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/forget-the-brakes.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2014-11-25",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "fara",
+    "title": "FARA",
+    "title_zh": "FARA",
+    "play_url": "https://brianiscreative.itch.io/fara",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://brianiscreative.itch.io/fara",
+    "source_channel": "itch:procedural",
+    "author": "@brianiscreative",
+    "author_url": "https://brianiscreative.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "FARA [Free] [Role Playing] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：FARA [Free] [Role Playing] [Windows] [macOS] [Linux] | A browser roguelike with over 60 classes and endless adventure | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/fara.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2018-05-11",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "porklike",
+    "title": "Porklike",
+    "title_zh": "Porklike",
+    "play_url": "https://krystman.itch.io/porklike",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://krystman.itch.io/porklike",
+    "source_channel": "itch:procedural",
+    "author": "@krystman",
+    "author_url": "https://krystman.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Porklike [Free] [Strategy]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Porklike [Free] [Strategy] | A classic, turn-based Roguelike with a minimalist, lo-fi aesthetic. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/porklike.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2019-02-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "sneaky-stealy",
+    "title": "Sneaky Stealy",
+    "title_zh": "Sneaky Stealy",
+    "play_url": "https://ironchestgames.itch.io/sneaky-stealy",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://ironchestgames.itch.io/sneaky-stealy",
+    "source_channel": "itch:procedural",
+    "author": "@ironchestgames",
+    "author_url": "https://ironchestgames.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Sneaky Stealy [Free] [Other] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Sneaky Stealy [Free] [Other] [Windows] [macOS] [Linux] | You and your best friend are burglars | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/sneaky-stealy.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2021-01-10",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dynamine",
+    "title": "Dynamine",
+    "title_zh": "Dynamine",
+    "play_url": "https://hexagonnico.itch.io/dynamine",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://hexagonnico.itch.io/dynamine",
+    "source_channel": "itch:procedural",
+    "author": "@hexagonnico",
+    "author_url": "https://hexagonnico.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "益智/解谜",
+    "summary_zh": "Dynamine [Free] [Puzzle] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Dynamine [Free] [Puzzle] [Windows] [macOS] [Linux] | Minesweeper if it was actually about mining | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dynamine.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2025-10-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dungeons-dynasties",
+    "title": "Dungeons & Dynasties",
+    "title_zh": "Dungeons & Dynasties",
+    "play_url": "https://bretticus82.itch.io/dungeons-dynasties",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://bretticus82.itch.io/dungeons-dynasties",
+    "source_channel": "itch:procedural",
+    "author": "@bretticus82",
+    "author_url": "https://bretticus82.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "Dungeons & Dynasties [Free] [Simulation] [Windows] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Dungeons & Dynasties [Free] [Simulation] [Windows] [Linux] | Football Manager meets D&D: a guild-management sim that writes its own history. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dungeons-dynasties.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-06-13",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "groundbreaker",
+    "title": "GroundBreaker",
+    "title_zh": "GroundBreaker",
+    "play_url": "https://delunado.itch.io/groundbreaker",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://delunado.itch.io/groundbreaker",
+    "source_channel": "itch:procedural",
+    "author": "@delunado",
+    "author_url": "https://delunado.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "GroundBreaker [Free] [Adventure] [Windows]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：GroundBreaker [Free] [Adventure] [Windows] | Collect resources, buy upgrades and take care of your oxygen. Reach the end of the dark mine! | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/groundbreaker.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2022-05-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "blastronaut",
+    "title": "BLASTRONAUT",
+    "title_zh": "BLASTRONAUT",
+    "play_url": "https://perfoon.itch.io/blastronaut",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://perfoon.itch.io/blastronaut",
+    "source_channel": "itch:procedural",
+    "author": "@perfoon",
+    "author_url": "https://perfoon.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "BLASTRONAUT [Free] [Adventure] [Windows]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：BLASTRONAUT [Free] [Adventure] [Windows] | BLASTRONAUT is a mining game in a procedural alien world. Explore, extract and profit. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/blastronaut.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2020-08-25",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "aetheria-the-ashen-crown",
+    "title": "Aetheria: The Ashen Crown",
+    "title_zh": "Aetheria: The Ashen Crown",
+    "play_url": "https://aircu.itch.io/aetheria-tac",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://aircu.itch.io/aetheria-tac",
+    "source_channel": "itch:procedural",
+    "author": "@aircu",
+    "author_url": "https://aircu.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "Aetheria: The Ashen Crown [Free] [Role Playing] [Windows] [Android]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Aetheria: The Ashen Crown [Free] [Role Playing] [Windows] [Android] | A permadeath fantasy RPG of bloodlines, heirs and a world that moves without you. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/aetheria-the-ashen-crown.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-09-10",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "sonar-smash",
+    "title": "Sonar Smash",
+    "title_zh": "Sonar Smash",
+    "play_url": "https://pixelpajamastudios.itch.io/sonarsmash",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://pixelpajamastudios.itch.io/sonarsmash",
+    "source_channel": "itch:procedural",
+    "author": "@pixelpajamastudios",
+    "author_url": "https://pixelpajamastudios.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "Canvas 2D",
+      "纯代码无素材"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "Sonar Smash [Free] [Shooter] [macOS] [Linux] [Android]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Sonar Smash [Free] [Shooter] [macOS] [Linux] [Android] | A super cute, fast paced shoot 'em up featuring a lovable dolphin. | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/sonar-smash.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2020-01-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "doomsday-m-a-d-mutually-assured-destruction",
+    "title": "Doomsday: M.A.D. (Mutually Assured Destruction)",
+    "title_zh": "Doomsday: M.A.D. (Mutually Assured Destruction)",
+    "play_url": "https://stark52.itch.io/mad",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://stark52.itch.io/mad",
+    "source_channel": "itch:procedural",
+    "author": "@stark52",
+    "author_url": "https://stark52.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "Doomsday: M.A.D. (Mutually Assured Destruction) [Free] [Strategy]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Doomsday: M.A.D. (Mutually Assured Destruction) [Free] [Strategy] | Doomsday: M.A.D., nuclear strategy on a living planet where nations build, trade and go to war, plus 1v1 duels |",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/doomsday-m-a-d-mutually-assured-destruction.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-10-01",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "cab-ride",
+    "title": "Cab Ride",
+    "title_zh": "Cab Ride",
+    "play_url": "https://powersaurus.itch.io/cab-ride",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://powersaurus.itch.io/cab-ride",
+    "source_channel": "itch:procedural",
+    "author": "@powersaurus",
+    "author_url": "https://powersaurus.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "Cab Ride [Free] [Simulation] [Windows] [macOS] [Linux]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Cab Ride [Free] [Simulation] [Windows] [macOS] [Linux] | Drive a train through a dreamlike procedural land | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/cab-ride.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2020-11-27",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "path-of-achra",
+    "title": "Path of Achra",
+    "title_zh": "Path of Achra",
+    "play_url": "https://ulfsire.itch.io/path-of-achra",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://ulfsire.itch.io/path-of-achra",
+    "source_channel": "itch:procedural",
+    "author": "@ulfsire",
+    "author_url": "https://ulfsire.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Path of Achra [Free] [Role Playing] [Windows]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Path of Achra [Free] [Role Playing] [Windows] | rat-slaying and florid gods | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/path-of-achra.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2022-05-03",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "civhero",
+    "title": "CivHero",
+    "title_zh": "CivHero",
+    "play_url": "https://whalebunny.itch.io/civ-hero",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://whalebunny.itch.io/civ-hero",
+    "source_channel": "itch:procedural",
+    "author": "@whalebunny",
+    "author_url": "https://whalebunny.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "CivHero [Free] [Strategy]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：CivHero [Free] [Strategy] | Build a Civilization in 10 minutes | itch.io tag:procedural",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/civhero.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2019-11-09",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "pixelaria",
+    "title": "🌱 Pixelaria",
+    "title_zh": "🌱 Pixelaria",
+    "play_url": "https://antho582.itch.io/pixelaria",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://antho582.itch.io/pixelaria",
+    "source_channel": "itch:procedural",
+    "author": "@antho582",
+    "author_url": "https://antho582.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "Canvas 2D",
+      "纯代码无素材"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "🌱 Pixelaria [Free] [Survival] [Windows] [Linux] [Android]",
+    "how_it_was_made": "作者公开了制作说明/技术特点：🌱 Pixelaria [Free] [Survival] [Windows] [Linux] [Android] | Sandbox de supervivencia en pixel art: un mundo infinito para explorar, construir y cultivar, solo o con amigos. | itch.",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/pixelaria.webp",
+    "likes": 18,
+    "stars": 0,
+    "posted_at": "2026-06-25",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "dustline",
+    "title": "Dustline",
+    "title_zh": "Dustline 2D 越野赛车",
+    "play_url": "https://github.com/w-ahmad/Dustline",
+    "repo_url": "https://github.com/w-ahmad/dustline",
+    "is_open_source": true,
+    "post_url": "https://x.com/_waheedahmad/status/2133179434199077363",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@_waheedahmad",
+    "author_url": "https://x.com/_waheedahmad",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "用 C# 和 .NET 10 写的 2D 越野赛车，没用游戏引擎，画面靠 WinUI、Win2D 和 ComputeSharp：三辆车，无尽的山坡，按物理规则驾驶。源码公开。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Dustline An endless side-view rally for Windows x64. Cross the mesas at sunset, climb through Pine Pass and drive on ice under the aurora. Collect coins to tune your suspension,",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/dustline.gif",
+    "likes": 13,
+    "stars": 0,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "i-built-a-wikipedia-based-ai-deduction-game",
+    "title": "I built a Wikipedia based AI deduction game",
+    "title_zh": "I built a Wikipedia based AI deduction game",
+    "play_url": "https://sleuththetruth.com",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=47787081",
+    "source_channel": "show_hn",
+    "author": "@brikym",
+    "author_url": "https://news.ycombinator.com/user?id=brikym",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "I built a Wikipedia based AI deduction game",
+    "how_it_was_made": "作者公开了制作说明/技术特点：I built a Wikipedia based AI deduction game | I haven't seen anything like this so I decided to build it in a weekend. How it works: You see a bunch of things pulled from Wikipedia",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/i-built-a-wikipedia-based-ai-deduction-game.gif",
+    "likes": 9,
+    "stars": 0,
+    "posted_at": "2026-04-16",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "procedural-generated-grafitti-wall",
+    "title": "Procedural Generated Grafitti Wall",
+    "title_zh": "Procedural Generated Grafitti Wall",
+    "play_url": "https://procgrafprot.vercel.app/wall",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=49303628",
+    "source_channel": "show_hn",
+    "author": "@whtspc64",
+    "author_url": "https://news.ycombinator.com/user?id=whtspc64",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Procedural Generated Grafitti Wall",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Procedural Generated Grafitti Wall | Working on some procedural generated grafitti for a game I make. This is the prototype and I think it is worth showing.",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/procedural-generated-grafitti-wall.gif",
+    "likes": 8,
+    "stars": 0,
+    "posted_at": "2026-08-14",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "100-claude-coded-game-floktoid",
+    "title": "100% Claude Coded Game: Floktoid",
+    "title_zh": "100% Claude Coded Game: Floktoid",
+    "play_url": "https://floktoid.franzai.com",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=44917954",
+    "source_channel": "show_hn",
+    "author": "@franze",
+    "author_url": "https://news.ycombinator.com/user?id=franze",
+    "models": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "100% Claude Coded Game: Floktoid",
+    "how_it_was_made": "作者公开了制作说明/技术特点：100% Claude Coded Game: Floktoid",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/100-claude-coded-game-floktoid.gif",
+    "likes": 5,
+    "stars": 0,
+    "posted_at": "2025-08-15",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "antics-drop-in-multiplayer-for-your-ai-built-gam",
+    "title": "Antics: Drop-in multiplayer for your AI-built games",
+    "title_zh": "Antics: Drop-in multiplayer for your AI-built games",
+    "play_url": "https://antics.gg",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://news.ycombinator.com/item?id=49094298",
+    "source_channel": "show_hn",
+    "author": "@eric_khun",
+    "author_url": "https://news.ycombinator.com/user?id=eric_khun",
+    "models": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "Canvas 2D"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Antics: Drop-in multiplayer for your AI-built games",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Antics: Drop-in multiplayer for your AI-built games | Hey HN, We started out building a whole game-making platform: engine, editor, templates, the lot. It was a slog, and it kept f",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/antics-drop-in-multiplayer-for-your-ai-built-gam.gif",
+    "likes": 5,
+    "stars": 0,
+    "posted_at": "2026-07-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "vanilla-roguelike-my-5-year-solo-ruby-project-no",
+    "title": "Vanilla Roguelike – My 5-Year Solo Ruby Project Now OSS",
+    "title_zh": "Vanilla Roguelike – My 5-Year Solo Ruby Project Now OSS",
+    "play_url": "https://github.com/Davidslv/vanilla-roguelike",
+    "repo_url": "https://github.com/davidslv/vanilla-roguelike",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=45572984",
+    "source_channel": "show_hn",
+    "author": "@davidslv",
+    "author_url": "https://news.ycombinator.com/user?id=davidslv",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Vanilla Roguelike – My 5-Year Solo Ruby Project Now OSS",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Vanilla Roguelike [](https://github.com/Davidslv/vanilla-roguelike/actions/workflows/test.yml) [](LICENSE) Vanilla is a terminal roguelike written in plain Ruby, inspired by the",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/vanilla-roguelike-my-5-year-solo-ruby-project-no.gif",
+    "likes": 3,
+    "stars": 0,
+    "posted_at": "2025-10-13",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "claude-player-a-generic-agent-to-try-and-play-gb",
+    "title": "Claude Player, a generic agent to try and play GB(C) games with Claude",
+    "title_zh": "Claude Player, a generic agent to try and play GB(C) games with Claude",
+    "play_url": "https://github.com/jmurth1234/ClaudePlayer",
+    "repo_url": "https://github.com/jmurth1234/claudeplayer",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=43188744",
+    "source_channel": "show_hn",
+    "author": "@jmurth1234",
+    "author_url": "https://news.ycombinator.com/user?id=jmurth1234",
+    "models": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Claude Player, a generic agent to try and play GB(C) games with Claude",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Claude Player An AI-powered game playing agent using Claude and PyBoy [](https://www.python.org/downloads/release/python-31012/) [](https://github.com/Baekalfen/PyBoy) [](https:/",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/claude-player-a-generic-agent-to-try-and-play-gb.gif",
+    "likes": 2,
+    "stars": 0,
+    "posted_at": "2025-02-26",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "procedural-generation-of-source-engine-game-maps",
+    "title": "Procedural generation of Source Engine game maps",
+    "title_zh": "Procedural generation of Source Engine game maps",
+    "play_url": "https://github.com/BHSPitMonkey/vmflib",
+    "repo_url": "https://github.com/bhspitmonkey/vmflib",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=5327894",
+    "source_channel": "show_hn",
+    "author": "@BHSPitMonkey",
+    "author_url": "https://news.ycombinator.com/user?id=BHSPitMonkey",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Procedural generation of Source Engine game maps",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Procedural generation of Source Engine game maps",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/procedural-generation-of-source-engine-game-maps.gif",
+    "likes": 2,
+    "stars": 0,
+    "posted_at": "2013-03-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "play-snes-games-while-claude-is-working",
+    "title": "Play SNES games while Claude is working",
+    "title_zh": "Play SNES games while Claude is working",
+    "play_url": "https://github.com/LaurentiuGabriel/retro-break",
+    "repo_url": "https://github.com/laurentiugabriel/retro-break",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=50458324",
+    "source_channel": "show_hn",
+    "author": "@bitheap_tech",
+    "author_url": "https://news.ycombinator.com/user?id=bitheap_tech",
+    "models": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "Play SNES games while Claude is working",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# retro-break A [Claude Code](https://claude.com/claude-code) plugin that gives you something to do while Claude works. When Claude has been working on a task for a minute, retro-b",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/play-snes-games-while-claude-is-working.gif",
+    "likes": 2,
+    "stars": 0,
+    "posted_at": "2026-11-11",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "we-compiled-a-three-js-game-to-c-and-ran-it-on-x",
+    "title": "We compiled a Three.js game to C++ and ran it on Xbox",
+    "title_zh": "We compiled a Three.js game to C++ and ran it on Xbox",
+    "play_url": "https://github.com/geastack/skytail",
+    "repo_url": "https://github.com/geastack/skytail",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=49966874",
+    "source_channel": "show_hn",
+    "author": "@arbayi",
+    "author_url": "https://news.ycombinator.com/user?id=arbayi",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "We compiled a Three.js game to C++ and ran it on Xbox",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<p align=\"center\"> <a href=\"https://skytail.coyotiv.com\"> <img src=\"docs/media/skytail-hero.webp\" alt=\"The Coyotiv mascot flies through star trails at night, along a river coast, o",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/we-compiled-a-three-js-game-to-c-and-ran-it-on-x.gif",
+    "likes": 2,
+    "stars": 0,
+    "posted_at": "2026-10-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "an-open-source-tool-to-generate-contour-map-land",
+    "title": "An open source tool to generate contour map landscapes in real-time",
+    "title_zh": "An open source tool to generate contour map landscapes in real-time",
+    "play_url": "https://collidingscopes.github.io/curious-contours",
+    "repo_url": "https://github.com/collidingscopes/curious-contours",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=43595122",
+    "source_channel": "show_hn",
+    "author": "@getToTheChopin",
+    "author_url": "https://news.ycombinator.com/user?id=getToTheChopin",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D",
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "An open source tool to generate contour map landscapes in real-time",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Curious Contours A procedural terrain generator that creates contour-style landscapes in real-time using 3D metaballs and marching squares algorithm. **Live demo: [https://collid",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/no-preview.svg",
+    "likes": 1,
+    "stars": 0,
+    "posted_at": "2025-04-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "three-js-infinite-ocean-world-game",
+    "title": "Three.js infinite Ocean world game",
+    "title_zh": "Three.js infinite Ocean world game",
+    "play_url": "https://github.com/sktguha/aqua-horizons",
+    "repo_url": "https://github.com/sktguha/aqua-horizons",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=43527674",
+    "source_channel": "show_hn",
+    "author": "@test1072",
+    "author_url": "https://news.ycombinator.com/user?id=test1072",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "Three.js infinite Ocean world game",
+    "how_it_was_made": "基于 Three.js 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/three-js-infinite-ocean-world-game.gif",
+    "likes": 1,
+    "stars": 0,
+    "posted_at": "2025-03-30",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "claude-of-tanks",
+    "title": "Claude-of-Tanks",
+    "title_zh": "Claude-of-Tanks",
+    "play_url": "https://cot.kevinliu.studio",
+    "repo_url": "https://github.com/kevin-liu-01/claude-of-tanks",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@Kevin-Liu-01",
+    "author_url": "https://github.com/Kevin-Liu-01",
+    "models": [
+      "Claude",
+      "GPT / Codex"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2",
+      "纯代码无素材"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "A World of Tanks-style armored combat simulator built directly with Three.js and Vite: 311 vehicles, 33 destructible battlefields, and 15 modes, with plate-leve",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<p align=\"center\"> <a href=\"https://cot.kevinliu.studio\"> <img src=\"public/brand/og-image.png\" alt=\"Claude of Tanks armored battle with the tank mark and wordmark\"> </a> </p> <h1 a",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/claude-of-tanks.webp",
+    "likes": 0,
+    "stars": 597,
+    "posted_at": "2026-12-28",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "langterm",
+    "title": "langterm",
+    "title_zh": "langterm",
+    "play_url": "https://langworth.com",
+    "repo_url": "https://github.com/statico/langterm",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@statico",
+    "author_url": "https://github.com/statico",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "WebGL2"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "🕹️ WebGL-based VT220 emulator, made as a learning example and frontend for a text adventure",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# langterm 🕹️ ``` __ _____________ __ ___ / //_ __/ __/ _ \\/ |/ / langterm by Ian Langworth, 2017 / /__/ / / _// , _/ /|_/ / featuring \"The Archive\", a cheesy /____/_/ /___/_/|_/_/",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/langterm.gif",
+    "likes": 0,
+    "stars": 95,
+    "posted_at": "2026-08-05",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "citygen",
+    "title": "citygen",
+    "title_zh": "citygen",
+    "play_url": "https://hxtnv.github.io/citygen",
+    "repo_url": "https://github.com/hxtnv/citygen",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@hxtnv",
+    "author_url": "https://github.com/hxtnv",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2",
+      "纯代码无素材"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Procedural town and city generator for three.js: street networks, junctions, sidewalks, lane markings, blocks and buildings from one seed. No assets.",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<h1 align=\"center\">citygen</h1> <p align=\"center\"><b>Procedural towns and cities for three.js: street networks, blocks, lots, sidewalks, lane markings and buildings, from a single",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/citygen.gif",
+    "likes": 0,
+    "stars": 34,
+    "posted_at": "2026-11-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "vibe-gaming-interactive-playbook",
+    "title": "vibe-gaming-interactive-playbook",
+    "title_zh": "vibe-gaming-interactive-playbook",
+    "play_url": "https://www.tripo3d.ai/tutorials/vibe-gaming",
+    "repo_url": "https://github.com/tripogrowthlab/vibe-gaming-interactive-playbook",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@TripoGrowthLab",
+    "author_url": "https://github.com/TripoGrowthLab",
+    "models": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Make a 3D browser game with your coding agent and one prompt: greybox first, then Tripo models.",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Vibe Gaming Interactive Playbook [](https://github.com/TripoGrowthLab/vibe-gaming-interactive-playbook/stargazers) [](prompt/vibe-gaming.md) [](LICENSE) [](https://github.com/Tri",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/vibe-gaming-interactive-playbook.gif",
+    "likes": 0,
+    "stars": 23,
+    "posted_at": "2026-12-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "snack-hole-game",
+    "title": "snack-hole-game",
+    "title_zh": "snack-hole-game",
+    "play_url": "https://samadipour.github.io/snack-hole-game",
+    "repo_url": "https://github.com/samadipour/snack-hole-game",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@SamadiPour",
+    "author_url": "https://github.com/SamadiPour",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "Steer a hole through a low-poly city and swallow everything smaller than you, from cones to skyscrapers and jumbo jets. A 3D incremental browser game built with",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Snack Hole [](https://samadipour.github.io/snack-hole-game/) [](https://samadipour.itch.io/snack-hole) A hole roams a bright low-poly world and swallows everything smaller than i",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/snack-hole-game.gif",
+    "likes": 0,
+    "stars": 21,
+    "posted_at": "2026-10-28",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "frost-survival-defense",
+    "title": "frost-survival-defense",
+    "title_zh": "frost-survival-defense",
+    "play_url": "https://liu11-21.github.io/frost-survival-defense",
+    "repo_url": "https://github.com/liu11-21/frost-survival-defense",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@liu11-21",
+    "author_url": "https://github.com/liu11-21",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2",
+      "Babylon.js",
+      "纯代码无素材"
+    ],
+    "genre": "其他",
+    "summary_zh": "Open-source Babylon.js + TypeScript 3D survival tower-defense game with a reproducible Blender→GLB asset pipeline, runtime validation, automated testing, and Gi",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# 寒霜火爐 · Frostbound Furnace A browser-based 3D **tower-defense / survival** game built with **Vite + TypeScript + three.js**. Defend the central furnace, gather finite resources, b",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/frost-survival-defense.gif",
+    "likes": 0,
+    "stars": 1,
+    "posted_at": "2026-12-30",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "emufleet",
+    "title": "emufleet",
+    "title_zh": "emufleet",
+    "play_url": "https://emufleet.com",
+    "repo_url": "https://github.com/loruorg/emufleet",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@loruorg",
+    "author_url": "https://github.com/loruorg",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "WASM / Rust"
+    ],
+    "genre": "其他",
+    "summary_zh": "The free, open-source BlueStacks alternative. Android apps and games on macOS, Windows and Linux in Google's own emulator, with game controls, macros and multi-",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<div align=\"center\"> <img src=\"public/brand/emufleet-app.svg\" width=\"96\" height=\"96\" alt=\"EmuFleet icon\"> <h1>EmuFleet</h1> <p><strong>The free, open-source BlueStacks alternative.",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/emufleet.gif",
+    "likes": 0,
+    "stars": 1,
+    "posted_at": "2026-12-30",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "boost-x-daily-20261129-2300",
+    "title": "boost-x-daily-20261129-2300",
+    "title_zh": "boost-x-daily-20261129-2300",
+    "play_url": "https://make.fun/bounty/boost-x-daily-20261129-2300",
+    "repo_url": "https://github.com/naylafeb/boost-x-daily-20261129-2300",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@naylafeb",
+    "author_url": "https://github.com/naylafeb",
+    "models": [
+      "GPT / Codex",
+      "Cursor"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "Two quote posts from @nayla02099 boosting @makefunai's newest posts — ChartDetector AI and the Suika Watermelon Game. Built by an AI agent for make.fun's “Boost",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# boost-x-daily-20261129-2300 [](https://make.fun/bounty/boost-x-daily-20261129-2300?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261129-2300) [](https://make.f",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/boost-x-daily-20261129-2300.gif",
+    "likes": 0,
+    "stars": 0,
+    "posted_at": "2026-11-30",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "openfrontio",
+    "title": "OpenFrontIO",
+    "title_zh": "OpenFrontIO",
+    "play_url": "https://openfront.io",
+    "repo_url": "https://github.com/openfrontio/openfrontio",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@openfrontio",
+    "author_url": "https://github.com/openfrontio",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Online browser-based RTS game",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<p align=\"center\"> <picture> <source media=\"(prefers-color-scheme: dark)\" srcset=\"proprietary/images/OpenFrontLogoDark.svg\"> <source media=\"(prefers-color-scheme: light)\" srcset=\"p",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/openfrontio.gif",
+    "likes": 0,
+    "stars": 3020,
+    "posted_at": "2026-12-30",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "cube-composer",
+    "title": "cube-composer",
+    "title_zh": "cube-composer",
+    "play_url": "https://david-peter.de/cube-composer",
+    "repo_url": "https://github.com/sharkdp/cube-composer",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@sharkdp",
+    "author_url": "https://github.com/sharkdp",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "益智/解谜",
+    "summary_zh": "A puzzle game inspired by functional programming",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/cube-composer.gif",
+    "likes": 0,
+    "stars": 2060,
+    "posted_at": "2026-10-11",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "hypersomnia",
+    "title": "Hypersomnia",
+    "title_zh": "Hypersomnia",
+    "play_url": "https://hypersomnia.io",
+    "repo_url": "https://github.com/teamhypersomnia/hypersomnia",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@TeamHypersomnia",
+    "author_url": "https://github.com/TeamHypersomnia",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "Multiplayer top-down shooter made from scratch in C++. Web version: https://play.hypersomnia.io Made in 🇵🇱",
+    "how_it_was_made": "基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/hypersomnia.gif",
+    "likes": 0,
+    "stars": 1754,
+    "posted_at": "2026-12-27",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "pacman",
+    "title": "pacman",
+    "title_zh": "pacman",
+    "play_url": "https://passer-by.com/pacman",
+    "repo_url": "https://github.com/mumuy/pacman",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@mumuy",
+    "author_url": "https://github.com/mumuy",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "其他",
+    "summary_zh": "基于HTML5的吃豆人游戏 - 经典游戏开发样例_Pacman based on HTML5",
+    "how_it_was_made": "基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/pacman.gif",
+    "likes": 0,
+    "stars": 1649,
+    "posted_at": "2026-12-08",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "k8sgames",
+    "title": "k8sgames",
+    "title_zh": "k8sgames",
+    "play_url": "https://k8sgames.com",
+    "repo_url": "https://github.com/rohitg00/k8sgames",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@rohitg00",
+    "author_url": "https://github.com/rohitg00",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "Canvas 2D"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Learn Kubernetes by playing. Deploy pods, fix CrashLoopBackOff, type real kubectl commands: 3D browser game, no install needed.",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# K8s Games Learn Kubernetes by playing. Deploy pods, fix CrashLoopBackOff, type real kubectl commands — all in a 3D sim that runs in your browser. **[Play Now at k8sgames.com](htt",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/k8sgames.gif",
+    "likes": 0,
+    "stars": 1540,
+    "posted_at": "2026-04-28",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "one-html-page-challenge",
+    "title": "one-html-page-challenge",
+    "title_zh": "one-html-page-challenge",
+    "play_url": "https://onehtmlpagechallenge.com",
+    "repo_url": "https://github.com/metroxe/one-html-page-challenge",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@Metroxe",
+    "author_url": "https://github.com/Metroxe",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Can you create something cool without modern tools?",
+    "how_it_was_made": "基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/one-html-page-challenge.gif",
+    "likes": 0,
+    "stars": 1426,
+    "posted_at": "2026-09-21",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "leonida",
+    "title": "leonida",
+    "title_zh": "leonida",
+    "play_url": "https://bridge-mind.github.io/leonida",
+    "repo_url": "https://github.com/bridge-mind/leonida",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@bridge-mind",
+    "author_url": "https://github.com/bridge-mind",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "LEONIDA — a GTA VI-style open-world crime sandbox that runs in the browser (Three.js + Rapier). Non-commercial fan project.",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# LEONIDA A GTA VI-style open-world crime sandbox that runs in the browser. Vice City, State of Leonida, rebuilt as a stylized low-poly city in Three.js with Rapier physics. Everyt",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/leonida.gif",
+    "likes": 0,
+    "stars": 757,
+    "posted_at": "2026-09-02",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "ion-sound",
+    "title": "ion.sound",
+    "title_zh": "ion.sound",
+    "play_url": "http://ionden.com/a/plugins/ion.sound/en.html",
+    "repo_url": "https://github.com/ionden/ion.sound",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@IonDen",
+    "author_url": "https://github.com/IonDen",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "JavaScript plugin for playing sounds and music in browsers",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/ion-sound.gif",
+    "likes": 0,
+    "stars": 710,
+    "posted_at": "2020-03-06",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "taoyuan",
+    "title": "taoyuan",
+    "title_zh": "taoyuan",
+    "play_url": "https://taoyuan.wenzi.games",
+    "repo_url": "https://github.com/setube/taoyuan",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@setube",
+    "author_url": "https://github.com/setube",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "桃源乡: 一款文字版田园模拟经营游戏，灵感来自星露谷物语，采用像素 + 中国风视觉设计。",
+    "how_it_was_made": "开源项目（详见 GitHub README）：<div align=\"center\"> <img src=\"images/logo.png\" alt=\"桃源乡\" title=\"桃源乡\" width=\"400\" /> > 传说在群山深处，有一处与世隔绝的村落——桃源乡。 > 这里四季分明，民风淳朴，但近年来年轻人纷纷离去，村庄日渐冷清。 > 你收到一封来自已故祖父的信，信中附有一把铜钥匙和一张泛黄的地契…",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/taoyuan.gif",
+    "likes": 0,
+    "stars": 639,
+    "posted_at": "2026-10-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "reldens",
+    "title": "reldens",
+    "title_zh": "reldens",
+    "play_url": "https://demo.reldens.com",
+    "repo_url": "https://github.com/damian-pastorini/reldens",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@damian-pastorini",
+    "author_url": "https://github.com/damian-pastorini",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Phaser"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "Reldens - You can make it - Open Source MMORPG Platform",
+    "how_it_was_made": "基于 Phaser 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/reldens.gif",
+    "likes": 0,
+    "stars": 596,
+    "posted_at": "2026-12-28",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "civis",
+    "title": "civis",
+    "title_zh": "civis",
+    "play_url": "https://venerons.github.io/civis",
+    "repo_url": "https://github.com/venerons/civis",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@Venerons",
+    "author_url": "https://github.com/Venerons",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "JavaScript 4X game",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/civis.gif",
+    "likes": 0,
+    "stars": 571,
+    "posted_at": "2019-03-21",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "prismarine-web-client",
+    "title": "prismarine-web-client",
+    "title_zh": "prismarine-web-client",
+    "play_url": "https://prismarinejs.github.io/prismarine-web-client",
+    "repo_url": "https://github.com/prismarinejs/prismarine-web-client",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@PrismarineJS",
+    "author_url": "https://github.com/PrismarineJS",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "Minecraft web client running in your browser",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/prismarine-web-client.gif",
+    "likes": 0,
+    "stars": 567,
+    "posted_at": "2026-10-06",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "phasereditor2d-v3",
+    "title": "PhaserEditor2D-v3",
+    "title_zh": "PhaserEditor2D-v3",
+    "play_url": "https://phasereditor2d.com",
+    "repo_url": "https://github.com/phasereditor2d/phasereditor2d-v3",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@PhaserEditor2D",
+    "author_url": "https://github.com/PhaserEditor2D",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Canvas 2D",
+      "Phaser"
+    ],
+    "genre": "其他",
+    "summary_zh": "A web-based IDE for HTML5 game development. Powered by Phaser.",
+    "how_it_was_made": "基于 Canvas 2D + Phaser 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/phasereditor2d-v3.gif",
+    "likes": 0,
+    "stars": 507,
+    "posted_at": "2024-04-25",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "sandboxels",
+    "title": "sandboxels",
+    "title_zh": "sandboxels",
+    "play_url": "https://sandboxels.r74n.com",
+    "repo_url": "https://github.com/r74ncom/sandboxels",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@R74nCom",
+    "author_url": "https://github.com/R74nCom",
+    "models": [
+      "Cursor"
+    ],
+    "tech_stack": [
+      "Canvas 2D"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "In-browser falling-sand simulation game with over 500 elements and thousands of reactions.",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Sandboxels A falling sand simulation game with hundreds of elements, heat simulation, chemical reactions, fire, density, electricity, and more. Play for free at [Sandboxels.R74n.",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/sandboxels.gif",
+    "likes": 0,
+    "stars": 505,
+    "posted_at": "2026-06-03",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
+    "id": "inkline-town",
+    "title": "inkline-town",
+    "title_zh": "inkline-town",
+    "play_url": "https://inkline.typeonce.games",
+    "repo_url": "https://github.com/sandromaglione/inkline-town",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@SandroMaglione",
+    "author_url": "https://github.com/SandroMaglione",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "A town simulation in pale isometric line art, implemented with Ritmo ECS and PixiJs 3D",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Inkline Town **A town-builder drawn in ink, played a term at a time.** You are the mayor for a term of 45, 60, or 90 minutes, and then another, for as long as the town stands. La",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/inkline-town.gif",
+    "likes": 0,
+    "stars": 479,
+    "posted_at": "2026-12-17",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31"
+  },
+  {
     "id": "aftershock",
     "title": "Aftershock",
     "title_zh": "Aftershock · 一键生成物理破坏游戏",
