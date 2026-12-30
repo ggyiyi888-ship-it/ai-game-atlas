@@ -9,6 +9,8 @@ CUSTOM_DOMAIN = "ai.xiayxi.com"
 BASE_URL = f"https://{CUSTOM_DOMAIN}"
 GSC_VERIFY_FILE = "googleb99b62ce83ffcda8.html"
 GSC_META_CONTENT = "CFL3ahf1MtnJh3rjKu5_LpT8X9cNA8o67KQfEgE13gI"
+ADSENSE_CLIENT = "ca-pub-1175815813540648"
+ADSENSE_PUB_ID = "pub-1175815813540648"
 
 # Hand-crafted flagship deep-dive engineering articles (original high-value content for readers & SEO/AdSense)
 FLAGSHIP_ARTICLES: dict[str, dict[str, Any]] = {
@@ -102,7 +104,9 @@ def _page_shell(
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
+  <meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
   <link rel="canonical" href="{html.escape(canonical)}">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="{css_href}">
   <style>
     .doc-article {{ max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }}
@@ -264,6 +268,8 @@ def build_seo_and_compliance_pages(
         (docs_dir / "CNAME").write_text(f"{custom_domain}\n", encoding="utf-8")
     if GSC_VERIFY_FILE:
         (docs_dir / GSC_VERIFY_FILE).write_text(f"google-site-verification: {GSC_VERIFY_FILE}", encoding="utf-8")
+    if ADSENSE_PUB_ID:
+        (docs_dir / "ads.txt").write_text(f"google.com, {ADSENSE_PUB_ID}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
 
     # 2. Compliance pages (About / Privacy / Disclaimer)
     about_body = f"""
