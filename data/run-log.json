@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "run_at": "2026-12-30T23:40:56",
+    "published_added": 38,
+    "open_source_added": 18,
+    "total_active": 38,
+    "patrol": {
+      "checked": 0,
+      "failed": 0,
+      "archived": 0
+    },
+    "x_status": "skipped"
+  }
+]
