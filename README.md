@@ -2,9 +2,9 @@
 
 每天自动发现并整理的**浏览器可玩 AI 代码游戏**索引站，面向游戏开发爱好者：既能直接点开试玩，也重点整理 **GitHub 开源源码** 与 **制作思路/提示词拆解**。
 
-- **已收录可玩游戏**：818 款
-- **含 GitHub 开源源码**：48 款
-- **含制作方法/提示词拆解**：818 款
+- **已收录可玩游戏**：777 款
+- **含 GitHub 开源源码**：35 款
+- **含制作方法/提示词拆解**：777 款
 - **最近更新**：2026-12-31
 - **在线浏览（带检索与多维筛选）**：https://ggyiyi888-ship-it.github.io/ai-game-atlas/
 
@@ -13,15 +13,10 @@
 | 游戏 | 玩法 & 技术栈 | 制作思路摘要 | 链接 |
 | --- | --- | --- | --- |
 | **OpenFrontIO** `开源` | 策略/模拟 · HTML5 / JS | 开源项目（详见 GitHub README）：&lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;p | [试玩](https://openfront.io) · [源码](https://github.com/openfrontio/openfrontio) |
-| **cube-composer** `开源` | 益智/解谜 · HTML5 / JS | 基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://david-peter.de/cube-composer) · [源码](https://github.com/sharkdp/cube-composer) |
 | **Hypersomnia** `开源` | 射击 FPS · Canvas 2D | 基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://hypersomnia.io) · [源码](https://github.com/teamhypersomnia/hypersomnia) |
 | **pacman** `开源` | 动作/平台 · Canvas 2D | 基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://passer-by.com/pacman) · [源码](https://github.com/mumuy/pacman) |
-| **k8sgames** `开源` | 策略/模拟 · Three.js · Canvas 2D | 开源项目（详见 GitHub README）：# K8s Games Learn Kubernetes by playing. Deploy pods, fix CrashLoop | [试玩](https://k8sgames.com) · [源码](https://github.com/rohitg00/k8sgames) |
-| **one-html-page-challenge** `开源` | 策略/模拟 · Canvas 2D | 基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://onehtmlpagechallenge.com) · [源码](https://github.com/metroxe/one-html-page-challenge) |
 | **leonida** `开源` | RPG/冒险 · Three.js · WebGL2 | 开源项目（详见 GitHub README）：# LEONIDA A GTA VI-style open-world crime sandbox that runs in the | [试玩](https://bridge-mind.github.io/leonida) · [源码](https://github.com/bridge-mind/leonida) |
-| **taoyuan** `开源` | RPG/冒险 · Canvas 2D | 开源项目（详见 GitHub README）：传说在群山深处，有一处与世隔绝的村落——桃源乡。 这里四季分明，民风淳朴，但近年来年轻人纷纷离去，村庄日渐冷清。 你收到一封来自已故祖 | [试玩](https://taoyuan.wenzi.games) · [源码](https://github.com/setube/taoyuan) |
 | **Claude-of-Tanks** `开源` | 射击 FPS · Three.js · WebGL2 | 开源项目（详见 GitHub 仓库）：A World of Tanks-style armored combat simulator built directly with Thr | [试玩](https://cot.kevinliu.studio) · [源码](https://github.com/kevin-liu-01/claude-of-tanks) |
-| **civis** `开源` | 策略/模拟 · HTML5 / JS | 基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://venerons.github.io/civis) · [源码](https://github.com/venerons/civis) |
 | **Tailfin · 实景地球浏览器飞行模拟** `开源` | 竞速/物理 · Three.js · WebGPU | 把卫星瓦片流式加载与 WebGPU TSL 大气散射着色器结合，仓库公开了完整的气动模型和相机跟随逻辑。 | [试玩](https://github.com/felixpy/tailfin) · [源码](https://github.com/felixpy/tailfin) · [原帖](https://x.com/gofelixpy/status/2132500262023799267) |
 | **sandboxels** `开源` | 动作/平台 · Canvas 2D | 开源项目（详见 GitHub README）：# Sandboxels A falling sand simulation game with hundreds of elemen | [试玩](https://sandboxels.r74n.com) · [源码](https://github.com/r74ncom/sandboxels) |
 | **inkline-town** `开源` | 策略/模拟 · HTML5 / JS | 开源项目（详见 GitHub README）：# Inkline Town **A town-builder drawn in ink, played a term at a ti | [试玩](https://inkline.typeonce.games) · [源码](https://github.com/sandromaglione/inkline-town) |
@@ -34,14 +29,19 @@
 | **Evenfall: The First Night** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：# EVENFALL: THE FIRST NIGHT **[Download for Windows, part 1](https: | [试玩](https://github.com/RezAIT00/evenfall) · [源码](https://github.com/rezait00/evenfall) · [原帖](https://x.com/RezAIT00/status/2136076932391333959) |
 | **Worm Rider · 沙虫骑士** `开源` | 动作/平台 · Three.js · 纯代码无素材 | 在 Claude Code 中用 10 条渐进式提示词迭代完成：先搭基础物理与沙丘网格，再逐步细化沙虫关节动画、粒子沙尘和镜头震动。 | [试玩](https://github.com/amirmushichge/worm-rider) · [源码](https://github.com/amirmushichge/worm-rider) · [原帖](https://x.com/AmirMushich/status/2119937977426338283) |
 | **Cryptbound Unity 一次成型试作** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：Cryptbound Cryptbound is a third-person dungeon crawler built | [试玩](https://github.com/keijiro/astra-cryptbound) · [源码](https://github.com/keijiro/astra-cryptbound) · [原帖](https://x.com/_kzr/status/2132026125111230725) |
-| **citygen** `开源` | 动作/平台 · Three.js · WebGL2 | 开源项目（详见 GitHub README）：citygen Procedural towns and cities for three.js: street networks, | [试玩](https://hxtnv.github.io/citygen) · [源码](https://github.com/hxtnv/citygen) |
 | **Fly-In Kit · 真实街区咖啡豆飞行** `开源` | 竞速/物理 · Three.js · OSM 地理数据 | 用真实地图建筑轮廓数据自动挤出低模城市，再叠加简单易上手的收集-降落玩法循环，是『真实地理数据 + 轻玩法』的绝佳范本。 | [试玩](https://github.com/amirmushichge/fly-in-kit) · [源码](https://github.com/amirmushichge/fly-in-kit) · [原帖](https://x.com/AmirMushich/status/2122421769462284615) |
 | **snack-hole-game** `开源` | 动作/平台 · Three.js | 开源项目（详见 GitHub README）：# Snack Hole [](https://samadipour.github.io/snack-hole-game/) [](h | [试玩](https://samadipour.github.io/snack-hole-game) · [源码](https://github.com/samadipour/snack-hole-game) |
-| **A minimal working Rust / SDL2 / WASM browser game** `开源` | 动作/平台 · WASM / Rust | 基于 WASM / Rust 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://github.com/awwsmm/hello-rust-sdl2-wasm) · [源码](https://github.com/awwsmm/hello-rust-sdl2-wasm) · [原帖](https://news.ycombinator.com/item?id=39001572) |
 | **Junkyard Titan Unreal 游戏** `开源` | 竞速/物理 · HTML5 / JS | 开源项目（详见 GitHub 仓库）：3.5 小时做出来的 Unreal 游戏，用到 Unreal、Tripo 和 Blender；里面的机器人、汽车和石头都是 Tripo 生成的 | [试玩](https://github.com/anstapnever/junkyard-titan) · [源码](https://github.com/anstapnever/junkyard-titan) · [原帖](https://x.com/anstapnever/status/2132548744600248796) |
 | **Paintfield** `开源` | 其他 · WebGPU | 基于 WebGPU 构建，借助 Claude Opus 5.6 生成核心玩法与场景代码。 | [试玩](https://github.com/loreandlag/paintfield) · [源码](https://github.com/loreandlag/paintfield) · [原帖](https://x.com/LoreAndLag/status/2137360520319750516) |
 | **Monaco Grand Prix · 摩纳哥 F1 竞速** `开源` | 竞速/物理 · Three.js · WebGL2 | 亮点在电影感运镜衔接：先做路径插值镜头俯冲，再无缝切到第一人称座舱视角与 AI 对手车路线追踪。 | [试玩](https://github.com/diegocp01/experiments_and_benchmarks/tree/main/monaco/opus-5.6-max-ultracode) · [源码](https://github.com/diegocp01/experiments_and_benchmarks) · [原帖](https://x.com/diegocabezas01/status/2136085484266766360) |
 | **Living Room Tennis 客厅网球** `开源` | 竞速/物理 · Three.js | 作者公开了制作说明/技术特点：A proof of concept that turns a living room into a tennis court: a projecto | [试玩](https://github.com/egebese/living-room-tennis) · [源码](https://github.com/egebese/living-room-tennis) · [原帖](https://x.com/egebese/status/2133929310671024302) |
+| **Minimal game with procedural graphics in JavaScript/GLSL** `开源` | 动作/平台 · WebGL2 · 纯代码无素材 | 作者公开了制作说明/技术特点：Minimal game with procedural graphics in JavaScript/GLSL | [试玩](https://github.com/westoncb/under-game) · [源码](https://github.com/westoncb/under-game) · [原帖](https://news.ycombinator.com/item?id=18650379) |
+| **海隙 Tidefall** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：# 海隙 · Tidefall **AI超元域 制作** · 单人 3D 科幻冒险 · 中文配音与字幕 · 支持离线游玩 &gt; 勘测机坠 | [试玩](https://github.com/win4r/Tidefall) · [源码](https://github.com/win4r/tidefall) · [原帖](https://x.com/AISuperDomain/status/2133179750399320086) |
+| **Ashfall · 可破坏竞技场格斗** `开源` | 动作/平台 · Three.js · Godot | 非常稀缺的『同一玩法双引擎对照』仓库：可直接对比 AI 在 Three.js 网页原型和 Godot 正式工程里的架构组织差异。 | [试玩](https://github.com/duolahypercho/ashfall) · [源码](https://github.com/duolahypercho/ashfall) · [原帖](https://x.com/ziwenxu_/status/2135470236703117597) |
+| **Swalpa Adjust · 班加罗尔三轮车飙车** `开源` | 竞速/物理 · Three.js · HTML5 / JS | 用强地域题材包裹经典三线躲避/漂移街机核心循环，开源代码展示了轻量障碍物池化复用与节奏提速曲线。 | [试玩](https://github.com/ritikramuka/roadrash-bangalore) · [源码](https://github.com/ritikramuka/roadrash-bangalore) · [原帖](https://x.com/ritik_ramuka16/status/2136065761630446033) |
+| **Dustline 2D 越野赛车** `开源` | 动作/平台 · Canvas 2D | 开源项目（详见 GitHub README）：# Dustline An endless side-view rally for Windows x64. Cross the me | [试玩](https://github.com/w-ahmad/Dustline) · [源码](https://github.com/w-ahmad/dustline) · [原帖](https://x.com/_waheedahmad/status/2133179434199077363) |
+| **frost-survival-defense** `开源` | 策略/模拟 · Three.js · WebGL2 | 开源项目（详见 GitHub README）：# 寒霜火爐 · Frostbound Furnace A browser-based 3D **tower-defense / su | [试玩](https://liu11-21.github.io/frost-survival-defense) · [源码](https://github.com/liu11-21/frost-survival-defense) |
+| **Vanilla Roguelike – My 5-Year Solo Ruby Project Now OSS** `开源` | 动作/平台 · 纯代码无素材 | 开源项目（详见 GitHub README）：# Vanilla Roguelike [](https://github.com/Davidslv/vanilla-roguelik | [试玩](https://github.com/Davidslv/vanilla-roguelike) · [源码](https://github.com/davidslv/vanilla-roguelike) · [原帖](https://news.ycombinator.com/item?id=45572984) |
 
 ## 免责声明与移除申请
 

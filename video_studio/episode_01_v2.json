@@ -1,0 +1,485 @@
+{
+  "episode_id": "ep01_v2",
+  "title": "扒开 3 个爆火开源 AI 游戏：零模型零贴图，高手到底怎么用 AI 做出大作质感？",
+  "alt_titles": [
+    "全是浏览器直跑！3 个爆火开源 AI 游戏幕后揭秘，看完终于懂高手怎么玩 AI 了",
+    "0 模型做出《沙丘》、网页跑写实《我的世界》？大白话拆解 3 个开源 AI 神作",
+    "同样用 AI 做游戏，为什么别人像 3A 大作你像小网页？3 个开源源码里的聪明绝招"
+  ],
+  "atlas_url": "https://ggyiyi888-ship-it.github.io/ai-game-atlas/",
+  "credits": [
+    {
+      "name": "Worm Rider（沙虫骑士）",
+      "author": "@AmirMushich",
+      "repo": "https://github.com/amirmushichge/worm-rider",
+      "license": "MIT",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "name": "Aether Engine（写实方块 + 帝国策略引擎）",
+      "author": "@oviniciuslana",
+      "repo": "https://github.com/vinilana/browser-game-engine",
+      "license": "Open Source",
+      "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Tailfin（实景地球飞行模拟）",
+      "author": "@gofelixpy",
+      "repo": "https://github.com/felixpy/tailfin",
+      "license": "Open Source",
+      "model": "GPT-6.3 Astra"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "v2_s01_hook_worm",
+      "chapter": "00",
+      "chapter_title": "开场：三个浏览器开源 AI 神作",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 0.8},
+      "accent": "#F59E0B",
+      "badge": "01 / 03 · 浏览器直跑",
+      "credit": "Worm Rider · @AmirMushich",
+      "kinetics": [
+        {"kicker": "100% 浏览器运行 · 全开源", "big": "0 模型 · 0 贴图", "sub": "十六个代码文件硬画出《沙丘》级压迫感"}
+      ],
+      "lead_in": 0.18,
+      "tail_pad": 0.18,
+      "clauses": [
+        {
+          "text": "你敢信吗？眼前这三个画质炸裂的游戏，全都是跑在浏览器里的 AI 作品！",
+          "subtitle_text": "你敢信吗？眼前这三个画质炸裂的游戏，全都是浏览器里的 AI 作品！",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "v2_s02_hook_aether",
+      "chapter": "00",
+      "chapter_title": "开场：三个浏览器开源 AI 神作",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 14.0},
+      "accent": "#10B981",
+      "badge": "02 / 03 · 浏览器直跑",
+      "credit": "Aether Engine · @oviniciuslana",
+      "kinetics": [
+        {"kicker": "一套自研底座 · 跑两款大作", "big": "写实方块 + 帝国策略", "sub": "反光河水、体积云、光影全部代码现算"}
+      ],
+      "lead_in": 0.12,
+      "tail_pad": 0.16,
+      "clauses": [
+        {
+          "text": "第二款更离谱，一套代码直接做出超写实版《我的世界》，顺带还能跑《帝国时代》。",
+          "subtitle_text": "第二款更离谱：一套代码做出超写实《我的世界》，还能跑《帝国时代》",
+          "pause_after": 0.2,
+          "beat": 0,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "v2_s03_hook_tailfin",
+      "chapter": "00",
+      "chapter_title": "开场：三个浏览器开源 AI 神作",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "tailfin.mp4", "start": 21.5},
+      "accent": "#38BDF8",
+      "badge": "03 / 03 · 浏览器直跑",
+      "credit": "Tailfin · @gofelixpy",
+      "kinetics": [
+        {"kicker": "实景地球卫星地形", "big": "飞越悉尼歌剧院", "sub": "穿云飞行零卡顿 · 全网 2,700+ 赞"}
+      ],
+      "lead_in": 0.12,
+      "tail_pad": 0.18,
+      "clauses": [
+        {
+          "text": "第三款直接把飞机开上了实景地球，贴着云层掠过悉尼歌剧院！",
+          "subtitle_text": "第三款直接把飞机开上实景地球，贴着云层掠过悉尼歌剧院！",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "v2_s04_hook_thesis",
+      "chapter": "00",
+      "chapter_title": "开场：三个浏览器开源 AI 神作",
+      "template": "triptych_hook",
+      "clips": [
+        {"file": "worm_rider.mp4", "start": 6.0, "label": "Worm Rider", "tag": "0模型 · 0贴图"},
+        {"file": "aether_engine.mp4", "start": 48.0, "label": "Aether Engine", "tag": "1套底座 · 2款游戏"},
+        {"file": "tailfin.mp4", "start": 12.0, "label": "Tailfin", "tag": "实景地球飞行"}
+      ],
+      "headline": "为什么别人用 AI 做出大作感？",
+      "subheadline": "不说晦涩黑话 · 大白话拆透三个开源绝招",
+      "lead_in": 0.15,
+      "tail_pad": 0.25,
+      "clauses": [
+        {
+          "text": "同样都是用 AI 写游戏，为什么别人能做出大作质感，咱们一写就糊成简陋小网页？",
+          "subtitle_text": "同样用 AI 写游戏，为什么别人像大作，咱们一写就成简陋小网页？",
+          "pause_after": 0.24,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "今天不念枯燥黑话，我翻遍了这三个开源项目的源码，用大白话带你看看高手藏在幕后的三个绝招。",
+          "subtitle_text": "今天不念黑话！翻完三个开源源码，用大白话拆透高手的三个绝招",
+          "pause_after": 0.26,
+          "beat": 0,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s05_worm_shock",
+      "chapter": "01",
+      "chapter_title": "绝招一：Worm Rider — 先搭试衣间 + 显卡掰弯直棍",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 0.2},
+      "accent": "#F59E0B",
+      "badge": "CASE 01 · Worm Rider 沙虫骑士",
+      "credit": "github.com/amirmushichge/worm-rider · MIT",
+      "kinetics": [
+        {"kicker": "Claude Fable 5.2 · 单次对话完成", "big": "沙虫骑士", "sub": "全屏沙漠巨兽追逐车队，震撼电影质感"},
+        {"kicker": "打开开源仓库吓一跳", "big": "0 模型 · 0 贴图", "sub": "全项目只有 16 个纯代码文件，一张图片都没塞"}
+      ],
+      "lead_in": 0.18,
+      "tail_pad": 0.22,
+      "clauses": [
+        {
+          "text": "先看第一款，《沙虫骑士》，作者让 AI 一次对话就做了出来。",
+          "subtitle_text": "先看第一款《沙虫骑士》，作者让 AI 一次对话就做了出来",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "看着像塞了一堆精模和高清贴图吧？结果打开开源仓库吓一跳：没有一个 3D 模型、没有一张贴图，全靠十六个代码文件硬画出来的！",
+          "subtitle_text": "打开仓库吓一跳：0 个 3D 模型、0 张贴图，全靠 16 个代码文件硬画出来！",
+          "pause_after": 0.26,
+          "beat": 1,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "v2_s06_worm_lab",
+      "chapter": "01",
+      "chapter_title": "绝招一：Worm Rider — 先搭试衣间 + 显卡掰弯直棍",
+      "template": "fs_drawer_card",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 7.0},
+      "accent": "#F59E0B",
+      "badge": "幕后秘诀 ① · 先搭「试衣间」再拼世界",
+      "credit": "amirmushichge/worm-rider/README.md",
+      "drawer_title": "为什么别人一写就糊，他不翻车？",
+      "drawer_shot": "worm_fangs.jpg",
+      "drawer_shot_label": "原仓库 lab.html 单独打光调出的沙虫口器",
+      "steps": [
+        {"tag": "第 1 步", "title": "先画一张「定调图」", "desc": "用 look-frame-01 把阳光和沙漠色调彻底定死"},
+        {"tag": "第 2 步", "title": "建个单独的「试衣间」", "desc": "在 lab.html 里把卡车、岩石、沙虫一个个单独打磨"},
+        {"tag": "第 3 步", "title": "达标后再拼大世界", "desc": "每个物件都像电影级了，最后才装进完整游戏"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.22,
+      "clauses": [
+        {
+          "text": "普通人用 AI 做游戏最容易翻车，就是一上来让它吐出整个大世界，结果画面越改越糊。",
+          "subtitle_text": "最常见的翻车：一上来让 AI 吐整个大世界，结果越改越糊",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "高手怎么干？他先定死一张画面色板，再搭了个单独的「试衣间网页」lab 点 HTML，把卡车、石头、沙虫一个个拎进去打光调到电影级，满意了最后才拼在一起！",
+          "subtitle_text": "高手先建「试衣间」lab.html：把卡车、石头、沙虫一个个调到电影级再拼世界！",
+          "pause_after": 0.24,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s07_worm_bend",
+      "chapter": "01",
+      "chapter_title": "绝招一：Worm Rider — 先搭试衣间 + 显卡掰弯直棍",
+      "template": "fs_code_float",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 13.0},
+      "accent": "#F59E0B",
+      "badge": "幕后秘诀 ② · 显卡「掰弯直棍子」",
+      "credit": "src/wormrig.js (111行) + src/audio.js (68行)",
+      "float_title": "巨型沙虫丝滑翻滚的巧妙做法",
+      "plain_points": [
+        {"title": "代码里它其实是一根直棍子", "desc": "不傻算几万个点，只把一条行进路线塞给显卡，让显卡边画边掰弯"},
+        {"title": "最细的一笔：影子也一起掰弯", "desc": "不然虫子弯了、地上的影子还是直的，一眼穿帮！"},
+        {"title": "声音靠 68 行代码拿白噪声捏出来", "desc": "钻沙越深声音越闷，跑得越快沙砾风声越急，零录音文件"}
+      ],
+      "code_title": "src/wormrig.js 精华 4 行",
+      "code_lines": [
+        "// 1. 显卡查路线图，把直虫实时掰弯 + 呼吸起伏",
+        "vec3 transformed = gBP + (gBB*x + gBN*y) * pulse;",
+        "// 2. 阴影也套同一份掰弯，彻底杜绝穿帮！",
+        "m.customDepthMaterial = bendable(depthMat);"
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.24,
+      "clauses": [
+        {
+          "text": "最妙的是这条巨型沙虫怎么翻滚。其实代码里它压根是一根笔直的棍子！",
+          "subtitle_text": "最妙的是沙虫翻滚：代码里它其实是一根笔直的棍子！",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "作者不傻乎乎在电脑里改写几万个点，而是塞给显卡一条路线图，让显卡边画边把直棍子实时掰弯——甚至连地上的影子都一起掰弯，不然虫子弯了影子还是直的，一眼穿帮！",
+          "subtitle_text": "塞给显卡一条路线图，边画边把直棍掰弯——连地上的影子都一起掰弯防穿帮！",
+          "pause_after": 0.24,
+          "beat": 1,
+          "tone": "punchline"
+        },
+        {
+          "text": "连沙丘的轰鸣声都是六十八行代码拿白噪声现捏的，钻得越深声音越沉。第一招记住：先调好单个物件，再学会用巧劲「骗眼睛」！",
+          "subtitle_text": "连音效都是 68 行白噪声现捏！第一招：先调好单个物件，再用巧劲「骗眼睛」",
+          "pause_after": 0.25,
+          "beat": 2,
+          "tone": "calm"
+        }
+      ]
+    },
+    {
+      "id": "v2_s08_aether_shock",
+      "chapter": "02",
+      "chapter_title": "绝招二：Aether Engine — 网页里的电影滤镜流水线",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 4.0},
+      "accent": "#10B981",
+      "badge": "CASE 02 · Aether Engine",
+      "credit": "github.com/vinilana/browser-game-engine · Claude Opus 5.5",
+      "kinetics": [
+        {"kicker": "87 个模块 · 零外部贴图", "big": "一套底座 · 两款大作", "sub": "既跑写实版《我的世界》，又能跑《帝国时代》"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.22,
+      "clauses": [
+        {
+          "text": "再看第二款开源项目，名字看着不起眼，翻开代码简直是降维打击。",
+          "subtitle_text": "再看第二款开源项目，翻开代码简直是降维打击",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "作者没让 AI 随便拼个小游戏，而是从零造了一套浏览器 3D 引擎——同一套底座，既跑出了眼前这版超写实《我的世界》，又能直接跑《帝国时代》风的策略游戏！",
+          "subtitle_text": "同一套自研浏览器 3D 底座，同时跑起写实《我的世界》和《帝国时代》！",
+          "pause_after": 0.25,
+          "beat": 0,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s09_aether_callouts",
+      "chapter": "02",
+      "chapter_title": "绝招二：Aether Engine — 网页里的电影滤镜流水线",
+      "template": "fs_callouts",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 22.0},
+      "accent": "#10B981",
+      "badge": "画质拆解 · 11 道「电影美颜流水线」",
+      "credit": "src/engine/render/RenderPipeline.js (536行)",
+      "callouts": [
+        {"x": 110, "y": 170, "tag": "① 阳光与墙角暗影", "desc": "先算大太阳阴影，再给方块缝隙补真实环境暗影", "color": "#34D399"},
+        {"x": 110, "y": 465, "tag": "② 实时反光河水 & 丁达尔光", "desc": "透明水面单独走通道，再叠穿透云层的体积光", "color": "#38BDF8"},
+        {"x": 1180, "y": 600, "tag": "★ 看右下角这根火把！", "desc": "专门拎出来放到最后画 → 怎么晃动都绝无残影", "color": "#FBBF24"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.24,
+      "clauses": [
+        {
+          "text": "为什么它的画面通透得像单机大作？因为作者给网页装了一套十一道工序的「电影美颜流水线」：先算阳光和墙角暗影，再画反光水面和穿透云层的丁达尔光。",
+          "subtitle_text": "11 道「电影美颜流水线」：阳光阴影 → 墙角暗影 → 反光水面 → 丁达尔光",
+          "pause_after": 0.24,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "最细的是右下角主角手里拿的火把！作者在代码里专门把它拎出来放到最后单独画——不然画面抗锯齿一混合，挥动武器就会拉出一串难看的残影！",
+          "subtitle_text": "细节拉满：把手里火把拎出来最后画，彻底杜绝挥动时拉出难看残影！",
+          "pause_after": 0.25,
+          "beat": 1,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "v2_s10_aether_pbr",
+      "chapter": "02",
+      "chapter_title": "绝招二：Aether Engine — 网页里的电影滤镜流水线",
+      "template": "fs_drawer_card",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 47.0},
+      "accent": "#10B981",
+      "badge": "零贴图秘诀 · 代码当画师",
+      "credit": "TextureSynth.js + cloudNoise.worker.js",
+      "drawer_title": "一张图没下，砖块怎么这么立体？",
+      "steps": [
+        {"tag": "画色彩", "title": "代码现场画草地与石头", "desc": "用固定随机种子算出每个方块的纹理，零图片加载"},
+        {"tag": "算凹凸", "title": "自动反推立体砖缝阴影", "desc": "光一照上去立刻有真实颗粒感与反光粗细"},
+        {"tag": "不卡顿", "title": "天上的云扔进后台算", "desc": "专门开 Web Worker 后台线程算云层，主画面丝滑流畅"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.24,
+      "clauses": [
+        {
+          "text": "而且这么多草地、石头和城堡砖块，依然一张图都没下载，全靠代码现场画出凹凸质感，连天上的云都丢进后台线程算，绝不卡主画面。",
+          "subtitle_text": "一张图都没下载：代码现场画立体凹凸材质，天上的云丢进后台线程防卡顿",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "第二招很直白：别总让 AI 东拼西凑小玩法，先搭出一套干净的画质底座，上层游戏才能直接起飞！",
+          "subtitle_text": "第二招：先让 AI 搭出干净的画质底座，上层游戏才能直接起飞！",
+          "pause_after": 0.25,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s11_tailfin_shock",
+      "chapter": "03",
+      "chapter_title": "绝招三：Tailfin — 让地球挪动、云层偷懒与 7 行 AI 铁律",
+      "template": "fs_kinetic",
+      "bg_clip": {"file": "tailfin.mp4", "start": 21.0},
+      "accent": "#38BDF8",
+      "badge": "CASE 03 · Tailfin 实景地球飞行模拟",
+      "credit": "github.com/felixpy/tailfin · GPT-6.3 Astra · 2,769♥",
+      "kinetics": [
+        {"kicker": "WebGPU + 实景卫星地球", "big": "Tailfin 飞行模拟", "sub": "飞远发抖？穿云卡顿？机翼鬼影？三大天坑全破局"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.22,
+      "clauses": [
+        {
+          "text": "第三款直接把网页游戏拉到了商业级：开源的实景地球飞行模拟器 Tailfin，在海外一发布就拿了两千七百多个赞。",
+          "subtitle_text": "第三款直接拉到商业级：开源实景地球飞行模拟 Tailfin，斩获 2,700+ 赞",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "做飞行游戏有三大天坑：飞远了画面发抖、穿云时帧率雪崩、机翼在云前面留鬼影。看看作者是怎么用巧招全破局的！",
+          "subtitle_text": "飞行游戏三大天坑：飞远发抖、穿云掉帧、机翼留鬼影，看作者怎么破局！",
+          "pause_after": 0.24,
+          "beat": 0,
+          "tone": "sharp"
+        }
+      ]
+    },
+    {
+      "id": "v2_s12_tailfin_tricks",
+      "chapter": "03",
+      "chapter_title": "绝招三：Tailfin — 让地球挪动、云层偷懒与 7 行 AI 铁律",
+      "template": "fs_drawer_card",
+      "bg_clip": {"file": "tailfin.mp4", "start": 10.5},
+      "accent": "#38BDF8",
+      "badge": "大白话破局 · 实景地球三大防翻车妙招",
+      "credit": "felixpy/tailfin/docs/architecture.md",
+      "drawer_title": "穿云丝滑、绝无鬼影的三个狠招",
+      "steps": [
+        {"tag": "招式 1", "title": "让地球跟着飞机反方向挪", "desc": "飞机永远稳稳呆在原点，彻底干掉飞远后的画面抖动"},
+        {"tag": "招式 2", "title": "给飞机套一层「隐形气泡」", "desc": "先算干净身后的云墙再叠机身，机翼绝不留黑影"},
+        {"tag": "招式 3", "title": "云层「隔一列画一列」偷懒术", "desc": "高分屏省一半算力；一到急转弯或闪电瞬间满血全画！"}
+      ],
+      "lead_in": 0.16,
+      "tail_pad": 0.24,
+      "clauses": [
+        {
+          "text": "第一，飞出几十公里坐标精度不够、画面发抖怎么办？干脆让整个地球跟着飞机反方向挪，飞机永远稳稳呆在原点！",
+          "subtitle_text": "招式 1：飞远了画面发抖？干脆让地球跟着飞机反方向挪，飞机永远呆在原点！",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "第二，机翼穿云容易留鬼影？作者给飞机套了个隐形气泡，先把身后的云算干净再叠上机身，既消灭拖影，又不影响机外空投物资的遮挡。",
+          "subtitle_text": "招式 2：给飞机套隐形气泡，先算干净机后云墙再叠机身，消灭机翼拖影",
+          "pause_after": 0.24,
+          "beat": 1,
+          "tone": "calm"
+        },
+        {
+          "text": "第三，云太吃显卡怎么稳帧？画面大时程序偷偷「隔一列画一列」省一半算力；一遇到急转弯、切镜头或者打雷闪电，瞬间满血全画，肉眼根本看不出它在偷懒！",
+          "subtitle_text": "招式 3：高分屏「隔一列画一列」省算力，急转弯/闪电瞬间满血全画！",
+          "pause_after": 0.25,
+          "beat": 2,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s13_tailfin_agents",
+      "chapter": "03",
+      "chapter_title": "绝招三：Tailfin — 让地球挪动、云层偷懒与 7 行 AI 铁律",
+      "template": "fs_agents_glass",
+      "bg_clip": {"file": "tailfin.mp4", "start": 1.5},
+      "accent": "#F59E0B",
+      "badge": "全仓库最值钱的 7 行字",
+      "credit": "felixpy/tailfin/AGENTS.md",
+      "lead_in": 0.16,
+      "tail_pad": 0.26,
+      "clauses": [
+        {
+          "text": "但我觉得整个仓库最值钱的，其实是作者写给 AI 的七行验收清单，就放在 AGENTS 点 md 里。",
+          "subtitle_text": "但最值钱的，其实是作者写给 AI 的 7 行验收清单（AGENTS.md）",
+          "pause_after": 0.24,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "里面没讲大道理，就盯死两条：必须对照真实世界检查比例对不对，切镜头绝不能出现卡顿和残影。你把什么叫「翻车」写死，AI 就真能自己改到完美！",
+          "subtitle_text": "写死两条红线：对照真实比例 + 紧盯卡顿残影——写清什么叫翻车，AI 才能改到完美！",
+          "pause_after": 0.26,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "v2_s14_outro",
+      "chapter": "04",
+      "chapter_title": "总结：小白也能直接抄的 3 条 AI 做游戏秘诀",
+      "template": "fs_outro_glass",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 10.0},
+      "atlas_url": "ggyiyi888-ship-it.github.io/ai-game-atlas",
+      "lead_in": 0.18,
+      "tail_pad": 0.7,
+      "clauses": [
+        {
+          "text": "最后总结三条，哪怕你是小白也能直接抄走的 AI 做游戏秘诀：",
+          "subtitle_text": "总结三条小白也能直接抄走的 AI 做游戏秘诀：",
+          "pause_after": 0.22,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "第一，先搭「试衣间」把单个主角调惊艳，再拼大世界；第二，多用巧劲骗眼睛，别硬堆素材卡死显卡；第三，把你的画质底线写成几行清单交给 AI 自检！",
+          "subtitle_text": "① 先搭试衣间再拼世界 · ② 用巧劲骗眼睛换流畅 · ③ 写几行清单让 AI 自检",
+          "pause_after": 0.26,
+          "beat": 1,
+          "tone": "punchline"
+        },
+        {
+          "text": "本期三个开源仓库，还有我每天收集的八百多个 AI 可玩游戏，全放在简介的 AI Game Atlas 导航站了。下期想看我拆哪类 AI 游戏？评论区点单，咱们下期见！",
+          "subtitle_text": "3 个开源源码 + 800+ AI 游戏都在简介导航站 · 评论区点单下期拆什么！",
+          "pause_after": 0.3,
+          "beat": 2,
+          "tone": "lively"
+        }
+      ]
+    }
+  ]
+}

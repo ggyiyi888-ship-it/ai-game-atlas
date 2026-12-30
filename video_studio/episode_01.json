@@ -1,0 +1,572 @@
+{
+  "episode_id": "ep01",
+  "title": "扒开 3 个开源 AI 游戏源码：为什么别人用 AI 做出 3A 质感，你写出来像玩具？",
+  "alt_titles": [
+    "翻完 3 个爆火开源 AI 游戏源码，我终于搞懂高手到底怎么用 AI 写 3D 游戏",
+    "0 模型 0 贴图做出《沙丘》+ 浏览器延迟渲染引擎？3 个开源 AI 游戏硬核拆解",
+    "别再只问提示词了！拆解 3 个顶级开源 AI 游戏，看懂真正拉开差距的工程代码"
+  ],
+  "atlas_url": "https://ggyiyi888-ship-it.github.io/ai-game-atlas/",
+  "credits": [
+    {
+      "name": "Worm Rider（沙虫骑士）",
+      "author": "@AmirMushich",
+      "repo": "https://github.com/amirmushichge/worm-rider",
+      "license": "MIT",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "name": "Aether Engine（VoxelCraft + Reinos RTS）",
+      "author": "@oviniciuslana",
+      "repo": "https://github.com/vinilana/browser-game-engine",
+      "license": "Open Source",
+      "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Tailfin（实景地球 WebGPU 飞行模拟）",
+      "author": "@gofelixpy",
+      "repo": "https://github.com/felixpy/tailfin",
+      "license": "Open Source",
+      "model": "GPT-6.3 Astra"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "chapter": "00",
+      "chapter_title": "开场：为什么高手用 AI 能做出 3A 质感？",
+      "template": "triptych_hook",
+      "clips": [
+        {"file": "worm_rider.mp4", "start": 1.0, "label": "Worm Rider", "tag": "0模型 · 0贴图 · 16 JS"},
+        {"file": "aether_engine.mp4", "start": 4.0, "label": "Aether Engine", "tag": "1套引擎 · 2款大作"},
+        {"file": "tailfin.mp4", "start": 2.0, "label": "Tailfin", "tag": "WebGPU · 实景地球"}
+      ],
+      "headline": "三个浏览器开源 AI 游戏",
+      "subheadline": "为什么别人做出 3A 质感，你写出来像玩具？",
+      "lead_in": 0.3,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "说实话，点开这三个开源仓库之前，我真没料到浏览器里能跑出这种画面。",
+          "subtitle_text": "说实话，点开这三个开源仓库之前，我真没料到浏览器能跑出这种画面",
+          "pause_after": 0.35,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "第一款，没有一张贴图、没有一个 3D 模型文件，却硬写出了《沙丘》级的压迫感。",
+          "subtitle_text": "第一款：0 贴图、0 模型文件，硬写出《沙丘》级压迫感",
+          "pause_after": 0.32,
+          "beat": 1,
+          "tone": "calm"
+        },
+        {
+          "text": "第二款，一套底座同时跑出超写实版《我的世界》和《帝国时代》。",
+          "subtitle_text": "第二款：一套底座同时跑出写实版《我的世界》和《帝国时代》",
+          "pause_after": 0.32,
+          "beat": 2,
+          "tone": "calm"
+        },
+        {
+          "text": "第三款更离谱，直接用 WebGPU 在实景地球上穿云飞行。",
+          "subtitle_text": "第三款：直接用 WebGPU 在实景地球上穿云飞行",
+          "pause_after": 0.42,
+          "beat": 3,
+          "tone": "amazed"
+        },
+        {
+          "text": "问题来了，同样都是用 AI 写代码，为什么很多人折腾半天还是简陋小网页，他们却能逼近商业级质感？",
+          "subtitle_text": "同样用 AI 写代码，为什么很多人写出来像玩具，他们却逼近商业级？",
+          "pause_after": 0.35,
+          "beat": 0,
+          "tone": "sharp"
+        }
+      ]
+    },
+    {
+      "id": "s02_thesis",
+      "chapter": "00",
+      "chapter_title": "开场：为什么高手用 AI 能做出 3A 质感？",
+      "template": "repo_overview",
+      "bg_clip": {"file": "tailfin.mp4", "start": 10.0},
+      "lead_in": 0.2,
+      "tail_pad": 0.4,
+      "clauses": [
+        {
+          "text": "今天咱不吹模型参数，也不搞那种二十个游戏走马观花的资讯盘点。",
+          "subtitle_text": "今天不吹模型参数，也不搞 20 个游戏走马观花的资讯盘点",
+          "pause_after": 0.35,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "我直接把这三个 GitHub 仓库翻了个底朝天。看完真实源码你会发现，决定上限的根本不是一句神奇提示词，而是藏在代码背后的三套硬核工程打法。",
+          "subtitle_text": "翻完三个 GitHub 真实源码你会发现：决定上限的是三套硬核工程打法",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s03_worm_overview",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个 JS 如何「骗」出《沙丘》电影感",
+      "template": "gameplay_spec",
+      "clip": {"file": "worm_rider.mp4", "start": 0.5},
+      "badge": "CASE 01 · 轻量电影感",
+      "project_name": "Worm Rider · 沙虫骑士",
+      "repo": "amirmushichge/worm-rider",
+      "credit": "@AmirMushich · Claude Fable 5.2 · MIT",
+      "metrics": [
+        {"value": "16", "label": "原生 JS 源码文件"},
+        {"value": "0", "label": "外部 3D 模型 (.glb/.obj)"},
+        {"value": "0", "label": "外部美术贴图 (.png/.jpg)"},
+        {"value": "0", "label": "构建打包工具 (CDN Three.js)"}
+      ],
+      "lead_in": 0.25,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "先看第一个开源项目，沙虫骑士，Worm Rider，作者用 Claude Fable 5.2 在单次会话里干出来的。",
+          "subtitle_text": "先看第一个开源项目《Worm Rider》，Claude Fable 5.2 单次会话完成",
+          "pause_after": 0.36,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "光看这实机画面，你可能以为里头塞了一堆精模和 4K 贴图。",
+          "subtitle_text": "光看实机画面，你可能以为里头塞了一堆精模和 4K 贴图",
+          "pause_after": 0.3,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "结果点开仓库我都愣了：整个项目一共就十六个原生 JS 文件，零打包工具、零外部模型、零美术贴图，唯一依赖就是从 CDN 拉下来的 Three.js。",
+          "subtitle_text": "结果仓库只有 16 个原生 JS：0 打包、0 模型、0 贴图，仅 CDN 引入 Three.js",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "s04_worm_lab",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个 JS 如何「骗」出《沙丘》电影感",
+      "template": "asset_lab_workflow",
+      "pip_clip": {"file": "worm_rider.mp4", "start": 7.5},
+      "shots": ["worm_breach.jpg", "worm_fangs.jpg", "worm_chase.jpg"],
+      "credit": "amirmushichge/worm-rider · README.md",
+      "lead_in": 0.2,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "凭什么他没写崩？秘密全写在 README 的制作顺序里——先建资产实验室，再拼游戏。",
+          "subtitle_text": "为什么没写崩？README 揭秘：先建资产实验室，再拼游戏",
+          "pause_after": 0.38,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "咱们平时最爱犯的错，就是一上来让 AI 吐整个大世界，结果光照、模型、玩法全糊成一锅粥。",
+          "subtitle_text": "最常见的翻车：一上来让 AI 生成整个大世界，光照模型玩法全糊掉",
+          "pause_after": 0.3,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "而这个作者先写了一张静态基准帧 look frame 01，把沙漠色调和阳光定死；接着搭了个隔离的资产实验室 lab 点 HTML，把卡车、岩石、沙虫一个个丢进真实光照里单独打磨，调到电影感了才拼进主世界，甚至顺手写了锁六十帧录屏的 capture 点 JS。",
+          "subtitle_text": "先定基准帧 look-frame-01 → 再在 lab.html 隔离打磨每个资产 → 最后拼进主世界",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "calm"
+        }
+      ]
+    },
+    {
+      "id": "s05_wormrig_code",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个 JS 如何「骗」出《沙丘》电影感",
+      "template": "code_deep_dive",
+      "pip_clip": {"file": "worm_rider.mp4", "start": 12.0},
+      "badge": "REAL SOURCE CODE · GPU 顶点着色器折弯",
+      "filename": "amirmushichge/worm-rider/src/wormrig.js",
+      "file_meta": "111 lines · Three.js onBeforeCompile + Float DataTexture",
+      "code_lines": [
+        "const data = new Float32Array(N * 3 * 4);",
+        "const tex = new THREE.DataTexture(data, N, 3, THREE.RGBAFormat, THREE.FloatType);",
+        "",
+        "void spineFrame(float z){",
+        "  float f=clamp(-z/uSpineStep,0.,uSpineN-1.001), i=floor(f), t=f-i; int k=int(i);",
+        "  gBP=mix(texelFetch(tSpine,ivec2(k,0),0).xyz,texelFetch(tSpine,ivec2(k+1,0),0).xyz,t);",
+        "  gBT=normalize(mix(texelFetch(tSpine,ivec2(k,1),0).xyz,texelFetch(tSpine,ivec2(k+1,1),0).xyz,t));",
+        "  gBN=normalize(mix(texelFetch(tSpine,ivec2(k,2),0).xyz,texelFetch(tSpine,ivec2(k+1,2),0).xyz,t));",
+        "  gBB=normalize(cross(gBN,gBT));",
+        "}",
+        "// begin_vertex: GPU 实时折弯 + 正弦呼吸脉冲",
+        "float gPu = 1. + uPulse * sin(position.z * .21 + uWTime * 2.4);",
+        "vec3 transformed = gBP + (gBB * position.x + gBN * position.y) * gPu + gBT * gAhead;",
+        "",
+        "// 阴影深度材质同步折弯，防止影子仍是直的穿帮！",
+        "const depth = () => bendable(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), U);",
+        "m.customDepthMaterial = depth();"
+      ],
+      "beats_config": [
+        {
+          "highlight": [1, 2],
+          "callout_title": "① 3 行浮点纹理打包脊柱",
+          "callout_body": "Row 0 存位置 P · Row 1 存切线 T · Row 2 存法线 N，每帧只更新极小的一维轨迹，CPU 零顶点拷贝。"
+        },
+        {
+          "highlight": [4, 5, 6, 7, 8, 9, 10, 12, 13],
+          "callout_title": "② GPU 顶点着色器实时折弯 + 呼吸脉动",
+          "callout_body": "沙虫网格其实笔直建出！onBeforeCompile 注入 10 行 GLSL 用 texelFetch 插值局部标架并叠加正弦蠕动。"
+        },
+        {
+          "highlight": [15, 16, 17],
+          "callout_title": "③ 老道细节：阴影材质同步折弯",
+          "callout_body": "连 customDepthMaterial 也包一层 bendable()——否则沙虫钻沙弯了，地上的影子还是直的一眼穿帮！"
+        }
+      ],
+      "lead_in": 0.2,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "再看它最漂亮的一百一十一行源码，wormrig 点 JS。这么庞大一条沙虫在沙丘里翻滚，它根本没在 CPU 里暴力改写几万个顶点。",
+          "subtitle_text": "看这 111 行 src/wormrig.js：巨型沙虫翻滚，根本没在 CPU 暴力改顶点",
+          "pause_after": 0.32,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "沙虫模型其实是笔直建出来的。每一帧，程序只算一条轨迹脊柱，把每个节点的位置、切线和法线塞进一张三行高的浮点 DataTexture 传给显卡。",
+          "subtitle_text": "模型其实笔直建出；每帧把位置 P / 切线 T / 法线 N 塞进 3 行浮点 DataTexture",
+          "pause_after": 0.34,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "然后通过 onBeforeCompile 注入不到十行顶点着色器，让 GPU 直接把直虫实时折弯，还顺手叠了一层正弦呼吸蠕动，丝滑得离谱。",
+          "subtitle_text": "通过 onBeforeCompile 注入 10 行 GLSL，GPU 实时折弯并叠加正弦呼吸蠕动",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "amazed"
+        },
+        {
+          "text": "最老道的一笔在最下面这行：他连阴影深度材质 customDepthMaterial 也套了同一份折弯着色器——不然沙虫弯了，地上的影子还是直的，一眼穿帮。",
+          "subtitle_text": "最老道的一笔：连 customDepthMaterial 也套同份折弯，不然影子还是直的穿帮！",
+          "pause_after": 0.38,
+          "beat": 2,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s06_worm_audio_tradeoffs",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个 JS 如何「骗」出《沙丘》电影感",
+      "template": "audio_and_tradeoffs",
+      "pip_clip": {"file": "worm_rider.mp4", "start": 3.0},
+      "filename": "amirmushichge/worm-rider/src/audio.js (68 lines)",
+      "code_lines": [
+        "// 3 秒粉红/布朗噪声缓冲 -> 三路物理滤波",
+        "this.rumble = loop('lowpass',  85,  0.7, 0);  // 地底低频轰鸣",
+        "this.hiss   = loop('bandpass', 2600, 0.5, 0); // 沙砾高频摩擦",
+        "this.under  = loop('lowpass',  140,  2.0, 0); // 潜沙闷响",
+        "// 37Hz 超低频 + 4 路失谐锯齿波铺底，绑定物理状态",
+        "update(speed, surface, depth) {",
+        "  this.set(this.rumble.g.gain, 0.3 + 0.5 * speed * (0.4 + 0.6 * surface));",
+        "  this.set(this.sub.frequency, 37 + 9 * speed - 8 * depth);",
+        "}"
+      ],
+      "tradeoffs": [
+        {"title": "不搞实时地形形变", "desc": "用拖痕丝带 (furrow ribbon) + 扬尘粒子「骗」出破沙质感"},
+        {"title": "动静阴影分区", "desc": "远景按固定太阳预烘焙，动态阴影只覆盖玩家周围 150 米"},
+        {"title": "掉帧自动降分辨率", "desc": "内置动态像素上限保护，保证 60fps 流畅体验"}
+      ],
+      "takeaway": "第一条真相：AI 时代的高级感，来自克制的工程边界与聪明的视觉欺骗。",
+      "lead_in": 0.2,
+      "tail_pad": 0.4,
+      "clauses": [
+        {
+          "text": "甚至连音效都是纯算出来的。六十八行 audio 点 JS，拿一段三秒噪声切出地底轰鸣、沙砾摩擦和潜沙闷响三路滤波，配上三十七赫兹超低频，直接绑定沙虫的速度和潜沙深度。",
+          "subtitle_text": "68 行 audio.js：3 秒噪声三路滤波 + 37Hz 超低频，直接绑定速度与潜沙深度",
+          "pause_after": 0.36,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "同时作者特别懂得做减法：不搞昂贵的地形网格形变，拿拖痕丝带加扬尘粒子骗出钻地感；实时阴影只算主角周围一百五十米，远处全预烘焙。",
+          "subtitle_text": "懂得做减法：拖痕丝带+扬尘替代地形形变，动态阴影仅 150m 远处全烘焙",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "calm"
+        },
+        {
+          "text": "这就是第一条真相：用 AI 做游戏的高级感，往往来自聪明的视觉欺骗和克制的工程边界。",
+          "subtitle_text": "第一条真相：AI 做游戏的高级感，来自视觉欺骗与克制的工程边界",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s07_aether_reveal",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：浏览器里的 11 级延迟 HDR 渲染管线",
+      "template": "gameplay_spec",
+      "clip": {"file": "aether_engine.mp4", "start": 10.0},
+      "badge": "CASE 02 · 引擎级架构",
+      "project_name": "Aether Engine · 双游戏底座",
+      "repo": "vinilana/browser-game-engine",
+      "credit": "@oviniciuslana · Claude Opus 5.5 · Open Source",
+      "metrics": [
+        {"value": "87", "label": "模块化源码文件"},
+        {"value": "1 → 2", "label": "同引擎跑 VoxelCraft + Reinos RTS"},
+        {"value": "11 级", "label": "自研 WebGL2 延迟 HDR 管线"},
+        {"value": "0", "label": "外部贴图文件 (全代码 PBR)"}
+      ],
+      "lead_in": 0.25,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "如果说沙虫骑士赢在精巧，那第二个开源项目就属于暴力降维打击了。",
+          "subtitle_text": "如果说《Worm Rider》赢在精巧，第二个项目就是降维打击",
+          "pause_after": 0.34,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "仓库名字看着特别低调，叫 browser game engine，结果翻开一看整整八十七个源码模块。",
+          "subtitle_text": "仓库名很低调叫 browser-game-engine，翻开一看整整 87 个模块",
+          "pause_after": 0.32,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "它压根不是一个一次性小游戏，而是一套自研 WebGL2 三维引擎，同一套底座直接撑起了两款画风迥异的大作：一个是带体积云和写实水体的《我的世界》，另一个是《帝国时代》风的即时战略游戏。",
+          "subtitle_text": "同一套自研 WebGL2 底座，同时跑起写实版《我的世界》和《帝国时代》RTS",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "amazed"
+        }
+      ]
+    },
+    {
+      "id": "s08_render_pipeline",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：浏览器里的 11 级延迟 HDR 渲染管线",
+      "template": "render_pipeline_diagram",
+      "pip_clip": {"file": "aether_engine.mp4", "start": 32.0},
+      "filename": "vinilana/browser-game-engine/src/engine/render/RenderPipeline.js (536 lines)",
+      "lead_in": 0.2,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "为什么它的画面通透得根本不像网页？秘密全藏在五百三十六行的 RenderPipeline 点 JS 里。",
+          "subtitle_text": "为什么画面通透得不像网页？秘密在 536 行的 RenderPipeline.js",
+          "pause_after": 0.32,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "作者只借了 Three.js 的底层缓冲封装，自己硬搭了一套完整的 3A 级延迟 HDR 渲染管线：级联阴影、大气散射、三路多目标 G-Buffer、屏幕空间环境光遮蔽 SSAO、再进主光照。",
+          "subtitle_text": "自研 11 级延迟 HDR 管线：CSM 级联阴影 → 大气 → 3 MRT G-Buffer → SSAO → 主光照",
+          "pause_after": 0.34,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "后面再接前向通道专攻透明水体和玻璃，最后串上体积光、时间性抗锯齿 TAA、泛光、自动曝光和色调映射。你看源码里的 TAA 抖动，直接写了标准的十六采样 Halton 低差异序列。",
+          "subtitle_text": "接前向水体/玻璃 → 体积光 → 16 采样 Halton TAA → Bloom → 自动曝光 → Tonemap",
+          "pause_after": 0.36,
+          "beat": 1,
+          "tone": "amazed"
+        },
+        {
+          "text": "更懂行的是这一句：它特意把第一人称手臂和工具拆进独立的 overlayScene，放在 TAA 之后、色调映射之前再合成——搞过图形学的都知道，手持道具直接进 TAA 特别容易拉出恶心的残影。",
+          "subtitle_text": "专业细节：第一人称手臂拆进 overlayScene，在 TAA 之后合成彻底杜绝武器残影",
+          "pause_after": 0.38,
+          "beat": 2,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s09_texture_synth",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：浏览器里的 11 级延迟 HDR 渲染管线",
+      "template": "pbr_synth_diagram",
+      "pip_clip": {"file": "aether_engine.mp4", "start": 48.0},
+      "filename": "vinilana/browser-game-engine/src/engine/voxel/TextureSynth.js (214 lines)",
+      "lead_in": 0.2,
+      "tail_pad": 0.4,
+      "clauses": [
+        {
+          "text": "而且它照样没外挂美术贴图。在 TextureSynth 点 JS 里，每个方块都是一段确定性随机种子驱动的配方，先在浮点缓冲区里画出颜色和高度场，再自动反推出切线空间法线和缝隙 AO，打包成三张标准 PBR 纹理。",
+          "subtitle_text": "TextureSynth.js：代码生成高度场 → 自动反推切线法线与缝隙 AO → 打包 3 层 PBR",
+          "pause_after": 0.34,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "同时把吃算力的云层噪声丢进 Web Worker 后台线程，完全不卡主线程。",
+          "subtitle_text": "重计算量的 cloudNoise.worker.js 扔进后台 Web Worker，绝不卡主线程",
+          "pause_after": 0.34,
+          "beat": 1,
+          "tone": "calm"
+        },
+        {
+          "text": "第二条真相很清楚：别再只让 AI 堆零散玩法，先让它搭出一套干净的渲染和资产底座，上层游戏才能批量起飞。",
+          "subtitle_text": "第二条真相：先让 AI 搭好干净的渲染与资产底座，上层游戏才能批量起飞",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s10_tailfin_reveal",
+      "chapter": "03",
+      "chapter_title": "Tailfin：WebGPU 实景地球体积云与 7 行神级 AGENTS.md",
+      "template": "gameplay_spec",
+      "clip": {"file": "tailfin.mp4", "start": 0.5},
+      "badge": "CASE 03 · 生产级工程",
+      "project_name": "Tailfin · 实景地球飞行模拟",
+      "repo": "felixpy/tailfin",
+      "credit": "@gofelixpy · GPT-6.3 Astra · 2,769♥",
+      "metrics": [
+        {"value": "WebGPU", "label": "Three.js + TSL 着色器"},
+        {"value": "实景地球", "label": "卫星地形流式加载 + 浮动原点"},
+        {"value": "9.6 KB", "label": "完整 docs/architecture.md"},
+        {"value": "Tests", "label": "含物理/编队/空投自动化单测"}
+      ],
+      "lead_in": 0.25,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "第三个开源项目，直接把天花板拉到了生产级——Tailfin，用 GPT-6.3 Astra 打造的 WebGPU 实景地球飞行模拟器，在 X 上斩获了两千七百多个赞。",
+          "subtitle_text": "第三个项目拉满生产级：Tailfin，GPT-6.3 Astra 打造的 WebGPU 实景地球飞行模拟",
+          "pause_after": 0.35,
+          "beat": 0,
+          "tone": "amazed"
+        },
+        {
+          "text": "做过 3D 飞行模拟的都知道，这品类有三个天坑：飞远了坐标浮点抖动、穿云时帧率雪崩、机翼在体积云前面拉出一串鬼影。普通 AI 写到这步基本就烂尾了，那 Tailfin 是怎么扛住的？",
+          "subtitle_text": "飞行模拟三大天坑：大地图浮点抖动 / 穿云掉帧 / 机翼鬼影，Tailfin 怎么破？",
+          "pause_after": 0.35,
+          "beat": 1,
+          "tone": "sharp"
+        }
+      ]
+    },
+    {
+      "id": "s11_tailfin_clouds",
+      "chapter": "03",
+      "chapter_title": "Tailfin：WebGPU 实景地球体积云与 7 行神级 AGENTS.md",
+      "template": "tailfin_architecture",
+      "pip_clip": {"file": "tailfin.mp4", "start": 12.0},
+      "filename": "felixpy/tailfin/docs/architecture.md",
+      "lead_in": 0.2,
+      "tail_pad": 0.35,
+      "clauses": [
+        {
+          "text": "翻开它近一万字的架构文档，全是教科书级别的工程解法。第一，atlas streamer 会随着飞行不断把局部原点重定位到飞机脚下，同时重投影空域里的其他航班，彻底干掉大世界抖动。",
+          "subtitle_text": "① Floating Origin：atlas-streamer 实时重定位原点并重投影他机，彻底消除抖动",
+          "pause_after": 0.34,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "第二，解决体积云最脏的机翼鬼影：光线步进通道先只积分飞机后方的云墙，防止挥动的机翼把时域历史缓冲挖出黑洞；合成阶段再用一个跟当前机型等大的球体来识别机身表面，既消除机翼拖影，又不影响机外空投物资的正常遮挡。",
+          "subtitle_text": "② 防机翼鬼影：先积分机后云墙 + 机型等大球体深度识别，无拖影且遮挡精准",
+          "pause_after": 0.36,
+          "beat": 1,
+          "tone": "amazed"
+        },
+        {
+          "text": "第三，为了稳帧，它拿两张随模拟时钟形变的 3D 网格缓存广域光照；画面超一百万像素就开启隔列交替采样，一旦切镜头、急转弯或闪电，立刻满血切回全采样。连空投物资都用上限二十四个的对象池循环复用。",
+          "subtitle_text": "③ 稳帧狠活：双 3D 光照缓存 + >1MP 隔列交替采样(急转切回全采样) + 24 网格池",
+          "pause_after": 0.36,
+          "beat": 2,
+          "tone": "calm"
+        }
+      ]
+    },
+    {
+      "id": "s12_agents_md",
+      "chapter": "03",
+      "chapter_title": "Tailfin：WebGPU 实景地球体积云与 7 行神级 AGENTS.md",
+      "template": "agents_spotlight",
+      "bg_clip": {"file": "tailfin.mp4", "start": 20.0},
+      "filename": "felixpy/tailfin/AGENTS.md (7 lines)",
+      "lead_in": 0.25,
+      "tail_pad": 0.45,
+      "clauses": [
+        {
+          "text": "但说真的，整个仓库我觉得最值钱的，其实是根目录里只有七行字的 AGENTS 点 md。",
+          "subtitle_text": "但整个仓库最值钱的，其实是根目录里只有 7 行的 AGENTS.md",
+          "pause_after": 0.38,
+          "beat": 0,
+          "tone": "sharp"
+        },
+        {
+          "text": "作者给 AI 定下的代码审查铁律非常狠：必须对照真实世界参考检查尺度、物理关系和运动；紧盯实时 WebGPU 切换时的卡顿、重影和比例失真。你把什么叫翻车写清楚了，AI 才知道该把细节打磨到哪一步。",
+          "subtitle_text": "明写 AI 审查红线：对照真实尺度与物理 + 紧盯 WebGPU 卡顿、重影、失真",
+          "pause_after": 0.4,
+          "beat": 1,
+          "tone": "punchline"
+        }
+      ]
+    },
+    {
+      "id": "s13_outro",
+      "chapter": "04",
+      "chapter_title": "总结：可直接抄作业的 3 条 AI 做游戏铁律",
+      "template": "outro_takeaways",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 14.0},
+      "atlas_url": "ggyiyi888-ship-it.github.io/ai-game-atlas",
+      "lead_in": 0.25,
+      "tail_pad": 0.8,
+      "clauses": [
+        {
+          "text": "拆完这三个从十六个文件到 WebGPU 实景地球的开源仓库，如果你想亲手用 AI 做出拿得出手的游戏，直接抄走这三条铁律。",
+          "subtitle_text": "从 16 个文件到 WebGPU 实景地球，直接抄走这 3 条 AI 做游戏铁律",
+          "pause_after": 0.36,
+          "beat": 0,
+          "tone": "calm"
+        },
+        {
+          "text": "第一，先搭基准帧和资产实验室，把单个核心资产调惊艳，再拼进主世界。",
+          "subtitle_text": "铁律 1：先搭基准帧与资产实验室，调惊艳单个资产再拼主世界",
+          "pause_after": 0.32,
+          "beat": 1,
+          "tone": "calm"
+        },
+        {
+          "text": "第二，能用着色器和程序化算法解决的，别硬堆素材，敢用视觉欺骗换帧率。",
+          "subtitle_text": "铁律 2：着色器 + 程序化替代硬堆素材，用视觉欺骗换帧率",
+          "pause_after": 0.32,
+          "beat": 2,
+          "tone": "calm"
+        },
+        {
+          "text": "第三，把架构边界、视觉雷区写进 AGENTS 点 md 和单元测试，让 AI 自己当质检员。",
+          "subtitle_text": "铁律 3：把架构边界与视觉雷区写进 AGENTS.md 与单测",
+          "pause_after": 0.38,
+          "beat": 3,
+          "tone": "punchline"
+        },
+        {
+          "text": "本期三个开源仓库，连同我持续收集的八百多个 AI 可玩与开源游戏，我都整理进了简介里的 AI Game Atlas 导航站。下一期想深扒纯 Canvas 物理破坏，还是自研 2D 光照引擎？评论区告诉我，咱们下期源码见！",
+          "subtitle_text": "3 个仓库 + 800+ AI 游戏已收入简介 AI Game Atlas · 评论区点单下期拆什么！",
+          "pause_after": 0.4,
+          "beat": 3,
+          "tone": "lively"
+        }
+      ]
+    }
+  ]
+}

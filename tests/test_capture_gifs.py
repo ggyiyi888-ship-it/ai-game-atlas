@@ -8,6 +8,8 @@ from scripts.capture_gifs import (
     compress_frames_to_mp4,
     ensure_game_preview,
     extract_github_readme_media,
+    extract_spawn_media,
+    has_frame_motion,
     is_bad_capture_page,
     is_blank_or_uniform_image,
 )
@@ -128,6 +130,50 @@ class TestCaptureGifs(unittest.TestCase):
             self.assertTrue(ok)
             self.assertTrue(mp4.exists() and mp4.stat().st_size > 2000)
             self.assertTrue(poster.exists() and poster.stat().st_size > 500)
+
+    def test_bad_capture_page_blocks_spawn_and_webgl_modals(self):
+        self.assertTrue(
+            is_bad_capture_page("Spawn", "Play this game in the Spawn app. Chrome is drawing without a graphics chip.")
+        )
+        self.assertTrue(
+            is_bad_capture_page("Spawn", "This game needs a reload. This browser was opened by an automated tool.")
+        )
+        self.assertTrue(is_bad_capture_page("Game", "WebGL is not supported on this device"))
+
+    def test_extract_spawn_media_prioritizes_desktop_mp4_trailer(self):
+        sample_html = """
+        <script>
+        var a = "https://spawnfile.io/dev/moment-films/abc-phone.mp4";
+        var b = "https://spawnfile.io/dev/magic-assets/v5/values/7b840321.mp4";
+        var c = "https://spawnfile.io/dev/character-assets/1797-box-art-xyz-x1536.webp";
+        var d = "https://spawnfile.io/dev/spawn-clips/v1/123/trailer/chosen-thumb.webp";
+        </script>
+        """
+        media = extract_spawn_media("https://www.spawn.co/@spawn/earth-modded", fetcher=lambda u: sample_html)
+        self.assertEqual(media["videos"][0], "https://spawnfile.io/dev/magic-assets/v5/values/7b840321.mp4")
+        self.assertIn("https://spawnfile.io/dev/moment-films/abc-phone.mp4", media["videos"])
+        self.assertGreaterEqual(len(media["images"]), 2)
+
+    def test_has_frame_motion_distinguishes_static_and_animated_frames(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            static_frames = []
+            moving_frames = []
+            for i in range(4):
+                im_s = Image.new("RGB", (160, 90), (20, 30, 40))
+                ImageDraw.Draw(im_s).rectangle([40, 20, 120, 70], fill=(200, 180, 60))
+                ps = td_path / f"s_{i}.png"
+                im_s.save(ps)
+                static_frames.append(ps)
+
+                im_m = Image.new("RGB", (160, 90), (20, 30, 40))
+                ImageDraw.Draw(im_m).rectangle([10 + i * 28, 20, 50 + i * 28, 70], fill=(200, 180, 60))
+                pm = td_path / f"m_{i}.png"
+                im_m.save(pm)
+                moving_frames.append(pm)
+
+            self.assertFalse(has_frame_motion(static_frames))
+            self.assertTrue(has_frame_motion(moving_frames))
 
 
 if __name__ == "__main__":

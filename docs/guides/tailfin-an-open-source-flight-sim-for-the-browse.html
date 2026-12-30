@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>《Tailfin》架构深度拆解：WebGPU 实景地球体积云防机翼鬼影与 7 行神级 AGENTS.md - AI Game Atlas</title>
+  <meta name="description" content="felixpy/tailfin 是浏览器端少见的生产级开源 WebGPU 飞行模拟器，带完整的架构文档、自动化单测和卫星地球流式地形加载，非常值得研究它如何攻克大尺度 3D 模拟的经典难题。">
+  <link rel="canonical" href="https://ai.xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .guide-card h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn" href="./index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Tailfin · 实景地球浏览器飞行模拟</div>
+      <h1>《Tailfin》架构深度拆解：WebGPU 实景地球体积云防机翼鬼影与 7 行神级 AGENTS.md</h1>
+      <div class="doc-meta">
+        <span>作者：@gofelixpy</span>
+        <span>·</span>
+        <span>品类：竞速/物理</span>
+        <span>·</span>
+        <span>模型：GPT-6.3 Astra</span>
+        <span>·</span>
+        <span>更新：2026-12-31</span>
+      </div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGPU</span><span class="tag">TSL Shader</span></div>
+      <div class="doc-lead">felixpy/tailfin 是浏览器端少见的生产级开源 WebGPU 飞行模拟器，带完整的架构文档、自动化单测和卫星地球流式地形加载，非常值得研究它如何攻克大尺度 3D 模拟的经典难题。</div>
+      <div class="doc-media"><video src="../assets/media/tailfin-an-open-source-flight-sim-for-the-browse.mp4" poster="../assets/media/tailfin-an-open-source-flight-sim-for-the-browse.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/felixpy/tailfin" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/felixpy/tailfin" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/gofelixpy/status/2132500262023799267" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      <h2>一、Floating Origin 浮动原点：彻底消灭大地图坐标抖动</h2><p>在大尺度地球飞行模拟中，飞机飞出几十公里后 32 位浮点精度会迅速劣化，导致机身和仪表盘高频颤动。Tailfin 的 atlas-streamer.ts 会随着飞机移动不断把局部坐标系原点重置回飞机脚下，同时同步重投影空域内的 AI 航班与已投放空投物资，让飞机永远处于高精度原点附近。</p><h2>二、体积云防机翼鬼影与超过 100 万像素自动隔列采样</h2><p>飞机高速穿过体积云时最难解决的是机翼在时域历史缓冲里留下的「鬼影（Ghosting）」。Tailfin 的 cloud-raymarch-shader.ts 先只积分飞机后方的云墙，防止移动的机翼把下一帧的历史缓冲挖出黑洞；合成阶段（cloud-composite-shader.ts）用一个跟当前机型等大的球体边界识别机身表面来计算前景雾气，而球外的空投物体仍走普通场景深度遮挡。为了稳帧，cloud-volume.ts 用两张随模拟时钟形变的移动 3D 网格缓存广域光照；当画面超过 100 万像素时，cloud-sampling.ts 自动切换为隔列交替光线步进，一遇到切镜头、急转弯、闪电或近雾立即满血切回全采样。</p><h2>三、根目录里仅有 7 行却最值钱的 AGENTS.md</h2><p>仓库根目录的 AGENTS.md 只有两段话，却精准封死了 AI 写 3D 游戏最容易偷懒的地方：明确要求 AI 在审查代码时对照真实世界参考检查尺度、物理关系与运动，揪出误导玩家的简化，并紧盯实时 WebGPU 切换时的卡顿（judder）、重影（ghosting）与比例失真（lost scale）。把什么叫「翻车」写成可执行的验收红线，AI 迭代出的工程质量才会质变。</p><h2>可复用的开发启发</h2><ul><li>大世界 3D 项目尽早引入 Floating Origin（浮动原点），避免后期全盘重构坐标系。</li><li>体积云与动态前景物体叠合时，通过球体/前景深度隔离防时域鬼影，并按画幅与镜头状态动态降采样。</li><li>给项目配一份简短具体的 AGENTS.md 质量底线清单，比写千字泛泛提示词有效得多。</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="./index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

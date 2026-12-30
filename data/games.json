@@ -489,9 +489,10 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/polandia-rally.mp4",
-    "preview_poster": "assets/media/polandia-rally.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/polandia-rally.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "garua",
@@ -603,9 +604,10 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/mobstacle.mp4",
-    "preview_poster": "assets/media/mobstacle.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/mobstacle.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "vana-rush",
@@ -679,9 +681,10 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_poster": "assets/media/shadow-six.webp",
-    "preview_video": ""
+    "preview_video": "",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "aftershock",
@@ -2171,7 +2174,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/7b84032185bd01753eaed49862fcd3d95d1a65e42712ebcc10f4480a67226260.mp4",
     "image_url": "",
     "gif": "assets/media/earth-modded.webp",
     "likes": 20,
@@ -2356,7 +2359,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/11c87d061dafe6a1e4cfbdcfc6c2c71c46280a6343f64c283ee16506c17d628f.mp4",
     "image_url": "",
     "gif": "assets/media/underground-warfare.webp",
     "likes": 20,
@@ -2405,9 +2408,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/citygen.mp4",
-    "preview_poster": "assets/media/citygen.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/citygen.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "claude-player-a-generic-agent-to-try-and-play-gb",
@@ -2541,7 +2545,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/852c652f6574eb16ef4554c69c34b4d8d6762550fb1bc2b3c1e8a447f84c3695.mp4",
     "image_url": "",
     "gif": "assets/media/shogun-s-fate.webp",
     "likes": 20,
@@ -2723,7 +2727,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/4b440603e6273922d3a43c09a22a8ccae1841ac1c12db5e12dd183badb5733af.mp4",
     "image_url": "",
     "gif": "assets/media/eat-the-world.webp",
     "likes": 20,
@@ -2907,7 +2911,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/4eff916e-7780-47de-8743-9c755555aaf3/trailer/trailer-1798562247917.mp4",
     "image_url": "",
     "gif": "assets/media/the-day-you-were-born.webp",
     "likes": 20,
@@ -3093,7 +3097,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/d0d1b7b0-82e3-4e0b-b61e-365ebc66412d/trailer/trailer-1798658548874.mp4",
     "image_url": "",
     "gif": "assets/media/dont-drop-the-soap.webp",
     "likes": 20,
@@ -3175,9 +3179,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/a-minimal-working-rust-sdl2-wasm-browser-game.mp4",
-    "preview_poster": "assets/media/a-minimal-working-rust-sdl2-wasm-browser-game.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/a-minimal-working-rust-sdl2-wasm-browser-game.webp",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.29)"
   },
   {
     "id": "ruin-circuit",
@@ -3276,7 +3281,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/0e00f34e85891841945303f02aac452e05368ab6677c3a702be35f43253440a5.mp4",
     "image_url": "",
     "gif": "assets/media/streamer-brawl.webp",
     "likes": 20,
@@ -3431,9 +3436,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_poster": "assets/media/fara.webp",
-    "preview_video": "assets/media/fara.mp4"
+    "preview_video": "",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.14)"
   },
   {
     "id": "leccy-life-london",
@@ -3458,7 +3464,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/809f4dd760c8fbd97c6a90f148948d814ee466398fc7b0b1148bec0aa27c4a08.mp4",
     "image_url": "",
     "gif": "assets/media/leccy-life-london.webp",
     "likes": 20,
@@ -3543,9 +3549,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_video": "",
-    "preview_poster": "assets/media/parrothunt-threejs-webgl-game-with-node-js-back.webp"
+    "preview_poster": "assets/media/parrothunt-threejs-webgl-game-with-node-js-back.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "starglade",
@@ -3644,7 +3651,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/bd488949b5170f3e0e779694ab1438d2ee8af61da5bda891a6ce892f7d208dbe.mp4",
     "image_url": "",
     "gif": "assets/media/shoguns-return.webp",
     "likes": 20,
@@ -3691,9 +3698,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 308,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/cube-composer.mp4",
-    "preview_poster": "assets/media/cube-composer.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/cube-composer.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "metro-mayhem",
@@ -3792,7 +3800,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/e68c51cd786eb4b2b05519dd902602f981dc81ece500ba57f510e11c6273e512.mp4",
     "image_url": "",
     "gif": "assets/media/beer-league-27.webp",
     "likes": 20,
@@ -3839,9 +3847,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_video": "",
-    "preview_poster": "assets/media/play-snes-games-while-claude-is-working.webp"
+    "preview_poster": "assets/media/play-snes-games-while-claude-is-working.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "ashen-bell-iii-caerwyn",
@@ -3940,7 +3949,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/2290eaa8a8c2a3baa3343dc0da81156e401daf3c6828f652853fed24f6986d8f.mp4",
     "image_url": "",
     "gif": "assets/media/real-american-football.webp",
     "likes": 20,
@@ -4123,7 +4132,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/c16db4fd7133b557b57c21fcd5617bf90d7c207a0e310b39c3214aeb4b82379d.mp4",
     "image_url": "",
     "gif": "assets/media/hightrick-show-off.webp",
     "likes": 20,
@@ -4207,9 +4216,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_video": "",
-    "preview_poster": "assets/media/three-js-infinite-ocean-world-game.webp"
+    "preview_poster": "assets/media/three-js-infinite-ocean-world-game.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "goku-four-star-road",
@@ -4308,7 +4318,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/6b4b9e4011fe499a9db7ac8b31b36b1e59ff5dd99baaef20f5c8951146a98843.mp4",
     "image_url": "",
     "gif": "assets/media/rustshock.webp",
     "likes": 20,
@@ -4356,9 +4366,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/k8sgames.mp4",
-    "preview_poster": "assets/media/k8sgames.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/k8sgames.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "a-marble-madness-inspired-webgl-game-we-built-fo",
@@ -4505,9 +4516,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/one-html-page-challenge.mp4",
-    "preview_poster": "assets/media/one-html-page-challenge.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/one-html-page-challenge.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "hollowcore-an-anime-bullet-hell-shooter",
@@ -4608,7 +4620,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/3b8f1765f18d9831afa439fc9b056f4e4fbb97ffbb56f860fdfe5d8c95b37aeb.mp4",
     "image_url": "",
     "gif": "assets/media/escape-from-stranglethorn.webp",
     "likes": 20,
@@ -4655,9 +4667,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/dominus-multiplayer-browser-strategy-game-made-w.mp4",
-    "preview_poster": "assets/media/dominus-multiplayer-browser-strategy-game-made-w.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/dominus-multiplayer-browser-strategy-game-made-w.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "under-the-hood",
@@ -4758,7 +4771,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/df6b07b8-f359-4109-8311-34df894d6007/trailer/trailer-1797453768319.mp4",
     "image_url": "",
     "gif": "assets/media/chief-keef-vs-new-jersey.webp",
     "likes": 20,
@@ -4945,7 +4958,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/98f65583-6276-4c58-8796-5129ead29d3f/trailer/trailer-1797367051664.mp4",
     "image_url": "",
     "gif": "assets/media/breakaway-flight-lab.webp",
     "likes": 20,
@@ -5062,9 +5075,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/truco-argentino-pampa-arcade.mp4",
-    "preview_poster": "assets/media/truco-argentino-pampa-arcade.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/truco-argentino-pampa-arcade.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "cab-ride",
@@ -5126,7 +5140,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/194fca2b852fcbc817cea30faee4234d2459fdb1417d05396883211a72c61b5d.mp4",
     "image_url": "",
     "gif": "assets/media/70cc-bikelife-killhaven.webp",
     "likes": 20,
@@ -5173,9 +5187,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/taoyuan.mp4",
-    "preview_poster": "assets/media/taoyuan.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/taoyuan.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "mori-tsuki-a-spearfishing-game",
@@ -5274,7 +5289,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/f19d8e443a56bf611fbc35a18b8bc1344aebf44de4aa6f92cdba6130ffe027c5.mp4",
     "image_url": "",
     "gif": "assets/media/win7-simulator.webp",
     "likes": 20,
@@ -5284,9 +5299,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/win7-simulator.mp4",
-    "preview_poster": "assets/media/win7-simulator.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/win7-simulator.webp",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.30)"
   },
   {
     "id": "reldens",
@@ -5457,7 +5473,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/ee2c6c5d7e76699f752d902ea0f251b4a79a439dc787ab9d335cdac24f36bf63.mp4",
     "image_url": "",
     "gif": "assets/media/optimized.webp",
     "likes": 20,
@@ -5504,9 +5520,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/civis.mp4",
-    "preview_poster": "assets/media/civis.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/civis.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "antics-drop-in-multiplayer-for-your-ai-built-gam",
@@ -5646,7 +5663,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/43e3c1ac-90d3-4311-9ebc-6c641983da9c/trailer/trailer-1798562275503.mp4",
     "image_url": "",
     "gif": "assets/media/osiedle-zuraw.webp",
     "likes": 20,
@@ -5792,7 +5809,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/1dafce1bdc6ed6b013149d52302cf4768f4ba30c7461542e47f792725533e713.mp4",
     "image_url": "",
     "gif": "assets/media/last-light-of-vesta.webp",
     "likes": 20,
@@ -5976,7 +5993,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/spawn-clips/v1/22b59655-9751-44e4-88e2-bceefbc61ff0/trailer/trailer-1798562015845.mp4",
     "image_url": "",
     "gif": "assets/media/rainbow-fall.webp",
     "likes": 20,
@@ -6134,9 +6151,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/scrappys-story.mp4",
-    "preview_poster": "assets/media/scrappys-story.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/scrappys-story.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "inkline-town",
@@ -6323,9 +6341,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/hogwarts-royale.mp4",
-    "preview_poster": "assets/media/hogwarts-royale.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/hogwarts-royale.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "i-would-have-gotten-away-with-it",
@@ -6597,9 +6616,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/cloud-stunt-3d.mp4",
-    "preview_poster": "assets/media/cloud-stunt-3d.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/cloud-stunt-3d.webp",
+    "archive_reason": "no_playable_video_preview:white(0.90)"
   },
   {
     "id": "roost",
@@ -6673,9 +6693,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/stray-cat.mp4",
-    "preview_poster": "assets/media/stray-cat.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/stray-cat.webp",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.36)"
   },
   {
     "id": "tilt-labyrinth",
@@ -8549,9 +8570,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/go-for-launch.mp4",
-    "preview_poster": "assets/media/go-for-launch.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/go-for-launch.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "unsung-vale-open-world-rpg",
@@ -9588,9 +9610,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/tachyon-sprint.mp4",
-    "preview_poster": "assets/media/tachyon-sprint.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/tachyon-sprint.webp",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.25)"
   },
   {
     "id": "bistro-school",
@@ -10867,7 +10890,7 @@
     "has_prompt_or_method": true,
     "prompt_excerpt": "",
     "extra_links": [],
-    "video_url": "",
+    "video_url": "https://spawnfile.io/dev/magic-assets/v5/values/a150ccf5d4c9431b1d35812bd2879ecbe08efb3855cac79185f793691e9d0cc8.mp4",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-fable-5.2/main/assets/gifs/485.gif",
     "gif": "assets/media/babushka-an-mmo-shooter-in-a-frozen-city.webp",
@@ -12340,9 +12363,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 308,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/fledge.mp4",
-    "preview_poster": "assets/media/fledge.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/fledge.webp",
+    "archive_reason": "no_playable_video_preview:white(0.96)"
   },
   {
     "id": "sleverest",
@@ -15332,9 +15356,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/inkfall.mp4",
-    "preview_poster": "assets/media/inkfall.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/inkfall.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "dilli-on-wheels",
@@ -15526,9 +15551,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/vento-sul.mp4",
-    "preview_poster": "assets/media/vento-sul.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/vento-sul.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "one-cut",
@@ -18158,9 +18184,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_poster": "assets/media/barnacle-cay.webp",
-    "preview_video": ""
+    "preview_video": "",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "tokyo-night-racer",
@@ -18810,9 +18837,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/sidecut.mp4",
-    "preview_poster": "assets/media/sidecut.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/sidecut.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "whitewater-ride",
@@ -20910,9 +20938,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/la-docta-rosca-y-gesti-n.mp4",
-    "preview_poster": "assets/media/la-docta-rosca-y-gesti-n.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/la-docta-rosca-y-gesti-n.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "overdrive-capo-nero",
@@ -22401,9 +22430,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/myth-the-fallen-levels.mp4",
-    "preview_poster": "assets/media/myth-the-fallen-levels.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/myth-the-fallen-levels.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "magic-the-gathering-gb",
@@ -23280,9 +23310,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/talk-me-into-it.mp4",
-    "preview_poster": "assets/media/talk-me-into-it.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/talk-me-into-it.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "pixel-poker",
@@ -23776,9 +23807,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/carry-the-ring.mp4",
-    "preview_poster": "assets/media/carry-the-ring.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/carry-the-ring.webp",
+    "archive_reason": "blank_gray_screen"
   },
   {
     "id": "s-i-g-n-v-i-v",
@@ -23814,8 +23846,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/s-i-g-n-v-i-v.mp4"
+    "status": "archived",
+    "preview_video": "",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "dawnroll",
@@ -23852,7 +23885,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "",
+    "preview_video": "assets/media/dawnroll.mp4",
     "preview_poster": "assets/media/dawnroll.webp"
   },
   {
@@ -23965,9 +23998,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/the-most-annoying-game-ever.mp4",
-    "preview_poster": "assets/media/the-most-annoying-game-ever.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/the-most-annoying-game-ever.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "underwritten-an-insurance-strategy-game",
@@ -24312,9 +24346,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/latte-art-a-scored-latte-art-game.mp4",
-    "preview_poster": "assets/media/latte-art-a-scored-latte-art-game.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/latte-art-a-scored-latte-art-game.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "paper-plane-ride-the-wind-across-a-city",
@@ -25419,9 +25454,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 308,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/tidefall-5v5.mp4",
-    "preview_poster": "assets/media/tidefall-5v5.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/tidefall-5v5.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "warverse",
@@ -25571,9 +25607,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/racklab-tycoon.mp4",
-    "preview_poster": "assets/media/racklab-tycoon.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/racklab-tycoon.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "sunbreak-gt",
@@ -25915,9 +25952,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/cyberrun-night-city-racing.mp4",
-    "preview_poster": "assets/media/cyberrun-night-city-racing.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/cyberrun-night-city-racing.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "pelican-ride-2",
@@ -27599,9 +27637,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
+    "status": "archived",
     "preview_poster": "assets/media/i-skele.webp",
-    "preview_video": ""
+    "preview_video": "",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "fortsembly-drift-isle",
@@ -28174,9 +28213,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/race-my-city.mp4",
-    "preview_poster": "assets/media/race-my-city.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/race-my-city.webp",
+    "archive_reason": "no_playable_video_preview:frozen(diff=0.28)"
   },
   {
     "id": "shotmaker-streetball",
@@ -30167,9 +30207,10 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active",
-    "preview_video": "assets/media/rewind.mp4",
-    "preview_poster": "assets/media/rewind.webp"
+    "status": "archived",
+    "preview_video": "",
+    "preview_poster": "assets/media/rewind.webp",
+    "archive_reason": "no_playable_video_preview:missing"
   },
   {
     "id": "hell-yeah-knights-on-bikes",

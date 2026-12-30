@@ -28,6 +28,12 @@ BAD_CAPTURE_MARKERS = (
     "404 not found",
     "page not found",
     "access denied",
+    "play this game in the spawn app",
+    "chrome is drawing without a graphics chip",
+    "this game needs a reload",
+    "opened by an automated tool",
+    "webgl is not supported",
+    "your browser does not support webgl",
 )
 
 BADGE_HOST_TOKENS = (
@@ -68,6 +74,154 @@ def is_blank_or_uniform_image(img_path: Path) -> bool:
             return white_ratio > 0.95 or black_ratio > 0.95
     except Exception:
         return True
+
+
+def has_frame_motion(frame_paths: list[Path], min_mean_diff: float = 0.9) -> bool:
+    """Return True if sampled frames exhibit real visual motion (rejects frozen title/error screens)."""
+    if len(frame_paths) < 2:
+        return False
+    samples: list[bytes] = []
+    # Pick up to 5 evenly spaced frames
+    step = max(1, len(frame_paths) // 5)
+    for fp in frame_paths[::step][:5]:
+        try:
+            with Image.open(fp) as im:
+                samples.append(im.convert("RGB").resize((80, 45)).tobytes())
+        except Exception:
+            continue
+    if len(samples) < 2:
+        return False
+    max_diff = 0.0
+    for i in range(len(samples) - 1):
+        a, b = samples[i], samples[i + 1]
+        diff = sum(abs(x - y) for x, y in zip(a, b)) / max(1, len(a))
+        if diff > max_diff:
+            max_diff = diff
+    return max_diff >= min_mean_diff
+
+
+def is_valid_mp4(mp4_path: Path) -> bool:
+    """Verify MP4 is decodable and has real playable duration via ffprobe."""
+    if not mp4_path.exists() or mp4_path.stat().st_size < 2000:
+        return False
+    ffprobe = _find_binary("ffprobe")
+    if not ffprobe:
+        return True
+    try:
+        r = subprocess.run(
+            [
+                ffprobe,
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=width,height:format=duration",
+                "-of",
+                "default=noprint_wrappers=1",
+                str(mp4_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if r.returncode != 0:
+            return False
+        kv = {}
+        for line in r.stdout.splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                kv[k.strip()] = v.strip()
+        w = int(kv.get("width", "0") or 0)
+        h = int(kv.get("height", "0") or 0)
+        dur = float(kv.get("duration", "0") or 0)
+        return w >= 160 and h >= 90 and dur >= 0.4
+    except Exception:
+        return False
+
+
+def extract_spawn_media(
+    play_url: str,
+    fetcher: Callable[[str], str] | None = None,
+) -> dict[str, list[str]]:
+    """Extract official spawnfile.io MP4 trailers and artwork directly from a Spawn.co game page."""
+    out: dict[str, list[str]] = {"videos": [], "gifs": [], "images": []}
+    if not play_url or "spawn.co" not in play_url.lower():
+        return out
+
+    def _default_fetch(url: str) -> str:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"},
+        )
+        with urllib.request.urlopen(req, timeout=14) as resp:
+            return resp.read(600000).decode("utf-8", errors="ignore")
+
+    try:
+        raw_html = (fetcher or _default_fetch)(play_url)
+    except Exception:
+        return out
+
+    # Normalize JSON-escaped slashes if present
+    cleaned = raw_html.replace("\\/", "/")
+    mp4s = list(dict.fromkeys(re.findall(r"https://spawnfile\.io/[^\s\"'<>\\]+\.mp4(?:\?[^\s\"'<>\\]*)?", cleaned, flags=re.I)))
+    # Prioritize landscape magic-assets desktop trailers over portrait phone moment-films
+    desktop_mp4s = [u for u in mp4s if "/magic-assets/" in u]
+    other_mp4s = [u for u in mp4s if u not in desktop_mp4s]
+    out["videos"] = desktop_mp4s + other_mp4s
+
+    imgs = list(
+        dict.fromkeys(
+            re.findall(
+                r"https://spawnfile\.io/[^\s\"'<>\\]+(?:\.webp|\.jpg|\.jpeg|\.png)",
+                cleaned,
+                flags=re.I,
+            )
+        )
+    )
+    good_imgs = [
+        u
+        for u in imgs
+        if any(tok in u.lower() for tok in ("box-art", "og-image", "trailer/", "seo-preview", "inside-spread"))
+        and "pfp" not in u.lower()
+        and "avatar" not in u.lower()
+    ]
+    out["images"] = good_imgs[:6]
+    return out
+
+
+def extract_x_post_media(
+    post_url: str,
+    fetcher: Callable[[str], str] | None = None,
+) -> dict[str, list[str]]:
+    """Query public fxtwitter JSON metadata to recover official X gameplay video/images."""
+    import json as _json
+
+    out: dict[str, list[str]] = {"videos": [], "gifs": [], "images": []}
+    m = re.search(r"https?://(?:x|twitter)\.com/([^/]+)/status/(\d+)", str(post_url or ""), flags=re.I)
+    if not m:
+        return out
+    api_url = f"https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}"
+
+    def _default_fetch(url: str) -> str:
+        req = urllib.request.Request(url, headers={"User-Agent": "ai-game-atlas/1.3"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            return resp.read(200000).decode("utf-8", errors="ignore")
+
+    try:
+        data = _json.loads((fetcher or _default_fetch)(api_url))
+    except Exception:
+        return out
+    media = ((data.get("tweet") or {}).get("media") or {})
+    for v in media.get("videos") or []:
+        u = str(v.get("url") or "").strip()
+        if u:
+            out["videos"].append(u)
+    for ph in media.get("photos") or []:
+        u = str(ph.get("url") or "").strip()
+        if u:
+            out["images"].append(u)
+    return out
 
 
 def _resolve_repo_url(raw_src: str, owner_repo: str, branch: str) -> str:
@@ -471,7 +625,21 @@ def clip_video_to_hd_preview(
     input_target = video_url
     tmp_dir_ctx = None
     try:
-        if ".mp4" not in video_url.lower():
+        lower_url = video_url.lower()
+        if ".gif" in lower_url and ".mp4" not in lower_url:
+            tmp_dir_ctx = tempfile.TemporaryDirectory()
+            src_gif = Path(tmp_dir_ctx.name) / "src.gif"
+            req = urllib.request.Request(video_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=18) as resp:
+                src_gif.write_bytes(resp.read(18 * 1024 * 1024))
+            ok_gif = upscale_gif_to_hd_mp4(src_gif, mp4_path, poster_path)
+            if ok_gif and is_valid_mp4(mp4_path):
+                return True
+            if mp4_path.exists():
+                mp4_path.unlink()
+            return False
+
+        if ".mp4" not in lower_url:
             ytdlp = _find_binary("yt-dlp")
             if not ytdlp:
                 return False
@@ -505,7 +673,7 @@ def clip_video_to_hd_preview(
                 "-ss",
                 start_sec,
                 "-t",
-                "2.5",
+                "3.0",
                 "-i",
                 input_target,
                 "-an",
@@ -533,7 +701,7 @@ def clip_video_to_hd_preview(
                 str(poster_path),
             ]
             r = subprocess.run(cmd, capture_output=True, timeout=35)
-            if r.returncode == 0 and mp4_path.exists() and mp4_path.stat().st_size > 2000:
+            if r.returncode == 0 and is_valid_mp4(mp4_path):
                 if mp4_path.stat().st_size > max_bytes:
                     tmp_small = mp4_path.with_suffix(".tmp.mp4")
                     r2 = subprocess.run(
@@ -707,26 +875,65 @@ def capture_page_to_hd_preview(
                     if is_bad_capture_page(title, body_txt):
                         return False, False
 
+                    # Try clicking common Play/Start buttons to enter active gameplay
+                    clicked_play = False
+                    for sel in (
+                        "button:has-text('Play')",
+                        "button:has-text('Start')",
+                        "button:has-text('PLAY')",
+                        "button:has-text('START')",
+                        "button:has-text('Begin')",
+                        "button:has-text('Run game')",
+                        "button:has-text('开始')",
+                        "a:has-text('Play')",
+                    ):
+                        try:
+                            loc = page.locator(sel).first
+                            if loc.is_visible(timeout=250):
+                                loc.click(timeout=1000)
+                                clicked_play = True
+                                break
+                        except Exception:
+                            continue
+                    if not clicked_play:
+                        try:
+                            page.mouse.click(640, 360)
+                        except Exception:
+                            pass
+                    page.wait_for_timeout(700)
+
+                    # Re-check page text after click in case a login/app popup appeared
                     try:
-                        page.mouse.click(640, 360)
+                        if is_bad_capture_page(page.title() or "", (page.inner_text("body") or "")[:1200]):
+                            return False, False
                     except Exception:
                         pass
-                    page.wait_for_timeout(500)
 
-                    for i in range(12):
+                    keys = ["Space", "Enter", "ArrowRight", "KeyD", "ArrowUp", "KeyW"]
+                    for i in range(14):
+                        if i in (1, 4, 7, 10):
+                            try:
+                                page.keyboard.down(keys[i % len(keys)])
+                                page.wait_for_timeout(120)
+                                page.keyboard.up(keys[i % len(keys)])
+                            except Exception:
+                                pass
                         fp = td_path / f"cap_{i:02d}.png"
                         page.screenshot(path=str(fp), timeout=6000)
                         frames.append(fp)
-                        page.wait_for_timeout(170)
+                        page.wait_for_timeout(180)
                 finally:
                     browser.close()
         except Exception:
             pass
 
         valid_frames = [f for f in frames if not is_blank_or_uniform_image(f)]
-        if len(valid_frames) >= 4:
+        if len(valid_frames) >= 4 and has_frame_motion(valid_frames):
             ok_mp4 = compress_frames_to_mp4(valid_frames, mp4_path, poster_path, fps=8, max_bytes=max_bytes)
-            return ok_mp4, poster_path.exists() and poster_path.stat().st_size > 500
+            if ok_mp4 and is_valid_mp4(mp4_path):
+                return True, poster_path.exists() and poster_path.stat().st_size > 500
+            if mp4_path.exists():
+                mp4_path.unlink()
         if valid_frames:
             try:
                 with Image.open(valid_frames[0]) as im:
@@ -816,8 +1023,28 @@ def ensure_game_hd_media(game: dict[str, Any], assets_dir: Path, force_refresh: 
         poster_rel = f"assets/media/{gid}.webp" if poster_path.exists() and poster_path.stat().st_size > 400 else ""
         return f"assets/media/{gid}.mp4", poster_rel
 
-    # 2. itch.io gallery (GIFs / multi-screenshot slideshow MP4)
+    # 1b. Spawn.co official spawnfile.io MP4 trailer (never capture Spawn's anti-bot/GPU modal)
     play_url = str(game.get("play_url") or "").strip()
+    if "spawn.co" in play_url.lower():
+        spawn_media = extract_spawn_media(play_url)
+        ok_m, ok_p = _try_media_urls_to_hd(spawn_media, mp4_path, poster_path)
+        if ok_m:
+            if spawn_media.get("videos"):
+                game["video_url"] = spawn_media["videos"][0]
+            return f"assets/media/{gid}.mp4", (f"assets/media/{gid}.webp" if ok_p else "")
+        return "", (f"assets/media/{gid}.webp" if ok_p else "")
+
+    # 1c. Public fxtwitter lookup for X posts that didn't store video_url
+    post_url = str(game.get("post_url") or "").strip()
+    if not video_url and ("x.com/" in post_url.lower() or "twitter.com/" in post_url.lower()):
+        x_media = extract_x_post_media(post_url)
+        if x_media.get("videos"):
+            ok_m, ok_p = _try_media_urls_to_hd(x_media, mp4_path, poster_path)
+            if ok_m:
+                game["video_url"] = x_media["videos"][0]
+                return f"assets/media/{gid}.mp4", (f"assets/media/{gid}.webp" if ok_p else "")
+
+    # 2. itch.io gallery (GIFs / multi-screenshot slideshow MP4)
     if "itch.io" in play_url.lower():
         itch_media = extract_itch_gallery_media(play_url)
         ok_m, ok_p = _try_media_urls_to_hd(itch_media, mp4_path, poster_path)

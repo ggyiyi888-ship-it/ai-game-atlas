@@ -76,6 +76,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("IntersectionObserver", js)
             self.assertEqual(pub_games[0]["preview_video"], "assets/media/g1.mp4")
             self.assertEqual(pub_games[0]["preview_poster"], "assets/media/g1.webp")
+            # AdSense readiness + custom domain + SEO guides
+            self.assertEqual((docs_dir / "CNAME").read_text(encoding="utf-8").strip(), "ai.xiayxi.com")
+            for rel in ("about.html", "privacy.html", "disclaimer.html", "robots.txt", "sitemap.xml", "guides/index.html", "guides/g1.html"):
+                self.assertTrue((docs_dir / rel).exists(), f"Missing {rel}")
 
 
 if __name__ == "__main__":

@@ -6,3 +6,7 @@ data/candidates.json
 data/approved_batch.json
 .superpowers/
 .env
+video_studio/.venv/
+video_studio/cache/
+video_studio/output/
+video_studio/auditions/

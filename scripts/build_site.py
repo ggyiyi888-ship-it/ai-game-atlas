@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from scripts.build_seo_pages import CUSTOM_DOMAIN, build_seo_and_compliance_pages
 from scripts.common import PROJECT_ROOT, save_json
 
 STYLES_CSS = r""":root {
@@ -819,6 +820,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI Game Atlas · AI 代码游戏灵感与学习库</title>
   <meta name="description" content="每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {html.escape(updated_date)}。">
+  <link rel="canonical" href="https://{html.escape(CUSTOM_DOMAIN)}/">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -830,6 +832,8 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         <span class="brand-sub">AI 代码游戏灵感与学习库</span>
       </div>
       <nav class="nav-links">
+        <a class="nav-btn" href="./guides/index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="./about.html">关于我们</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
         <a class="nav-btn" href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">投稿 / 移除申请</a>
       </nav>
@@ -891,8 +895,14 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
 
   <footer>
     <div class="wrap footer-inner">
-      <div>所有游戏与创意版权均归原作者所有；本站仅做学习索引与低清动图预览，不托管游戏本体或完整视频。</div>
-      <div>如需补充作品或移除条目，请在 <a href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 留言。</div>
+      <div>所有游戏与创意版权均归原作者所有；本站仅做学习索引与短时预览，不托管游戏本体。</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./guides/index.html">源码拆解专栏</a>
+        <a href="./about.html">关于我们</a>
+        <a href="./privacy.html">隐私政策</a>
+        <a href="./disclaimer.html">免责声明</a>
+        <a href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
     </div>
   </footer>
 
@@ -1016,11 +1026,13 @@ def build_site(
     (docs_dir / "app.js").write_text(APP_JS, encoding="utf-8")
     (docs_dir / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date), encoding="utf-8")
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
+    seo_stats = build_seo_and_compliance_pages(pub_games, docs_dir, updated_date, repo_slug=repo_slug)
     readme_path.write_text(_render_readme(pub_games, repo_slug, updated_date), encoding="utf-8")
 
     return {
         "active_count": len(pub_games),
         "open_source_count": sum(1 for g in pub_games if g.get("is_open_source")),
         "method_count": sum(1 for g in pub_games if g.get("has_prompt_or_method")),
+        "guide_count": seo_stats["guide_count"],
         "updated_date": updated_date,
     }

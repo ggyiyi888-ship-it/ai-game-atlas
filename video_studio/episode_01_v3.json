@@ -1,0 +1,389 @@
+{
+  "episode_id": "ep01_v3",
+  "title": "3 个开源 AI 游戏到底是怎么做出来的？全屏实机 + 源码大白话拆解",
+  "alt_titles": [
+    "浏览器直接玩！拆解 3 个爆火开源 AI 游戏背后的制作方法",
+    "0 模型做出沙丘、网页跑写实方块和实景地球？3 个开源 AI 游戏拆解",
+    "别只看演示了：翻开 3 个开源 AI 游戏仓库，看看它们是怎么写出来的"
+  ],
+  "atlas_url": "",
+  "credits": [
+    {
+      "name": "Worm Rider（沙虫骑士）",
+      "author": "@AmirMushich",
+      "repo": "https://github.com/amirmushichge/worm-rider",
+      "license": "MIT",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "name": "Aether Engine（写实方块 + 帝国策略引擎）",
+      "author": "@oviniciuslana",
+      "repo": "https://github.com/vinilana/browser-game-engine",
+      "license": "Open Source",
+      "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "Tailfin（实景地球飞行模拟）",
+      "author": "@gofelixpy",
+      "repo": "https://github.com/felixpy/tailfin",
+      "license": "Open Source",
+      "model": "GPT-6.3 Astra"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "v3_s01_hook_a",
+      "chapter": "00",
+      "chapter_title": "开场：三个开源 AI 浏览器游戏",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 0.8},
+      "accent": "#F59E0B",
+      "tag_top": "01 / 03 · 浏览器开源 AI 游戏",
+      "tag_title": "Worm Rider · 沙虫骑士",
+      "tag_sub": "0 外部模型 · 0 贴图 · Claude Fable 5.2",
+      "lead_in": 0.08,
+      "tail_pad": 0.08,
+      "clauses": [
+        {
+          "text": "现在很多人都在用 AI 做游戏，你可以在浏览器里骑着巨型沙虫追击车队，",
+          "subtitle_text": "现在很多人都在用 AI 做游戏，你可以在浏览器里骑着巨型沙虫追击车队",
+          "pause_after": 0.12,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s01_hook_b",
+      "chapter": "00",
+      "chapter_title": "开场：三个开源 AI 浏览器游戏",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 14.0},
+      "accent": "#10B981",
+      "tag_top": "02 / 03 · 浏览器开源 AI 游戏",
+      "tag_title": "Aether Engine · 写实方块",
+      "tag_sub": "自研浏览器 3D 底座 · Claude Opus 5.5",
+      "lead_in": 0.06,
+      "tail_pad": 0.08,
+      "clauses": [
+        {
+          "text": "也可以逛超写实光影的方块世界，",
+          "subtitle_text": "也可以逛超写实光影的方块世界",
+          "pause_after": 0.10,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s01_hook_c",
+      "chapter": "00",
+      "chapter_title": "开场：三个开源 AI 浏览器游戏",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "tailfin.mp4", "start": 21.5},
+      "accent": "#38BDF8",
+      "tag_top": "03 / 03 · 浏览器开源 AI 游戏",
+      "tag_title": "Tailfin · 实景地球飞行",
+      "tag_sub": "WebGPU 卫星地球 · GPT-6.3 Astra",
+      "lead_in": 0.06,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "甚至开着客机穿云掠过悉尼歌剧院。今天挑了三个完全开源的项目，结合它们的源码，聊聊这些游戏是怎么做出来的。",
+          "subtitle_text": "甚至开客机穿云掠过悉尼歌剧院。今天结合这三个开源项目的源码，聊聊它们是怎么做出来的",
+          "pause_after": 0.16,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s02_worm_intro",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个文件零贴图沙虫游戏",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 3.5},
+      "accent": "#F59E0B",
+      "tag_top": "CASE 01 · amirmushichge/worm-rider (MIT)",
+      "tag_title": "Worm Rider · 沙虫骑士",
+      "tag_sub": "全项目仅 16 个 JS 文件 · 0 个 3D 模型 · 0 张图片",
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "先看第一款，沙虫骑士。作者用 Claude 在一次会话里就做了出来，并且把全部源码开源在了 GitHub 上。",
+          "subtitle_text": "先看第一款《沙虫骑士》，Claude 单次会话完成并开源在 GitHub",
+          "pause_after": 0.16,
+          "beat": 0
+        },
+        {
+          "text": "打开仓库会发现，整个项目一共只有十六个代码文件，没有现成的 3D 模型，也没有任何贴图图片。",
+          "subtitle_text": "仓库里一共只有 16 个代码文件，没有 3D 模型，也没有任何贴图图片",
+          "pause_after": 0.16,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s03_worm_lab",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个文件零贴图沙虫游戏",
+      "template": "fs_slim_drawer",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 9.0},
+      "accent": "#F59E0B",
+      "badge": "Worm Rider · 制作顺序",
+      "credit": "README.md",
+      "drawer_title": "先建独立预览页，再拼大世界",
+      "drawer_shot": "worm_fangs.jpg",
+      "drawer_shot_label": "lab.html 单独打光调出的沙虫口器",
+      "steps": [
+        {"tag": "1", "title": "先定画面基准帧", "desc": "用 look-frame-01 定死阳光和沙漠色调"},
+        {"tag": "2", "title": "单独打磨每个主体", "desc": "在 lab.html 里逐个调好卡车、岩石和沙虫"},
+        {"tag": "3", "title": "最后拼进主世界", "desc": "避免一上来生成大世界导致越改越乱"}
+      ],
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "很多人用 AI 做游戏容易越改越乱，是因为一上来就让它生成整个大世界。",
+          "subtitle_text": "很多人用 AI 做游戏越改越乱，是因为一上来就让它生成整个大世界",
+          "pause_after": 0.14,
+          "beat": 0
+        },
+        {
+          "text": "这个作者换了个顺序，他先做了一张静态画面把阳光和沙漠色调定下来，再搭了一个单独的预览页面 lab 点 HTML，把卡车、岩石和沙虫一个个调好，最后才拼进主世界。",
+          "subtitle_text": "作者先定静态基准帧，再建独立预览页 lab.html 逐个调好卡车、岩石和沙虫，最后拼进主世界",
+          "pause_after": 0.16,
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "v3_s04_worm_rig",
+      "chapter": "01",
+      "chapter_title": "Worm Rider：16 个文件零贴图沙虫游戏",
+      "template": "fs_slim_code",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 13.5},
+      "accent": "#F59E0B",
+      "badge": "Worm Rider · 源码巧思",
+      "credit": "src/wormrig.js + src/audio.js",
+      "float_title": "直模型实时掰弯 + 白噪声合成音效",
+      "plain_points": [
+        {"title": "模型原本是笔直的", "desc": "每帧传一条行进轨迹给显卡，边画边实时掰弯"},
+        {"title": "阴影同步折弯", "desc": "地面影子也套用同一份折弯代码，不会穿帮"},
+        {"title": "68 行代码合成音效", "desc": "白噪声滤出地底轰鸣和沙砾声，钻越深越低沉"}
+      ],
+      "code_title": "src/wormrig.js (核心 3 行)",
+      "code_lines": [
+        "// 显卡按路线图把直模型实时掰弯",
+        "vec3 transformed = gBP + (gBB*x + gBN*y) * pulse;",
+        "m.customDepthMaterial = bendable(depthMat); // 影子同弯"
+      ],
+      "lead_in": 0.08,
+      "tail_pad": 0.12,
+      "clauses": [
+        {
+          "text": "沙虫钻沙翻滚的做法也很巧。代码里它其实是笔直建出来的，程序只算一条行进轨迹传给显卡，让显卡边画边把它实时掰弯。",
+          "subtitle_text": "沙虫在代码里其实是笔直的，程序只传一条路线给显卡，让显卡边画边实时掰弯",
+          "pause_after": 0.16,
+          "beat": 0
+        },
+        {
+          "text": "作者还顺手把地上的阴影也套了同一份折弯代码，这样沙虫弯了，影子也会跟着弯，不会穿帮。",
+          "subtitle_text": "地上的阴影也套了同一份折弯代码，沙虫弯了影子跟着弯，不会穿帮",
+          "pause_after": 0.16,
+          "beat": 1
+        },
+        {
+          "text": "包括背景里的沙漠轰鸣和沙粒摩擦声，也没有用录音，而是用六十八行代码拿白噪声实时合成的，钻得越深声音越低沉。",
+          "subtitle_text": "沙漠轰鸣和沙粒声也没用录音，全靠 68 行代码用白噪声实时合成，钻越深越低沉",
+          "pause_after": 0.16,
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "v3_s05_aether_intro",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：自研浏览器 3D 渲染底座",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 4.0},
+      "accent": "#10B981",
+      "tag_top": "CASE 02 · vinilana/browser-game-engine",
+      "tag_title": "Aether Engine · 双游戏底座",
+      "tag_sub": "87 个模块 · 写实方块 + 帝国风 RTS · 零外部贴图",
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "第二款开源项目叫 browser game engine，同样没有用到外部贴图，但作者直接让 AI 搭出了一套浏览器 3D 引擎。",
+          "subtitle_text": "第二款 browser-game-engine 同样零外部贴图，作者直接让 AI 搭了套浏览器 3D 引擎",
+          "pause_after": 0.14,
+          "beat": 0
+        },
+        {
+          "text": "同一套代码底座上，既跑出了眼前这版写实光影的方块世界，也能直接跑类似帝国时代的即时战略游戏。",
+          "subtitle_text": "同一套底座既跑出了写实光影方块世界，也能直接跑类似帝国时代的策略游戏",
+          "pause_after": 0.16,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s06_aether_render",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：自研浏览器 3D 渲染底座",
+      "template": "fs_callouts",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 22.0},
+      "accent": "#10B981",
+      "badge": "Aether Engine · 11 步渲染流程",
+      "credit": "RenderPipeline.js (536行)",
+      "callouts": [
+        {"x": 96, "y": 175, "tag": "阳光阴影 + 墙角暗影", "desc": "先算太阳阴影，再给方块缝隙补环境暗影", "color": "#34D399"},
+        {"x": 96, "y": 445, "tag": "反光水面 + 体积光", "desc": "透明河水单独渲染，再叠加穿过云层的丁达尔光", "color": "#38BDF8"},
+        {"x": 1220, "y": 605, "tag": "右下角火把最后单独画", "desc": "避开抗锯齿历史混合，晃动武器零残影", "color": "#FBBF24"}
+      ],
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "它的画面之所以这么通透，是因为源码里自己写了一套十一步渲染流程，依次计算太阳阴影、墙角暗影、反光水面和穿过云层的丁达尔光。",
+          "subtitle_text": "源码自写 11 步渲染流程：太阳阴影 → 墙角暗影 → 反光水面 → 丁达尔光",
+          "pause_after": 0.16,
+          "beat": 0
+        },
+        {
+          "text": "看右下角手里的火把，作者专门把它拆到最后单独渲染，这样画面开启抗锯齿混合时，晃动武器就不会拉出残影。",
+          "subtitle_text": "右下角火把专门拆到最后单独渲染，开启抗锯齿时晃动武器也不会拉出残影",
+          "pause_after": 0.16,
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "v3_s07_aether_tex",
+      "chapter": "02",
+      "chapter_title": "Aether Engine：自研浏览器 3D 渲染底座",
+      "template": "fs_slim_drawer",
+      "bg_clip": {"file": "aether_engine.mp4", "start": 47.5},
+      "accent": "#10B981",
+      "badge": "Aether Engine · 程序化纹理",
+      "credit": "TextureSynth.js + cloudNoise.worker.js",
+      "drawer_title": "零图片生成立体材质",
+      "steps": [
+        {"tag": "1", "title": "代码现场画纹理", "desc": "按固定随机种子算出草地、石头和砖块颜色"},
+        {"tag": "2", "title": "自动反推立体凹凸", "desc": "根据高度自动算出法线和砖缝阴影"},
+        {"tag": "3", "title": "云层放后台线程算", "desc": "Web Worker 异步算云层噪声，主画面不卡顿"}
+      ],
+      "lead_in": 0.08,
+      "tail_pad": 0.12,
+      "clauses": [
+        {
+          "text": "地面上的草块、石头和砖缝立体感，全都是代码按固定种子现场算出来的，连天上的云层也放进了后台线程单独计算，所以画面跑起来依然很流畅。",
+          "subtitle_text": "草地石头全靠代码按种子现场算出凹凸感，天上的云丢进后台线程，画面保持流畅",
+          "pause_after": 0.16,
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "v3_s08_tailfin_intro",
+      "chapter": "03",
+      "chapter_title": "Tailfin：实景地球 WebGPU 飞行模拟",
+      "template": "fs_minimal_tag",
+      "bg_clip": {"file": "tailfin.mp4", "start": 21.0},
+      "accent": "#38BDF8",
+      "tag_top": "CASE 03 · felixpy/tailfin · 2,769♥",
+      "tag_title": "Tailfin · 实景地球飞行模拟",
+      "tag_sub": "WebGPU + 卫星地形流式加载 · GPT-6.3 Astra",
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "第三款是开源的实景地球飞行模拟器 Tailfin，用 WebGPU 实时加载真实地球卫星地形，可以在世界各地穿云飞行。",
+          "subtitle_text": "第三款开源实景地球飞行模拟 Tailfin，用 WebGPU 实时加载真实卫星地形",
+          "pause_after": 0.14,
+          "beat": 0
+        },
+        {
+          "text": "这种大地图飞行游戏通常有三个难点：飞远了画面容易抖、穿云时容易掉帧，而且机翼前面容易出现重影。",
+          "subtitle_text": "大地图飞行游戏三大难点：飞远画面抖动、穿云掉帧、机翼前方出现重影",
+          "pause_after": 0.16,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s09_tailfin_tricks",
+      "chapter": "03",
+      "chapter_title": "Tailfin：实景地球 WebGPU 飞行模拟",
+      "template": "fs_slim_drawer",
+      "bg_clip": {"file": "tailfin.mp4", "start": 10.5},
+      "accent": "#38BDF8",
+      "badge": "Tailfin · 架构文档解法",
+      "credit": "docs/architecture.md",
+      "drawer_title": "大地图与体积云的三个解法",
+      "steps": [
+        {"tag": "1", "title": "让地球跟着飞机挪", "desc": "持续把坐标原点移回飞机脚下，解决远距离抖动"},
+        {"tag": "2", "title": "机身套球体边界", "desc": "先算机后云墙再叠机身，机翼无拖影、空投遮挡准"},
+        {"tag": "3", "title": "云层隔列交替渲染", "desc": "高分屏省一半算力，急转弯或闪电瞬间切回全量"}
+      ],
+      "lead_in": 0.08,
+      "tail_pad": 0.10,
+      "clauses": [
+        {
+          "text": "翻看它的架构文档就能看到解法。第一，飞机每飞一段，程序就会把地图原点重新移到飞机脚下，相当于让地球跟着飞机挪，彻底解决远距离坐标抖动。",
+          "subtitle_text": "① 每飞一段就把原点移回飞机脚下，相当于让地球跟着飞机挪，消除远距离抖动",
+          "pause_after": 0.15,
+          "beat": 0
+        },
+        {
+          "text": "第二，渲染云层时先只算飞机身后的云，再套一个跟机身等大的球体边界去叠合机身，这样移动的机翼不会在云里留下拖影，机外投放的空投物资也能正常遮挡。",
+          "subtitle_text": "② 先算机后云墙 + 机身等大球体边界叠合，机翼不留拖影、机外空投正常遮挡",
+          "pause_after": 0.15,
+          "beat": 1
+        },
+        {
+          "text": "第三，屏幕分辨率高的时候，云层会自动改成隔一列画一列来省算力，只要遇到切镜头、急转弯或者闪电，就立刻切回全量渲染，肉眼几乎看不出差别。",
+          "subtitle_text": "③ 高分屏云层隔列交替渲染省算力，急转弯/切镜头/闪电瞬间切回全量",
+          "pause_after": 0.16,
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "v3_s10_tailfin_agents",
+      "chapter": "03",
+      "chapter_title": "Tailfin：实景地球 WebGPU 飞行模拟",
+      "template": "fs_slim_agents",
+      "bg_clip": {"file": "tailfin.mp4", "start": 1.5},
+      "accent": "#F59E0B",
+      "badge": "Tailfin · 约束 AI 的 7 行文件",
+      "credit": "felixpy/tailfin/AGENTS.md",
+      "lead_in": 0.08,
+      "tail_pad": 0.12,
+      "clauses": [
+        {
+          "text": "另外仓库根目录里有一份只有七行字的 AGENTS 点 md，专门用来约束 AI 审查代码：要求对照真实世界检查比例和物理运动，并且盯紧实时画面里的卡顿、重影和失真。把验收标准写清楚，AI 改出来的效果就会稳很多。",
+          "subtitle_text": "根目录 7 行 AGENTS.md 约束 AI：对照真实比例与物理，盯紧卡顿、重影与失真",
+          "pause_after": 0.16,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "v3_s11_outro",
+      "chapter": "04",
+      "chapter_title": "开源仓库汇总",
+      "template": "fs_minimal_outro",
+      "bg_clip": {"file": "worm_rider.mp4", "start": 10.0},
+      "lead_in": 0.08,
+      "tail_pad": 0.50,
+      "clauses": [
+        {
+          "text": "这三个项目的开源仓库地址我都放在简介里了，感兴趣的可以直接去试玩或者翻源码。下期想看哪类开源游戏，可以在评论区告诉我。",
+          "subtitle_text": "3 个开源仓库地址都在简介里，欢迎直接试玩或翻源码 · 评论区留言下期看什么",
+          "pause_after": 0.20,
+          "beat": 0
+        }
+      ]
+    }
+  ]
+}
