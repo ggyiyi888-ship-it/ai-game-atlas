@@ -1,8 +1,9 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.daily_pipeline import SAFE_GIT_STAGE_PATHS, run_commit_batch
+from scripts.daily_pipeline import SAFE_GIT_STAGE_PATHS, _safe_git_sync_and_push, run_commit_batch
 
 
 class TestDailyPipeline(unittest.TestCase):
@@ -64,6 +65,27 @@ class TestDailyPipeline(unittest.TestCase):
             self.assertIn("newcreator", json.loads((root / "config/creators.json").read_text(encoding="utf-8")))
             self.assertTrue((root / "docs/index.html").exists())
             self.assertTrue((root / "README.md").exists())
+
+    def test_safe_git_sync_commits_before_pull_rebase_and_pushes(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            remote = base / "remote.git"
+            repo = base / "repo"
+            subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+            subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Tester"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "remote", "add", "origin", str(remote)], cwd=repo, check=True, capture_output=True)
+            (repo / "README.md").write_text("# Init\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "push", "-u", "origin", "main"], cwd=repo, check=True, capture_output=True)
+
+            # Simulate pipeline modifying tracked safe path before sync
+            (repo / "README.md").write_text("# Updated\n", encoding="utf-8")
+            res = _safe_git_sync_and_push(repo, "data: update readme")
+            self.assertTrue(res["committed"], res)
+            self.assertTrue(res["pushed"], res)
 
 
 if __name__ == "__main__":

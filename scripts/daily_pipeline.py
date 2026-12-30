@@ -82,18 +82,6 @@ def _safe_git_sync_and_push(root: Path, message: str) -> dict[str, Any]:
             timeout=10,
         ).returncode == 0
 
-        if has_remote:
-            pull = subprocess.run(
-                ["git", "pull", "--rebase", "origin", "main"],
-                cwd=str(root),
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            if pull.returncode != 0:
-                res["message"] = f"git pull --rebase 失败: {pull.stderr.strip()}"
-                return res
-
         existing_paths = [p for p in SAFE_GIT_STAGE_PATHS if (root / p).exists()]
         add = subprocess.run(
             ["git", "add", "--"] + existing_paths,
@@ -129,6 +117,17 @@ def _safe_git_sync_and_push(root: Path, message: str) -> dict[str, Any]:
         res["committed"] = True
 
         if has_remote:
+            pull = subprocess.run(
+                ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            if pull.returncode != 0:
+                res["message"] = f"git pull --rebase 失败: {pull.stderr.strip()}"
+                return res
+
             push = subprocess.run(
                 ["git", "push", "origin", "main"],
                 cwd=str(root),
