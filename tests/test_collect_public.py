@@ -26,6 +26,7 @@ class TestCollectPublic(unittest.TestCase):
                     "description_zh": "Fable 5.2 制作",
                     "likes": 320,
                     "added": "2026-12-01",
+                    "preview": "assets/gifs/001.gif",
                     "videos": [{"url": "https://video.twimg.com/a.mp4"}],
                 },
                 {
@@ -47,13 +48,14 @@ class TestCollectPublic(unittest.TestCase):
             ]
         )
         items, errs = collect_from_cc0_lists(
-            [{"name": "awesome-fable-5.2", "url": "https://example/works.json", "model": "Claude Fable 5.2"}],
+            [{"name": "awesome-fable-5.2", "url": "https://raw.githubusercontent.com/u/repo/main/data/works.json", "model": "Claude Fable 5.2"}],
             fetcher=lambda u: payload,
         )
         self.assertEqual(errs, [])
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["repo_url"], "https://github.com/dev/game-a")
         self.assertEqual(items[0]["video_url"], "https://video.twimg.com/a.mp4")
+        self.assertEqual(items[0]["preview_gif_url"], "https://raw.githubusercontent.com/u/repo/main/assets/gifs/001.gif")
         self.assertEqual(items[0]["models_hint"], ["Claude Fable 5.2"])
 
     def test_github_search_extracts_playable_homepage_and_survives_rate_limit(self):

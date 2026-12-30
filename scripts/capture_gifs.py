@@ -289,6 +289,54 @@ def download_cover_to_webp(image_url: str, out_path: Path, max_bytes: int = 8192
     return False
 
 
+def download_or_shrink_gif(gif_url: str, out_path: Path, max_bytes: int = 81920) -> bool:
+    if not gif_url:
+        return False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        req = urllib.request.Request(gif_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = resp.read(2 * 1024 * 1024)
+        if len(raw) < 200:
+            return False
+        # Direct fast path for already-compact valid GIFs
+        if raw[:6] in (b"GIF87a", b"GIF89a") and len(raw) <= max_bytes:
+            out_path.write_bytes(raw)
+            return True
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            src = td_path / "src.img"
+            src.write_bytes(raw)
+            with Image.open(src) as im:
+                n_frames = getattr(im, "n_frames", 1)
+                if n_frames <= 1:
+                    webp_out = out_path.with_suffix(".webp")
+                    rgb = im.convert("RGB")
+                    rgb.thumbnail((420, 240), Image.Resampling.LANCZOS)
+                    rgb.save(webp_out, format="WEBP", quality=72)
+                    if webp_out.exists() and webp_out.stat().st_size <= max_bytes:
+                        return False  # let caller detect webp or handle separately
+                step = max(1, n_frames // 10)
+                frames: list[Path] = []
+                for idx in range(0, n_frames, step):
+                    if len(frames) >= 10:
+                        break
+                    im.seek(idx)
+                    fp = td_path / f"f_{len(frames):02d}.png"
+                    im.convert("RGBA").convert("RGB").save(fp)
+                    frames.append(fp)
+            if len(frames) >= 2:
+                compress_frames_to_gif(frames, out_path, max_bytes=max_bytes)
+                if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                    return True
+                if out_path.exists():
+                    out_path.unlink()
+    except Exception:
+        if out_path.exists():
+            out_path.unlink()
+    return False
+
+
 def ensure_game_preview(game: dict[str, Any], assets_dir: Path, max_bytes: int = 81920) -> str:
     gid = str(game.get("id") or "game").strip()
     gifs_dir = assets_dir / "gifs"
@@ -300,6 +348,13 @@ def ensure_game_preview(game: dict[str, Any], assets_dir: Path, max_bytes: int =
         return f"assets/gifs/{gid}.gif"
     if webp_path.exists() and webp_path.stat().st_size > 200:
         return f"assets/gifs/{gid}.webp"
+
+    preview_gif_url = str(game.get("preview_gif_url") or "").strip()
+    if preview_gif_url:
+        if download_or_shrink_gif(preview_gif_url, gif_path, max_bytes=max_bytes):
+            return f"assets/gifs/{gid}.gif"
+        if webp_path.exists() and webp_path.stat().st_size > 200:
+            return f"assets/gifs/{gid}.webp"
 
     video_url = str(game.get("video_url") or "").strip()
     if video_url and clip_video_to_gif(video_url, gif_path, max_bytes=max_bytes):

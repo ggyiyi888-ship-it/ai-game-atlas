@@ -427,6 +427,7 @@ def heuristic_enrich(
                 "extra_links": list(c.get("extra_links") or []),
                 "video_url": str(c.get("video_url") or "").strip(),
                 "image_url": str(c.get("image_url") or "").strip(),
+                "preview_gif_url": str(c.get("preview_gif_url") or "").strip(),
                 "gif": str(c.get("gif") or ""),
                 "likes": int(c.get("likes") or 0),
                 "stars": int(c.get("stars") or 0),

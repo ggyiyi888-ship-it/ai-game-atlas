@@ -17,7 +17,7 @@ if str(_THIS_ROOT) not in sys.path:
 
 from scripts.build_site import build_site
 from scripts.capture_gifs import ensure_game_preview
-from scripts.collect_public import collect_public_candidates
+from scripts.collect_public import collect_from_cc0_lists, collect_public_candidates
 from scripts.collect_x import collect_x_candidates
 from scripts.common import (
     PROJECT_ROOT,
@@ -30,6 +30,7 @@ from scripts.common import (
     slugify_id,
 )
 from scripts.enrich_and_verify import (
+    check_url_live,
     heuristic_enrich,
     patrol_existing_games,
     prepare_candidates,
@@ -245,6 +246,7 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
         "extra_links": list(item.get("extra_links") or []),
         "video_url": str(item.get("video_url") or "").strip(),
         "image_url": str(item.get("image_url") or "").strip(),
+        "preview_gif_url": str(item.get("preview_gif_url") or "").strip(),
         "gif": str(item.get("gif") or ""),
         "likes": int(item.get("likes") or 0),
         "stars": int(item.get("stars") or 0),
@@ -310,11 +312,20 @@ def run_commit_batch(
         to_add.append(norm)
 
     if not skip_gifs and to_add:
-        fast_items = [n for n in to_add if not n.get("gif") and (n.get("video_url") or n.get("image_url"))]
-        slow_items = [n for n in to_add if not n.get("gif") and not (n.get("video_url") or n.get("image_url"))]
+        fast_items = [
+            n
+            for n in to_add
+            if not n.get("gif") and (n.get("preview_gif_url") or n.get("video_url") or n.get("image_url"))
+        ]
+        slow_items = [
+            n
+            for n in to_add
+            if not n.get("gif") and not (n.get("preview_gif_url") or n.get("video_url") or n.get("image_url"))
+        ]
         if fast_items:
-            print(f"[gif] generating {len(fast_items)} video/cover previews (4 workers)...", file=sys.stderr, flush=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            workers = 8 if all(n.get("preview_gif_url") for n in fast_items) else 4
+            print(f"[gif] generating {len(fast_items)} gif/video/cover previews ({workers} workers)...", file=sys.stderr, flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
                 fut_map = {ex.submit(ensure_game_preview, n, assets_dir): n for n in fast_items}
                 done_cnt = 0
                 for fut in concurrent.futures.as_completed(fut_map):
@@ -324,7 +335,7 @@ def run_commit_batch(
                         n["gif"] = fut.result()
                     except Exception:
                         n["gif"] = "assets/no-preview.svg"
-                    if done_cnt % 10 == 0 or done_cnt == len(fast_items):
+                    if done_cnt % 25 == 0 or done_cnt == len(fast_items):
                         print(f"[gif] fast {done_cnt}/{len(fast_items)}", file=sys.stderr, flush=True)
         for idx, n in enumerate(slow_items, 1):
             print(f"[gif] page {idx}/{len(slow_items)} {n['id']} ...", file=sys.stderr, flush=True)
@@ -389,6 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--collect", action="store_true", help="Stage 1: collect and verify candidates into data/candidates.json")
     parser.add_argument("--commit-batch", type=str, default="", help="Stage 3: commit reviewed JSON batch into site")
     parser.add_argument("--auto-heuristic", action="store_true", help="All-in-one script-only mode using rule-based summaries")
+    parser.add_argument("--import-cc0-all", action="store_true", help="Import all remaining live games from all configured CC0 lists")
     parser.add_argument("--build-only", action="store_true", help="Rebuild docs/ and README.md from existing data/games.json")
     parser.add_argument("--bootstrap", action="store_true", help="Bootstrap seed collection mode (broader limits)")
     parser.add_argument("--review", action="store_true", help="Write approved batch to data/pending.json instead of publishing")
@@ -431,6 +443,78 @@ def main(argv: list[str] | None = None) -> int:
             x_status=x_status,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.import_cc0_all:
+        sources_cfg = load_json(root / "config/sources.json", {})
+        games = load_json(root / "data/games.json", [])
+        seen = load_json(root / "data/seen.json", {"urls": {}, "repos": {}, "tweets": {}})
+        blocked = list(sources_cfg.get("blocked_domains") or [])
+
+        print("[cc0-all] fetching all configured CC0 lists...", file=sys.stderr, flush=True)
+        raw_items, errs = collect_from_cc0_lists(sources_cfg.get("cc0_lists") or [], limit_per_list=1000)
+        deduped: list[dict[str, Any]] = []
+        batch_urls: set[str] = set()
+        for item in raw_items:
+            if is_duplicate(item, games, seen):
+                continue
+            p_url = normalize_url(item.get("play_url"))
+            if not p_url or p_url in batch_urls:
+                continue
+            host = re.sub(r"^https?://", "", p_url).split("/", 1)[0].lower()
+            if any(host == d or host.endswith("." + d) for d in blocked):
+                continue
+            batch_urls.add(p_url)
+            deduped.append(item)
+
+        print(f"[cc0-all] {len(raw_items)} raw -> {len(deduped)} new unique; checking HTTP liveness (16 workers)...", file=sys.stderr, flush=True)
+        live_items: list[dict[str, Any]] = []
+        dead_count = 0
+
+        def _chk(it: dict[str, Any]) -> tuple[dict[str, Any], bool, int]:
+            ok, code, _ = check_url_live(it["play_url"], timeout=8)
+            return it, ok, code
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+            done_chk = 0
+            for it, ok, code in ex.map(_chk, deduped):
+                done_chk += 1
+                if ok:
+                    it["http_status"] = code
+                    live_items.append(it)
+                else:
+                    dead_count += 1
+                if done_chk % 100 == 0 or done_chk == len(deduped):
+                    print(f"[cc0-all] verified {done_chk}/{len(deduped)} (live={len(live_items)} dead={dead_count})", file=sys.stderr, flush=True)
+
+        existing_ids = {str(g.get("id")) for g in games if g.get("id")}
+        enriched = heuristic_enrich(live_items, existing_ids, _today())
+        batch_file = root / "data/approved_batch.json"
+        save_json(batch_file, enriched)
+        p_res = run_commit_batch(
+            root,
+            batch_file,
+            review_mode=False,
+            max_new=len(enriched) + 10,
+            skip_gifs=args.skip_gifs,
+            do_push=do_push,
+            patrol_batch=0,
+            x_status="cc0_bulk_import",
+        )
+        print(
+            json.dumps(
+                {
+                    "raw_cc0": len(raw_items),
+                    "new_unique": len(deduped),
+                    "live_verified": len(live_items),
+                    "dead_skipped": dead_count,
+                    "list_errors": errs,
+                    "commit": p_res,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 0
 
     if args.auto_heuristic:

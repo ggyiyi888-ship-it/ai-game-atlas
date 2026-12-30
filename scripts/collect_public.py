@@ -150,6 +150,14 @@ def collect_from_cc0_lists(
             desc_zh = str(row.get("description_zh") or "").strip()
             raw_text = " | ".join(p for p in (desc_en, desc_zh) if p)
 
+            raw_preview = str(row.get("preview") or "").strip()
+            preview_gif_url = ""
+            if raw_preview.startswith(("http://", "https://")):
+                preview_gif_url = raw_preview
+            elif raw_preview and "/data/" in url:
+                repo_root_url = url.split("/data/", 1)[0].rstrip("/")
+                preview_gif_url = f"{repo_root_url}/{raw_preview.lstrip('/')}"
+
             results.append(
                 {
                     "title": str(row.get("title") or "").strip() or play_url,
@@ -163,6 +171,7 @@ def collect_from_cc0_lists(
                     "readme_excerpt": "",
                     "video_url": video_url,
                     "image_url": "",
+                    "preview_gif_url": preview_gif_url,
                     "likes": int(row.get("likes") or 0),
                     "stars": 0,
                     "posted_at": str(row.get("added") or "")[:10],
