@@ -1,0 +1,428 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+# Ensure package import works whether invoked as `python scripts/daily_pipeline.py` or `-m scripts.daily_pipeline`
+_THIS_ROOT = Path(__file__).resolve().parent.parent
+if str(_THIS_ROOT) not in sys.path:
+    sys.path.insert(0, str(_THIS_ROOT))
+
+from scripts.build_site import build_site
+from scripts.capture_gifs import ensure_game_preview
+from scripts.collect_public import collect_public_candidates
+from scripts.collect_x import collect_x_candidates
+from scripts.common import (
+    PROJECT_ROOT,
+    extract_github_repo,
+    is_duplicate,
+    load_json,
+    mark_seen,
+    normalize_url,
+    save_json,
+    slugify_id,
+)
+from scripts.enrich_and_verify import (
+    heuristic_enrich,
+    patrol_existing_games,
+    prepare_candidates,
+)
+
+SAFE_GIT_STAGE_PATHS: tuple[str, ...] = (
+    "data/games.json",
+    "data/pending.json",
+    "data/seen.json",
+    "data/run-log.json",
+    "docs",
+    "config/creators.json",
+    "README.md",
+)
+
+
+def _today() -> str:
+    return datetime.now().strftime("%Y-%m-%d")
+
+
+def _now_iso() -> str:
+    return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def detect_repo_slug(root: Path) -> str:
+    try:
+        r = subprocess.run(
+            ["git", "remote", "get-url", "origin"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if r.returncode != 0:
+            return ""
+        url = r.stdout.strip()
+        m = re.search(r"github\.com[:/]([^/]+/[^/.]+?)(?:\.git)?$", url)
+        return m.group(1) if m else ""
+    except Exception:
+        return ""
+
+
+def _safe_git_sync_and_push(root: Path, message: str) -> dict[str, Any]:
+    res = {"pushed": False, "committed": False, "message": ""}
+    try:
+        has_remote = subprocess.run(
+            ["git", "remote", "get-url", "origin"],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).returncode == 0
+
+        if has_remote:
+            pull = subprocess.run(
+                ["git", "pull", "--rebase", "origin", "main"],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            if pull.returncode != 0:
+                res["message"] = f"git pull --rebase 失败: {pull.stderr.strip()}"
+                return res
+
+        existing_paths = [p for p in SAFE_GIT_STAGE_PATHS if (root / p).exists()]
+        add = subprocess.run(
+            ["git", "add", "--"] + existing_paths,
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if add.returncode != 0:
+            res["message"] = f"git add 失败: {add.stderr.strip()}"
+            return res
+
+        diff = subprocess.run(
+            ["git", "diff", "--cached", "--quiet"],
+            cwd=str(root),
+            capture_output=True,
+            timeout=15,
+        )
+        if diff.returncode == 0:
+            res["message"] = "无新增变更需要提交"
+            return res
+
+        commit = subprocess.run(
+            ["git", "commit", "-m", message],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if commit.returncode != 0:
+            res["message"] = f"git commit 失败: {commit.stderr.strip()}"
+            return res
+        res["committed"] = True
+
+        if has_remote:
+            push = subprocess.run(
+                ["git", "push", "origin", "main"],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            if push.returncode != 0:
+                res["message"] = f"git push 失败: {push.stderr.strip()}"
+                return res
+            res["pushed"] = True
+            res["message"] = "已提交并推送到 GitHub"
+        else:
+            res["message"] = "已本地提交（未配置 origin 远端）"
+    except Exception as exc:
+        res["message"] = f"git 同步异常: {exc}"
+    return res
+
+
+def run_collect_stage(
+    root: Path,
+    skip_x: bool = False,
+    bootstrap: bool = False,
+    max_candidates: int = 30,
+) -> dict[str, Any]:
+    sources_cfg = load_json(root / "config/sources.json", {})
+    queries_cfg = load_json(root / "config/queries.json", {})
+    creators = load_json(root / "config/creators.json", [])
+    existing_games = load_json(root / "data/games.json", [])
+    seen = load_json(root / "data/seen.json", {"urls": {}, "repos": {}, "tweets": {}})
+
+    x_items: list[dict[str, Any]] = []
+    x_report: dict[str, Any] = {"status": "skipped", "message": "已通过 --skip-x 跳过 X 通道", "found": 0}
+    if not skip_x:
+        x_items, x_report = collect_x_candidates(
+            sources_cfg,
+            queries_cfg,
+            creators,
+            max_queries=6 if not bootstrap else 4,
+            max_creators=10 if not bootstrap else 6,
+        )
+
+    pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
+    raw = x_items + pub_items
+
+    kept, rejected = prepare_candidates(
+        raw,
+        existing_games=existing_games,
+        seen=seen,
+        tracked_creators=set(creators),
+        sources_cfg=sources_cfg,
+        max_candidates=max_candidates,
+        fetch_readme=True,
+    )
+
+    payload = {
+        "generated_at": _now_iso(),
+        "bootstrap": bootstrap,
+        "x_report": x_report,
+        "public_report": pub_report,
+        "candidates": kept,
+        "rejected_count": len(rejected),
+        "rejected_sample": rejected[:20],
+    }
+    save_json(root / "data/candidates.json", payload)
+    return {
+        "candidates_count": len(kept),
+        "rejected_count": len(rejected),
+        "x_report": x_report,
+        "public_report": pub_report,
+        "candidates_file": str(root / "data/candidates.json"),
+    }
+
+
+def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: str) -> dict[str, Any]:
+    title = str(item.get("title") or "").strip() or str(item.get("play_url") or "")
+    raw_id = str(item.get("id") or "").strip()
+    gid = raw_id if (raw_id and raw_id not in used_ids) else slugify_id(title, used_ids)
+    used_ids.add(gid)
+
+    play_url = normalize_url(item.get("play_url"))
+    repo_url = extract_github_repo(item.get("repo_url")) or extract_github_repo(play_url)
+    post_url = normalize_url(item.get("post_url"))
+
+    return {
+        "id": gid,
+        "title": title,
+        "title_zh": str(item.get("title_zh") or title).strip(),
+        "play_url": play_url,
+        "repo_url": repo_url,
+        "is_open_source": bool(item.get("is_open_source") or repo_url),
+        "post_url": post_url,
+        "source_channel": str(item.get("source_channel") or "public"),
+        "author": str(item.get("author") or "").strip(),
+        "author_url": str(item.get("author_url") or "").strip(),
+        "models": list(item.get("models") or ["AI 辅助编程"]),
+        "tech_stack": list(item.get("tech_stack") or ["HTML5 / JS"]),
+        "genre": str(item.get("genre") or "其他"),
+        "summary_zh": str(item.get("summary_zh") or "").strip(),
+        "how_it_was_made": str(item.get("how_it_was_made") or "").strip(),
+        "has_prompt_or_method": bool(item.get("has_prompt_or_method") or item.get("how_it_was_made") or item.get("prompt_excerpt")),
+        "prompt_excerpt": str(item.get("prompt_excerpt") or "").strip(),
+        "extra_links": list(item.get("extra_links") or []),
+        "video_url": str(item.get("video_url") or "").strip(),
+        "gif": str(item.get("gif") or ""),
+        "likes": int(item.get("likes") or 0),
+        "stars": int(item.get("stars") or 0),
+        "posted_at": str(item.get("posted_at") or today)[:10],
+        "added_at": str(item.get("added_at") or today)[:10],
+        "last_checked_at": str(item.get("last_checked_at") or today)[:10],
+        "http_status": int(item.get("http_status") or 200),
+        "fail_count": int(item.get("fail_count") or 0),
+        "status": str(item.get("status") or "active"),
+    }
+
+
+def run_commit_batch(
+    root: Path,
+    batch_path: Path,
+    review_mode: bool = False,
+    max_new: int = 15,
+    skip_gifs: bool = False,
+    do_push: bool = False,
+    patrol_batch: int = 0,
+    x_status: str = "",
+) -> dict[str, Any]:
+    today = _today()
+    raw_batch = load_json(batch_path, [])
+    entries = raw_batch if isinstance(raw_batch, list) else raw_batch.get("games", [])
+
+    games = load_json(root / "data/games.json", [])
+    pending = load_json(root / "data/pending.json", [])
+    seen = load_json(root / "data/seen.json", {"urls": {}, "repos": {}, "tweets": {}})
+    creators = load_json(root / "config/creators.json", [])
+    run_log = load_json(root / "data/run-log.json", [])
+
+    used_ids = {str(g.get("id")) for g in games if g.get("id")} | {str(g.get("id")) for g in pending if g.get("id")}
+    creators_lower = {c.lstrip("@").lower() for c in creators}
+
+    if review_mode:
+        pending_added = 0
+        for item in entries:
+            if pending_added >= max_new:
+                break
+            if is_duplicate(item, games + pending, seen):
+                continue
+            norm = _normalize_approved_entry(item, used_ids, today)
+            if not norm["play_url"]:
+                continue
+            pending.append(norm)
+            pending_added += 1
+        save_json(root / "data/pending.json", pending)
+        return {"pending_added": pending_added, "published_added": 0, "total_pending": len(pending)}
+
+    published_added = 0
+    open_source_added = 0
+    assets_dir = root / "docs" / "assets"
+    for item in entries:
+        if published_added >= max_new:
+            break
+        if is_duplicate(item, games, seen):
+            continue
+        norm = _normalize_approved_entry(item, used_ids, today)
+        if not norm["play_url"]:
+            continue
+        if not skip_gifs and not norm.get("gif"):
+            norm["gif"] = ensure_game_preview(norm, assets_dir)
+        elif not norm.get("gif"):
+            norm["gif"] = "assets/no-preview.svg"
+
+        games.append(norm)
+        mark_seen(norm, seen, "accepted")
+        published_added += 1
+        if norm["is_open_source"]:
+            open_source_added += 1
+
+        # Grow tracked X creator list automatically
+        if "x.com/" in norm.get("post_url", "") and norm.get("author"):
+            handle = norm["author"].lstrip("@").strip()
+            if handle and handle.lower() not in creators_lower:
+                creators.append(handle)
+                creators_lower.add(handle.lower())
+
+    patrol_stats = {"checked": 0, "failed": 0, "archived": 0}
+    if patrol_batch > 0 and games:
+        patrol_stats = patrol_existing_games(games, today=today, batch_size=patrol_batch)
+
+    save_json(root / "data/games.json", games)
+    save_json(root / "data/seen.json", seen)
+    save_json(root / "config/creators.json", creators)
+
+    repo_slug = detect_repo_slug(root)
+    site_stats = build_site(games, root / "docs", root / "README.md", run_log=run_log, repo_slug=repo_slug)
+
+    entry_log = {
+        "run_at": _now_iso(),
+        "published_added": published_added,
+        "open_source_added": open_source_added,
+        "total_active": site_stats["active_count"],
+        "patrol": patrol_stats,
+        "x_status": x_status or "unspecified",
+    }
+    run_log.append(entry_log)
+    save_json(root / "data/run-log.json", run_log[-60:])
+
+    git_result = {"pushed": False, "committed": False, "message": "未请求自动推送"}
+    if do_push:
+        msg = f"data({today}): +{published_added} games ({open_source_added} open-source), total {site_stats['active_count']}"
+        git_result = _safe_git_sync_and_push(root, msg)
+
+    return {
+        "published_added": published_added,
+        "open_source_added": open_source_added,
+        "pending_added": 0,
+        "site_stats": site_stats,
+        "patrol": patrol_stats,
+        "git": git_result,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="AI Game Atlas daily collection and publishing pipeline")
+    parser.add_argument("--collect", action="store_true", help="Stage 1: collect and verify candidates into data/candidates.json")
+    parser.add_argument("--commit-batch", type=str, default="", help="Stage 3: commit reviewed JSON batch into site")
+    parser.add_argument("--auto-heuristic", action="store_true", help="All-in-one script-only mode using rule-based summaries")
+    parser.add_argument("--build-only", action="store_true", help="Rebuild docs/ and README.md from existing data/games.json")
+    parser.add_argument("--bootstrap", action="store_true", help="Bootstrap seed collection mode (broader limits)")
+    parser.add_argument("--review", action="store_true", help="Write approved batch to data/pending.json instead of publishing")
+    parser.add_argument("--skip-x", action="store_true", help="Skip Brave CDP X collection")
+    parser.add_argument("--skip-gifs", action="store_true", help="Skip GIF capture (use existing or placeholder)")
+    parser.add_argument("--push", action="store_true", help="Commit and push safe paths to GitHub origin")
+    parser.add_argument("--no-push", action="store_true", help="Explicitly disable git push")
+    parser.add_argument("--max-new", type=int, default=15, help="Max newly added games per commit run")
+    parser.add_argument("--max-candidates", type=int, default=30, help="Max verified candidates kept in Stage 1")
+    parser.add_argument("--patrol", type=int, default=0, help="Number of existing active games to liveness-patrol")
+    args = parser.parse_args(argv)
+
+    root = PROJECT_ROOT
+    do_push = bool(args.push and not args.no_push)
+
+    if args.build_only:
+        games = load_json(root / "data/games.json", [])
+        run_log = load_json(root / "data/run-log.json", [])
+        stats = build_site(games, root / "docs", root / "README.md", run_log=run_log, repo_slug=detect_repo_slug(root))
+        print(json.dumps({"action": "build_only", "site_stats": stats}, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.collect:
+        cap = args.max_candidates if not args.bootstrap else max(args.max_candidates, 60)
+        res = run_collect_stage(root, skip_x=args.skip_x, bootstrap=args.bootstrap, max_candidates=cap)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.commit_batch:
+        cand_meta = load_json(root / "data/candidates.json", {})
+        x_status = str((cand_meta.get("x_report") or {}).get("status") or "")
+        res = run_commit_batch(
+            root,
+            Path(args.commit_batch),
+            review_mode=args.review,
+            max_new=args.max_new,
+            skip_gifs=args.skip_gifs,
+            do_push=do_push,
+            patrol_batch=args.patrol,
+            x_status=x_status,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.auto_heuristic:
+        cap = args.max_candidates if not args.bootstrap else max(args.max_candidates, 60)
+        c_res = run_collect_stage(root, skip_x=args.skip_x, bootstrap=args.bootstrap, max_candidates=cap)
+        cand_data = load_json(root / "data/candidates.json", {})
+        games = load_json(root / "data/games.json", [])
+        existing_ids = {str(g.get("id")) for g in games if g.get("id")}
+        enriched = heuristic_enrich(cand_data.get("candidates", []), existing_ids, _today())
+        batch_file = root / "data/approved_batch.json"
+        save_json(batch_file, enriched)
+        p_res = run_commit_batch(
+            root,
+            batch_file,
+            review_mode=args.review,
+            max_new=args.max_new,
+            skip_gifs=args.skip_gifs,
+            do_push=do_push,
+            patrol_batch=args.patrol,
+            x_status=str((c_res.get("x_report") or {}).get("status") or ""),
+        )
+        print(json.dumps({"collect": c_res, "commit": p_res}, ensure_ascii=False, indent=2))
+        return 0
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
