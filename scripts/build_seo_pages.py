@@ -5,7 +5,7 @@ import html
 from pathlib import Path
 from typing import Any
 
-CUSTOM_DOMAIN = "ai.xiayxi.com"
+CUSTOM_DOMAIN = "xiayxi.com"
 BASE_URL = f"https://{CUSTOM_DOMAIN}"
 GSC_VERIFY_FILE = "googleb99b62ce83ffcda8.html"
 GSC_META_CONTENT = "CFL3ahf1MtnJh3rjKu5_LpT8X9cNA8o67KQfEgE13gI"
