@@ -65,6 +65,12 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("挂了", md)
             self.assertNotIn("<script>", md)
             self.assertIn("免责声明", md)
+            # Category tabs, grouped view mode, and source channel pills present
+            self.assertIn('id="categoryTabs"', html)
+            self.assertIn('id="sourcePills"', html)
+            self.assertIn('id="viewModeToggle"', html)
+            self.assertIn("renderGroupedSections", js)
+            self.assertIn("HN 讨论", js)
 
 
 if __name__ == "__main__":

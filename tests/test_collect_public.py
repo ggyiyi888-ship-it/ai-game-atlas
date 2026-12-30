@@ -3,6 +3,9 @@ import unittest
 from scripts.collect_public import (
     collect_from_cc0_lists,
     collect_from_github_search,
+    collect_from_itch_rss,
+    collect_from_show_hn,
+    collect_from_spawn,
     collect_public_candidates,
 )
 
@@ -157,6 +160,69 @@ class TestCollectPublic(unittest.TestCase):
         items, errs = collect_from_github_search(["webgl game"], fetcher=lambda u: gh_mixed)
         self.assertEqual(errs, [])
         self.assertEqual([x["title"] for x in items], ["star-drift"])
+
+    def test_collect_from_show_hn_filters_playable_and_links_discussion(self):
+        hn_payload = json.dumps(
+            {
+                "hits": [
+                    {
+                        "objectID": "999001",
+                        "title": "Show HN: Neon Drift – a Three.js browser racing game",
+                        "url": "https://neondrift.vercel.app",
+                        "author": "indiedev",
+                        "points": 84,
+                        "created_at": "2026-12-29T12:00:00Z",
+                        "story_text": "Built with Claude Code. Source at https://github.com/indiedev/neon-drift",
+                    },
+                    {
+                        "objectID": "999002",
+                        "title": "Show HN: iOS TestFlight game",
+                        "url": "https://testflight.apple.com/join/abc",
+                        "author": "iosdev",
+                        "points": 50,
+                        "created_at": "2026-12-29T12:00:00Z",
+                    },
+                ]
+            }
+        )
+        items, errs = collect_from_show_hn(["browser game"], fetcher=lambda u: hn_payload)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["play_url"], "https://neondrift.vercel.app")
+        self.assertEqual(items[0]["repo_url"], "https://github.com/indiedev/neon-drift")
+        self.assertEqual(items[0]["post_url"], "https://news.ycombinator.com/item?id=999001")
+        self.assertEqual(items[0]["likes"], 84)
+
+    def test_collect_from_itch_rss_parses_xml_and_cover_image(self):
+        xml_sample = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <plainTitle>ROTA: Bend Gravity</plainTitle>
+            <title>ROTA: Bend Gravity [Free] [Puzzle]</title>
+            <link>https://harmonymonroe.itch.io/rota</link>
+            <imageurl>https://img.itch.zone/cover.jpg</imageurl>
+            <pubDate>Wed, 30 Dec 2026 12:20:48 GMT</pubDate>
+            <description>Gravity flipping puzzle game</description>
+          </item>
+        </channel></rss>"""
+        items, errs = collect_from_itch_rss(
+            [{"name": "itch-open-source", "url": "https://itch.io/test.xml", "tag": "open-source"}],
+            fetcher=lambda u: xml_sample,
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["title"], "ROTA: Bend Gravity")
+        self.assertEqual(items[0]["play_url"], "https://harmonymonroe.itch.io/rota")
+        self.assertEqual(items[0]["image_url"], "https://img.itch.zone/cover.jpg")
+        self.assertEqual(items[0]["posted_at"], "2026-12-30")
+
+    def test_collect_from_spawn_extracts_unique_game_urls(self):
+        html_sample = '<a href="/@alice/dungeon-pinball">Play</a><a href="/@alice/dungeon-pinball">Again</a><a href="/@bob/star-racer">Go</a>'
+        items, errs = collect_from_spawn("https://www.spawn.co/", fetcher=lambda u: html_sample, limit=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["play_url"], "https://www.spawn.co/@alice/dungeon-pinball")
+        self.assertEqual(items[0]["author"], "@alice")
 
 
 if __name__ == "__main__":

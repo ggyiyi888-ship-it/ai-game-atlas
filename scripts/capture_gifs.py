@@ -263,6 +263,32 @@ def capture_page_to_gif(
     return False, None
 
 
+def download_cover_to_webp(image_url: str, out_path: Path, max_bytes: int = 81920) -> bool:
+    if not image_url:
+        return False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        req = urllib.request.Request(image_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = resp.read(5 * 1024 * 1024)
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "cover.img"
+            src.write_bytes(raw)
+            with Image.open(src) as im:
+                rgb = im.convert("RGB")
+                rgb.thumbnail((480, 270), Image.Resampling.LANCZOS)
+                for q in (78, 62, 48):
+                    rgb.save(out_path, format="WEBP", quality=q)
+                    if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                        return True
+        if out_path.exists() and out_path.stat().st_size > max_bytes:
+            out_path.unlink()
+    except Exception:
+        if out_path.exists():
+            out_path.unlink()
+    return False
+
+
 def ensure_game_preview(game: dict[str, Any], assets_dir: Path, max_bytes: int = 81920) -> str:
     gid = str(game.get("id") or "game").strip()
     gifs_dir = assets_dir / "gifs"
@@ -278,6 +304,11 @@ def ensure_game_preview(game: dict[str, Any], assets_dir: Path, max_bytes: int =
     video_url = str(game.get("video_url") or "").strip()
     if video_url and clip_video_to_gif(video_url, gif_path, max_bytes=max_bytes):
         return f"assets/gifs/{gid}.gif"
+
+    # If the source already supplies an official cover image (e.g. itch.io RSS), compress it cleanly
+    image_url = str(game.get("image_url") or "").strip()
+    if image_url and download_cover_to_webp(image_url, webp_path, max_bytes=max_bytes):
+        return f"assets/gifs/{gid}.webp"
 
     play_url = str(game.get("play_url") or "").strip()
     ok, actual = capture_page_to_gif(play_url, gif_path, max_bytes=max_bytes)

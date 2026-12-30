@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import email.utils
+import html
 import json
 import os
+import re
+import subprocess
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any, Callable
 
 from scripts.common import extract_github_repo, normalize_url
@@ -23,22 +28,57 @@ PLAYABLE_HOST_HINTS = (
     "usecrayon.ai",
     "claude.ai",
     "codepen.io",
+    "js13kgames.com",
     "surge.sh",
     "fly.dev",
     "onrender.com",
 )
+NON_PLAYABLE_HOSTS = (
+    "x.com",
+    "twitter.com",
+    "youtube.com",
+    "youtu.be",
+    "testflight.apple.com",
+    "apps.apple.com",
+    "play.google.com",
+    "store.steampowered.com",
+    "reddit.com",
+    "news.ycombinator.com",
+    "medium.com",
+    "substack.com",
+)
+URL_RE = re.compile(r"https?://[^\s<>'\"`)\]]+")
+
+_GH_TOKEN_CACHE: str | None = None
+
+
+def _get_github_token() -> str:
+    global _GH_TOKEN_CACHE
+    if _GH_TOKEN_CACHE is not None:
+        return _GH_TOKEN_CACHE
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if not tok:
+        try:
+            r = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=5)
+            if r.returncode == 0:
+                tok = r.stdout.strip()
+        except Exception:
+            tok = ""
+    _GH_TOKEN_CACHE = tok
+    return tok
 
 
 def default_http_fetch(url: str, timeout: int = 20) -> str:
-    headers = {"User-Agent": "ai-game-atlas/1.0 (+https://github.com)"}
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token and "api.github.com" in url:
-        headers["Authorization"] = f"Bearer {token}"
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ai-game-atlas/1.1"}
     if "api.github.com" in url:
+        tok = _get_github_token()
+        if tok:
+            headers["Authorization"] = f"Bearer {tok}"
         headers["Accept"] = "application/vnd.github+json"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        raw = resp.read()
+        return raw.decode("utf-8", errors="ignore")
 
 
 def _extract_repo_from_entry(play_url: str, extra_links: list[Any]) -> str | None:
@@ -61,7 +101,7 @@ def _is_game_section(section: str) -> bool:
 def collect_from_cc0_lists(
     list_configs: list[dict[str, Any]],
     fetcher: Callable[[str], str] | None = None,
-    limit_per_list: int = 80,
+    limit_per_list: int = 160,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     fetch = fetcher or default_http_fetch
     results: list[dict[str, Any]] = []
@@ -122,6 +162,7 @@ def collect_from_cc0_lists(
                     "raw_text": raw_text,
                     "readme_excerpt": "",
                     "video_url": video_url,
+                    "image_url": "",
                     "likes": int(row.get("likes") or 0),
                     "stars": 0,
                     "posted_at": str(row.get("added") or "")[:10],
@@ -146,11 +187,10 @@ def _looks_playable_homepage(url: str) -> bool:
     if not norm:
         return False
     host = urllib.parse.urlparse(norm).netloc.lower()
-    if host in ("github.com", "www.github.com", "x.com", "twitter.com", "youtube.com", "youtu.be"):
+    if host in ("github.com", "www.github.com") or any(host == h or host.endswith("." + h) for h in NON_PLAYABLE_HOSTS):
         return False
     if any(host == h or host.endswith("." + h) for h in PLAYABLE_HOST_HINTS):
         return True
-    # Custom domain homepage on a game repo is usually the live game demo
     return "." in host
 
 
@@ -167,6 +207,13 @@ NON_GAME_REPO_TOKENS = (
     "spec-driven",
     "penumbra",
     "ffxiv",
+    "game-engine",
+    "game engine",
+    "character-database",
+    "3d-assets",
+    "framework",
+    "benchmark",
+    "archive for all",
 )
 GAME_SIGNAL_TOKENS = (
     "game",
@@ -179,6 +226,7 @@ GAME_SIGNAL_TOKENS = (
     "arcade",
     "platformer",
     "roguelike",
+    "roguelite",
     "metroidvania",
     "sandbox",
     "curling",
@@ -189,6 +237,11 @@ GAME_SIGNAL_TOKENS = (
     "mmo",
     "arena",
     "dungeon",
+    "js13k",
+    "tetris",
+    "chess",
+    "mahjong",
+    "tower defense",
     "游戏",
     "小游戏",
 )
@@ -212,9 +265,10 @@ def collect_from_github_search(
 
     for q in queries:
         encoded = urllib.parse.quote(q)
+        sort = "stars" if ("js13k" in q or "stars:>" in q) else "updated"
         api_url = (
             f"https://api.github.com/search/repositories"
-            f"?q={encoded}&sort=updated&order=desc&per_page={per_query}"
+            f"?q={encoded}&sort={sort}&order=desc&per_page={per_query}"
         )
         try:
             payload = json.loads(fetch(api_url))
@@ -249,7 +303,7 @@ def collect_from_github_search(
 
             results.append(
                 {
-                    "title": str(repo.get("name") or repo.get("full_name") or "").strip(),
+                    "title": repo_name,
                     "title_zh": "",
                     "play_url": play_url,
                     "repo_url": repo_url,
@@ -259,6 +313,7 @@ def collect_from_github_search(
                     "raw_text": raw_text,
                     "readme_excerpt": "",
                     "video_url": "",
+                    "image_url": "",
                     "likes": 0,
                     "stars": int(repo.get("stargazers_count") or 0),
                     "posted_at": str(repo.get("pushed_at") or "")[:10],
@@ -271,14 +326,230 @@ def collect_from_github_search(
     return results, errors
 
 
+def collect_from_show_hn(
+    queries: list[str],
+    fetcher: Callable[[str], str] | None = None,
+    hits_per_query: int = 12,
+    by_date: bool = False,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    endpoint = "search_by_date" if by_date else "search"
+
+    for q in queries:
+        api_url = (
+            f"https://hn.algolia.com/api/v1/{endpoint}"
+            f"?tags=show_hn&query={urllib.parse.quote(q)}&hitsPerPage={hits_per_query}"
+        )
+        try:
+            payload = json.loads(fetch(api_url))
+            hits = payload.get("hits", [])
+        except Exception as exc:
+            errors.append(f"show_hn:{q}: {exc}")
+            continue
+
+        for h in hits:
+            if not isinstance(h, dict):
+                continue
+            raw_url = normalize_url(h.get("url"))
+            if not raw_url:
+                continue
+            title = str(h.get("title") or "").strip()
+            clean_title = re.sub(r"^Show HN:\s*", "", title, flags=re.I).strip()
+            story_text = html.unescape(re.sub(r"<[^>]+>", " ", str(h.get("story_text") or ""))).strip()
+            if not _looks_like_actual_game_repo(clean_title, story_text, []):
+                continue
+
+            host = urllib.parse.urlparse(raw_url).netloc.lower()
+            if any(host == bad or host.endswith("." + bad) for bad in NON_PLAYABLE_HOSTS):
+                continue
+
+            repo_url = extract_github_repo(raw_url)
+            if not repo_url and story_text:
+                for u in URL_RE.findall(story_text):
+                    r = extract_github_repo(u)
+                    if r:
+                        repo_url = r
+                        break
+
+            obj_id = str(h.get("objectID") or "").strip()
+            post_url = f"https://news.ycombinator.com/item?id={obj_id}" if obj_id else ""
+            author = str(h.get("author") or "").strip()
+            raw_text = f"{clean_title} | {story_text}".strip(" |")
+
+            results.append(
+                {
+                    "title": clean_title,
+                    "title_zh": "",
+                    "play_url": raw_url,
+                    "repo_url": repo_url,
+                    "post_url": post_url,
+                    "author": f"@{author}" if author else "",
+                    "author_url": f"https://news.ycombinator.com/user?id={author}" if author else "",
+                    "raw_text": raw_text[:600],
+                    "readme_excerpt": "",
+                    "video_url": "",
+                    "image_url": "",
+                    "likes": int(h.get("points") or 0),
+                    "stars": 0,
+                    "posted_at": str(h.get("created_at") or "")[:10],
+                    "source_channel": "show_hn",
+                    "extra_links": [],
+                    "models_hint": [],
+                }
+            )
+
+    return results, errors
+
+
+def _parse_rss_date(raw_date: str) -> str:
+    if not raw_date:
+        return ""
+    try:
+        dt = email.utils.parsedate_to_datetime(raw_date)
+        return dt.strftime("%Y-%m-%d")
+    except Exception:
+        return raw_date[:10]
+
+
+def collect_from_itch_rss(
+    feed_configs: list[dict[str, Any]],
+    fetcher: Callable[[str], str] | None = None,
+    limit_per_feed: int = 25,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for cfg in feed_configs:
+        name = cfg.get("name", "itch_rss")
+        url = cfg.get("url", "")
+        tag = str(cfg.get("tag") or "").strip()
+        if not url:
+            continue
+        try:
+            raw_xml = fetch(url)
+            # Strip illegal XML control chars or stray surrogates safely
+            safe_xml = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw_xml)
+            root = ET.fromstring(safe_xml.encode("utf-8", errors="ignore"))
+        except Exception as exc:
+            errors.append(f"itch:{name}: {exc}")
+            continue
+
+        count = 0
+        for item in root.findall(".//item"):
+            link = normalize_url(item.findtext("link"))
+            if not link:
+                continue
+            plain_title = (item.findtext("plainTitle") or "").strip()
+            full_title = (item.findtext("title") or "").strip()
+            title = plain_title or re.sub(r"\s*\[[^\]]+\]", "", full_title).strip()
+            desc_raw = item.findtext("description") or ""
+            desc = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", desc_raw))).strip()
+            image_url = normalize_url(item.findtext("imageurl"))
+            pub_date = _parse_rss_date((item.findtext("pubDate") or "").strip())
+
+            host = urllib.parse.urlparse(link).netloc.lower()
+            author_slug = host.split(".")[0] if host.endswith(".itch.io") else ""
+            raw_text = f"{full_title} | {desc} | itch.io tag:{tag}".strip(" |")
+
+            results.append(
+                {
+                    "title": title or link,
+                    "title_zh": "",
+                    "play_url": link,
+                    "repo_url": None,
+                    "post_url": link,
+                    "author": f"@{author_slug}" if author_slug else "",
+                    "author_url": f"https://{author_slug}.itch.io" if author_slug else "",
+                    "raw_text": raw_text[:500],
+                    "readme_excerpt": "",
+                    "video_url": "",
+                    "image_url": image_url,
+                    "likes": 25 if tag in ("open-source", "js13k") else 18,
+                    "stars": 0,
+                    "posted_at": pub_date,
+                    "source_channel": f"itch:{tag or name}",
+                    "extra_links": [],
+                    "models_hint": ["AI 辅助编程"] if "ai" in tag else ["独立代码游戏"],
+                }
+            )
+            count += 1
+            if count >= limit_per_feed:
+                break
+
+    return results, errors
+
+
+def collect_from_spawn(
+    spawn_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 30,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not spawn_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    try:
+        raw_html = fetch(spawn_url)
+    except Exception as exc:
+        return [], [f"spawn: {exc}"]
+
+    matches = re.findall(r"(?:https?://(?:www\.)?spawn\.co)?(/@[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)", raw_html)
+    seen_paths: set[str] = set()
+    for path in matches:
+        if path in seen_paths:
+            continue
+        seen_paths.add(path)
+        parts = path.strip("/").split("/")
+        if len(parts) != 2:
+            continue
+        author_part, slug_part = parts[0], parts[1]
+        if len(slug_part) < 3 or slug_part.lower() in ("followers", "following", "likes", "profile"):
+            continue
+        pretty_title = " ".join(w.capitalize() for w in re.split(r"[-_]+", slug_part) if w)
+        play_url = f"https://www.spawn.co/{author_part}/{slug_part}"
+        results.append(
+            {
+                "title": pretty_title or slug_part,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": None,
+                "post_url": play_url,
+                "author": author_part,
+                "author_url": f"https://www.spawn.co/{author_part}",
+                "raw_text": f"AI browser game hosted on Spawn.co by {author_part}: {pretty_title}",
+                "readme_excerpt": "",
+                "video_url": "",
+                "image_url": "",
+                "likes": 20,
+                "stars": 0,
+                "posted_at": "",
+                "source_channel": "spawn",
+                "extra_links": [],
+                "models_hint": ["AI 辅助编程"],
+            }
+        )
+        if len(results) >= limit:
+            break
+
+    return results, errors
+
+
 def collect_public_candidates(
     sources_cfg: dict[str, Any],
     queries_cfg: dict[str, Any],
     bootstrap: bool = False,
     fetcher: Callable[[str], str] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    cc0_limit = 160 if bootstrap else 60
+    cc0_limit = 200 if bootstrap else 80
     gh_per_q = 20 if bootstrap else 10
+    hn_per_q = 15 if bootstrap else 8
+    itch_limit = 20 if bootstrap else 10
+    spawn_limit = 30 if bootstrap else 15
 
     cc0_items, cc0_errs = collect_from_cc0_lists(
         sources_cfg.get("cc0_lists") or [],
@@ -290,12 +561,31 @@ def collect_public_candidates(
         fetcher=fetcher,
         per_query=gh_per_q,
     )
+    hn_items, hn_errs = collect_from_show_hn(
+        queries_cfg.get("show_hn_queries") or [],
+        fetcher=fetcher,
+        hits_per_query=hn_per_q,
+        by_date=not bootstrap,
+    )
+    itch_items, itch_errs = collect_from_itch_rss(
+        sources_cfg.get("itch_rss_feeds") or [],
+        fetcher=fetcher,
+        limit_per_feed=itch_limit,
+    )
+    spawn_items, spawn_errs = collect_from_spawn(
+        str(sources_cfg.get("spawn_url") or ""),
+        fetcher=fetcher,
+        limit=spawn_limit,
+    )
 
-    combined = cc0_items + gh_items
+    combined = cc0_items + gh_items + hn_items + itch_items + spawn_items
     report = {
         "cc0_found": len(cc0_items),
         "github_found": len(gh_items),
+        "show_hn_found": len(hn_items),
+        "itch_found": len(itch_items),
+        "spawn_found": len(spawn_items),
         "total_found": len(combined),
-        "errors": cc0_errs + gh_errs,
+        "errors": cc0_errs + gh_errs + hn_errs + itch_errs + spawn_errs,
     }
     return combined, report

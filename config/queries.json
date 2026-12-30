@@ -13,6 +13,21 @@
     "\"vibe coding\" game in:readme,description,topics",
     "\"ai-generated\" \"browser game\" in:readme,description,topics",
     "threejs game claude in:readme,description",
-    "webgl2 procedural game ai in:readme,description"
+    "webgl2 procedural game ai in:readme,description",
+    "topic:js13k stars:>10",
+    "topic:browser-game stars:>20",
+    "topic:html5-game stars:>30",
+    "topic:webgl-game stars:>10",
+    "\"claude code\" game in:readme,description",
+    "\"built with cursor\" game in:readme,description",
+    "\"browser game\" threejs stars:>15"
+  ],
+  "show_hn_queries": [
+    "browser game",
+    "claude game",
+    "three.js game",
+    "webgl game",
+    "procedural game",
+    "ai game"
   ]
 }

@@ -172,9 +172,15 @@ def run_collect_stage(
         )
         print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
-    print("[stage1] collecting public sources (CC0 lists + GitHub)...", file=sys.stderr, flush=True)
+    print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn)...", file=sys.stderr, flush=True)
     pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
-    print(f"[stage1] public done: cc0={pub_report.get('cc0_found')} gh={pub_report.get('github_found')} errs={len(pub_report.get('errors',[]))}", file=sys.stderr, flush=True)
+    print(
+        f"[stage1] public done: cc0={pub_report.get('cc0_found')} gh={pub_report.get('github_found')} "
+        f"hn={pub_report.get('show_hn_found')} itch={pub_report.get('itch_found')} spawn={pub_report.get('spawn_found')} "
+        f"errs={len(pub_report.get('errors',[]))}",
+        file=sys.stderr,
+        flush=True,
+    )
     raw = x_items + pub_items
 
     print(f"[stage1] verifying up to {max_candidates} candidates concurrently...", file=sys.stderr, flush=True)
@@ -237,6 +243,7 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
         "prompt_excerpt": str(item.get("prompt_excerpt") or "").strip(),
         "extra_links": list(item.get("extra_links") or []),
         "video_url": str(item.get("video_url") or "").strip(),
+        "image_url": str(item.get("image_url") or "").strip(),
         "gif": str(item.get("gif") or ""),
         "likes": int(item.get("likes") or 0),
         "stars": int(item.get("stars") or 0),

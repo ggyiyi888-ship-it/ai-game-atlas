@@ -1,7 +1,7 @@
 {
   "cdp_url": "http://127.0.0.1:9222",
   "x_profile_dir": ".x-profile",
-  "max_daily_new": 15,
+  "max_daily_new": 20,
   "patrol_batch_size": 20,
   "cc0_lists": [
     {
@@ -25,6 +25,39 @@
       "model": "GPT-6.3 Astra"
     }
   ],
+  "itch_rss_feeds": [
+    {
+      "name": "itch-open-source-top",
+      "url": "https://itch.io/games/free/platform-web/tag-open-source.xml",
+      "tag": "open-source"
+    },
+    {
+      "name": "itch-open-source-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-open-source.xml",
+      "tag": "open-source"
+    },
+    {
+      "name": "itch-ai-top",
+      "url": "https://itch.io/games/free/platform-web/tag-ai-generated.xml",
+      "tag": "ai-generated"
+    },
+    {
+      "name": "itch-ai-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-ai-generated.xml",
+      "tag": "ai-generated"
+    },
+    {
+      "name": "itch-procedural",
+      "url": "https://itch.io/games/free/platform-web/tag-procedural.xml",
+      "tag": "procedural"
+    },
+    {
+      "name": "itch-js13k",
+      "url": "https://itch.io/games/free/platform-web/tag-js13k.xml",
+      "tag": "js13k"
+    }
+  ],
+  "spawn_url": "https://www.spawn.co/",
   "hosting_domains": [
     "github.io",
     "vercel.app",
@@ -38,7 +71,8 @@
     "aigameshare.com",
     "usecrayon.ai",
     "claude.ai",
-    "codepen.io"
+    "codepen.io",
+    "js13kgames.com"
   ],
   "blocked_domains": [
     "x.com",
@@ -65,6 +99,10 @@
     "cursor.com",
     "fablelist.000ooo.ooo",
     "opuslist.000ooo.ooo",
-    "onetagai.com"
+    "onetagai.com",
+    "testflight.apple.com",
+    "apps.apple.com",
+    "play.google.com",
+    "store.steampowered.com"
   ]
 }
