@@ -1,0 +1,272 @@
+from __future__ import annotations
+
+import shutil
+import subprocess
+import tempfile
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+GIF_PRESETS = [
+    (360, 8, 96),
+    (320, 7, 64),
+    (280, 6, 48),
+    (240, 5, 32),
+]
+
+
+def _find_binary(name: str) -> str | None:
+    return shutil.which(name)
+
+
+def _encode_gif_with_pillow(frame_paths: list[Path], out_path: Path, width: int, fps: int, colors: int) -> None:
+    imgs = []
+    for p in frame_paths:
+        with Image.open(p) as im:
+            rgb = im.convert("RGB")
+            ratio = width / max(1, rgb.width)
+            new_h = max(2, int(rgb.height * ratio))
+            resized = rgb.resize((width, new_h), Image.Resampling.LANCZOS)
+            pal = resized.convert("P", palette=Image.Palette.ADAPTIVE, colors=colors)
+            imgs.append(pal)
+    if not imgs:
+        raise ValueError("No frames to encode")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    imgs[0].save(
+        out_path,
+        save_all=True,
+        append_images=imgs[1:],
+        duration=int(1000 / max(1, fps)),
+        loop=0,
+        optimize=True,
+    )
+
+
+def compress_frames_to_gif(
+    frame_paths: list[Path],
+    out_path: Path,
+    max_bytes: int = 81920,
+) -> Path:
+    if not frame_paths:
+        raise ValueError("frame_paths is empty")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    ffmpeg = _find_binary("ffmpeg")
+
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        # Copy/link frames into contiguous sequence %03d.png for ffmpeg
+        seq_frames: list[Path] = []
+        for idx, fp in enumerate(frame_paths):
+            dst = td_path / f"frame_{idx:03d}.png"
+            shutil.copyfile(fp, dst)
+            seq_frames.append(dst)
+
+        for width, fps, colors in GIF_PRESETS:
+            if ffmpeg:
+                palette = td_path / "palette.png"
+                vf_base = f"fps={fps},scale={width}:-2:flags=lanczos"
+                cmd_pal = [
+                    ffmpeg,
+                    "-y",
+                    "-loglevel",
+                    "error",
+                    "-framerate",
+                    str(max(6, fps)),
+                    "-i",
+                    str(td_path / "frame_%03d.png"),
+                    "-vf",
+                    f"{vf_base},palettegen=max_colors={colors}:stats_mode=diff",
+                    str(palette),
+                ]
+                cmd_gif = [
+                    ffmpeg,
+                    "-y",
+                    "-loglevel",
+                    "error",
+                    "-framerate",
+                    str(max(6, fps)),
+                    "-i",
+                    str(td_path / "frame_%03d.png"),
+                    "-i",
+                    str(palette),
+                    "-lavfi",
+                    f"{vf_base}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3",
+                    "-loop",
+                    "0",
+                    str(out_path),
+                ]
+                r1 = subprocess.run(cmd_pal, capture_output=True, timeout=25)
+                r2 = subprocess.run(cmd_gif, capture_output=True, timeout=25)
+                if r1.returncode == 0 and r2.returncode == 0 and out_path.exists():
+                    if out_path.stat().st_size <= max_bytes:
+                        return out_path
+                    continue
+            _encode_gif_with_pillow(seq_frames, out_path, width=width, fps=fps, colors=colors)
+            if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                return out_path
+
+        # Final safety shrink if still slightly over budget
+        if out_path.exists() and out_path.stat().st_size > max_bytes:
+            sub = seq_frames[::2] or seq_frames[:1]
+            _encode_gif_with_pillow(sub, out_path, width=220, fps=4, colors=24)
+    return out_path
+
+
+def clip_video_to_gif(video_url: str, out_path: Path, max_bytes: int = 81920) -> bool:
+    ffmpeg = _find_binary("ffmpeg")
+    if not ffmpeg or not video_url:
+        return False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        src_video = td_path / "src.mp4"
+        try:
+            if ".mp4" in video_url.lower():
+                req = urllib.request.Request(video_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    src_video.write_bytes(resp.read(15 * 1024 * 1024))
+            else:
+                ytdlp = _find_binary("yt-dlp")
+                if not ytdlp:
+                    return False
+                r = subprocess.run(
+                    [
+                        ytdlp,
+                        "--no-playlist",
+                        "-f",
+                        "worst[ext=mp4]/worst",
+                        "--max-filesize",
+                        "15M",
+                        "-o",
+                        str(src_video),
+                        video_url,
+                    ],
+                    capture_output=True,
+                    timeout=25,
+                )
+                if r.returncode != 0 or not src_video.exists():
+                    return False
+
+            # Extract 10 frames over 1.5s starting at t=1.5s (fallback t=0s)
+            for start_sec in ("1.5", "0"):
+                for f in td_path.glob("vf_*.png"):
+                    f.unlink()
+                r = subprocess.run(
+                    [
+                        ffmpeg,
+                        "-y",
+                        "-loglevel",
+                        "error",
+                        "-ss",
+                        start_sec,
+                        "-t",
+                        "1.5",
+                        "-i",
+                        str(src_video),
+                        "-vf",
+                        "fps=7,scale=480:-2:flags=lanczos",
+                        str(td_path / "vf_%03d.png"),
+                    ],
+                    capture_output=True,
+                    timeout=25,
+                )
+                frames = sorted(td_path.glob("vf_*.png"))
+                if r.returncode == 0 and len(frames) >= 3:
+                    compress_frames_to_gif(frames, out_path, max_bytes=max_bytes)
+                    return out_path.exists() and out_path.stat().st_size <= max_bytes
+        except Exception:
+            return False
+    return False
+
+
+def capture_page_to_gif(
+    play_url: str,
+    out_path: Path,
+    max_bytes: int = 81920,
+    timeout_ms: int = 12000,
+) -> tuple[bool, Path | None]:
+    if not play_url:
+        return False, None
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return False, None
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        frames: list[Path] = []
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(
+                    headless=True,
+                    args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"],
+                )
+                try:
+                    context = browser.new_context(viewport={"width": 960, "height": 540}, device_scale_factor=1)
+                    page = context.new_page()
+                    page.goto(play_url, wait_until="domcontentloaded", timeout=timeout_ms)
+                    page.wait_for_timeout(2500)
+                    # Try gentle center click once to advance simple splash screens
+                    try:
+                        page.mouse.click(480, 270)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(400)
+
+                    for i in range(9):
+                        fp = td_path / f"cap_{i:02d}.png"
+                        page.screenshot(path=str(fp), timeout=5000)
+                        frames.append(fp)
+                        page.wait_for_timeout(160)
+                finally:
+                    browser.close()
+        except Exception:
+            if frames:
+                webp_path = out_path.with_suffix(".webp")
+                try:
+                    with Image.open(frames[0]) as im:
+                        im.thumbnail((420, 240))
+                        im.save(webp_path, format="WEBP", quality=72)
+                    return True, webp_path
+                except Exception:
+                    return False, None
+            return False, None
+
+        if len(frames) >= 2:
+            compress_frames_to_gif(frames, out_path, max_bytes=max_bytes)
+            if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                return True, out_path
+        if frames:
+            webp_path = out_path.with_suffix(".webp")
+            with Image.open(frames[0]) as im:
+                im.thumbnail((420, 240))
+                im.save(webp_path, format="WEBP", quality=72)
+            return True, webp_path
+    return False, None
+
+
+def ensure_game_preview(game: dict[str, Any], assets_dir: Path, max_bytes: int = 81920) -> str:
+    gid = str(game.get("id") or "game").strip()
+    gifs_dir = assets_dir / "gifs"
+    gifs_dir.mkdir(parents=True, exist_ok=True)
+
+    gif_path = gifs_dir / f"{gid}.gif"
+    webp_path = gifs_dir / f"{gid}.webp"
+    if gif_path.exists() and gif_path.stat().st_size > 200:
+        return f"assets/gifs/{gid}.gif"
+    if webp_path.exists() and webp_path.stat().st_size > 200:
+        return f"assets/gifs/{gid}.webp"
+
+    video_url = str(game.get("video_url") or "").strip()
+    if video_url and clip_video_to_gif(video_url, gif_path, max_bytes=max_bytes):
+        return f"assets/gifs/{gid}.gif"
+
+    play_url = str(game.get("play_url") or "").strip()
+    ok, actual = capture_page_to_gif(play_url, gif_path, max_bytes=max_bytes)
+    if ok and actual is not None and actual.exists():
+        return f"assets/gifs/{actual.name}"
+
+    return "assets/no-preview.svg"
