@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from scripts.build_seo_pages import CUSTOM_DOMAIN, build_seo_and_compliance_pages
+from scripts.build_seo_pages import CUSTOM_DOMAIN, GSC_META_CONTENT, build_seo_and_compliance_pages
 from scripts.common import PROJECT_ROOT, save_json
 
 STYLES_CSS = r""":root {
@@ -820,6 +820,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI Game Atlas · AI 代码游戏灵感与学习库</title>
   <meta name="description" content="每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {html.escape(updated_date)}。">
+  <meta name="google-site-verification" content="{html.escape(GSC_META_CONTENT)}">
   <link rel="canonical" href="https://{html.escape(CUSTOM_DOMAIN)}/">
   <link rel="stylesheet" href="./styles.css">
 </head>

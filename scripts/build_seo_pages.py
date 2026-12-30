@@ -7,6 +7,8 @@ from typing import Any
 
 CUSTOM_DOMAIN = "ai.xiayxi.com"
 BASE_URL = f"https://{CUSTOM_DOMAIN}"
+GSC_VERIFY_FILE = "googleb99b62ce83ffcda8.html"
+GSC_META_CONTENT = "CFL3ahf1MtnJh3rjKu5_LpT8X9cNA8o67KQfEgE13gI"
 
 # Hand-crafted flagship deep-dive engineering articles (original high-value content for readers & SEO/AdSense)
 FLAGSHIP_ARTICLES: dict[str, dict[str, Any]] = {
@@ -257,9 +259,11 @@ def build_seo_and_compliance_pages(
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com/ggyiyi888-ship-it/ai-game-atlas"
     issues_url = f"{repo_url}/issues"
 
-    # 1. CNAME for custom domain
+    # 1. CNAME for custom domain + Google Search Console ownership verification file
     if custom_domain:
         (docs_dir / "CNAME").write_text(f"{custom_domain}\n", encoding="utf-8")
+    if GSC_VERIFY_FILE:
+        (docs_dir / GSC_VERIFY_FILE).write_text(f"google-site-verification: {GSC_VERIFY_FILE}", encoding="utf-8")
 
     # 2. Compliance pages (About / Privacy / Disclaimer)
     about_body = f"""
