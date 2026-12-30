@@ -61,11 +61,11 @@ def is_blank_or_uniform_image(img_path: Path) -> bool:
     try:
         with Image.open(img_path) as im:
             rgb = im.convert("RGB").resize((80, 45))
-            px = list(rgb.getdata())
+            px = list(rgb.get_flattened_data() if hasattr(rgb, "get_flattened_data") else rgb.getdata())
             total = max(1, len(px))
-            white_ratio = sum(1 for r, g, b in px if r > 240 and g > 240 and b > 240) / total
-            black_ratio = sum(1 for r, g, b in px if r < 15 and g < 15 and b < 15) / total
-            return white_ratio > 0.84 or black_ratio > 0.94
+            white_ratio = sum(1 for r, g, b in px if r > 242 and g > 242 and b > 242) / total
+            black_ratio = sum(1 for r, g, b in px if r < 14 and g < 14 and b < 14) / total
+            return white_ratio > 0.95 or black_ratio > 0.95
     except Exception:
         return True
 
@@ -576,6 +576,89 @@ def clip_video_to_hd_preview(
     if mp4_path.exists() and mp4_path.stat().st_size <= 2000:
         mp4_path.unlink()
     return False
+
+
+def clip_youtube_search_to_hd_preview(
+    query: str,
+    mp4_path: Path,
+    poster_path: Path,
+    max_bytes: int = 340000,
+) -> bool:
+    ytdlp = _find_binary("yt-dlp")
+    ffmpeg = _find_binary("ffmpeg")
+    if not ytdlp or not ffmpeg or not query:
+        return False
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "yt.mp4"
+        try:
+            r = subprocess.run(
+                [
+                    ytdlp,
+                    "--no-playlist",
+                    "-f",
+                    "best[height<=720][ext=mp4]/worst[ext=mp4]/best",
+                    "--download-sections",
+                    "*00:00:10-00:00:15",
+                    "--max-filesize",
+                    "15M",
+                    "-o",
+                    str(src),
+                    f"ytsearch1:{query}",
+                ],
+                capture_output=True,
+                timeout=45,
+            )
+            if r.returncode != 0 or not src.exists():
+                return False
+            return clip_video_to_hd_preview(str(src), mp4_path, poster_path, max_bytes=max_bytes)
+        except Exception:
+            return False
+
+
+def upscale_gif_to_hd_mp4(gif_path: Path, mp4_path: Path, poster_path: Path) -> bool:
+    ffmpeg = _find_binary("ffmpeg")
+    if not ffmpeg or not gif_path.exists():
+        return False
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        cmd = [
+            ffmpeg,
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(gif_path),
+            "-an",
+            "-vf",
+            "scale=640:-2:flags=lanczos,fps=15",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "26",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(mp4_path),
+            "-vframes",
+            "1",
+            "-vf",
+            "scale=640:-2:flags=lanczos",
+            "-c:v",
+            "libwebp",
+            "-quality",
+            "82",
+            str(poster_path),
+        ]
+        r = subprocess.run(cmd, capture_output=True, timeout=25)
+        return r.returncode == 0 and mp4_path.exists() and mp4_path.stat().st_size > 2000
+    except Exception:
+        return False
 
 
 def capture_page_to_hd_preview(

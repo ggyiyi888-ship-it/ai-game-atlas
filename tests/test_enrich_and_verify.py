@@ -1,10 +1,11 @@
 import unittest
 from scripts.enrich_and_verify import (
     check_url_live,
-    passes_quality_gate,
-    prepare_candidates,
+    clean_readme_text,
     heuristic_enrich,
+    passes_quality_gate,
     patrol_existing_games,
+    prepare_candidates,
 )
 
 
@@ -108,6 +109,14 @@ class TestEnrichAndVerify(unittest.TestCase):
         self.assertTrue(g["has_prompt_or_method"])
         self.assertIn("Three.js", g["tech_stack"])
         self.assertEqual(g["genre"], "射击 FPS")
+
+    def test_clean_readme_text_strips_html_and_markdown_noise(self):
+        raw = '<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="logo.png"><img src="x.png"/></picture></p>\n# OpenFrontIO\nAn **online** [RTS](https://openfront.io) game!'
+        cleaned = clean_readme_text(raw)
+        self.assertNotIn("<p", cleaned)
+        self.assertNotIn("<picture", cleaned)
+        self.assertIn("OpenFrontIO", cleaned)
+        self.assertIn("online RTS game", cleaned)
 
 
 if __name__ == "__main__":

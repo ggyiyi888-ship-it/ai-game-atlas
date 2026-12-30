@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import html
 import json
 import os
 import re
@@ -173,6 +174,18 @@ def passes_quality_gate(
     return False, "low_signal"
 
 
+def clean_readme_text(raw: str) -> str:
+    txt = html.unescape(str(raw or ""))
+    txt = re.sub(r"<!--.*?-->", " ", txt, flags=re.S)
+    txt = re.sub(r"<style.*?</style>|<script.*?</script>", " ", txt, flags=re.S | re.I)
+    txt = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", txt)
+    txt = re.sub(r"<[^>]+>", " ", txt)
+    txt = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", txt)
+    txt = re.sub(r"[#*_`~>]+", " ", txt)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    return txt
+
+
 def fetch_github_repo_meta(repo_url: str, timeout: int = 12) -> tuple[int, str]:
     norm = extract_github_repo(repo_url)
     if not norm:
@@ -200,8 +213,7 @@ def fetch_github_repo_meta(repo_url: str, timeout: int = 12) -> tuple[int, str]:
             req = urllib.request.Request(raw_url, headers={"User-Agent": "ai-game-atlas/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 txt = resp.read(6000).decode("utf-8", errors="replace")
-                cleaned = re.sub(r"\s+", " ", re.sub(r"!\[[^\]]*\]\([^)]+\)", "", txt)).strip()
-                readme_excerpt = cleaned[:800]
+                readme_excerpt = clean_readme_text(txt)[:800]
                 break
         except Exception:
             continue

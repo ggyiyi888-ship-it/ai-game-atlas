@@ -83,14 +83,20 @@ class TestCaptureGifs(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p_white = Path(td) / "white.png"
             p_black = Path(td) / "black.png"
+            p_light_ui = Path(td) / "light_ui.png"
             p_game = Path(td) / "game.png"
             Image.new("RGB", (320, 180), (255, 255, 255)).save(p_white)
             Image.new("RGB", (320, 180), (0, 0, 0)).save(p_black)
+            # Light-mode puzzle game (88% white background + colored puzzle pieces) must NOT be rejected
+            im_light = Image.new("RGB", (320, 180), (252, 252, 252))
+            ImageDraw.Draw(im_light).rectangle([100, 50, 220, 130], fill=(70, 130, 230))
+            im_light.save(p_light_ui)
             im = Image.new("RGB", (320, 180), (30, 80, 140))
             ImageDraw.Draw(im).rectangle([40, 30, 260, 150], fill=(240, 140, 40))
             im.save(p_game)
             self.assertTrue(is_blank_or_uniform_image(p_white))
             self.assertTrue(is_blank_or_uniform_image(p_black))
+            self.assertFalse(is_blank_or_uniform_image(p_light_ui))
             self.assertFalse(is_blank_or_uniform_image(p_game))
 
     def test_extract_github_readme_media_resolves_relative_and_skips_badges(self):
