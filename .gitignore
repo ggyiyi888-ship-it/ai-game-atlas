@@ -1,0 +1,8 @@
+.x-profile/
+.tmp/
+__pycache__/
+*.pyc
+data/candidates.json
+data/approved_batch.json
+.superpowers/
+.env

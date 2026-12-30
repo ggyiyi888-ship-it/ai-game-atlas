@@ -1,0 +1,18 @@
+{
+  "x_queries": [
+    "(claude OR \"fable 5.2\" OR \"opus 5.6\" OR \"opus 5.5\") (game OR playable) (vercel.app OR github.io OR github.com OR patch.gg OR spawn.co OR claude.ai/artifact) -is:retweet",
+    "(\"gpt-6\" OR \"gpt-5\" OR codex OR gemini OR \"vibe coding\") (\"browser game\" OR \"playable game\" OR \"3d game\") (vercel.app OR github.io OR github.com OR itch.io OR patch.gg) -is:retweet",
+    "(\"made a game\" OR \"built a game\" OR \"one-shot\" game) (threejs OR webgl OR canvas OR procedural) (claude OR gpt OR gemini OR cursor) -is:retweet",
+    "(\"open source\" OR \"github.com\") (\"browser game\" OR \"web game\") (claude OR gpt OR gemini OR \"ai coded\" OR \"vibe coding\") -is:retweet",
+    "(\"用 AI 做\" OR \"Claude 做\" OR \"GPT 做\" OR \"Gemini 做\" OR \"手搓\") (游戏 OR 小游戏) (github OR vercel OR 试玩 OR 开源 OR 链接) -is:retweet",
+    "(Claude OR GPT OR Gemini) (ブラウザゲーム OR ゲーム 作っ) (github OR vercel OR 遊べ) -is:retweet",
+    "(클로드 OR Claude OR GPT) (게임 만들 OR 웹게임) (github OR vercel) -is:retweet"
+  ],
+  "github_queries": [
+    "\"made with claude\" game in:readme,description",
+    "\"vibe coding\" game in:readme,description,topics",
+    "\"ai-generated\" \"browser game\" in:readme,description,topics",
+    "threejs game claude in:readme,description",
+    "webgl2 procedural game ai in:readme,description"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "cdp_url": "http://127.0.0.1:9222",
+  "x_profile_dir": ".x-profile",
+  "max_daily_new": 15,
+  "patrol_batch_size": 20,
+  "cc0_lists": [
+    {
+      "name": "awesome-fable-5.2",
+      "url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-fable-5.2/main/data/works.json",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "name": "awesome-opus-5.6",
+      "url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.6/main/data/works.json",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "name": "awesome-opus-5.5",
+      "url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/data/works.json",
+      "model": "Claude Opus 5.5"
+    },
+    {
+      "name": "awesome-gpt-6.3-astra",
+      "url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-gpt-6.3-astra/main/data/works.json",
+      "model": "GPT-6.3 Astra"
+    }
+  ],
+  "hosting_domains": [
+    "github.io",
+    "vercel.app",
+    "netlify.app",
+    "pages.dev",
+    "itch.io",
+    "patch.gg",
+    "spawn.co",
+    "remix.gg",
+    "wavedash.com",
+    "aigameshare.com",
+    "usecrayon.ai",
+    "claude.ai",
+    "codepen.io"
+  ],
+  "blocked_domains": [
+    "x.com",
+    "twitter.com",
+    "t.co",
+    "youtube.com",
+    "youtu.be",
+    "tiktok.com",
+    "instagram.com",
+    "facebook.com",
+    "linkedin.com",
+    "reddit.com",
+    "medium.com",
+    "substack.com",
+    "techcrunch.com",
+    "theverge.com",
+    "producthunt.com",
+    "news.ycombinator.com",
+    "anthropic.com",
+    "openai.com",
+    "deepmind.google",
+    "fal.ai",
+    "openrouter.ai",
+    "cursor.com",
+    "fablelist.000ooo.ooo",
+    "opuslist.000ooo.ooo",
+    "onetagai.com"
+  ]
+}
