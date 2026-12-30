@@ -1,43 +1,564 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://xiayxi.com/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/index.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/about.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/privacy.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/disclaimer.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/worm-rider.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/openfrontio.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/hypersomnia.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/pacman.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/leonida.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/claude-of-tanks.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/sandboxels.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/inkline-town.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/breakwater.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/above-the-forgotten-kingdom.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/slay-the-singularity.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/komorebi.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/blockworld-hdr.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/evenfall-the-first-night.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/cryptbound.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/snack-hole-game.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/junkyard-titan.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/paintfield.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/monaco-grand-prix.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/living-room-tennis.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/tidefall.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/ashfall.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/swalpa-adjust.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/dustline.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/frost-survival-defense.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/passbound-sky.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/garua.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/spindle-city.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/vana-rush.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://xiayxi.com/guides/vibe-gp.html</loc><lastmod>2026-12-31</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xiayxi.com/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/index.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/index.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/index.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/index.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/about.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/about.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/privacy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/privacy.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/disclaimer.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/disclaimer.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/disclaimer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/tailfin-an-open-source-flight-sim-for-the-browse.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/a-one-shot-browser-game-with-no-libraries.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/worm-rider.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/worm-rider.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/worm-rider.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/worm-rider.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/worm-rider.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/worm-rider.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/worm-rider.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/worm-rider.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/openfrontio.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/openfrontio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/openfrontio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/openfrontio.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/openfrontio.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/openfrontio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/openfrontio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/openfrontio.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/hypersomnia.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/hypersomnia.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/pacman.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/pacman.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/pacman.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/pacman.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/pacman.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/pacman.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/pacman.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/pacman.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/leonida.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/leonida.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/leonida.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/leonida.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/leonida.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/leonida.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/leonida.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/leonida.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/claude-of-tanks.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/claude-of-tanks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/claude-of-tanks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/claude-of-tanks.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/claude-of-tanks.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/claude-of-tanks.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/claude-of-tanks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/claude-of-tanks.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/sandboxels.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/sandboxels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/sandboxels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/sandboxels.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/sandboxels.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/sandboxels.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/sandboxels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/sandboxels.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/inkline-town.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/inkline-town.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/inkline-town.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/inkline-town.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/inkline-town.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/inkline-town.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/inkline-town.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/inkline-town.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/breakwater.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/breakwater.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/breakwater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/breakwater.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/breakwater.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/breakwater.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/breakwater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/breakwater.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/above-the-forgotten-kingdom.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/above-the-forgotten-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/above-the-forgotten-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/above-the-forgotten-kingdom.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/above-the-forgotten-kingdom.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/above-the-forgotten-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/above-the-forgotten-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/above-the-forgotten-kingdom.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/slay-the-singularity.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/slay-the-singularity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/slay-the-singularity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/slay-the-singularity.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/slay-the-singularity.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/slay-the-singularity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/slay-the-singularity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/slay-the-singularity.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/komorebi.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/komorebi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/komorebi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/komorebi.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/komorebi.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/komorebi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/komorebi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/komorebi.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/blockworld-hdr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/blockworld-hdr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/blockworld-hdr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/blockworld-hdr.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/blockworld-hdr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/blockworld-hdr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/blockworld-hdr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/blockworld-hdr.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/evenfall-the-first-night.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/evenfall-the-first-night.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/evenfall-the-first-night.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/evenfall-the-first-night.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/evenfall-the-first-night.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/evenfall-the-first-night.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/evenfall-the-first-night.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/evenfall-the-first-night.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/cryptbound.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/cryptbound.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/cryptbound.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/cryptbound.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/cryptbound.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/cryptbound.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/cryptbound.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/cryptbound.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/fly-in-kit-a-flying-mini-game-for-a-caf.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/snack-hole-game.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/snack-hole-game.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/snack-hole-game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/snack-hole-game.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/snack-hole-game.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/snack-hole-game.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/snack-hole-game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/snack-hole-game.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/junkyard-titan.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/junkyard-titan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/junkyard-titan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/junkyard-titan.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/junkyard-titan.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/junkyard-titan.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/junkyard-titan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/junkyard-titan.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/paintfield.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/paintfield.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/paintfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/paintfield.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/paintfield.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/paintfield.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/paintfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/paintfield.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/monaco-grand-prix.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/monaco-grand-prix.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/monaco-grand-prix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/monaco-grand-prix.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/monaco-grand-prix.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/monaco-grand-prix.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/monaco-grand-prix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/monaco-grand-prix.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/living-room-tennis.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/living-room-tennis.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/living-room-tennis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/living-room-tennis.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/living-room-tennis.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/living-room-tennis.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/living-room-tennis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/living-room-tennis.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/minimal-game-with-procedural-graphics-in-javascr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/minimal-game-with-procedural-graphics-in-javascr.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/tidefall.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tidefall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/tidefall.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/tidefall.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/tidefall.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tidefall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/tidefall.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/tidefall.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/ashfall.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/ashfall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/ashfall.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/ashfall.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/ashfall.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/ashfall.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/ashfall.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/ashfall.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/swalpa-adjust.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/swalpa-adjust.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/swalpa-adjust.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/swalpa-adjust.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/swalpa-adjust.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/swalpa-adjust.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/swalpa-adjust.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/swalpa-adjust.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/dustline.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/dustline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/dustline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/dustline.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/dustline.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/dustline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/dustline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/dustline.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/frost-survival-defense.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/frost-survival-defense.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/frost-survival-defense.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/frost-survival-defense.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/frost-survival-defense.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/frost-survival-defense.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/frost-survival-defense.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/frost-survival-defense.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vanilla-roguelike-my-5-year-solo-ruby-project-no.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/passbound-sky.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/passbound-sky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/passbound-sky.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/passbound-sky.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/passbound-sky.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/passbound-sky.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/passbound-sky.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/passbound-sky.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/garua.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/garua.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/garua.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/garua.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/garua.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/garua.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/garua.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/garua.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/spindle-city.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/spindle-city.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/spindle-city.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/spindle-city.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/spindle-city.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/spindle-city.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/spindle-city.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/spindle-city.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/vana-rush.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vana-rush.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vana-rush.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vana-rush.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/vana-rush.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vana-rush.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vana-rush.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vana-rush.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/vibe-gp.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vibe-gp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vibe-gp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vibe-gp.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/vibe-gp.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/vibe-gp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/vibe-gp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/vibe-gp.html"/>
+  </url>
 </urlset>

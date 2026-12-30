@@ -9,6 +9,7 @@ from typing import Any
 
 from scripts.build_seo_pages import ADSENSE_CLIENT, CUSTOM_DOMAIN, GSC_META_CONTENT, build_seo_and_compliance_pages
 from scripts.common import PROJECT_ROOT, save_json
+from scripts.i18n_en import derive_english_fields
 
 STYLES_CSS = r""":root {
   --bg: #0a0d14;
@@ -73,6 +74,8 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--surface); font-size: 13px; color: var(--muted); transition: 0.15s;
 }
 .nav-btn:hover { color: var(--text); border-color: var(--border-hi); background: var(--surface-2); }
+.lang-switch { color: var(--accent); border-color: rgba(76, 194, 255, 0.38); font-weight: 600; }
+.lang-switch:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
 .hero { padding: 34px 0 22px; }
 .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -0.03em; }
@@ -274,16 +277,149 @@ footer {
 """
 
 APP_JS = r"""(function () {
+  const LANG = (String(window.__ATLAS_LANG__ || document.documentElement.lang || 'zh')).toLowerCase().startsWith('en') ? 'en' : 'zh';
+  const IS_EN = LANG === 'en';
+  const ASSET_BASE = String(window.__ATLAS_BASE__ || '.').replace(/\/$/, '');
+
   const GENRE_META = {
-    '射击 FPS': { icon: '🔫', order: 1 },
-    'RPG/冒险': { icon: '⚔️', order: 2 },
-    '动作/平台': { icon: '🏃', order: 3 },
-    '竞速/物理': { icon: '🏎️', order: 4 },
-    '策略/模拟': { icon: '♟️', order: 5 },
-    '益智/解谜': { icon: '🧩', order: 6 },
-    '沙盒/3D 探索': { icon: '🌍', order: 7 },
-    '其他': { icon: '✨', order: 8 },
+    '射击 FPS': { icon: '🔫', order: 1, en: 'FPS & Shooter' },
+    'RPG/冒险': { icon: '⚔️', order: 2, en: 'RPG & Adventure' },
+    '动作/平台': { icon: '🏃', order: 3, en: 'Action & Platformer' },
+    '竞速/物理': { icon: '🏎️', order: 4, en: 'Racing & Physics' },
+    '策略/模拟': { icon: '♟️', order: 5, en: 'Strategy & Sim' },
+    '益智/解谜': { icon: '🧩', order: 6, en: 'Puzzle & Logic' },
+    '沙盒/3D 探索': { icon: '🌍', order: 7, en: 'Sandbox & 3D World' },
+    '其他': { icon: '✨', order: 8, en: 'Experimental' },
   };
+
+  const TAG_EN_MAP = {
+    'AI 辅助编程': 'AI-Assisted',
+    '独立代码游戏': 'Indie Code',
+    '纯代码无素材': 'Procedural / Zero-Asset',
+    '单文件': 'Single-File',
+    '开源代码': 'Open Source',
+    'OSM 地理数据': 'OSM Geo Data',
+    '开放世界': 'Open World',
+    '体素引擎': 'Voxel Engine',
+    '物理破坏': 'Physics Destruction',
+    '3D 叙事': '3D Narrative',
+    '体积雾 Shader': 'Volumetric Fog Shader',
+    '多智能体编排': 'Multi-Agent',
+    '动作战斗': 'Action Combat',
+    'Persistent 模式': 'Persistent Mode',
+    'Blender 脚本': 'Blender Script',
+    '像素美术': 'Pixel Art',
+    '互动叙事': 'Interactive Fiction',
+    'fal AI 素材': 'fal AI Assets',
+    '塔防策略': 'Tower Defense',
+    '高速夜景': 'Night Racing',
+    'js13k 极限代码': 'js13k Compact',
+  };
+
+  const SOURCE_EN_MAP = {
+    'X / AI 榜单': 'X / AI Showcase',
+    'GitHub 开源': 'GitHub OSS',
+    'Show HN': 'Show HN',
+    'itch.io': 'itch.io',
+    'Spawn.co': 'Spawn.co',
+    '其他来源': 'Community',
+  };
+
+  const UI = IS_EN ? {
+    allGames: '🎮 All Games',
+    sourceLabel: 'Source',
+    allSources: 'All Sources',
+    techLabel: 'Stack',
+    allTech: 'All',
+    picksLabel: 'Picks',
+    onlyOS: '★ Open Source Only',
+    onlyMethod: '💡 With Build Notes',
+    onlyRecent7d: '🆕 Added Last 7d',
+    viewGrouped: '📦 By Genre',
+    viewFlat: '▦ Flat Grid',
+    badgeOS: 'Open Source',
+    badgeMethod: 'Build Notes',
+    btnPlay: '▶ Play',
+    btnPlayFull: '▶ Play in Browser',
+    btnSource: '</> Code',
+    btnSourceFull: '</> View GitHub Source',
+    btnDetails: 'Details',
+    secOverview: 'Overview',
+    secHow: 'How It Was Made & Key Takeaways',
+    secPrompt: 'Public Prompt Excerpt',
+    noSummary: 'No summary available yet.',
+    noHow: 'Open the source repo or original post to explore implementation details.',
+    anonCreator: 'Indie Creator',
+    addedPrefix: 'Added',
+    emptyState: 'No matching games found. Try clearing filters or searching another keyword.',
+    loadMore: (n) => `Load more (${n} remaining)`,
+    countGrouped: (n) => `${n} games grouped by genre (showing top 6 per genre)`,
+    countFlat: (shown, match, total) => `Showing ${shown} of ${match} games (${total} total in atlas)`,
+    catCount: (n) => `${n} games`,
+    catMore: (n) => `View all ${n} →`,
+    loadErr: 'Could not load data/games.json. Please open via a local server or GitHub Pages.',
+  } : {
+    allGames: '🎮 全部游戏',
+    sourceLabel: '来源',
+    allSources: '全部来源',
+    techLabel: '技术',
+    allTech: '全部',
+    picksLabel: '精选',
+    onlyOS: '★ 仅看开源代码',
+    onlyMethod: '💡 仅看含制作方法',
+    onlyRecent7d: '🆕 近 7 天新增',
+    viewGrouped: '📦 按分类分组',
+    viewFlat: '▦ 平铺网格',
+    badgeOS: '开源源码',
+    badgeMethod: '含制作方法',
+    btnPlay: '▶ 试玩',
+    btnPlayFull: '▶ 在线试玩',
+    btnSource: '</> 源码',
+    btnSourceFull: '</> 查看 GitHub 源码',
+    btnDetails: '拆解',
+    secOverview: '作品简介',
+    secHow: '制作方法与学习要点',
+    secPrompt: '公开提示词摘录',
+    noSummary: '暂无简介',
+    noHow: '暂无详细拆解，可点击原帖或源码查看。',
+    anonCreator: '独立开发者',
+    addedPrefix: '收录于',
+    emptyState: '没有匹配的游戏，试试清空筛选条件或换个关键词。',
+    loadMore: (n) => `加载更多（剩余 ${n} 款）`,
+    countGrouped: (n) => `共 ${n} 款游戏，已按玩法分类展示（每类先展前 6 款）`,
+    countFlat: (shown, match, total) => `当前显示 ${shown} / ${match} 款游戏（库内总计 ${total} 款）`,
+    catCount: (n) => `共 ${n} 款`,
+    catMore: (n) => `查看该分类全部 ${n} 款 →`,
+    loadErr: '未能加载 data/games.json，请通过本地服务器或 GitHub Pages 打开。',
+  };
+
+  function displayGenre(gr) {
+    const k = gr || '其他';
+    if (!IS_EN) return k;
+    return (GENRE_META[k] && GENRE_META[k].en) || k;
+  }
+
+  function displayTag(t) {
+    if (!IS_EN) return t;
+    return TAG_EN_MAP[t] || t;
+  }
+
+  function displaySource(sb) {
+    if (!IS_EN) return sb;
+    return SOURCE_EN_MAP[sb] || sb;
+  }
+
+  function gameTitle(g) {
+    return IS_EN ? (g.title || g.title_zh || g.id) : (g.title_zh || g.title || g.id);
+  }
+
+  function gameSummary(g) {
+    return IS_EN ? (g.summary_en || g.summary_zh || '') : (g.summary_zh || g.summary_en || '');
+  }
+
+  function gameHow(g) {
+    return IS_EN ? (g.how_it_was_made_en || g.how_it_was_made || '') : (g.how_it_was_made || g.how_it_was_made_en || '');
+  }
 
   const state = {
     games: [],
@@ -357,11 +493,11 @@ APP_JS = r"""(function () {
 
   function postButtonLabel(url) {
     const u = String(url || '').toLowerCase();
-    if (u.includes('x.com/') || u.includes('twitter.com/')) return 'X 原帖';
-    if (u.includes('news.ycombinator.com/')) return 'HN 讨论';
-    if (u.includes('itch.io/')) return 'itch 主页';
-    if (u.includes('spawn.co/')) return 'Spawn 页';
-    return '原帖';
+    if (u.includes('x.com/') || u.includes('twitter.com/')) return IS_EN ? 'X Post' : 'X 原帖';
+    if (u.includes('news.ycombinator.com/')) return IS_EN ? 'HN Thread' : 'HN 讨论';
+    if (u.includes('itch.io/')) return IS_EN ? 'itch.io' : 'itch 主页';
+    if (u.includes('spawn.co/')) return IS_EN ? 'Spawn' : 'Spawn 页';
+    return IS_EN ? 'Post' : '原帖';
   }
 
   function el(tag, className, text) {
@@ -388,7 +524,7 @@ APP_JS = r"""(function () {
     els.categoryTabs.innerHTML = '';
 
     const allTab = el('button', 'cat-tab' + (state.genre === 'ALL' ? ' active' : ''));
-    allTab.appendChild(el('span', '', '🎮 全部游戏'));
+    allTab.appendChild(el('span', '', UI.allGames));
     allTab.appendChild(el('span', 'cat-tab-cnt', String(state.games.length)));
     allTab.onclick = () => { state.genre = 'ALL'; state.pageLimit = 36; render(); };
     els.categoryTabs.appendChild(allTab);
@@ -398,7 +534,7 @@ APP_JS = r"""(function () {
       .forEach(([name, cnt]) => {
         const icon = (GENRE_META[name] || {}).icon || '🎮';
         const tab = el('button', 'cat-tab' + (state.genre === name ? ' active' : ''));
-        tab.appendChild(el('span', '', `${icon} ${name}`));
+        tab.appendChild(el('span', '', `${icon} ${displayGenre(name)}`));
         tab.appendChild(el('span', 'cat-tab-cnt', String(cnt)));
         tab.onclick = () => {
           state.genre = (state.genre === name ? 'ALL' : name);
@@ -423,23 +559,23 @@ APP_JS = r"""(function () {
     });
 
     els.sources.innerHTML = '';
-    els.sources.appendChild(el('span', 'pill-label', '来源'));
-    const allS = el('button', 'pill' + (state.source === 'ALL' ? ' active' : ''), '全部来源');
+    els.sources.appendChild(el('span', 'pill-label', UI.sourceLabel));
+    const allS = el('button', 'pill' + (state.source === 'ALL' ? ' active' : ''), UI.allSources);
     allS.onclick = () => { state.source = 'ALL'; state.pageLimit = 36; render(); };
     els.sources.appendChild(allS);
     Array.from(srcCounts.entries()).sort((a, b) => b[1] - a[1]).forEach(([name, cnt]) => {
-      const b = el('button', 'pill' + (state.source === name ? ' active' : ''), `${name} (${cnt})`);
+      const b = el('button', 'pill' + (state.source === name ? ' active' : ''), `${displaySource(name)} (${cnt})`);
       b.onclick = () => { state.source = (state.source === name ? 'ALL' : name); state.pageLimit = 36; render(); };
       els.sources.appendChild(b);
     });
 
     els.techs.innerHTML = '';
-    els.techs.appendChild(el('span', 'pill-label', '技术'));
-    const allT = el('button', 'pill' + (state.tech === 'ALL' ? ' active' : ''), '全部');
+    els.techs.appendChild(el('span', 'pill-label', UI.techLabel));
+    const allT = el('button', 'pill' + (state.tech === 'ALL' ? ' active' : ''), UI.allTech);
     allT.onclick = () => { state.tech = 'ALL'; state.pageLimit = 36; render(); };
     els.techs.appendChild(allT);
     Array.from(techCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([name, cnt]) => {
-      const b = el('button', 'pill' + (state.tech === name ? ' active' : ''), `${name} (${cnt})`);
+      const b = el('button', 'pill' + (state.tech === name ? ' active' : ''), `${displayTag(name)} (${cnt})`);
       b.onclick = () => { state.tech = (state.tech === name ? 'ALL' : name); state.pageLimit = 36; render(); };
       els.techs.appendChild(b);
     });
@@ -447,11 +583,11 @@ APP_JS = r"""(function () {
 
   function renderTogglePills() {
     els.toggles.innerHTML = '';
-    els.toggles.appendChild(el('span', 'pill-label', '精选'));
+    els.toggles.appendChild(el('span', 'pill-label', UI.picksLabel));
     const specs = [
-      { key: 'onlyOpenSource', label: '★ 仅看开源代码', cls: 'mint' },
-      { key: 'onlyMethod', label: '💡 仅看含制作方法', cls: 'amber' },
-      { key: 'onlyRecent7d', label: '🆕 近 7 天新增', cls: '' },
+      { key: 'onlyOpenSource', label: UI.onlyOS, cls: 'mint' },
+      { key: 'onlyMethod', label: UI.onlyMethod, cls: 'amber' },
+      { key: 'onlyRecent7d', label: UI.onlyRecent7d, cls: '' },
     ];
     specs.forEach(s => {
       const active = Boolean(state[s.key]);
@@ -463,9 +599,9 @@ APP_JS = r"""(function () {
 
   function renderViewToggle() {
     els.viewModeToggle.innerHTML = '';
-    const gBtn = el('button', 'view-btn' + (state.viewMode === 'grouped' ? ' active' : ''), '📦 按分类分组');
+    const gBtn = el('button', 'view-btn' + (state.viewMode === 'grouped' ? ' active' : ''), UI.viewGrouped);
     gBtn.onclick = () => { state.viewMode = 'grouped'; render(); };
-    const fBtn = el('button', 'view-btn' + (state.viewMode === 'flat' ? ' active' : ''), '▦ 平铺网格');
+    const fBtn = el('button', 'view-btn' + (state.viewMode === 'flat' ? ' active' : ''), UI.viewFlat);
     fBtn.onclick = () => { state.viewMode = 'flat'; render(); };
     els.viewModeToggle.appendChild(gBtn);
     els.viewModeToggle.appendChild(fBtn);
@@ -487,8 +623,11 @@ APP_JS = r"""(function () {
       }
       if (q) {
         const hay = [
-          g.title, g.title_zh, g.author, g.genre, g.summary_zh, g.how_it_was_made, sourceBucket(g),
+          g.title, g.title_zh, g.author, g.genre, displayGenre(g.genre),
+          g.summary_zh, g.summary_en, g.how_it_was_made, g.how_it_was_made_en,
+          sourceBucket(g), displaySource(sourceBucket(g)),
           ...(g.models || []), ...(g.tech_stack || []),
+          ...(g.models || []).map(displayTag), ...(g.tech_stack || []).map(displayTag),
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -527,13 +666,15 @@ APP_JS = r"""(function () {
     : null;
 
   function relAsset(p) {
-    if (!p) return './assets/no-preview.svg';
-    return './' + String(p).replace(/^\.?\//, '');
+    if (!p) return ASSET_BASE + '/assets/no-preview.svg';
+    return ASSET_BASE + '/' + String(p).replace(/^\.?\//, '');
   }
 
   function openModal(g) {
-    els.modalTitle.textContent = g.title_zh || g.title;
-    els.modalSub.textContent = `${g.title !== g.title_zh ? g.title + ' · ' : ''}${g.author || '匿名创作者'} · ${sourceBucket(g)} · 收录于 ${g.added_at || '-'}`;
+    const mainTitle = gameTitle(g);
+    els.modalTitle.textContent = mainTitle;
+    const altTitle = (!IS_EN && g.title && g.title !== g.title_zh) ? (g.title + ' · ') : '';
+    els.modalSub.textContent = `${altTitle}${g.author || UI.anonCreator} · ${displaySource(sourceBucket(g))} · ${UI.addedPrefix} ${g.added_at || '-'}`;
     els.modalBody.innerHTML = '';
 
     const posterSrc = relAsset(g.preview_poster || g.gif);
@@ -550,37 +691,37 @@ APP_JS = r"""(function () {
     } else {
       const img = el('img', 'modal-preview');
       img.src = posterSrc;
-      img.alt = g.title_zh || g.title;
-      img.onerror = () => { img.src = './assets/no-preview.svg'; };
+      img.alt = mainTitle;
+      img.onerror = () => { img.src = ASSET_BASE + '/assets/no-preview.svg'; };
       els.modalBody.appendChild(img);
     }
 
     const tags = el('div', 'tags');
-    (g.models || []).forEach(m => tags.appendChild(el('span', 'tag model', m)));
-    (g.tech_stack || []).forEach(t => tags.appendChild(el('span', 'tag', t)));
-    if (g.genre) tags.appendChild(el('span', 'tag', g.genre));
+    (g.models || []).forEach(m => tags.appendChild(el('span', 'tag model', displayTag(m))));
+    (g.tech_stack || []).forEach(t => tags.appendChild(el('span', 'tag', displayTag(t))));
+    if (g.genre) tags.appendChild(el('span', 'tag', displayGenre(g.genre)));
     els.modalBody.appendChild(tags);
 
     const sec1 = el('div', 'modal-section');
-    sec1.appendChild(el('h4', '', '作品简介'));
-    sec1.appendChild(el('p', '', g.summary_zh || '暂无简介'));
+    sec1.appendChild(el('h4', '', UI.secOverview));
+    sec1.appendChild(el('p', '', gameSummary(g) || UI.noSummary));
     els.modalBody.appendChild(sec1);
 
     const sec2 = el('div', 'modal-section');
-    sec2.appendChild(el('h4', '', '制作方法与学习要点'));
-    sec2.appendChild(el('p', '', g.how_it_was_made || '暂无详细拆解，可点击原帖或源码查看。'));
+    sec2.appendChild(el('h4', '', UI.secHow));
+    sec2.appendChild(el('p', '', gameHow(g) || UI.noHow));
     els.modalBody.appendChild(sec2);
 
     if (g.prompt_excerpt) {
       const secP = el('div', 'modal-section');
-      secP.appendChild(el('h4', '', '公开提示词摘录'));
+      secP.appendChild(el('h4', '', UI.secPrompt));
       secP.appendChild(el('pre', 'prompt-pre', g.prompt_excerpt));
       els.modalBody.appendChild(secP);
     }
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', '▶ 在线试玩', g.play_url));
-    if (g.repo_url) actions.appendChild(makeLink('btn btn-os', '</> 查看 GitHub 源码', g.repo_url));
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlayFull, g.play_url));
+    if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSourceFull, g.repo_url));
     if (g.post_url && g.post_url !== g.play_url) actions.appendChild(makeLink('btn', postButtonLabel(g.post_url), g.post_url));
     els.modalBody.appendChild(actions);
 
@@ -594,6 +735,7 @@ APP_JS = r"""(function () {
   }
 
   function renderCard(g) {
+    const mainTitle = gameTitle(g);
     const card = el('article', 'card');
     const thumb = el('div', 'thumb-wrap');
     thumb.onclick = () => openModal(g);
@@ -612,7 +754,7 @@ APP_JS = r"""(function () {
       vid.onerror = () => {
         const fallbackImg = el('img');
         fallbackImg.src = posterSrc;
-        fallbackImg.alt = g.title_zh || g.title;
+        fallbackImg.alt = mainTitle;
         vid.replaceWith(fallbackImg);
       };
       thumb.appendChild(vid);
@@ -626,38 +768,40 @@ APP_JS = r"""(function () {
       const img = el('img');
       img.loading = 'lazy';
       img.src = posterSrc;
-      img.alt = g.title_zh || g.title;
-      img.onerror = () => { img.src = './assets/no-preview.svg'; };
+      img.alt = mainTitle;
+      img.onerror = () => { img.src = ASSET_BASE + '/assets/no-preview.svg'; };
       thumb.appendChild(img);
     }
 
     const overlay = el('div', 'badges-overlay');
-    if (g.is_open_source) overlay.appendChild(el('span', 'badge badge-os', '开源源码'));
-    if (g.has_prompt_or_method) overlay.appendChild(el('span', 'badge badge-method', '含制作方法'));
+    if (g.is_open_source) overlay.appendChild(el('span', 'badge badge-os', UI.badgeOS));
+    if (g.has_prompt_or_method) overlay.appendChild(el('span', 'badge badge-method', UI.badgeMethod));
     thumb.appendChild(overlay);
-    if (g.genre) thumb.appendChild(el('span', 'badge badge-genre', g.genre));
+    if (g.genre) thumb.appendChild(el('span', 'badge badge-genre', displayGenre(g.genre)));
     card.appendChild(thumb);
 
     const body = el('div', 'card-body');
     const titleWrap = el('div');
-    const h3 = el('h3', 'card-title', g.title_zh || g.title);
+    const h3 = el('h3', 'card-title', mainTitle);
     h3.onclick = () => openModal(g);
     titleWrap.appendChild(h3);
-    if (g.title && g.title_zh && g.title !== g.title_zh) {
+    if (!IS_EN && g.title && g.title_zh && g.title !== g.title_zh) {
       titleWrap.appendChild(el('div', 'card-subtitle', g.title));
     }
     body.appendChild(titleWrap);
 
     const tags = el('div', 'tags');
-    (g.models || []).slice(0, 2).forEach(m => tags.appendChild(el('span', 'tag model', m)));
-    (g.tech_stack || []).slice(0, 3).forEach(t => tags.appendChild(el('span', 'tag', t)));
+    (g.models || []).slice(0, 2).forEach(m => tags.appendChild(el('span', 'tag model', displayTag(m))));
+    (g.tech_stack || []).slice(0, 3).forEach(t => tags.appendChild(el('span', 'tag', displayTag(t))));
     body.appendChild(tags);
 
-    if (g.summary_zh) body.appendChild(el('p', 'summary', g.summary_zh));
-    if (g.how_it_was_made) body.appendChild(el('div', 'method-box', '💡 ' + g.how_it_was_made));
+    const sumText = gameSummary(g);
+    const howText = gameHow(g);
+    if (sumText) body.appendChild(el('p', 'summary', sumText));
+    if (howText) body.appendChild(el('div', 'method-box', '💡 ' + howText));
 
     const meta = el('div', 'card-meta');
-    const left = el('span', '', `${g.author || '独立开发者'} · ${sourceBucket(g)}`);
+    const left = el('span', '', `${g.author || UI.anonCreator} · ${displaySource(sourceBucket(g))}`);
     const rightParts = [];
     if (Number(g.likes || 0) > 0) rightParts.push(`♥ ${formatNum(g.likes)}`);
     if (Number(g.stars || 0) > 0) rightParts.push(`★ ${formatNum(g.stars)}`);
@@ -667,9 +811,9 @@ APP_JS = r"""(function () {
     body.appendChild(meta);
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', '▶ 试玩', g.play_url));
-    if (g.repo_url) actions.appendChild(makeLink('btn btn-os', '</> 源码', g.repo_url));
-    const detailBtn = el('button', 'btn', '拆解');
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlay, g.play_url));
+    if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSource, g.repo_url));
+    const detailBtn = el('button', 'btn', UI.btnDetails);
     detailBtn.onclick = () => openModal(g);
     actions.appendChild(detailBtn);
     if (g.post_url && g.post_url !== g.play_url) {
@@ -697,12 +841,12 @@ APP_JS = r"""(function () {
         const head = el('div', 'cat-section-head');
         const icon = (GENRE_META[genreName] || {}).icon || '🎮';
         const title = el('h2', 'cat-section-title');
-        title.appendChild(el('span', '', `${icon} ${genreName}`));
-        title.appendChild(el('span', 'cat-section-cnt', `共 ${items.length} 款`));
+        title.appendChild(el('span', '', `${icon} ${displayGenre(genreName)}`));
+        title.appendChild(el('span', 'cat-section-cnt', UI.catCount(items.length)));
         head.appendChild(title);
 
         if (items.length > 6) {
-          const moreBtn = el('button', 'cat-more-btn', `查看该分类全部 ${items.length} 款 →`);
+          const moreBtn = el('button', 'cat-more-btn', UI.catMore(items.length));
           moreBtn.onclick = () => {
             state.genre = genreName;
             state.pageLimit = 60;
@@ -730,8 +874,8 @@ APP_JS = r"""(function () {
     const list = filterAndSort();
     const useGrouped = (state.viewMode === 'grouped' && state.genre === 'ALL' && !state.query.trim());
     els.resultCount.textContent = useGrouped
-      ? `共 ${list.length} 款游戏，已按玩法分类展示（每类先展前 6 款）`
-      : `当前显示 ${Math.min(list.length, state.pageLimit)} / ${list.length} 款游戏（库内总计 ${state.games.length} 款）`;
+      ? UI.countGrouped(list.length)
+      : UI.countFlat(Math.min(list.length, state.pageLimit), list.length, state.games.length);
 
     const hasFilter = Boolean(state.query || state.onlyOpenSource || state.onlyMethod || state.onlyRecent7d || state.genre !== 'ALL' || state.source !== 'ALL' || state.tech !== 'ALL');
     els.clearBtn.style.display = hasFilter ? '' : 'none';
@@ -739,7 +883,7 @@ APP_JS = r"""(function () {
     els.gridWrap.innerHTML = '';
     els.loadMoreWrap.innerHTML = '';
     if (!list.length) {
-      els.gridWrap.appendChild(el('div', 'empty-state', '没有匹配的游戏，试试清空筛选条件或换个关键词。'));
+      els.gridWrap.appendChild(el('div', 'empty-state', UI.emptyState));
       return;
     }
 
@@ -753,7 +897,7 @@ APP_JS = r"""(function () {
     els.gridWrap.appendChild(flatGrid);
 
     if (list.length > state.pageLimit) {
-      const btn = el('button', 'load-more-btn', `加载更多（剩余 ${list.length - state.pageLimit} 款）`);
+      const btn = el('button', 'load-more-btn', UI.loadMore(list.length - state.pageLimit));
       btn.onclick = () => { state.pageLimit += 36; render(); };
       els.loadMoreWrap.appendChild(btn);
     }
@@ -790,13 +934,13 @@ APP_JS = r"""(function () {
   if (Array.isArray(window.__ATLAS_DATA__)) {
     hydrate(window.__ATLAS_DATA__);
   }
-  fetch('./data/games.json')
+  fetch(ASSET_BASE + '/data/games.json')
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(data => hydrate(data))
     .catch(() => {
       if (!state.games.length) {
         els.gridWrap.innerHTML = '';
-        els.gridWrap.appendChild(el('div', 'empty-state', '未能加载 ./data/games.json，请通过本地服务器或 GitHub Pages 打开。'));
+        els.gridWrap.appendChild(el('div', 'empty-state', UI.loadErr));
       }
     });
 })();
@@ -808,23 +952,103 @@ def _sanitize_md(text: str) -> str:
     return clean.replace("|", "\\|")
 
 
-def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date: str) -> str:
+def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date: str, lang: str = "zh-CN") -> str:
+    is_en = lang.lower().startswith("en")
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com"
     submit_url = f"{repo_url}/issues/new" if repo_slug else "https://github.com"
-    # Escape closing script tag for safe inline JSON hydration
-    inline_json = json.dumps(games, ensure_ascii=False).replace("</", "<\\/")
+
+    if is_en:
+        slim = [
+            {k: v for k, v in g.items() if k not in ("title_zh", "summary_zh", "how_it_was_made")}
+            for g in games
+        ]
+        inline_json = json.dumps(slim, ensure_ascii=False).replace("</", "<\\/")
+        title = "AI Game Atlas · Playable AI-Coded Browser Games & Open-Source Code"
+        desc = f"Daily curated playable browser games built with AI coding models, featuring GitHub source code and technical breakdowns. Updated {updated_date}."
+        canonical = f"https://{CUSTOM_DOMAIN}/en/"
+        css_href = "../styles.css"
+        js_href = "../app.js"
+        asset_base = ".."
+        lang_code = "en"
+        brand_sub = "Playable AI-Coded Games & Open-Source Lab"
+        nav_guides = "Source Guides"
+        nav_about = "About"
+        nav_repo = "GitHub ↗"
+        nav_submit = "Submit / Removal"
+        switch_href = "../index.html"
+        switch_label = "🌐 中文"
+        switch_hreflang = "zh-CN"
+        hero_h1 = "Discover Playable Browser Games Built with AI Code Every Day"
+        hero_p = "Playable AI-coded web games collected across models, spotlighting <strong>open-source GitHub repos</strong>, <strong>shader &amp; engine breakdowns</strong>, and <strong>practical build notes</strong>."
+        lbl_total = "Playable Games"
+        lbl_os = "Open-Source Repos"
+        lbl_method = "Build Breakdowns"
+        lbl_updated = "Last Updated"
+        aria_cats = "Game genres"
+        aria_ctrl = "Search and filters"
+        search_ph = "Search games, creators, Three.js / WebGPU, source platform, or build notes..."
+        aria_sort = "Sort by"
+        opt_newest = "Newest Added"
+        opt_likes = "Most Popular"
+        opt_os = "Open Source First"
+        loading_txt = "Loading..."
+        clear_txt = "Clear All Filters"
+        aria_view = "Switch view mode"
+        close_lbl = "Close"
+        footer_copy = "All game rights belong to their original creators. AI Game Atlas is an educational index with short previews and does not host third-party games."
+        f_guides, f_about, f_privacy, f_disclaimer = "Source Guides", "About", "Privacy Policy", "Disclaimer"
+    else:
+        inline_json = json.dumps(games, ensure_ascii=False).replace("</", "<\\/")
+        title = "AI Game Atlas · AI 代码游戏灵感与学习库"
+        desc = f"每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {updated_date}。"
+        canonical = f"https://{CUSTOM_DOMAIN}/"
+        css_href = "./styles.css"
+        js_href = "./app.js"
+        asset_base = "."
+        lang_code = "zh"
+        brand_sub = "AI 代码游戏灵感与学习库"
+        nav_guides = "源码拆解专栏"
+        nav_about = "关于我们"
+        nav_repo = "GitHub 仓库 ↗"
+        nav_submit = "投稿 / 移除申请"
+        switch_href = "./en/index.html"
+        switch_label = "🌐 EN"
+        switch_hreflang = "en"
+        hero_h1 = "每天发现用 AI 写代码做出的可玩游戏"
+        hero_p = "跨模型收集浏览器直接可玩的 AI 代码游戏，重点沉淀 <strong>GitHub 开源源码</strong>、<strong>技术栈拆解</strong>与<strong>制作方法/提示词要点</strong>，边玩边学怎么做游戏。"
+        lbl_total = "款可玩游戏"
+        lbl_os = "个开源源码"
+        lbl_method = "篇做法拆解"
+        lbl_updated = "最近更新"
+        aria_cats = "游戏玩法分类"
+        aria_ctrl = "筛选与检索"
+        search_ph = "搜索游戏名、作者、Three.js / WebGL、来源平台、制作方法关键词..."
+        aria_sort = "排序方式"
+        opt_newest = "按最新收录排序"
+        opt_likes = "按热度点赞排序"
+        opt_os = "优先显示开源代码"
+        loading_txt = "加载中..."
+        clear_txt = "清空全部筛选"
+        aria_view = "切换展示方式"
+        close_lbl = "关闭"
+        footer_copy = "所有游戏与创意版权均归原作者所有；本站仅做学习索引与短时预览，不托管游戏本体。"
+        f_guides, f_about, f_privacy, f_disclaimer = "源码拆解专栏", "关于我们", "隐私政策", "免责声明"
+
     return f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="{html.escape(lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI Game Atlas · AI 代码游戏灵感与学习库</title>
-  <meta name="description" content="每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {html.escape(updated_date)}。">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
   <meta name="google-site-verification" content="{html.escape(GSC_META_CONTENT)}">
   <meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
-  <link rel="canonical" href="https://{html.escape(CUSTOM_DOMAIN)}/">
+  <link rel="canonical" href="{html.escape(canonical)}">
+  <link rel="alternate" hreflang="zh-CN" href="https://{html.escape(CUSTOM_DOMAIN)}/">
+  <link rel="alternate" hreflang="en" href="https://{html.escape(CUSTOM_DOMAIN)}/en/">
+  <link rel="alternate" hreflang="x-default" href="https://{html.escape(CUSTOM_DOMAIN)}/">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
   <header class="topbar">
@@ -832,38 +1056,39 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
       <div class="brand">
         <span class="brand-dot"></span>
         <span>AI Game Atlas</span>
-        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+        <span class="brand-sub">{html.escape(brand_sub)}</span>
       </div>
       <nav class="nav-links">
-        <a class="nav-btn" href="./guides/index.html">源码拆解专栏</a>
-        <a class="nav-btn" href="./about.html">关于我们</a>
-        <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-        <a class="nav-btn" href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">投稿 / 移除申请</a>
+        <a class="nav-btn" href="./guides/index.html">{html.escape(nav_guides)}</a>
+        <a class="nav-btn" href="./about.html">{html.escape(nav_about)}</a>
+        <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">{html.escape(nav_repo)}</a>
+        <a class="nav-btn" href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">{html.escape(nav_submit)}</a>
+        <a class="nav-btn lang-switch" href="{switch_href}" hreflang="{switch_hreflang}">{switch_label}</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>每天发现用 AI 写代码做出的可玩游戏</h1>
-      <p>跨模型收集浏览器直接可玩的 AI 代码游戏，重点沉淀 <strong>GitHub 开源源码</strong>、<strong>技术栈拆解</strong>与<strong>制作方法/提示词要点</strong>，边玩边学怎么做游戏。</p>
+      <h1>{html.escape(hero_h1)}</h1>
+      <p>{hero_p}</p>
       <div class="stats-grid">
-        <div class="stat-pill"><span class="stat-val accent" id="statTotal">{len(games)}</span><span class="stat-lbl">款可玩游戏</span></div>
-        <div class="stat-pill"><span class="stat-val mint" id="statOS">{sum(1 for g in games if g.get('is_open_source'))}</span><span class="stat-lbl">个开源源码</span></div>
-        <div class="stat-pill"><span class="stat-val amber" id="statMethod">{sum(1 for g in games if g.get('has_prompt_or_method'))}</span><span class="stat-lbl">篇做法拆解</span></div>
-        <div class="stat-pill"><span class="stat-val" id="statUpdated">{html.escape(updated_date)}</span><span class="stat-lbl">最近更新</span></div>
+        <div class="stat-pill"><span class="stat-val accent" id="statTotal">{len(games)}</span><span class="stat-lbl">{html.escape(lbl_total)}</span></div>
+        <div class="stat-pill"><span class="stat-val mint" id="statOS">{sum(1 for g in games if g.get('is_open_source'))}</span><span class="stat-lbl">{html.escape(lbl_os)}</span></div>
+        <div class="stat-pill"><span class="stat-val amber" id="statMethod">{sum(1 for g in games if g.get('has_prompt_or_method'))}</span><span class="stat-lbl">{html.escape(lbl_method)}</span></div>
+        <div class="stat-pill"><span class="stat-val" id="statUpdated">{html.escape(updated_date)}</span><span class="stat-lbl">{html.escape(lbl_updated)}</span></div>
       </div>
     </section>
 
-    <nav id="categoryTabs" class="cat-tabs" aria-label="游戏玩法分类"></nav>
+    <nav id="categoryTabs" class="cat-tabs" aria-label="{html.escape(aria_cats)}"></nav>
 
-    <section class="controls" aria-label="筛选与检索">
+    <section class="controls" aria-label="{html.escape(aria_ctrl)}">
       <div class="controls-row">
-        <input id="searchInput" class="search-input" type="search" placeholder="搜索游戏名、作者、Three.js / WebGL、来源平台、制作方法关键词...">
-        <select id="sortSelect" class="sort-select" aria-label="排序方式">
-          <option value="newest">按最新收录排序</option>
-          <option value="likes">按热度点赞排序</option>
-          <option value="opensource">优先显示开源代码</option>
+        <input id="searchInput" class="search-input" type="search" placeholder="{html.escape(search_ph)}">
+        <select id="sortSelect" class="sort-select" aria-label="{html.escape(aria_sort)}">
+          <option value="newest">{html.escape(opt_newest)}</option>
+          <option value="likes">{html.escape(opt_likes)}</option>
+          <option value="opensource">{html.escape(opt_os)}</option>
         </select>
       </div>
       <div id="togglePills" class="pill-group"></div>
@@ -872,10 +1097,10 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
     </section>
 
     <div class="result-meta">
-      <span id="resultCount">加载中...</span>
+      <span id="resultCount">{html.escape(loading_txt)}</span>
       <div class="result-right">
-        <button id="clearFiltersBtn" class="clear-btn" style="display:none">清空全部筛选</button>
-        <div id="viewModeToggle" class="view-toggle" aria-label="切换展示方式"></div>
+        <button id="clearFiltersBtn" class="clear-btn" style="display:none">{html.escape(clear_txt)}</button>
+        <div id="viewModeToggle" class="view-toggle" aria-label="{html.escape(aria_view)}"></div>
       </div>
     </div>
 
@@ -890,7 +1115,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
           <h2 id="modalTitle" style="margin:0;font-size:20px;"></h2>
           <div id="modalSub" style="font-size:12.5px;color:var(--muted);margin-top:3px;"></div>
         </div>
-        <button id="modalClose" class="modal-close" aria-label="关闭">×</button>
+        <button id="modalClose" class="modal-close" aria-label="{html.escape(close_lbl)}">×</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
     </div>
@@ -898,19 +1123,19 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
 
   <footer>
     <div class="wrap footer-inner">
-      <div>所有游戏与创意版权均归原作者所有；本站仅做学习索引与短时预览，不托管游戏本体。</div>
+      <div>{html.escape(footer_copy)}</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="./guides/index.html">源码拆解专栏</a>
-        <a href="./about.html">关于我们</a>
-        <a href="./privacy.html">隐私政策</a>
-        <a href="./disclaimer.html">免责声明</a>
+        <a href="./guides/index.html">{html.escape(f_guides)}</a>
+        <a href="./about.html">{html.escape(f_about)}</a>
+        <a href="./privacy.html">{html.escape(f_privacy)}</a>
+        <a href="./disclaimer.html">{html.escape(f_disclaimer)}</a>
         <a href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
       </div>
     </div>
   </footer>
 
-  <script>window.__ATLAS_DATA__ = {inline_json};</script>
-  <script src="./app.js"></script>
+  <script>window.__ATLAS_LANG__ = '{lang_code}'; window.__ATLAS_BASE__ = '{asset_base}'; window.__ATLAS_DATA__ = {inline_json};</script>
+  <script src="{js_href}"></script>
 </body>
 </html>
 """
@@ -1022,12 +1247,20 @@ def build_site(
         "added_at",
         "last_checked_at",
     )
-    pub_games = [{k: g.get(k) for k in public_fields} for g in active]
+    pub_games: list[dict[str, Any]] = []
+    for g in active:
+        row = {k: g.get(k) for k in public_fields}
+        summary_en, how_en = derive_english_fields(g)
+        row["summary_en"] = summary_en
+        row["how_it_was_made_en"] = how_en
+        pub_games.append(row)
 
+    (docs_dir / "en").mkdir(parents=True, exist_ok=True)
     save_json(docs_dir / "data" / "games.json", pub_games)
     (docs_dir / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
     (docs_dir / "app.js").write_text(APP_JS, encoding="utf-8")
-    (docs_dir / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date), encoding="utf-8")
+    (docs_dir / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN"), encoding="utf-8")
+    (docs_dir / "en" / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="en"), encoding="utf-8")
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
     seo_stats = build_seo_and_compliance_pages(pub_games, docs_dir, updated_date, repo_slug=repo_slug)
     readme_path.write_text(_render_readme(pub_games, repo_slug, updated_date), encoding="utf-8")
@@ -1037,5 +1270,7 @@ def build_site(
         "open_source_count": sum(1 for g in pub_games if g.get("is_open_source")),
         "method_count": sum(1 for g in pub_games if g.get("has_prompt_or_method")),
         "guide_count": seo_stats["guide_count"],
+        "en_guide_count": seo_stats["en_guide_count"],
+        "sitemap_urls": seo_stats["sitemap_urls"],
         "updated_date": updated_date,
     }

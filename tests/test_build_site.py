@@ -81,6 +81,123 @@ class TestBuildSite(unittest.TestCase):
             for rel in ("about.html", "privacy.html", "disclaimer.html", "robots.txt", "sitemap.xml", "guides/index.html", "guides/g1.html"):
                 self.assertTrue((docs_dir / rel).exists(), f"Missing {rel}")
 
+    def test_built_site_generates_bilingual_en_pages_hreflang_and_sitemap(self):
+        sample_games = [
+            {
+                "id": "worm-rider",
+                "title": "Worm Rider",
+                "title_zh": "Worm Rider · 沙虫骑士",
+                "play_url": "https://github.com/amirmushichge/worm-rider",
+                "repo_url": "https://github.com/amirmushichge/worm-rider",
+                "is_open_source": True,
+                "post_url": "https://x.com/AmirMushich/status/2119937977426338283",
+                "source_channel": "cc0:awesome-fable-5.2",
+                "author": "@AmirMushich",
+                "author_url": "https://x.com/AmirMushich",
+                "models": ["Claude Fable 5.2"],
+                "tech_stack": ["Three.js", "纯代码无素材"],
+                "genre": "动作/平台",
+                "summary_zh": "驾驭巨型沙虫穿越沙漠的 3D 动作游戏。",
+                "how_it_was_made": "基于 Three.js 构建，借助 Claude Fable 5.2 生成核心玩法与场景代码。",
+                "has_prompt_or_method": True,
+                "preview_video": "assets/media/worm-rider.mp4",
+                "preview_poster": "assets/media/worm-rider.webp",
+                "likes": 257,
+                "stars": 120,
+                "added_at": "2026-12-30",
+                "status": "active",
+            },
+            {
+                "id": "demo-oss",
+                "title": "Demo OSS Racer",
+                "title_zh": "开源竞速示例",
+                "play_url": "https://demo-racer.example.com",
+                "repo_url": "https://github.com/u/demo-racer",
+                "is_open_source": True,
+                "source_channel": "github_search",
+                "author": "@u",
+                "models": ["AI 辅助编程"],
+                "tech_stack": ["HTML5 / JS", "开源代码"],
+                "genre": "竞速/物理",
+                "summary_zh": "一款纯前端竞速小游戏。",
+                "how_it_was_made": "作者公开了制作说明/技术特点：Built with vanilla JS and procedural tracks.",
+                "has_prompt_or_method": True,
+                "preview_video": "assets/media/demo-oss.mp4",
+                "preview_poster": "assets/media/demo-oss.webp",
+                "likes": 40,
+                "stars": 15,
+                "added_at": "2026-12-30",
+                "status": "active",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            docs_dir = Path(td) / "docs"
+            readme = Path(td) / "README.md"
+            stats = build_site(sample_games, docs_dir, readme, repo_slug="ggyiyi888-ship-it/ai-game-atlas")
+
+            # English pages must all be generated alongside Chinese pages
+            for rel in (
+                "en/index.html",
+                "en/about.html",
+                "en/privacy.html",
+                "en/disclaimer.html",
+                "en/guides/index.html",
+                "en/guides/worm-rider.html",
+                "en/guides/demo-oss.html",
+            ):
+                self.assertTrue((docs_dir / rel).exists(), f"Missing English page {rel}")
+
+            zh_index = (docs_dir / "index.html").read_text(encoding="utf-8")
+            en_index = (docs_dir / "en/index.html").read_text(encoding="utf-8")
+            en_guide = (docs_dir / "en/guides/worm-rider.html").read_text(encoding="utf-8")
+            en_guide_oss = (docs_dir / "en/guides/demo-oss.html").read_text(encoding="utf-8")
+            en_about = (docs_dir / "en/about.html").read_text(encoding="utf-8")
+
+            # Relative paths only on en/index.html as well
+            self.assertIsNone(re.search(r'(?:src|href)=["\']/(?!/)', en_index))
+            self.assertIn('<html lang="en"', en_index)
+            self.assertIn('href="../styles.css"', en_index)
+            self.assertIn('src="../app.js"', en_index)
+            self.assertIn('href="./en/index.html"', zh_index)
+            self.assertIn('href="../index.html"', en_index)
+
+            # hreflang alternate links on both ZH and EN pages
+            self.assertIn('hreflang="en" href="https://xiayxi.com/en/"', zh_index)
+            self.assertIn('hreflang="zh-CN" href="https://xiayxi.com/"', en_index)
+            self.assertIn('hreflang="zh-CN" href="https://xiayxi.com/guides/worm-rider.html"', en_guide)
+            self.assertIn('hreflang="en" href="https://xiayxi.com/en/guides/worm-rider.html"', en_guide)
+
+            # AdSense script & verification tags preserved on EN pages
+            self.assertIn("ca-pub-1175815813540648", en_index)
+            self.assertIn("ca-pub-1175815813540648", en_guide)
+
+            # English guide pages & about page must have clean English copy (no leaked Chinese prose outside the language switcher)
+            en_guide_no_switcher = en_guide.replace("中文", "")
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_guide_no_switcher), "Chinese text leaked into en/guides/worm-rider.html")
+            en_guide_oss_no_switcher = en_guide_oss.replace("中文", "")
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_guide_oss_no_switcher), "Chinese text leaked into en/guides/demo-oss.html")
+            self.assertIn("Built with vanilla JS and procedural tracks.", en_guide_oss)
+            en_about_no_switcher = en_about.replace("中文", "")
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_about_no_switcher), "Chinese text leaked into en/about.html")
+
+            # English fields populated in public data/games.json without Chinese leakage
+            pub_games = json.loads((docs_dir / "data/games.json").read_text(encoding="utf-8"))
+            for g in pub_games:
+                self.assertTrue(g.get("summary_en"), f"Missing summary_en on {g['id']}")
+                self.assertTrue(g.get("how_it_was_made_en"), f"Missing how_it_was_made_en on {g['id']}")
+                self.assertIsNone(re.search(r"[\u4e00-\u9fff]", g["summary_en"]))
+                self.assertIsNone(re.search(r"[\u4e00-\u9fff]", g["how_it_was_made_en"]))
+
+            # Sitemap includes both zh and en URLs + xhtml:link hreflang alternates
+            sitemap = (docs_dir / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("xmlns:xhtml=", sitemap)
+            self.assertIn("<loc>https://xiayxi.com/</loc>", sitemap)
+            self.assertIn("<loc>https://xiayxi.com/en/</loc>", sitemap)
+            self.assertIn("<loc>https://xiayxi.com/guides/worm-rider.html</loc>", sitemap)
+            self.assertIn("<loc>https://xiayxi.com/en/guides/worm-rider.html</loc>", sitemap)
+            self.assertIn('hreflang="en"', sitemap)
+            self.assertGreaterEqual(stats["en_guide_count"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
