@@ -154,6 +154,53 @@ def _looks_playable_homepage(url: str) -> bool:
     return "." in host
 
 
+NON_GAME_REPO_TOKENS = (
+    "awesome-",
+    "mcp-server",
+    "agent-skill",
+    "skills",
+    "plugins",
+    "new-grad",
+    "curated list",
+    "prompt directory",
+    "tutorials",
+    "spec-driven",
+    "penumbra",
+    "ffxiv",
+)
+GAME_SIGNAL_TOKENS = (
+    "game",
+    "shooter",
+    "fps",
+    "rpg",
+    "puzzle",
+    "racing",
+    "rally",
+    "arcade",
+    "platformer",
+    "roguelike",
+    "metroidvania",
+    "sandbox",
+    "curling",
+    "flight sim",
+    "simulator",
+    "playable",
+    "runner",
+    "mmo",
+    "arena",
+    "dungeon",
+    "游戏",
+    "小游戏",
+)
+
+
+def _looks_like_actual_game_repo(name: str, description: str, topics: list[str]) -> bool:
+    blob = f"{name} {description} {' '.join(topics)}".lower()
+    if any(bad in blob for bad in NON_GAME_REPO_TOKENS):
+        return False
+    return any(sig in blob for sig in GAME_SIGNAL_TOKENS)
+
+
 def collect_from_github_search(
     queries: list[str],
     fetcher: Callable[[str], str] | None = None,
@@ -193,6 +240,9 @@ def collect_from_github_search(
             login = str(owner.get("login") or "").strip()
             topics = repo.get("topics") or []
             desc = str(repo.get("description") or "").strip()
+            repo_name = str(repo.get("name") or repo.get("full_name") or "").strip()
+            if not _looks_like_actual_game_repo(repo_name, desc, [str(t) for t in topics]):
+                continue
             raw_text = desc
             if topics:
                 raw_text = f"{desc} | topics: {', '.join(topics)}" if desc else f"topics: {', '.join(topics)}"

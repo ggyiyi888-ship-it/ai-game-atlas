@@ -125,6 +125,39 @@ class TestCollectPublic(unittest.TestCase):
         self.assertEqual(report["github_found"], 1)
         self.assertEqual(len(report["errors"]), 1)
 
+    def test_github_search_skips_non_game_awesome_and_skill_repos(self):
+        gh_mixed = json.dumps(
+            {
+                "items": [
+                    {
+                        "name": "awesome-mcp-servers",
+                        "full_name": "u/awesome-mcp-servers",
+                        "html_url": "https://github.com/u/awesome-mcp-servers",
+                        "homepage": "https://u.github.io/awesome-mcp-servers",
+                        "description": "A curated list of MCP servers and agent skills",
+                        "stargazers_count": 900,
+                        "owner": {"login": "u", "html_url": "https://github.com/u"},
+                        "pushed_at": "2026-12-29T10:00:00Z",
+                        "topics": ["mcp", "awesome"],
+                    },
+                    {
+                        "name": "star-drift",
+                        "full_name": "u/star-drift",
+                        "html_url": "https://github.com/u/star-drift",
+                        "homepage": "https://u.github.io/star-drift",
+                        "description": "Playable WebGL2 racing game built with Claude",
+                        "stargazers_count": 12,
+                        "owner": {"login": "u", "html_url": "https://github.com/u"},
+                        "pushed_at": "2026-12-29T10:00:00Z",
+                        "topics": ["webgl2", "browser-game"],
+                    },
+                ]
+            }
+        )
+        items, errs = collect_from_github_search(["webgl game"], fetcher=lambda u: gh_mixed)
+        self.assertEqual(errs, [])
+        self.assertEqual([x["title"] for x in items], ["star-drift"])
+
 
 if __name__ == "__main__":
     unittest.main()
