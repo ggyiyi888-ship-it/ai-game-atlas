@@ -236,16 +236,49 @@
     return list;
   }
 
+  const videoObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            if (!v.paused) v.pause();
+          }
+        });
+      }, { rootMargin: '160px 0px', threshold: 0.05 })
+    : null;
+
+  function relAsset(p) {
+    if (!p) return './assets/no-preview.svg';
+    return './' + String(p).replace(/^\.?\//, '');
+  }
+
   function openModal(g) {
     els.modalTitle.textContent = g.title_zh || g.title;
     els.modalSub.textContent = `${g.title !== g.title_zh ? g.title + ' · ' : ''}${g.author || '匿名创作者'} · ${sourceBucket(g)} · 收录于 ${g.added_at || '-'}`;
     els.modalBody.innerHTML = '';
 
-    const img = el('img', 'modal-preview');
-    img.src = g.gif ? './' + g.gif.replace(/^\.?\//, '') : './assets/no-preview.svg';
-    img.alt = g.title_zh || g.title;
-    img.onerror = () => { img.src = './assets/no-preview.svg'; };
-    els.modalBody.appendChild(img);
+    const posterSrc = relAsset(g.preview_poster || g.gif);
+    if (g.preview_video) {
+      const vid = el('video', 'modal-preview');
+      vid.src = relAsset(g.preview_video);
+      vid.poster = posterSrc;
+      vid.autoplay = true;
+      vid.loop = true;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.controls = true;
+      els.modalBody.appendChild(vid);
+    } else {
+      const img = el('img', 'modal-preview');
+      img.src = posterSrc;
+      img.alt = g.title_zh || g.title;
+      img.onerror = () => { img.src = './assets/no-preview.svg'; };
+      els.modalBody.appendChild(img);
+    }
 
     const tags = el('div', 'tags');
     (g.models || []).forEach(m => tags.appendChild(el('span', 'tag model', m)));
@@ -290,12 +323,38 @@
     const thumb = el('div', 'thumb-wrap');
     thumb.onclick = () => openModal(g);
 
-    const img = el('img');
-    img.loading = 'lazy';
-    img.src = g.gif ? './' + g.gif.replace(/^\.?\//, '') : './assets/no-preview.svg';
-    img.alt = g.title_zh || g.title;
-    img.onerror = () => { img.src = './assets/no-preview.svg'; };
-    thumb.appendChild(img);
+    const posterSrc = relAsset(g.preview_poster || g.gif);
+    if (g.preview_video) {
+      const vid = el('video');
+      vid.dataset.src = relAsset(g.preview_video);
+      vid.poster = posterSrc;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = 'none';
+      vid.setAttribute('muted', '');
+      vid.setAttribute('playsinline', '');
+      vid.onerror = () => {
+        const fallbackImg = el('img');
+        fallbackImg.src = posterSrc;
+        fallbackImg.alt = g.title_zh || g.title;
+        vid.replaceWith(fallbackImg);
+      };
+      thumb.appendChild(vid);
+      if (videoObserver) {
+        videoObserver.observe(vid);
+      } else {
+        vid.src = vid.dataset.src;
+        vid.autoplay = true;
+      }
+    } else {
+      const img = el('img');
+      img.loading = 'lazy';
+      img.src = posterSrc;
+      img.alt = g.title_zh || g.title;
+      img.onerror = () => { img.src = './assets/no-preview.svg'; };
+      thumb.appendChild(img);
+    }
 
     const overlay = el('div', 'badges-overlay');
     if (g.is_open_source) overlay.appendChild(el('span', 'badge badge-os', '开源源码'));

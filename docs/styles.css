@@ -167,7 +167,8 @@ button, input, select { font: inherit; color: inherit; }
 .thumb-wrap {
   position: relative; aspect-ratio: 16 / 9; background: #0d111a; overflow: hidden; cursor: pointer;
 }
-.thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-wrap img,
+.thumb-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0d111a; }
 .badges-overlay {
   position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap;
 }
