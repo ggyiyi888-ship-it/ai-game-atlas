@@ -122,6 +122,281 @@ def compress_frames_to_gif(
     return out_path
 
 
+def compress_frames_to_mp4(
+    frame_paths: list[Path],
+    mp4_path: Path,
+    poster_path: Path,
+    fps: int = 10,
+    max_bytes: int = 340000,
+) -> bool:
+    ffmpeg = _find_binary("ffmpeg")
+    if not ffmpeg or not frame_paths:
+        return False
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+
+    mid_frame = frame_paths[min(len(frame_paths) // 3, len(frame_paths) - 1)]
+    try:
+        with Image.open(mid_frame) as im:
+            rgb = im.convert("RGB")
+            rgb.thumbnail((640, 360), Image.Resampling.LANCZOS)
+            rgb.save(poster_path, format="WEBP", quality=82)
+    except Exception:
+        pass
+
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        for idx, fp in enumerate(frame_paths):
+            shutil.copyfile(fp, td_path / f"f_{idx:03d}.png")
+
+        for width, crf in ((640, 27), (540, 31)):
+            cmd = [
+                ffmpeg,
+                "-y",
+                "-loglevel",
+                "error",
+                "-framerate",
+                str(max(6, fps)),
+                "-i",
+                str(td_path / "f_%03d.png"),
+                "-an",
+                "-vf",
+                f"scale={width}:-2:flags=lanczos",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                str(crf),
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                str(mp4_path),
+            ]
+            r = subprocess.run(cmd, capture_output=True, timeout=30)
+            if r.returncode == 0 and mp4_path.exists() and mp4_path.stat().st_size > 1500:
+                if mp4_path.stat().st_size <= max_bytes:
+                    return True
+        if mp4_path.exists() and mp4_path.stat().st_size > 1500:
+            return True
+    return False
+
+
+def clip_video_to_hd_preview(
+    video_url: str,
+    mp4_path: Path,
+    poster_path: Path,
+    max_bytes: int = 340000,
+) -> bool:
+    ffmpeg = _find_binary("ffmpeg")
+    if not ffmpeg or not video_url:
+        return False
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+
+    input_target = video_url
+    tmp_dir_ctx = None
+    try:
+        if ".mp4" not in video_url.lower():
+            ytdlp = _find_binary("yt-dlp")
+            if not ytdlp:
+                return False
+            tmp_dir_ctx = tempfile.TemporaryDirectory()
+            src_video = Path(tmp_dir_ctx.name) / "src.mp4"
+            r = subprocess.run(
+                [
+                    ytdlp,
+                    "--no-playlist",
+                    "-f",
+                    "best[height<=720][ext=mp4]/worst[ext=mp4]/best",
+                    "--max-filesize",
+                    "25M",
+                    "-o",
+                    str(src_video),
+                    video_url,
+                ],
+                capture_output=True,
+                timeout=30,
+            )
+            if r.returncode != 0 or not src_video.exists():
+                return False
+            input_target = str(src_video)
+
+        for start_sec in ("2.0", "0"):
+            cmd = [
+                ffmpeg,
+                "-y",
+                "-loglevel",
+                "error",
+                "-ss",
+                start_sec,
+                "-t",
+                "2.5",
+                "-i",
+                input_target,
+                "-an",
+                "-vf",
+                "scale=640:-2:flags=lanczos,fps=20",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "28",
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                str(mp4_path),
+                "-vframes",
+                "1",
+                "-vf",
+                "scale=640:-2:flags=lanczos",
+                "-c:v",
+                "libwebp",
+                "-quality",
+                "82",
+                str(poster_path),
+            ]
+            r = subprocess.run(cmd, capture_output=True, timeout=35)
+            if r.returncode == 0 and mp4_path.exists() and mp4_path.stat().st_size > 2000:
+                if mp4_path.stat().st_size > max_bytes:
+                    tmp_small = mp4_path.with_suffix(".tmp.mp4")
+                    r2 = subprocess.run(
+                        [
+                            ffmpeg,
+                            "-y",
+                            "-loglevel",
+                            "error",
+                            "-i",
+                            str(mp4_path),
+                            "-an",
+                            "-vf",
+                            "scale=540:-2:flags=lanczos,fps=15",
+                            "-c:v",
+                            "libx264",
+                            "-preset",
+                            "veryfast",
+                            "-crf",
+                            "31",
+                            "-pix_fmt",
+                            "yuv420p",
+                            "-movflags",
+                            "+faststart",
+                            str(tmp_small),
+                        ],
+                        capture_output=True,
+                        timeout=25,
+                    )
+                    if r2.returncode == 0 and tmp_small.exists() and tmp_small.stat().st_size > 1500:
+                        tmp_small.replace(mp4_path)
+                    elif tmp_small.exists():
+                        tmp_small.unlink()
+                return True
+    except Exception:
+        pass
+    finally:
+        if tmp_dir_ctx is not None:
+            tmp_dir_ctx.cleanup()
+
+    if mp4_path.exists() and mp4_path.stat().st_size <= 2000:
+        mp4_path.unlink()
+    return False
+
+
+def capture_page_to_hd_preview(
+    play_url: str,
+    mp4_path: Path,
+    poster_path: Path,
+    max_bytes: int = 340000,
+    timeout_ms: int = 12000,
+) -> tuple[bool, bool]:
+    if not play_url:
+        return False, False
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return False, False
+
+    mp4_path.parent.mkdir(parents=True, exist_ok=True)
+    poster_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        frames: list[Path] = []
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(
+                    headless=True,
+                    args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"],
+                )
+                try:
+                    context = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+                    page = context.new_page()
+                    page.goto(play_url, wait_until="domcontentloaded", timeout=timeout_ms)
+                    page.wait_for_timeout(2600)
+                    try:
+                        page.mouse.click(640, 360)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(400)
+
+                    for i in range(12):
+                        fp = td_path / f"cap_{i:02d}.png"
+                        page.screenshot(path=str(fp), timeout=5000)
+                        frames.append(fp)
+                        page.wait_for_timeout(160)
+                finally:
+                    browser.close()
+        except Exception:
+            pass
+
+        if len(frames) >= 4:
+            ok_mp4 = compress_frames_to_mp4(frames, mp4_path, poster_path, fps=8, max_bytes=max_bytes)
+            return ok_mp4, poster_path.exists() and poster_path.stat().st_size > 500
+        if frames:
+            try:
+                with Image.open(frames[0]) as im:
+                    rgb = im.convert("RGB")
+                    rgb.thumbnail((640, 360), Image.Resampling.LANCZOS)
+                    rgb.save(poster_path, format="WEBP", quality=82)
+                return False, poster_path.exists() and poster_path.stat().st_size > 500
+            except Exception:
+                return False, False
+    return False, False
+
+
+def ensure_game_hd_media(game: dict[str, Any], assets_dir: Path) -> tuple[str, str]:
+    gid = str(game.get("id") or "game").strip()
+    media_dir = assets_dir / "media"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    mp4_path = media_dir / f"{gid}.mp4"
+    poster_path = media_dir / f"{gid}.webp"
+
+    if mp4_path.exists() and mp4_path.stat().st_size > 2000:
+        poster_rel = f"assets/media/{gid}.webp" if poster_path.exists() and poster_path.stat().st_size > 400 else ""
+        return f"assets/media/{gid}.mp4", poster_rel
+
+    video_url = str(game.get("video_url") or "").strip()
+    if video_url and clip_video_to_hd_preview(video_url, mp4_path, poster_path):
+        poster_rel = f"assets/media/{gid}.webp" if poster_path.exists() and poster_path.stat().st_size > 400 else ""
+        return f"assets/media/{gid}.mp4", poster_rel
+
+    image_url = str(game.get("image_url") or "").strip()
+    if image_url and download_cover_to_webp(image_url, poster_path, max_bytes=120000):
+        return "", f"assets/media/{gid}.webp"
+
+    play_url = str(game.get("play_url") or "").strip()
+    ok_mp4, ok_poster = capture_page_to_hd_preview(play_url, mp4_path, poster_path)
+    vid_rel = f"assets/media/{gid}.mp4" if ok_mp4 else ""
+    pos_rel = f"assets/media/{gid}.webp" if ok_poster else ""
+    if vid_rel or pos_rel:
+        return vid_rel, pos_rel
+
+    return "", ensure_game_preview(game, assets_dir)
+
+
 def clip_video_to_gif(video_url: str, out_path: Path, max_bytes: int = 81920) -> bool:
     ffmpeg = _find_binary("ffmpeg")
     if not ffmpeg or not video_url:

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image, ImageDraw
-from scripts.capture_gifs import compress_frames_to_gif, ensure_game_preview
+from scripts.capture_gifs import compress_frames_to_gif, compress_frames_to_mp4, ensure_game_preview
 
 
 class TestCaptureGifs(unittest.TestCase):
@@ -47,6 +47,24 @@ class TestCaptureGifs(unittest.TestCase):
                 Path(td),
             )
             self.assertEqual(res, "assets/no-preview.svg")
+
+    def test_compress_frames_to_mp4_creates_hd_video_and_webp_poster(self):
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            frames = []
+            for i in range(12):
+                img = Image.new("RGB", (640, 360), (20 + i * 12, 50, 110))
+                d = ImageDraw.Draw(img)
+                d.rectangle([i * 35, 60, i * 35 + 180, 260], fill=(80, 220, 160))
+                p = td_path / f"hd_{i:02d}.png"
+                img.save(p)
+                frames.append(p)
+            mp4_out = td_path / "out.mp4"
+            poster_out = td_path / "out.webp"
+            ok = compress_frames_to_mp4(frames, mp4_out, poster_out, max_bytes=360000)
+            self.assertTrue(ok)
+            self.assertTrue(mp4_out.exists() and mp4_out.stat().st_size > 2000)
+            self.assertTrue(poster_out.exists() and poster_out.stat().st_size > 500)
 
 
 if __name__ == "__main__":

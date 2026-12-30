@@ -16,7 +16,7 @@ if str(_THIS_ROOT) not in sys.path:
     sys.path.insert(0, str(_THIS_ROOT))
 
 from scripts.build_site import build_site
-from scripts.capture_gifs import ensure_game_preview
+from scripts.capture_gifs import ensure_game_hd_media, ensure_game_preview
 from scripts.collect_public import collect_from_cc0_lists, collect_public_candidates
 from scripts.collect_x import collect_x_candidates
 from scripts.common import (
@@ -248,6 +248,8 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
         "image_url": str(item.get("image_url") or "").strip(),
         "preview_gif_url": str(item.get("preview_gif_url") or "").strip(),
         "gif": str(item.get("gif") or ""),
+        "preview_video": str(item.get("preview_video") or ""),
+        "preview_poster": str(item.get("preview_poster") or ""),
         "likes": int(item.get("likes") or 0),
         "stars": int(item.get("stars") or 0),
         "posted_at": str(item.get("posted_at") or today)[:10],
@@ -315,31 +317,38 @@ def run_commit_batch(
         fast_items = [
             n
             for n in to_add
-            if not n.get("gif") and (n.get("preview_gif_url") or n.get("video_url") or n.get("image_url"))
+            if not n.get("preview_video") and not n.get("preview_poster") and (n.get("video_url") or n.get("image_url") or n.get("preview_gif_url"))
         ]
         slow_items = [
             n
             for n in to_add
-            if not n.get("gif") and not (n.get("preview_gif_url") or n.get("video_url") or n.get("image_url"))
+            if not n.get("preview_video") and not n.get("preview_poster") and not (n.get("video_url") or n.get("image_url") or n.get("preview_gif_url"))
         ]
         if fast_items:
-            workers = 8 if all(n.get("preview_gif_url") for n in fast_items) else 4
-            print(f"[gif] generating {len(fast_items)} gif/video/cover previews ({workers} workers)...", file=sys.stderr, flush=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
-                fut_map = {ex.submit(ensure_game_preview, n, assets_dir): n for n in fast_items}
+            print(f"[media] generating {len(fast_items)} HD previews (6 workers)...", file=sys.stderr, flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                fut_map = {ex.submit(ensure_game_hd_media, n, assets_dir): n for n in fast_items}
                 done_cnt = 0
                 for fut in concurrent.futures.as_completed(fut_map):
                     n = fut_map[fut]
                     done_cnt += 1
                     try:
-                        n["gif"] = fut.result()
+                        vid_rel, pos_rel = fut.result()
+                        n["preview_video"] = vid_rel
+                        n["preview_poster"] = pos_rel
+                        if pos_rel:
+                            n["gif"] = pos_rel
                     except Exception:
                         n["gif"] = "assets/no-preview.svg"
                     if done_cnt % 25 == 0 or done_cnt == len(fast_items):
-                        print(f"[gif] fast {done_cnt}/{len(fast_items)}", file=sys.stderr, flush=True)
+                        print(f"[media] fast {done_cnt}/{len(fast_items)}", file=sys.stderr, flush=True)
         for idx, n in enumerate(slow_items, 1):
-            print(f"[gif] page {idx}/{len(slow_items)} {n['id']} ...", file=sys.stderr, flush=True)
-            n["gif"] = ensure_game_preview(n, assets_dir)
+            print(f"[media] page {idx}/{len(slow_items)} {n['id']} ...", file=sys.stderr, flush=True)
+            vid_rel, pos_rel = ensure_game_hd_media(n, assets_dir)
+            n["preview_video"] = vid_rel
+            n["preview_poster"] = pos_rel
+            if pos_rel:
+                n["gif"] = pos_rel
 
     for norm in to_add:
         if not norm.get("gif"):

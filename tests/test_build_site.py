@@ -28,6 +28,8 @@ class TestBuildSite(unittest.TestCase):
                 "prompt_excerpt": "",
                 "extra_links": [],
                 "gif": "assets/gifs/g1.gif",
+                "preview_video": "assets/media/g1.mp4",
+                "preview_poster": "assets/media/g1.webp",
                 "likes": 1200,
                 "stars": 50,
                 "posted_at": "2026-12-20",
@@ -71,6 +73,9 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn('id="viewModeToggle"', html)
             self.assertIn("renderGroupedSections", js)
             self.assertIn("HN 讨论", js)
+            self.assertIn("IntersectionObserver", js)
+            self.assertEqual(pub_games[0]["preview_video"], "assets/media/g1.mp4")
+            self.assertEqual(pub_games[0]["preview_poster"], "assets/media/g1.webp")
 
 
 if __name__ == "__main__":
