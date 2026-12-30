@@ -2,9 +2,9 @@
 
 每天自动发现并整理的**浏览器可玩 AI 代码游戏**索引站，面向游戏开发爱好者：既能直接点开试玩，也重点整理 **GitHub 开源源码** 与 **制作思路/提示词拆解**。
 
-- **已收录可玩游戏**：151 款
-- **含 GitHub 开源源码**：46 款
-- **含制作方法/提示词拆解**：151 款
+- **已收录可玩游戏**：818 款
+- **含 GitHub 开源源码**：48 款
+- **含制作方法/提示词拆解**：818 款
 - **最近更新**：2026-12-31
 - **在线浏览（带检索与多维筛选）**：https://ggyiyi888-ship-it.github.io/ai-game-atlas/
 
@@ -39,9 +39,9 @@
 | **snack-hole-game** `开源` | 动作/平台 · Three.js | 开源项目（详见 GitHub README）：# Snack Hole [](https://samadipour.github.io/snack-hole-game/) [](h | [试玩](https://samadipour.github.io/snack-hole-game) · [源码](https://github.com/samadipour/snack-hole-game) |
 | **A minimal working Rust / SDL2 / WASM browser game** `开源` | 动作/平台 · WASM / Rust | 基于 WASM / Rust 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://github.com/awwsmm/hello-rust-sdl2-wasm) · [源码](https://github.com/awwsmm/hello-rust-sdl2-wasm) · [原帖](https://news.ycombinator.com/item?id=39001572) |
 | **Junkyard Titan Unreal 游戏** `开源` | 竞速/物理 · HTML5 / JS | 开源项目（详见 GitHub README）：&lt;p align=&quot;center&quot;&gt; &lt;img src=&quot;docs/banner.jpg&quot; alt=&quot;Junkyard Titan: | [试玩](https://github.com/anstapnever/junkyard-titan) · [源码](https://github.com/anstapnever/junkyard-titan) · [原帖](https://x.com/anstapnever/status/2132548744600248796) |
+| **Paintfield** `开源` | 其他 · WebGPU | 基于 WebGPU 构建，借助 Claude Opus 5.6 生成核心玩法与场景代码。 | [试玩](https://github.com/loreandlag/paintfield) · [源码](https://github.com/loreandlag/paintfield) · [原帖](https://x.com/LoreAndLag/status/2137360520319750516) |
 | **Monaco Grand Prix · 摩纳哥 F1 竞速** `开源` | 竞速/物理 · Three.js · WebGL2 | 亮点在电影感运镜衔接：先做路径插值镜头俯冲，再无缝切到第一人称座舱视角与 AI 对手车路线追踪。 | [试玩](https://github.com/diegocp01/experiments_and_benchmarks/tree/main/monaco/opus-5.6-max-ultracode) · [源码](https://github.com/diegocp01/experiments_and_benchmarks) · [原帖](https://x.com/diegocabezas01/status/2136085484266766360) |
-| **Minimal game with procedural graphics in JavaScript/GLSL** `开源` | 动作/平台 · WebGL2 · 纯代码无素材 | 作者公开了制作说明/技术特点：Minimal game with procedural graphics in JavaScript/GLSL | [试玩](https://github.com/westoncb/under-game) · [源码](https://github.com/westoncb/under-game) · [原帖](https://news.ycombinator.com/item?id=18650379) |
-| **ParrotHunt – ThreeJS WebGL Game with Node.js Back End** `开源` | 射击 FPS · Three.js · WebGL2 | 基于 Three.js + WebGL2 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://github.com/Lallassu/ParrotHunt) · [源码](https://github.com/lallassu/parrothunt) · [原帖](https://news.ycombinator.com/item?id=9294801) |
+| **Living Room Tennis 客厅网球** `开源` | 竞速/物理 · Three.js | 作者公开了制作说明/技术特点：A proof of concept that turns a living room into a tennis court: a projecto | [试玩](https://github.com/egebese/living-room-tennis) · [源码](https://github.com/egebese/living-room-tennis) · [原帖](https://x.com/egebese/status/2133929310671024302) |
 
 ## 免责声明与移除申请
 
