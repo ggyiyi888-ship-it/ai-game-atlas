@@ -528,7 +528,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/garua.webp"
+    "preview_poster": "assets/media/garua.webp",
+    "preview_video": "assets/media/garua.mp4"
   },
   {
     "id": "spindle-city",
@@ -556,7 +557,7 @@
     "prompt_excerpt": "",
     "extra_links": [],
     "video_url": "",
-    "gif": "assets/no-preview.svg",
+    "gif": "assets/media/spindle-city.webp",
     "likes": 0,
     "stars": 0,
     "posted_at": "2026-12-30",
@@ -564,7 +565,9 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/spindle-city.mp4",
+    "preview_poster": "assets/media/spindle-city.webp"
   },
   {
     "id": "mobstacle",
@@ -639,7 +642,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/vana-rush.webp"
+    "preview_poster": "assets/media/vana-rush.webp",
+    "preview_video": "assets/media/vana-rush.mp4"
   },
   {
     "id": "shadow-six",
@@ -676,7 +680,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/shadow-six.webp"
+    "preview_poster": "assets/media/shadow-six.webp",
+    "preview_video": ""
   },
   {
     "id": "aftershock",
@@ -1471,7 +1476,7 @@
     "prompt_excerpt": "",
     "extra_links": [],
     "video_url": "",
-    "gif": "assets/gifs/vibe-gp.gif",
+    "gif": "assets/media/vibe-gp.webp",
     "likes": 0,
     "stars": 0,
     "posted_at": "2026-12-30",
@@ -1479,7 +1484,9 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/media/vibe-gp.webp"
   },
   {
     "id": "ess-lang",
@@ -1614,7 +1621,7 @@
     "prompt_excerpt": "",
     "extra_links": [],
     "video_url": "https://video.twimg.com/amplify_video/2103196149406654464/vid/avc1/3416x2160/Fu4IcTnB6SsMmSkQ.mp4?tag=29",
-    "gif": "assets/gifs/hanakawa.gif",
+    "gif": "assets/media/hanakawa.webp",
     "likes": 1708,
     "stars": 0,
     "posted_at": "2026-12-01",
@@ -1622,7 +1629,9 @@
     "last_checked_at": "2026-12-30",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/hanakawa.mp4",
+    "preview_poster": "assets/media/hanakawa.webp"
   },
   {
     "id": "paris-m-tro-simulator",
@@ -2136,7 +2145,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/tincan.webp"
+    "preview_poster": "assets/media/tincan.webp",
+    "preview_video": "assets/media/tincan.mp4"
   },
   {
     "id": "earth-modded",
@@ -2320,7 +2330,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/l1ttl3-paws.webp"
+    "preview_poster": "assets/media/l1ttl3-paws.webp",
+    "preview_video": "assets/media/l1ttl3-paws.mp4"
   },
   {
     "id": "underground-warfare",
@@ -2504,7 +2515,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/cobb-can-move.webp"
+    "preview_poster": "assets/media/cobb-can-move.webp",
+    "preview_video": "assets/media/cobb-can-move.mp4"
   },
   {
     "id": "shogun-s-fate",
@@ -2685,7 +2697,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/plant-daddy.webp"
+    "preview_poster": "assets/media/plant-daddy.webp",
+    "preview_video": "assets/media/plant-daddy.mp4"
   },
   {
     "id": "eat-the-world",
@@ -2868,7 +2881,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/nonogueram.webp"
+    "preview_poster": "assets/media/nonogueram.webp",
+    "preview_video": "assets/media/nonogueram.mp4"
   },
   {
     "id": "the-day-you-were-born",
@@ -3053,7 +3067,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/34-endless-rally.webp"
+    "preview_poster": "assets/media/34-endless-rally.webp",
+    "preview_video": "assets/media/34-endless-rally.mp4"
   },
   {
     "id": "dont-drop-the-soap",
@@ -3235,7 +3250,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/forget-the-brakes.webp"
+    "preview_poster": "assets/media/forget-the-brakes.webp",
+    "preview_video": "assets/media/forget-the-brakes.mp4"
   },
   {
     "id": "streamer-brawl",
@@ -3416,7 +3432,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/fara.webp"
+    "preview_poster": "assets/media/fara.webp",
+    "preview_video": "assets/media/fara.mp4"
   },
   {
     "id": "leccy-life-london",
@@ -3489,7 +3506,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/openfrontio.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/openfrontio.webp"
   },
   {
@@ -3527,7 +3544,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/parrothunt-threejs-webgl-game-with-node-js-back.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/parrothunt-threejs-webgl-game-with-node-js-back.webp"
   },
   {
@@ -3601,7 +3618,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/porklike.webp"
+    "preview_poster": "assets/media/porklike.webp",
+    "preview_video": "assets/media/porklike.mp4"
   },
   {
     "id": "shoguns-return",
@@ -3674,7 +3692,7 @@
     "http_status": 308,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/cube-composer.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/cube-composer.webp"
   },
   {
@@ -3748,7 +3766,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/sneaky-stealy.webp"
+    "preview_poster": "assets/media/sneaky-stealy.webp",
+    "preview_video": "assets/media/sneaky-stealy.mp4"
   },
   {
     "id": "beer-league-27",
@@ -3821,7 +3840,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/play-snes-games-while-claude-is-working.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/play-snes-games-while-claude-is-working.webp"
   },
   {
@@ -3895,7 +3914,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/dynamine.webp"
+    "preview_poster": "assets/media/dynamine.webp",
+    "preview_video": "assets/media/dynamine.mp4"
   },
   {
     "id": "real-american-football",
@@ -4077,7 +4097,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/dungeons-dynasties.webp"
+    "preview_poster": "assets/media/dungeons-dynasties.webp",
+    "preview_video": "assets/media/dungeons-dynasties.mp4"
   },
   {
     "id": "hightrick-show-off",
@@ -4187,7 +4208,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/three-js-infinite-ocean-world-game.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/three-js-infinite-ocean-world-game.webp"
   },
   {
@@ -4261,7 +4282,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/groundbreaker.webp"
+    "preview_poster": "assets/media/groundbreaker.webp",
+    "preview_video": "assets/media/groundbreaker.mp4"
   },
   {
     "id": "rustshock",
@@ -4447,7 +4469,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/blastronaut.webp"
+    "preview_poster": "assets/media/blastronaut.webp",
+    "preview_video": "assets/media/blastronaut.mp4"
   },
   {
     "id": "one-html-page-challenge",
@@ -4559,7 +4582,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/aetheria-the-ashen-crown.webp"
+    "preview_poster": "assets/media/aetheria-the-ashen-crown.webp",
+    "preview_video": "assets/media/aetheria-the-ashen-crown.mp4"
   },
   {
     "id": "escape-from-stranglethorn",
@@ -4708,7 +4732,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/sonar-smash.webp"
+    "preview_poster": "assets/media/sonar-smash.webp",
+    "preview_video": "assets/media/sonar-smash.mp4"
   },
   {
     "id": "chief-keef-vs-new-jersey",
@@ -4773,7 +4798,7 @@
     "extra_links": [],
     "video_url": "",
     "image_url": "",
-    "gif": "assets/gifs/leonida.gif",
+    "gif": "assets/media/leonida.webp",
     "likes": 0,
     "stars": 757,
     "posted_at": "2026-09-02",
@@ -4782,7 +4807,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/leonida.mp4"
+    "preview_video": "",
+    "preview_poster": "assets/media/leonida.webp"
   },
   {
     "id": "i-built-a-wikipedia-based-ai-deduction-game",
@@ -4893,7 +4919,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/doomsday-m-a-d-mutually-assured-destruction.webp"
+    "preview_poster": "assets/media/doomsday-m-a-d-mutually-assured-destruction.webp",
+    "preview_video": "assets/media/doomsday-m-a-d-mutually-assured-destruction.mp4"
   },
   {
     "id": "breakaway-flight-lab",
@@ -5073,7 +5100,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/cab-ride.webp"
+    "preview_poster": "assets/media/cab-ride.webp",
+    "preview_video": "assets/media/cab-ride.mp4"
   },
   {
     "id": "70cc-bikelife-killhaven",
@@ -5220,7 +5248,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/path-of-achra.webp"
+    "preview_poster": "assets/media/path-of-achra.webp",
+    "preview_video": "assets/media/path-of-achra.mp4"
   },
   {
     "id": "win7-simulator",
@@ -5402,7 +5431,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/civhero.webp"
+    "preview_poster": "assets/media/civhero.webp",
+    "preview_video": "assets/media/civhero.mp4"
   },
   {
     "id": "optimized",
@@ -5590,7 +5620,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/pixelaria.webp"
+    "preview_poster": "assets/media/pixelaria.webp",
+    "preview_video": "assets/media/pixelaria.mp4"
   },
   {
     "id": "osiedle-zuraw",
@@ -5735,7 +5766,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/friday-night-funkin.webp"
+    "preview_poster": "assets/media/friday-night-funkin.webp",
+    "preview_video": "assets/media/friday-night-funkin.mp4"
   },
   {
     "id": "last-light-of-vesta",
@@ -5835,7 +5867,7 @@
     "extra_links": [],
     "video_url": "",
     "image_url": "",
-    "gif": "assets/gifs/i-made-a-mahjong-browser-game.gif",
+    "gif": "assets/media/i-made-a-mahjong-browser-game.webp",
     "likes": 252,
     "stars": 0,
     "posted_at": "2020-11-29",
@@ -5843,7 +5875,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/i-made-a-mahjong-browser-game.mp4",
+    "preview_poster": "assets/media/i-made-a-mahjong-browser-game.webp"
   },
   {
     "id": "corvin-56",
@@ -5916,7 +5950,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/open-saber.webp"
+    "preview_poster": "assets/media/open-saber.webp",
+    "preview_video": "assets/media/open-saber.mp4"
   },
   {
     "id": "rainbow-fall",
@@ -5989,7 +6024,7 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/sandboxels.mp4",
+    "preview_video": "",
     "preview_poster": "assets/media/sandboxels.webp"
   },
   {
@@ -6063,7 +6098,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/genomeia.webp"
+    "preview_poster": "assets/media/genomeia.webp",
+    "preview_video": "assets/media/genomeia.mp4"
   },
   {
     "id": "scrappys-story",
@@ -8513,7 +8549,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/go-for-launch.gif"
   },
   {
     "id": "unsung-vale-open-world-rpg",
@@ -9167,7 +9205,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/xiyou-x-a-journey-to-the-west-tower-defense.gif"
   },
   {
     "id": "dawnlings-tilt-the-valley-roll-the-blobs",
@@ -9431,7 +9471,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/drift-veresk-9.gif"
   },
   {
     "id": "ink-flight",
@@ -10162,7 +10204,7 @@
     "video_url": "https://video.twimg.com/amplify_video/2126016139146702848/vid/avc1/1920x1080/qsVNk_gKrO3Z9NDW.mp4?tag=29",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-fable-5.2/main/assets/gifs/419.gif",
-    "gif": "assets/gifs/cratefall-a-brand-new-mmo-one-shot-by-fable-5-2.gif",
+    "gif": "assets/media/cratefall-a-brand-new-mmo-one-shot-by-fable-5-2.webp",
     "likes": 7,
     "stars": 0,
     "posted_at": "2026-11-27",
@@ -10170,7 +10212,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/cratefall-a-brand-new-mmo-one-shot-by-fable-5-2.mp4",
+    "preview_poster": "assets/media/cratefall-a-brand-new-mmo-one-shot-by-fable-5-2.webp"
   },
   {
     "id": "paper-snow-a-snow-day-game-in-one-html-file",
@@ -11293,7 +11337,7 @@
     "video_url": "https://video.twimg.com/amplify_video/2135101026130685952/vid/avc1/3840x2160/ZrySeM3KCmlSdtOC.mp4?tag=29",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.6/main/assets/gifs/026.gif",
-    "gif": "assets/gifs/ruhrside-open-world-sandbox.gif",
+    "gif": "assets/media/ruhrside-open-world-sandbox.webp",
     "likes": 3891,
     "stars": 0,
     "posted_at": "2026-12-22",
@@ -11301,7 +11345,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/ruhrside-open-world-sandbox.mp4",
+    "preview_poster": "assets/media/ruhrside-open-world-sandbox.webp"
   },
   {
     "id": "motion-controlled-snowboarding",
@@ -11633,7 +11679,7 @@
     "video_url": "https://video.twimg.com/amplify_video/2135239350027743232/vid/avc1/2560x1440/AIbrxoyDVUwFiezn.mp4?tag=29",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.6/main/assets/gifs/044.gif",
-    "gif": "assets/gifs/sunward.gif",
+    "gif": "assets/media/sunward.webp",
     "likes": 174,
     "stars": 0,
     "posted_at": "2026-12-22",
@@ -11641,7 +11687,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/sunward.mp4",
+    "preview_poster": "assets/media/sunward.webp"
   },
   {
     "id": "soulgate",
@@ -12597,7 +12645,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/unknown-racer.gif"
   },
   {
     "id": "late-for-class",
@@ -14012,7 +14062,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/santa-s-vc-run.gif"
   },
   {
     "id": "lull",
@@ -15280,7 +15332,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/inkfall.gif"
   },
   {
     "id": "dilli-on-wheels",
@@ -16044,7 +16098,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/drey.gif"
   },
   {
     "id": "ride-manchester",
@@ -18103,7 +18159,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/barnacle-cay.webp"
+    "preview_poster": "assets/media/barnacle-cay.webp",
+    "preview_video": ""
   },
   {
     "id": "tokyo-night-racer",
@@ -21611,7 +21668,7 @@
     "video_url": "https://video.twimg.com/amplify_video/2103866208022122497/vid/avc1/2880x1800/Vlki3YnztyAZO9rM.mp4?tag=29",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/assets/gifs/071.gif",
-    "gif": "assets/gifs/karts-com-world-tour-grand-prix.gif",
+    "gif": "assets/media/karts-com-world-tour-grand-prix.webp",
     "likes": 528,
     "stars": 0,
     "posted_at": "2026-12-01",
@@ -21619,7 +21676,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/karts-com-world-tour-grand-prix.mp4",
+    "preview_poster": "assets/media/karts-com-world-tour-grand-prix.webp"
   },
   {
     "id": "a-minecraft-clone-with-water-physics",
@@ -22334,7 +22393,7 @@
     "video_url": "",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/assets/gifs/118.gif",
-    "gif": "assets/media/myth-the-fallen-levels.webp",
+    "gif": "assets/gifs/myth-the-fallen-levels.gif",
     "likes": 114,
     "stars": 0,
     "posted_at": "2026-12-01",
@@ -22343,8 +22402,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/myth-the-fallen-levels.mp4",
-    "preview_poster": "assets/media/myth-the-fallen-levels.webp"
+    "preview_video": "",
+    "preview_poster": "assets/gifs/myth-the-fallen-levels.gif"
   },
   {
     "id": "magic-the-gathering-gb",
@@ -22755,7 +22814,7 @@
     "video_url": "https://video.twimg.com/amplify_video/2104206861511610368/vid/avc1/3444x2160/m94K-NRvmvQ0zl_H.mp4?tag=29",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/assets/gifs/259.gif",
-    "gif": "assets/gifs/transformer.gif",
+    "gif": "assets/media/transformer.webp",
     "likes": 17,
     "stars": 0,
     "posted_at": "2026-12-01",
@@ -22763,7 +22822,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/transformer.mp4",
+    "preview_poster": "assets/media/transformer.webp"
   },
   {
     "id": "spartan-unbound-a-god-of-war-style-game",
@@ -23677,7 +23738,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/landslide-an-escape-game.gif"
   },
   {
     "id": "carry-the-ring",
@@ -23780,7 +23843,7 @@
     "video_url": "",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/assets/gifs/291.gif",
-    "gif": "assets/gifs/dawnroll.gif",
+    "gif": "assets/media/dawnroll.webp",
     "likes": 1,
     "stars": 0,
     "posted_at": "2026-12-01",
@@ -23788,7 +23851,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/media/dawnroll.webp"
   },
   {
     "id": "harbor-chef",
@@ -23862,7 +23927,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/finals-night-3d-table-tennis.gif"
   },
   {
     "id": "the-most-annoying-game-ever",
@@ -23936,7 +24003,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/underwritten-an-insurance-strategy-game.gif"
   },
   {
     "id": "pixel-flow-3d",
@@ -23974,7 +24043,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/pixel-flow-3d.gif"
   },
   {
     "id": "tower-archer-a-retro-archery-game",
@@ -24086,7 +24157,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/emberwake.gif"
   },
   {
     "id": "zig-zag-dash",
@@ -24231,7 +24304,7 @@
     "video_url": "",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-opus-5.5/main/assets/gifs/815.gif",
-    "gif": "assets/media/latte-art-a-scored-latte-art-game.webp",
+    "gif": "assets/gifs/latte-art-a-scored-latte-art-game.gif",
     "likes": 18,
     "stars": 0,
     "posted_at": "2026-12-04",
@@ -24240,8 +24313,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_video": "assets/media/latte-art-a-scored-latte-art-game.mp4",
-    "preview_poster": "assets/media/latte-art-a-scored-latte-art-game.webp"
+    "preview_video": "",
+    "preview_poster": "assets/gifs/latte-art-a-scored-latte-art-game.gif"
   },
   {
     "id": "paper-plane-ride-the-wind-across-a-city",
@@ -26339,7 +26412,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "",
+    "preview_poster": "assets/gifs/picking-stars.gif"
   },
   {
     "id": "kowloon-afterimage",
@@ -27525,7 +27600,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/i-skele.webp"
+    "preview_poster": "assets/media/i-skele.webp",
+    "preview_video": ""
   },
   {
     "id": "fortsembly-drift-isle",
@@ -30045,7 +30121,7 @@
     "video_url": "",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-gpt-6.3-astra/main/assets/gifs/556.gif",
-    "gif": "assets/media/sunset-aces.webp",
+    "gif": "assets/gifs/sunset-aces.gif",
     "likes": 14,
     "stars": 0,
     "posted_at": "2026-12-17",
@@ -30054,7 +30130,8 @@
     "http_status": 200,
     "fail_count": 0,
     "status": "active",
-    "preview_poster": "assets/media/sunset-aces.webp"
+    "preview_poster": "assets/gifs/sunset-aces.gif",
+    "preview_video": ""
   },
   {
     "id": "rewind",
@@ -30652,7 +30729,7 @@
     "video_url": "",
     "image_url": "",
     "preview_gif_url": "https://raw.githubusercontent.com/fengyiqicoder/awesome-gpt-6.3-astra/main/assets/gifs/611.gif",
-    "gif": "assets/gifs/monaco-riviera-time-trial.gif",
+    "gif": "assets/media/monaco-riviera-time-trial.webp",
     "likes": 10,
     "stars": 0,
     "posted_at": "2026-12-17",
@@ -30660,7 +30737,9 @@
     "last_checked_at": "2026-12-31",
     "http_status": 200,
     "fail_count": 0,
-    "status": "active"
+    "status": "active",
+    "preview_video": "assets/media/monaco-riviera-time-trial.mp4",
+    "preview_poster": "assets/media/monaco-riviera-time-trial.webp"
   },
   {
     "id": "colossus",
