@@ -107,10 +107,18 @@ def compress_frames_to_gif(
             if out_path.exists() and out_path.stat().st_size <= max_bytes:
                 return out_path
 
-        # Final safety shrink if still slightly over budget
-        if out_path.exists() and out_path.stat().st_size > max_bytes:
-            sub = seq_frames[::2] or seq_frames[:1]
-            _encode_gif_with_pillow(sub, out_path, width=220, fps=4, colors=24)
+        # Adaptive shrinking loop to strictly guarantee <= max_bytes even on high-entropy frames
+        extra_steps = [
+            (seq_frames[::2] or seq_frames[:1], 220, 4, 24),
+            (seq_frames[::3] or seq_frames[:1], 200, 3, 16),
+            (seq_frames[:3], 180, 2, 16),
+            (seq_frames[:2], 160, 2, 12),
+            (seq_frames[:1], 240, 1, 24),
+        ]
+        for sub_frames, w, fps, cols in extra_steps:
+            if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                break
+            _encode_gif_with_pillow(sub_frames, out_path, width=w, fps=fps, colors=cols)
     return out_path
 
 
@@ -175,8 +183,13 @@ def clip_video_to_gif(video_url: str, out_path: Path, max_bytes: int = 81920) ->
                 frames = sorted(td_path.glob("vf_*.png"))
                 if r.returncode == 0 and len(frames) >= 3:
                     compress_frames_to_gif(frames, out_path, max_bytes=max_bytes)
-                    return out_path.exists() and out_path.stat().st_size <= max_bytes
+                    if out_path.exists() and out_path.stat().st_size <= max_bytes:
+                        return True
+                    if out_path.exists():
+                        out_path.unlink()
         except Exception:
+            if out_path.exists():
+                out_path.unlink()
             return False
     return False
 
@@ -239,6 +252,8 @@ def capture_page_to_gif(
             compress_frames_to_gif(frames, out_path, max_bytes=max_bytes)
             if out_path.exists() and out_path.stat().st_size <= max_bytes:
                 return True, out_path
+            if out_path.exists():
+                out_path.unlink()
         if frames:
             webp_path = out_path.with_suffix(".webp")
             with Image.open(frames[0]) as im:
