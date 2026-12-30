@@ -192,6 +192,36 @@
     "last_checked_at": "2026-12-30"
   },
   {
+    "id": "kid-goku-beyond-the-clouds",
+    "title": "Kid Goku: Beyond the Clouds",
+    "title_zh": "Kid Goku: Beyond the Clouds 龙珠同人跑酷",
+    "play_url": "https://app.usecrayon.ai/play/3a9001a5-28fa-4ae0-ba5c-3b068d1912a4",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/aniketjart/status/2113427367477878971",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@aniketjart",
+    "author_url": "https://x.com/aniketjart",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "其他",
+    "summary_zh": "致敬龙珠第一集鲍兹山的同人跑酷游戏，用 Opus 5.5、Crayon 和 three.js 做的。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A Dragon Ball fan runner game set on Mount Paozu, a tribute to the first episode. Made with Opus 5.5, Crayon and three.js. | 致敬龙珠第一集鲍兹山的同人跑酷游戏，用 Opus 5.5、Crayon 和 three.js 做的。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/kid-goku-beyond-the-clouds.gif",
+    "likes": 5424,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
     "id": "wildbrush",
     "title": "Wildbrush",
     "title_zh": "Wildbrush · 画笔开放世界冒险",
@@ -384,6 +414,69 @@
     "last_checked_at": "2026-12-30"
   },
   {
+    "id": "portals-endless-worlds",
+    "title": "Portals: Endless Worlds",
+    "title_zh": "Portals 无尽传送门世界",
+    "play_url": "https://portals-endless-worlds.netlify.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/emollick/status/2119918307457577163",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@emollick",
+    "author_url": "https://x.com/emollick",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "2.5 万个 Agent 做出 450 多个代码 3D 世界，传送门相连自动漫游",
+    "how_it_was_made": "作者公开了制作说明/技术特点：25,000 agents built 450+ code-only 3D worlds inspired by books, art and places, linked by portals you drift through. | 2.5 万个 Agent 做出 450 多个代码 3D 世界，传送门相连自动漫游",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [
+      "源码 https://github.com/emollick/ai-portals",
+      "文章 https://www.oneusefulthing.org/p/fable-52-and-jagged-agi"
+    ],
+    "gif": "assets/gifs/portals-endless-worlds.gif",
+    "likes": 1972,
+    "stars": 0,
+    "posted_at": "2026-11-10",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "hanakawa",
+    "title": "Hanakawa",
+    "title_zh": "Hanakawa 日式划船游戏",
+    "play_url": "https://hanakawa-boat-game.vercel.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/buildwithsid/status/2103198490746900830",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@buildwithsid",
+    "author_url": "https://x.com/buildwithsid",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "在浏览器里跑的日式风景划船游戏，水面和景色是重点，用 Opus 5.5 做的。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A Japanese-style boating game that runs in the browser, with the water and scenery as the highlight. Made with Opus 5.5. | 在浏览器里跑的日式风景划船游戏，水面和景色是重点，用 Opus 5.5 做的。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/hanakawa.gif",
+    "likes": 1708,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
     "id": "voxel-musou-zhao-yun-vs-300-soldiers",
     "title": "Voxel Musou: Zhao Yun vs 300 soldiers",
     "title_zh": "Voxel Musou · 体素版真三国无双",
@@ -414,6 +507,36 @@
     "likes": 1499,
     "stars": 0,
     "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "paris-m-tro-simulator",
+    "title": "Paris Métro Simulator",
+    "title_zh": "Paris Métro 巴黎地铁模拟器",
+    "play_url": "https://metro-paris-simulator.openai.chatgpt.site",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/Dimillian/status/2131480908460957867",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@Dimillian",
+    "author_url": "https://x.com/Dimillian",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "1:1 的巴黎地铁模拟，接了实时数据，可以当乘客，也可以自己开车；用 persistent 模式几乎一次做成。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A 1:1 simulation of the Paris Métro with live data. Ride as a passenger or drive the train. Built almost in one shot with a persistent run. | 1:1 的巴黎地铁模拟，接了实时数据，可以当乘客，也可以自己开车；用 per",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/paris-m-tro-simulator.gif",
+    "likes": 1476,
+    "stars": 0,
+    "posted_at": "2026-12-13",
     "added_at": "2026-12-30",
     "last_checked_at": "2026-12-30"
   },
@@ -516,6 +639,36 @@
     "last_checked_at": "2026-12-30"
   },
   {
+    "id": "opus-2k-nba-2k-style-basketball-in-the-browser",
+    "title": "Opus 2K: NBA 2K-style basketball in the browser",
+    "title_zh": "Opus 2K 网页篮球",
+    "play_url": "https://genex.games/opus-2k",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/genex_games/status/2102695292113981770",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@genex_games",
+    "author_url": "https://x.com/genex_games",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "其他",
+    "summary_zh": "浏览器里玩的 NBA 2K 风格篮球游戏，three.js 加 Genex 的游戏开发工具",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An NBA 2K-style basketball game you can play in the browser, made with three.js and Genex game-dev tools for agents. | 浏览器里玩的 NBA 2K 风格篮球游戏，three.js 加 Genex 的游戏开发工具",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/opus-2k-nba-2k-style-basketball-in-the-browser.gif",
+    "likes": 1138,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
     "id": "neon-street-firefight",
     "title": "Neon street firefight",
     "title_zh": "霓虹雨夜枪战 · 凌晨两点的积水街头",
@@ -580,6 +733,66 @@
     "last_checked_at": "2026-12-30"
   },
   {
+    "id": "the-wandering-house",
+    "title": "The Wandering House",
+    "title_zh": "The Wandering House 会走路的房子",
+    "play_url": "https://patch.gg/blendi/the-wandering-house",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/BlendiByl/status/2131625330167402954",
+    "source_channel": "cc0:awesome-gpt-6.3-astra",
+    "author": "@BlendiByl",
+    "author_url": "https://x.com/BlendiByl",
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "灵感来自《哈尔的移动城堡》，作者说是一次做成，开源可玩。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Inspired by Howl's Moving Castle. The creator says it was one shot; open source and playable. | 灵感来自《哈尔的移动城堡》，作者说是一次做成，开源可玩。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/the-wandering-house.gif",
+    "likes": 961,
+    "stars": 0,
+    "posted_at": "2026-12-13",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "coral-city-an-open-world-browser-game",
+    "title": "Coral City: an open-world browser game",
+    "title_zh": "Coral City 开放世界",
+    "play_url": "https://vice.pplx.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/AravSrinivas/status/2104941391272956125",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@AravSrinivas",
+    "author_url": "https://x.com/AravSrinivas",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "Perplexity Computer 用 Opus 5.5 自己租 GPU、跑无头 Blender、程序化设计、找素材、做音效，做出的浏览器开放世界游戏，花了约 $2000 额度",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Perplexity Computer, running Opus 5.5, rented its own GPUs, ran headless Blender, did procedural design, downloaded assets and made the audio for this open-world browser game. Abou",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/coral-city-an-open-world-browser-game.gif",
+    "likes": 887,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
     "id": "slay-the-singularity",
     "title": "Slay the Singularity",
     "title_zh": "Slay the Singularity · 肉鸽卡牌",
@@ -608,6 +821,99 @@
     "likes": 858,
     "stars": 0,
     "posted_at": "2026-12-13",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "pressure-wash-panic",
+    "title": "Pressure Wash Panic",
+    "title_zh": "Pressure Wash Panic 高压水枪",
+    "play_url": "https://wavedash.com/games/pressure-wash-panic",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/chongdashu/status/2102674509593796808",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@chongdashu",
+    "author_url": "https://x.com/chongdashu",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "WebGPU"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "你扮演一把高压水枪，冲干净场地但别冲到植物、车和猫；Blender 加 Tripo 做素材，Rust + Wasm + WebGPU，手机也能玩",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A casual game where you are a pressure washer: clean everything but avoid the plants, the car and the cats. Blender and Tripo for assets, Rust + Wasm + WebGPU; works on mobile. | 你",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/pressure-wash-panic.gif",
+    "likes": 813,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "iso-3d-1v1-basketball",
+    "title": "Iso 3D: 1v1 basketball",
+    "title_zh": "Iso 3D 1v1 篮球",
+    "play_url": "https://databallr.com/sixrings/iso/v3",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/databallr/status/2103592504386101512",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@databallr",
+    "author_url": "https://x.com/databallr",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "其他",
+    "summary_zh": "灯光下的 1 对 1 篮球，打到 11 分，带排行榜和 Elo 积分，用 three.js 做的",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A 1v1 basketball game to 11 under the lights, with leaderboards and Elo ratings, built with three.js. | 灯光下的 1 对 1 篮球，打到 11 分，带排行榜和 Elo 积分，用 three.js 做的",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/iso-3d-1v1-basketball.gif",
+    "likes": 808,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "three-games-saltline-the-clockmaker-s-heart-tide",
+    "title": "Three Games (Saltline · The Clockmaker's Heart · Tidewright)",
+    "title_zh": "Three Games 合集页（Saltline / 钟表匠之心 / Tidewright）",
+    "play_url": "https://claude.ai/artifact/MXxb36zKgN261ckbGhmNin",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/vineerpasam/status/2119955306096857145",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@felixrieseberg",
+    "author_url": "https://x.com/felixrieseberg",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "页面署名 Felix Rieseberg，写明三款都是 Fable 5.2 无人工反馈的初稿；被转发最多的链接（视频来自转发者 @vineerpasam）",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Signed by Felix Rieseberg: \"All games made with Claude Fable 5.2. First drafts, no human feedback.\" The most-shared link of launch day. | 页面署名 Felix Rieseberg，写明三款都是 Fable 5.2 无人工反",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [
+      "钟表匠之心 https://claude.ai/artifact/6MjtQjf4ee1ZZjEpafaEpa",
+      "Tidewright https://claude.ai/artifact/JTgyEMn7sn1q2riWrMb7D4"
+    ],
+    "gif": "assets/gifs/three-games-saltline-the-clockmaker-s-heart-tide.gif",
+    "likes": 800,
+    "stars": 0,
+    "posted_at": "2026-11-10",
     "added_at": "2026-12-30",
     "last_checked_at": "2026-12-30"
   },
@@ -644,6 +950,66 @@
     "last_checked_at": "2026-12-30"
   },
   {
+    "id": "voxel-engine",
+    "title": "Voxel Engine",
+    "title_zh": "体素引擎",
+    "play_url": "https://www.spawn.co/@mattshumer/voxel-engine",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/mattshumer_/status/2119870965106483384",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@mattshumer_",
+    "author_url": "https://x.com/mattshumer_",
+    "models": [
+      "Claude Fable 5.2"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "一条提示词生成，要开声音",
+    "how_it_was_made": "作者公开了制作说明/技术特点：Built from a single prompt. Sound on. | 一条提示词生成，要开声音",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/voxel-engine.gif",
+    "likes": 745,
+    "stars": 0,
+    "posted_at": "2026-11-10",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "vox-arcana-a-voice-spell-magic-fps",
+    "title": "Vox Arcana: a voice-spell magic FPS",
+    "title_zh": "Vox Arcana 语音念咒魔法 FPS",
+    "play_url": "https://jev-spell.vercel.app",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/izumisatoshi05/status/2103438227885703299",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@izumisatoshi05",
+    "author_url": "https://x.com/izumisatoshi05",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "纯代码无素材"
+    ],
+    "genre": "射击 FPS",
+    "summary_zh": "用语音念咒施法的魔法 FPS，魔法是程序化生成的；作者只是让它跑自我改进循环，卡通渲染效果就出来了（语音识别建议用 Edge）",
+    "how_it_was_made": "作者公开了制作说明/技术特点：A magic FPS where you cast procedurally generated spells by voice. The creator just ran a self-improvement loop to get this toon-shaded look. Edge is recommended for voice recognit",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/vox-arcana-a-voice-spell-magic-fps.gif",
+    "likes": 716,
+    "stars": 0,
+    "posted_at": "2026-12-01",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
     "id": "ebb-a-shapeshifting-water-platformer",
     "title": "EBB — a shapeshifting water platformer",
     "title_zh": "EBB · 变形水滴物理平台解谜",
@@ -672,6 +1038,36 @@
     "likes": 700,
     "stars": 0,
     "posted_at": "2026-11-22",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "silt-signal",
+    "title": "Silt & Signal",
+    "title_zh": "Silt & Signal 奇幻科幻开放世界",
+    "play_url": "https://app.usecrayon.ai/play/b42413e5-669e-4fb3-87d3-a3285567736c",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/aniketjart/status/2104373368883662850",
+    "source_channel": "cc0:awesome-opus-5.5",
+    "author": "@aniketjart",
+    "author_url": "https://x.com/aniketjart",
+    "models": [
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "奇幻科幻开放世界游戏，有完整任务线、七八个关卡和剧情，还在做；用 Opus 5.5、Crayon 和 three.js。",
+    "how_it_was_made": "作者公开了制作说明/技术特点：An open-world fantasy sci-fi game with a full quest line, 7–8 levels and a story, still in progress. Made with Opus 5.5, Crayon and three.js. | 奇幻科幻开放世界游戏，有完整任务线、七八个关卡和剧情，还在做；用 Opu",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/silt-signal.gif",
+    "likes": 664,
+    "stars": 0,
+    "posted_at": "2026-12-01",
     "added_at": "2026-12-30",
     "last_checked_at": "2026-12-30"
   },
@@ -1218,6 +1614,68 @@
     "gif": "assets/gifs/shadow-six.webp",
     "likes": 0,
     "stars": 0,
+    "posted_at": "2026-12-30",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "vibe-gp",
+    "title": "vibe-gp",
+    "title_zh": "vibe-gp",
+    "play_url": "https://occupiedporcupine.github.io/vibe-gp",
+    "repo_url": "https://github.com/occupiedporcupine/vibe-gp",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@OccupiedPorcupine",
+    "author_url": "https://github.com/OccupiedPorcupine",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGPU",
+      "纯代码无素材"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "F1-style racing game built with three.js WebGPURenderer and TSL node materials",
+    "how_it_was_made": "开源项目（详见 GitHub README）：# Vibe GP [](https://occupiedporcupine.github.io/vibe-gp/) Vibe GP is a Formula 1-style racing game that runs in the browser. You drive a current-era open-wheel car round real circ",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/vibe-gp.gif",
+    "likes": 0,
+    "stars": 0,
+    "posted_at": "2026-12-30",
+    "added_at": "2026-12-30",
+    "last_checked_at": "2026-12-30"
+  },
+  {
+    "id": "ess-lang",
+    "title": "ess-lang",
+    "title_zh": "ess-lang",
+    "play_url": "http://webwagon.pages.dev/e-lang",
+    "repo_url": "https://github.com/andresdev859674/ess-lang",
+    "is_open_source": true,
+    "post_url": "",
+    "source_channel": "github_search",
+    "author": "@AndresDev859674",
+    "author_url": "https://github.com/AndresDev859674",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS"
+    ],
+    "genre": "其他",
+    "summary_zh": "E// is an ultra-lightweight, very low-level programming language, Arenas and control",
+    "how_it_was_made": "基于 HTML5 / JS 构建，借助 AI 辅助编程 生成核心玩法与场景代码。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/gifs/ess-lang.gif",
+    "likes": 0,
+    "stars": 1,
     "posted_at": "2026-12-30",
     "added_at": "2026-12-30",
     "last_checked_at": "2026-12-30"
