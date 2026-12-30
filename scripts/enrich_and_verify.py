@@ -51,23 +51,25 @@ PROMPT_METHOD_KEYWORDS = (
 )
 
 GENRE_RULES = [
-    ("射击 FPS", ("fps", "first-person shooter", "shooter", "射击", "bullet", "gun", "sniper", "pew")),
-    ("RPG/冒险", ("rpg", "metroidvania", "dungeon", "open-world", "open world", "adventure", "quest", "冒险", "银河恶魔城", "地下城")),
-    ("动作/平台", ("platformer", "fighting", "brawler", "action", "roguelike", "roguelite", "survivor", "动作", "格斗", "平台跳跃", "肉鸽")),
-    ("竞速/物理", ("racing", "drift", "flight", "simulator", "physics", "jelly", "buggy", "car", "rider", "竞速", "赛车", "飞行", "物理")),
-    ("策略/模拟", ("strategy", "tower defense", "tycoon", "city", "farm", "sim", "rts", "deckbuilder", "card", "chess", "策略", "模拟", "卡牌", "塔防")),
-    ("益智/解谜", ("puzzle", "tetris", "match", "word", "chess", "maze", "sokoban", "益智", "解谜", "消除", "俄罗斯方块")),
-    ("沙盒/3D 探索", ("sandbox", "3d world", "voxel", "minecraft", "explore", "planet", "space", "沙盒", "探索", "星球")),
+    ("射击 FPS", ("fps", "first-person shooter", "shooter", "射击", "bullet", "gun", "sniper", "pew", "doom", "quake", "tank", "laser", "invader", "shmups", "shmup", "firefight", "弹幕", "枪战", "坦克")),
+    ("RPG/冒险", ("rpg", "metroidvania", "dungeon", "open-world", "open world", "adventure", "quest", "knight", "dragon", "fantasy", "story", "narrative", "tale", "mmo", "冒险", "银河恶魔城", "地下城", "叙事", "剧情", "奇幻")),
+    ("动作/平台", ("platformer", "fighting", "brawler", "action", "roguelike", "roguelite", "survivor", "runner", "arcade", "rhythm", "beat", "pinball", "jump", "dodge", "ninja", "musou", "boss", "动作", "格斗", "平台跳跃", "肉鸽", "跑酷", "街机", "节奏", "音游")),
+    ("竞速/物理", ("racing", "rally", "drift", "flight", "simulator", "physics", "jelly", "buggy", "car", "rider", "drive", "driving", "boat", "fly", "golf", "basketball", "soccer", "football", "curling", "tennis", "sport", "bike", "motor", "destruc", "竞速", "赛车", "飞行", "物理", "篮球", "足球", "摩托", "划船", "破坏")),
+    ("策略/模拟", ("strategy", "tower defense", "tycoon", "city", "farm", "sim", "rts", "deckbuilder", "card", "chess", "manage", "builder", "colony", "empire", "tactic", "war", "trading", "metro", "train", "策略", "模拟", "卡牌", "塔防", "经营", "地铁", "战棋", "战术")),
+    ("益智/解谜", ("puzzle", "tetris", "match", "word", "maze", "sokoban", "mahjong", "sudoku", "2048", "minesweeper", "logic", "chess", "gravity", "quiz", "trivia", "vim", "typing", "益智", "解谜", "消除", "俄罗斯方块", "麻将", "数独", "推理")),
+    ("沙盒/3D 探索", ("sandbox", "3d world", "voxel", "minecraft", "explore", "exploration", "planet", "space", "earth", "city", "portal", "world", "gta", "shibuya", "shenzhen", "沙盒", "探索", "星球", "体素", "开放世界", "城市")),
 ]
 
 TECH_RULES = [
     ("Three.js", ("three.js", "threejs")),
     ("WebGL2", ("webgl2", "webgl", "glsl", "shader")),
-    ("Canvas 2D", ("canvas", "2d", "pixel", "像素")),
     ("WebGPU", ("webgpu",)),
+    ("Canvas 2D", ("canvas", "2d", "pixel", "像素")),
+    ("WASM / Rust", ("wasm", "webassembly", "rust")),
+    ("js13k 极限代码", ("js13k", "13kb", "13k")),
     ("Phaser", ("phaser",)),
     ("Babylon.js", ("babylon",)),
-    ("纯代码无素材", ("no assets", "no sprites", "procedural", "all generated in code", "无素材", "纯代码", "全部代码生成", "程序化")),
+    ("纯代码无素材", ("no assets", "no sprites", "procedural", "all generated in code", "no libraries", "no image", "无素材", "纯代码", "全部代码生成", "程序化", "不用任何库")),
     ("单文件", ("single-file", "single file", "one html", "单文件")),
 ]
 
@@ -214,6 +216,46 @@ def _priority_score(c: dict[str, Any]) -> tuple[int, int, int, int]:
     return (is_os, has_method, likes + stars * 10, stars)
 
 
+def _source_family(c: dict[str, Any]) -> str:
+    sc = str(c.get("source_channel") or "").lower()
+    if sc.startswith("x_"):
+        return "x"
+    if sc.startswith("github"):
+        return "github"
+    if sc == "show_hn":
+        return "show_hn"
+    if sc.startswith("itch"):
+        return "itch"
+    if sc == "spawn":
+        return "spawn"
+    return "cc0"
+
+
+def _stratify_by_source(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    buckets: dict[str, list[dict[str, Any]]] = {}
+    for it in items:
+        fam = _source_family(it)
+        buckets.setdefault(fam, []).append(it)
+    for fam in buckets:
+        buckets[fam].sort(key=_priority_score, reverse=True)
+    # Round-robin across sources so every platform contributes fairly each day
+    order = ["x", "github", "show_hn", "cc0", "itch", "spawn"]
+    keys = [k for k in order if k in buckets] + [k for k in buckets if k not in order]
+    out: list[dict[str, Any]] = []
+    idx = 0
+    while True:
+        progressed = False
+        for k in keys:
+            arr = buckets[k]
+            if idx < len(arr):
+                out.append(arr[idx])
+                progressed = True
+        if not progressed:
+            break
+        idx += 1
+    return out
+
+
 def prepare_candidates(
     raw_candidates: list[dict[str, Any]],
     existing_games: list[dict[str, Any]],
@@ -258,8 +300,8 @@ def prepare_candidates(
         item["gate_reason"] = gate_reason
         filtered.append(item)
 
-    filtered.sort(key=_priority_score, reverse=True)
-    probe_pool = filtered[: max_candidates * 2]
+    ordered = _stratify_by_source(filtered)
+    probe_pool = ordered[: max_candidates * 2]
 
     def _probe_one(item: dict[str, Any]) -> tuple[dict[str, Any], bool, int, str]:
         ok_live, http_code, live_reason = checker(item["play_url"])

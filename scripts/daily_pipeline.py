@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import re
 import subprocess
@@ -308,11 +309,29 @@ def run_commit_batch(
             continue
         to_add.append(norm)
 
-    for idx, norm in enumerate(to_add, 1):
-        if not skip_gifs and not norm.get("gif"):
-            print(f"[gif] {idx}/{len(to_add)} {norm['id']} ...", file=sys.stderr, flush=True)
-            norm["gif"] = ensure_game_preview(norm, assets_dir)
-        elif not norm.get("gif"):
+    if not skip_gifs and to_add:
+        fast_items = [n for n in to_add if not n.get("gif") and (n.get("video_url") or n.get("image_url"))]
+        slow_items = [n for n in to_add if not n.get("gif") and not (n.get("video_url") or n.get("image_url"))]
+        if fast_items:
+            print(f"[gif] generating {len(fast_items)} video/cover previews (4 workers)...", file=sys.stderr, flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+                fut_map = {ex.submit(ensure_game_preview, n, assets_dir): n for n in fast_items}
+                done_cnt = 0
+                for fut in concurrent.futures.as_completed(fut_map):
+                    n = fut_map[fut]
+                    done_cnt += 1
+                    try:
+                        n["gif"] = fut.result()
+                    except Exception:
+                        n["gif"] = "assets/no-preview.svg"
+                    if done_cnt % 10 == 0 or done_cnt == len(fast_items):
+                        print(f"[gif] fast {done_cnt}/{len(fast_items)}", file=sys.stderr, flush=True)
+        for idx, n in enumerate(slow_items, 1):
+            print(f"[gif] page {idx}/{len(slow_items)} {n['id']} ...", file=sys.stderr, flush=True)
+            n["gif"] = ensure_game_preview(n, assets_dir)
+
+    for norm in to_add:
+        if not norm.get("gif"):
             norm["gif"] = "assets/no-preview.svg"
 
         games.append(norm)
