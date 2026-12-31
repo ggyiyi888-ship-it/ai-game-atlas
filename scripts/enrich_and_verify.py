@@ -81,7 +81,9 @@ MODEL_RULES = [
     ("Claude", ("claude", "sonnet", "opus", "fable")),
     ("GPT-6.3 Astra", ("gpt-6.3", "gpt 6.3", "astra")),
     ("GPT / Codex", ("gpt-5", "gpt-4", "gpt", "codex", "openai")),
+    ("Gemini 3", ("gemini-3", "gemini 3")),
     ("Gemini", ("gemini",)),
+    ("Devin / AI Agent", ("devinarcade", "built with devin", "devin ai")),
     ("Cursor", ("cursor",)),
 ]
 
@@ -163,8 +165,10 @@ def passes_quality_gate(
     if repo_url:
         return True, "open_source"
     src = str(candidate.get("source_channel") or "")
-    if src.startswith("itch:") or src == "spawn":
+    if src.startswith("itch:") or src in ("spawn", "patch_gg", "devin_arcade", "hf_spaces"):
         return True, "curated_platform"
+    if src.startswith("reddit:") and likes >= 1:
+        return True, "reddit_playable"
     if likes >= 15 or stars >= 5:
         return True, "community_signal"
     if author and author in tracked_low:
@@ -240,6 +244,16 @@ def _source_family(c: dict[str, Any]) -> str:
         return "itch"
     if sc == "spawn":
         return "spawn"
+    if sc == "patch_gg":
+        return "patch_gg"
+    if sc == "websim":
+        return "websim"
+    if sc == "devin_arcade":
+        return "devin_arcade"
+    if sc == "hf_spaces":
+        return "hf_spaces"
+    if sc.startswith("reddit"):
+        return "reddit"
     return "cc0"
 
 
@@ -251,7 +265,7 @@ def _stratify_by_source(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for fam in buckets:
         buckets[fam].sort(key=_priority_score, reverse=True)
     # Round-robin across sources so every platform contributes fairly each day
-    order = ["x", "github", "show_hn", "cc0", "itch", "spawn"]
+    order = ["x", "github", "patch_gg", "websim", "devin_arcade", "hf_spaces", "reddit", "show_hn", "itch", "spawn", "cc0"]
     keys = [k for k in order if k in buckets] + [k for k in buckets if k not in order]
     out: list[dict[str, Any]] = []
     idx = 0
@@ -368,6 +382,8 @@ def _detect_models(text: str, hints: list[str] | None = None) -> list[str]:
         if label == "Claude" and any(m.startswith("Claude ") for m in found):
             continue
         if label == "GPT / Codex" and any(m.startswith("GPT-") for m in found):
+            continue
+        if label == "Gemini" and any(m.startswith("Gemini ") for m in found):
             continue
         if any(k in low for k in kws):
             found.append(label)

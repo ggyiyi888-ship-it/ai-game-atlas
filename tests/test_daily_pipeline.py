@@ -192,6 +192,62 @@ class TestDailyPipeline(unittest.TestCase):
             self.assertFalse((root / "docs/assets/media/corrupt-mp4.mp4").exists())
             self.assertTrue((root / "docs/assets/media/good-vid.mp4").exists())
 
+    def test_commit_batch_backfills_when_early_entries_lack_valid_video(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for d in ["config", "data", "docs/assets/media"]:
+                (root / d).mkdir(parents=True, exist_ok=True)
+            (root / "config/creators.json").write_text("[]", encoding="utf-8")
+            (root / "config/sources.json").write_text("{}", encoding="utf-8")
+            (root / "data/games.json").write_text("[]", encoding="utf-8")
+            (root / "data/pending.json").write_text("[]", encoding="utf-8")
+            (root / "data/seen.json").write_text('{"urls":{},"repos":{},"tweets":{}}', encoding="utf-8")
+            (root / "data/run-log.json").write_text("[]", encoding="utf-8")
+
+            batch = root / "batch.json"
+            batch.write_text(
+                json.dumps(
+                    [
+                        {"id": f"g{i}", "title": f"Game {i}", "title_zh": f"游戏 {i}", "play_url": f"https://g{i}.example.com", "is_open_source": False, "summary_zh": "测试", "how_it_was_made": "Canvas", "status": "active"}
+                        for i in range(1, 6)
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            called_ids: list[str] = []
+
+            def fake_media(game, assets_dir):
+                media_dir = assets_dir / "media"
+                media_dir.mkdir(parents=True, exist_ok=True)
+                gid = game["id"]
+                called_ids.append(gid)
+                if gid in ("g2", "g4"):
+                    mp4 = media_dir / f"{gid}.mp4"
+                    poster = media_dir / f"{gid}.webp"
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x180:duration=1.0", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(mp4)],
+                        check=True,
+                        capture_output=True,
+                    )
+                    poster.write_bytes(b"1" * 1024)
+                    return f"assets/media/{gid}.mp4", f"assets/media/{gid}.webp"
+                return "", ""
+
+            with patch("scripts.daily_pipeline.ensure_game_hd_media", side_effect=fake_media):
+                res = run_commit_batch(root, batch, review_mode=False, max_new=2, skip_gifs=False, do_push=False)
+
+            self.assertEqual(res["published_added"], 2)
+            self.assertEqual(res["skipped_no_video"], 2)
+            saved_games = json.loads((root / "data/games.json").read_text(encoding="utf-8"))
+            self.assertEqual([g["id"] for g in saved_games], ["g2", "g4"])
+            # g5 should NOT have been attempted or marked seen since quota max_new=2 was already met
+            self.assertNotIn("g5", called_ids)
+            seen = json.loads((root / "data/seen.json").read_text(encoding="utf-8"))
+            self.assertEqual(seen["urls"]["https://g1.example.com"], "no_video")
+            self.assertEqual(seen["urls"]["https://g3.example.com"], "no_video")
+            self.assertNotIn("https://g5.example.com", seen["urls"])
+
 
 if __name__ == "__main__":
     unittest.main()

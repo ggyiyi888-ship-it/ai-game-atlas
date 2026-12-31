@@ -8,6 +8,7 @@ from scripts.capture_gifs import (
     compress_frames_to_mp4,
     ensure_game_preview,
     extract_github_readme_media,
+    extract_patch_gg_media,
     extract_spawn_media,
     has_frame_motion,
     is_bad_capture_page,
@@ -174,6 +175,21 @@ class TestCaptureGifs(unittest.TestCase):
 
             self.assertFalse(has_frame_motion(static_frames))
             self.assertTrue(has_frame_motion(moving_frames))
+
+    def test_extract_patch_gg_media_prioritizes_hd_mp4_trailer(self):
+        sample_html = """
+        <meta property="og:image" content="https://patch.gg/api/cards/game/u/g"/>
+        <script>
+        var a = "https://cdn.patch.gg/media/levels/aa/bb/h1/640.mp4";
+        var b = "https://cdn.patch.gg/media/levels/aa/bb/h1/960.mp4";
+        var c = "https://cdn.patch.gg/media/levels/aa/bb/h1/1280.mp4";
+        var img = "https://cdn.patch.gg/media/levels/aa/bb/h2/800.webp";
+        </script>
+        """
+        media = extract_patch_gg_media("https://patch.gg/games/u/g", fetcher=lambda u: sample_html)
+        self.assertEqual(media["videos"][0], "https://cdn.patch.gg/media/levels/aa/bb/h1/960.mp4")
+        self.assertIn("https://cdn.patch.gg/media/levels/aa/bb/h1/1280.mp4", media["videos"])
+        self.assertIn("https://cdn.patch.gg/media/levels/aa/bb/h2/800.webp", media["images"])
 
 
 if __name__ == "__main__":

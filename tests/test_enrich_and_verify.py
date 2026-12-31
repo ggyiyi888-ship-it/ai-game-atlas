@@ -1,5 +1,7 @@
 import unittest
 from scripts.enrich_and_verify import (
+    _source_family,
+    _stratify_by_source,
     check_url_live,
     clean_readme_text,
     heuristic_enrich,
@@ -117,6 +119,36 @@ class TestEnrichAndVerify(unittest.TestCase):
         self.assertNotIn("<picture", cleaned)
         self.assertIn("OpenFrontIO", cleaned)
         self.assertIn("online RTS game", cleaned)
+
+    def test_quality_gate_and_stratify_cover_new_sources(self):
+        blocked = ["reddit.com", "techcrunch.com"]
+        for cand in (
+            {"play_url": "https://patch.gg/games/u/g1", "source_channel": "patch_gg", "likes": 0},
+            {"play_url": "https://devinarcade.com/g/g2", "source_channel": "devin_arcade", "likes": 0},
+            {"play_url": "https://websim.com/p/g3", "source_channel": "websim", "likes": 25},
+            {"play_url": "https://huggingface.co/spaces/u/g4", "source_channel": "hf_spaces", "likes": 3},
+            {"play_url": "https://demo.vercel.app", "source_channel": "reddit:threejs", "likes": 12, "raw_text": "Built with Three.js"},
+        ):
+            ok, reason = passes_quality_gate(cand, set(), blocked)
+            self.assertTrue(ok, f"Expected pass for {cand['source_channel']}, got {reason}")
+
+        self.assertEqual(_source_family({"source_channel": "patch_gg"}), "patch_gg")
+        self.assertEqual(_source_family({"source_channel": "websim"}), "websim")
+        self.assertEqual(_source_family({"source_channel": "devin_arcade"}), "devin_arcade")
+        self.assertEqual(_source_family({"source_channel": "hf_spaces"}), "hf_spaces")
+        self.assertEqual(_source_family({"source_channel": "reddit:WebGames"}), "reddit")
+
+        ordered = _stratify_by_source(
+            [
+                {"title": "p1", "source_channel": "patch_gg", "likes": 50},
+                {"title": "p2", "source_channel": "patch_gg", "likes": 40},
+                {"title": "w1", "source_channel": "websim", "likes": 100},
+                {"title": "d1", "source_channel": "devin_arcade", "likes": 20},
+                {"title": "r1", "source_channel": "reddit:WebGames", "likes": 30},
+            ]
+        )
+        # First 4 items should span 4 distinct source families (fair round-robin)
+        self.assertEqual(len({_source_family(x) for x in ordered[:4]}), 4)
 
 
 if __name__ == "__main__":

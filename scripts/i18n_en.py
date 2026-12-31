@@ -48,6 +48,11 @@ SOURCE_EN: dict[str, str] = {
     "Show HN": "Show HN",
     "itch.io": "itch.io",
     "Spawn.co": "Spawn.co",
+    "Patch.gg": "Patch.gg",
+    "Websim": "Websim",
+    "Devin Arcade": "Devin Arcade",
+    "HF Spaces": "HF Spaces",
+    "Reddit": "Reddit",
     "其他来源": "Community",
 }
 

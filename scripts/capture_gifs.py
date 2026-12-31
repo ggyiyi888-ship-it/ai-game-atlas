@@ -190,6 +190,45 @@ def extract_spawn_media(
     return out
 
 
+def extract_patch_gg_media(
+    play_url: str,
+    fetcher: Callable[[str], str] | None = None,
+) -> dict[str, list[str]]:
+    """Extract official cdn.patch.gg MP4 trailers and artwork directly from a Patch.gg game page."""
+    out: dict[str, list[str]] = {"videos": [], "gifs": [], "images": []}
+    if not play_url or "patch.gg" not in play_url.lower():
+        return out
+
+    def _default_fetch(url: str) -> str:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"},
+        )
+        with urllib.request.urlopen(req, timeout=14) as resp:
+            return resp.read(600000).decode("utf-8", errors="ignore")
+
+    try:
+        raw_html = (fetcher or _default_fetch)(play_url)
+    except Exception:
+        return out
+
+    cleaned = raw_html.replace("\\/", "/")
+    mp4s = list(dict.fromkeys(re.findall(r"https://cdn\.patch\.gg/[^\s\"'<>\\]+\.mp4(?:\?[^\s\"'<>\\]*)?", cleaned, flags=re.I)))
+    p960 = [u for u in mp4s if "/960.mp4" in u.lower()]
+    p1280 = [u for u in mp4s if "/1280.mp4" in u.lower()]
+    p640 = [u for u in mp4s if "/640.mp4" in u.lower()]
+    rest = [u for u in mp4s if u not in p960 and u not in p1280 and u not in p640]
+    out["videos"] = p960 + p1280 + p640 + rest
+
+    imgs = list(dict.fromkeys(re.findall(r"https://cdn\.patch\.gg/[^\s\"'<>\\]+\.(?:webp|png|jpg|jpeg)", cleaned, flags=re.I)))
+    hi_imgs = [u for u in imgs if any(s in u.lower() for s in ("/800.", "/1024.", "/1376."))]
+    og_m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', raw_html, flags=re.I)
+    if og_m:
+        hi_imgs.append(og_m.group(1).strip())
+    out["images"] = list(dict.fromkeys(hi_imgs + imgs))[:6]
+    return out
+
+
 def extract_x_post_media(
     post_url: str,
     fetcher: Callable[[str], str] | None = None,
@@ -1033,6 +1072,16 @@ def ensure_game_hd_media(game: dict[str, Any], assets_dir: Path, force_refresh: 
                 game["video_url"] = spawn_media["videos"][0]
             return f"assets/media/{gid}.mp4", (f"assets/media/{gid}.webp" if ok_p else "")
         return "", (f"assets/media/{gid}.webp" if ok_p else "")
+
+    # 1b2. Patch.gg official cdn.patch.gg MP4 trailer
+    if "patch.gg" in play_url.lower():
+        patch_media = extract_patch_gg_media(play_url)
+        if patch_media.get("videos") or patch_media.get("images"):
+            ok_m, ok_p = _try_media_urls_to_hd(patch_media, mp4_path, poster_path)
+            if ok_m:
+                if patch_media.get("videos"):
+                    game["video_url"] = patch_media["videos"][0]
+                return f"assets/media/{gid}.mp4", (f"assets/media/{gid}.webp" if ok_p else "")
 
     # 1c. Public fxtwitter lookup for X posts that didn't store video_url
     post_url = str(game.get("post_url") or "").strip()

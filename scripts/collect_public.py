@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import concurrent.futures
+import datetime
 import email.utils
 import html
 import json
@@ -32,6 +34,12 @@ PLAYABLE_HOST_HINTS = (
     "surge.sh",
     "fly.dev",
     "onrender.com",
+    "websim.com",
+    "websim.ai",
+    "devinarcade.com",
+    "huggingface.co",
+    "hf.space",
+    "rosebud.ai",
 )
 NON_PLAYABLE_HOSTS = (
     "x.com",
@@ -43,6 +51,8 @@ NON_PLAYABLE_HOSTS = (
     "play.google.com",
     "store.steampowered.com",
     "reddit.com",
+    "redd.it",
+    "imgur.com",
     "news.ycombinator.com",
     "medium.com",
     "substack.com",
@@ -268,11 +278,9 @@ def collect_from_github_search(
     fetcher: Callable[[str], str] | None = None,
     per_query: int = 15,
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    fetch = fetcher or default_http_fetch
-    results: list[dict[str, Any]] = []
-    errors: list[str] = []
+    fetch = fetcher or (lambda u: default_http_fetch(u, timeout=15))
 
-    for q in queries:
+    def _one_query(q: str) -> tuple[list[dict[str, Any]], list[str]]:
         encoded = urllib.parse.quote(q)
         sort = "stars" if ("js13k" in q or "stars:>" in q) else "updated"
         api_url = (
@@ -283,9 +291,9 @@ def collect_from_github_search(
             payload = json.loads(fetch(api_url))
             items = payload.get("items", [])
         except Exception as exc:
-            errors.append(f"github:{q}: {exc}")
-            continue
+            return [], [f"github:{q}: {exc}"]
 
+        out: list[dict[str, Any]] = []
         for repo in items:
             if not isinstance(repo, dict):
                 continue
@@ -310,7 +318,7 @@ def collect_from_github_search(
             if topics:
                 raw_text = f"{desc} | topics: {', '.join(topics)}" if desc else f"topics: {', '.join(topics)}"
 
-            results.append(
+            out.append(
                 {
                     "title": repo_name,
                     "title_zh": "",
@@ -331,7 +339,20 @@ def collect_from_github_search(
                     "models_hint": [],
                 }
             )
+        return out, []
 
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    if fetcher is None and len(queries) > 3:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+            for items_q, errs_q in ex.map(_one_query, queries):
+                results.extend(items_q)
+                errors.extend(errs_q)
+    else:
+        for q in queries:
+            items_q, errs_q = _one_query(q)
+            results.extend(items_q)
+            errors.extend(errs_q)
     return results, errors
 
 
@@ -427,26 +448,22 @@ def collect_from_itch_rss(
     fetcher: Callable[[str], str] | None = None,
     limit_per_feed: int = 25,
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    fetch = fetcher or default_http_fetch
-    results: list[dict[str, Any]] = []
-    errors: list[str] = []
+    fetch = fetcher or (lambda u: default_http_fetch(u, timeout=12))
 
-    for cfg in feed_configs:
+    def _one_feed(cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
         name = cfg.get("name", "itch_rss")
         url = cfg.get("url", "")
         tag = str(cfg.get("tag") or "").strip()
         if not url:
-            continue
+            return [], []
         try:
             raw_xml = fetch(url)
-            # Strip illegal XML control chars or stray surrogates safely
             safe_xml = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw_xml)
             root = ET.fromstring(safe_xml.encode("utf-8", errors="ignore"))
         except Exception as exc:
-            errors.append(f"itch:{name}: {exc}")
-            continue
+            return [], [f"itch:{name}: {exc}"]
 
-        count = 0
+        out: list[dict[str, Any]] = []
         for item in root.findall(".//item"):
             link = normalize_url(item.findtext("link"))
             if not link:
@@ -463,7 +480,7 @@ def collect_from_itch_rss(
             author_slug = host.split(".")[0] if host.endswith(".itch.io") else ""
             raw_text = f"{full_title} | {desc} | itch.io tag:{tag}".strip(" |")
 
-            results.append(
+            out.append(
                 {
                     "title": title or link,
                     "title_zh": "",
@@ -484,10 +501,22 @@ def collect_from_itch_rss(
                     "models_hint": ["AI 辅助编程"] if "ai" in tag else ["独立代码游戏"],
                 }
             )
-            count += 1
-            if count >= limit_per_feed:
+            if len(out) >= limit_per_feed:
                 break
+        return out, []
 
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    if fetcher is None and len(feed_configs) > 3:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+            for items_f, errs_f in ex.map(_one_feed, feed_configs):
+                results.extend(items_f)
+                errors.extend(errs_f)
+    else:
+        for cfg in feed_configs:
+            items_f, errs_f = _one_feed(cfg)
+            results.extend(items_f)
+            errors.extend(errs_f)
     return results, errors
 
 
@@ -548,6 +577,509 @@ def collect_from_spawn(
     return results, errors
 
 
+def _extract_meta_content(raw_html: str, prop: str) -> str:
+    if not raw_html:
+        return ""
+    patterns = (
+        rf'<meta[^>]+(?:property|name)=["\']{re.escape(prop)}["\'][^>]+content=["\']([^"\']+)["\']',
+        rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{re.escape(prop)}["\']',
+    )
+    for pat in patterns:
+        m = re.search(pat, raw_html, flags=re.I)
+        if m:
+            return html.unescape(m.group(1)).strip()
+    return ""
+
+
+def _pick_best_patch_mp4(raw_html: str) -> str:
+    cleaned = (raw_html or "").replace("\\/", "/")
+    mp4s = list(dict.fromkeys(re.findall(r"https://cdn\.patch\.gg/[^\s\"'<>\\]+\.mp4(?:\?[^\s\"'<>\\]*)?", cleaned, flags=re.I)))
+    if not mp4s:
+        return ""
+    for pref in ("/960.mp4", "/1280.mp4", "/640.mp4"):
+        for u in mp4s:
+            if pref in u.lower():
+                return u
+    return mp4s[0]
+
+
+def collect_from_patch_gg(
+    patch_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 25,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not patch_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    errors: list[str] = []
+    try:
+        raw_html = fetch(patch_url)
+    except Exception as exc:
+        return [], [f"patch_gg: {exc}"]
+
+    matches = re.findall(r'(?:https?://(?:www\.)?patch\.gg)?(/games/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)', raw_html)
+    unique_paths: list[str] = []
+    seen_paths: set[str] = set()
+    for path in matches:
+        clean = path.rstrip("/")
+        if clean in seen_paths:
+            continue
+        parts = clean.strip("/").split("/")
+        if len(parts) != 3 or len(parts[2]) < 2:
+            continue
+        seen_paths.add(clean)
+        unique_paths.append(clean)
+        if len(unique_paths) >= limit:
+            break
+
+    def _enrich_one(path: str) -> dict[str, Any]:
+        _, author_slug, slug_part = path.strip("/").split("/")
+        play_url = f"https://patch.gg/{path.lstrip('/')}"
+        pretty_title = " ".join(w.capitalize() for w in re.split(r"[-_]+", slug_part) if w) or slug_part
+        title = pretty_title
+        desc = f"AI browser game hosted on Patch.gg by @{author_slug}: {pretty_title}"
+        video_url = ""
+        image_url = ""
+        try:
+            g_html = fetch(play_url)
+            og_title = _extract_meta_content(g_html, "og:title")
+            if og_title:
+                title = re.sub(r"\s*[|·-]\s*patch(\.gg)?\s*$", "", og_title, flags=re.I).strip() or title
+            og_desc = _extract_meta_content(g_html, "og:description") or _extract_meta_content(g_html, "description")
+            if og_desc:
+                desc = og_desc
+            image_url = normalize_url(_extract_meta_content(g_html, "og:image"))
+            video_url = _pick_best_patch_mp4(g_html)
+        except Exception:
+            pass
+        return {
+            "title": title,
+            "title_zh": "",
+            "play_url": play_url,
+            "repo_url": None,
+            "post_url": play_url,
+            "author": f"@{author_slug}",
+            "author_url": f"https://patch.gg/@{author_slug}",
+            "raw_text": f"{title} | {desc} | Patch.gg AI game"[:550],
+            "readme_excerpt": "",
+            "video_url": video_url,
+            "image_url": image_url,
+            "likes": 24,
+            "stars": 0,
+            "posted_at": "",
+            "source_channel": "patch_gg",
+            "extra_links": [],
+            "models_hint": ["AI 辅助编程"],
+        }
+
+    if fetcher is None and len(unique_paths) > 3:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            results = list(ex.map(_enrich_one, unique_paths))
+    else:
+        results = [_enrich_one(p) for p in unique_paths]
+    return results, errors
+
+
+WEBSIM_SPAM_TOKENS = (
+    "add whatever you comment",
+    "adds your comments",
+    "comment =",
+    "comment adder",
+    "ban user",
+    "discord.gg/",
+)
+
+
+def _map_websim_model(raw_model: str) -> list[str]:
+    low = (raw_model or "").lower()
+    if not low:
+        return ["AI 辅助编程"]
+    if "gemini-3" in low or "gemini 3" in low:
+        return ["Gemini 3"]
+    if "gemini" in low:
+        return ["Gemini"]
+    if "opus-5.6" in low or "opus 5.6" in low:
+        return ["Claude Opus 5.6"]
+    if "fable" in low:
+        return ["Claude Fable 5.2"]
+    if "claude" in low or "sonnet" in low or "opus" in low:
+        return ["Claude"]
+    if "gpt-6.3" in low or "astra" in low:
+        return ["GPT-6.3 Astra"]
+    if "gpt" in low or "o1" in low or "o3" in low or "codex" in low:
+        return ["GPT / Codex"]
+    return ["AI 辅助编程"]
+
+
+def collect_from_websim(
+    feed_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 25,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not feed_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    try:
+        payload = json.loads(fetch(feed_url))
+        rows = (payload.get("feed") or {}).get("data") or []
+    except Exception as exc:
+        return [], [f"websim: {exc}"]
+
+    for it in rows:
+        if not isinstance(it, dict):
+            continue
+        proj = it.get("project") or {}
+        site = it.get("site") or {}
+        pid = str(proj.get("id") or "").strip()
+        title = str(proj.get("title") or site.get("title") or "").strip()
+        desc = str(proj.get("description") or proj.get("generated_description") or "").strip()
+        if not pid or not title:
+            continue
+        blob = f"{title} {desc}".lower()
+        if any(bad in blob for bad in WEBSIM_SPAM_TOKENS):
+            continue
+        if not _looks_like_actual_game_repo(title, desc, []):
+            continue
+
+        link_rel = str(site.get("link_url") or f"/p/{pid}").strip()
+        play_url = link_rel if link_rel.startswith(("http://", "https://")) else f"https://websim.com/{link_rel.lstrip('/')}"
+        play_url = normalize_url(play_url)
+        if not play_url:
+            continue
+
+        user = str((proj.get("created_by") or {}).get("username") or "").strip()
+        vid_obj = proj.get("video")
+        video_url = str(vid_obj.get("url") or "").strip() if isinstance(vid_obj, dict) else ""
+        thumb_obj = proj.get("thumbnail")
+        image_url = str(thumb_obj.get("url") or "").strip() if isinstance(thumb_obj, dict) else ""
+        prompt_obj = site.get("prompt")
+        prompt_txt = str(prompt_obj.get("text") or "").strip() if isinstance(prompt_obj, dict) else str(prompt_obj or "").strip()
+        if any(bad in prompt_txt.lower() for bad in WEBSIM_SPAM_TOKENS):
+            prompt_txt = ""
+        model_raw = str(site.get("model") or "").strip()
+        likes = int(it.get("likes") or (proj.get("stats") or {}).get("likes") or 0)
+        posted_at = str(proj.get("created_at") or site.get("created_at") or "")[:10]
+
+        raw_parts = [title]
+        if desc:
+            raw_parts.append(desc)
+        if model_raw:
+            raw_parts.append(f"Built on Websim with {model_raw}")
+        else:
+            raw_parts.append("Built on Websim AI")
+
+        results.append(
+            {
+                "title": title,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": None,
+                "post_url": play_url,
+                "author": f"@{user}" if user else "",
+                "author_url": f"https://websim.com/@{user}" if user else "",
+                "raw_text": " | ".join(raw_parts)[:550],
+                "readme_excerpt": "",
+                "prompt_excerpt": prompt_txt[:360],
+                "video_url": video_url,
+                "image_url": image_url,
+                "likes": likes,
+                "stars": 0,
+                "posted_at": posted_at,
+                "source_channel": "websim",
+                "extra_links": [],
+                "models_hint": _map_websim_model(model_raw),
+            }
+        )
+        if len(results) >= limit:
+            break
+
+    return results, errors
+
+
+def collect_from_devin_arcade(
+    sitemap_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 25,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not sitemap_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    errors: list[str] = []
+    try:
+        raw_xml = fetch(sitemap_url)
+    except Exception as exc:
+        return [], [f"devin_arcade: {exc}"]
+
+    locs = re.findall(r"<loc>\s*(https?://[^<\s]+)\s*</loc>", raw_xml, flags=re.I)
+    game_urls: list[str] = []
+    seen_u: set[str] = set()
+    for loc in locs:
+        u = normalize_url(loc)
+        if not u or "/g/" not in u or u in seen_u:
+            continue
+        seen_u.add(u)
+        game_urls.append(u)
+        if len(game_urls) >= limit:
+            break
+
+    def _enrich_one(play_url: str) -> dict[str, Any]:
+        slug = play_url.rstrip("/").rsplit("/", 1)[-1]
+        pretty_title = " ".join(w.capitalize() for w in re.split(r"[-_]+", slug) if w) or slug
+        title = pretty_title
+        desc = f"Playable browser game built with Devin AI on Devin Arcade: {pretty_title}"
+        image_url = ""
+        try:
+            g_html = fetch(play_url)
+            og_title = _extract_meta_content(g_html, "og:title")
+            if og_title:
+                title = re.sub(r":\s*play free online.*$", "", og_title, flags=re.I).strip()
+                title = re.sub(r"\s*[·|]\s*Devin Arcade\s*$", "", title, flags=re.I).strip() or title
+            og_desc = _extract_meta_content(g_html, "og:description") or _extract_meta_content(g_html, "description")
+            if og_desc:
+                desc = og_desc
+            thumb_m = re.search(r"https://play\.devinarcade\.com/[^\s\"'<>]+thumbnail\.(?:png|webp|jpg)", g_html, flags=re.I)
+            if thumb_m:
+                image_url = thumb_m.group(0)
+        except Exception:
+            pass
+        return {
+            "title": title,
+            "title_zh": "",
+            "play_url": play_url,
+            "repo_url": None,
+            "post_url": play_url,
+            "author": "@DevinArcade",
+            "author_url": "https://devinarcade.com/",
+            "raw_text": f"{title} | {desc} | Built with Devin AI"[:550],
+            "readme_excerpt": "",
+            "video_url": "",
+            "image_url": image_url,
+            "likes": 22,
+            "stars": 0,
+            "posted_at": "",
+            "source_channel": "devin_arcade",
+            "extra_links": [],
+            "models_hint": ["Devin / AI Agent"],
+        }
+
+    if fetcher is None and len(game_urls) > 3:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            results = list(ex.map(_enrich_one, game_urls))
+    else:
+        results = [_enrich_one(u) for u in game_urls]
+    return results, errors
+
+
+def collect_from_hf_spaces(
+    queries: list[str],
+    fetcher: Callable[[str], str] | None = None,
+    limit_per_query: int = 12,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+
+    for raw_q in queries:
+        q = str(raw_q or "").strip()
+        if not q:
+            continue
+        sort_by = "lastModified" if ("3d" in q.lower() or "new" in q.lower() or "vibe" in q.lower()) else "likes"
+        api_url = (
+            f"https://huggingface.co/api/spaces"
+            f"?search={urllib.parse.quote(q)}&sort={sort_by}&direction=-1&limit={limit_per_query}&full=true"
+        )
+        try:
+            arr = json.loads(fetch(api_url))
+            if not isinstance(arr, list):
+                continue
+        except Exception as exc:
+            errors.append(f"hf_spaces:{q}: {exc}")
+            continue
+
+        for sp in arr:
+            if not isinstance(sp, dict):
+                continue
+            sid = str(sp.get("id") or "").strip()
+            if not sid or "/" not in sid or sid in seen_ids:
+                continue
+            if sp.get("private") or sp.get("sdk") != "static":
+                continue
+            card = sp.get("cardData") or {}
+            title = str(card.get("title") or sid.split("/", 1)[1]).strip()
+            desc = str(card.get("short_description") or "").strip()
+            tags = [str(t) for t in (card.get("tags") or sp.get("tags") or [])]
+            if not _looks_like_actual_game_repo(title, desc, tags):
+                continue
+            # Reject generic asset generators / pipelines / multi-feature utilities
+            low_blob = f"{sid} {title} {desc}".lower()
+            if any(bad in low_blob for bad in ("pipeline", "asset studio", "voiceclone", "sentiment", "whisper", "tts", "generator only")):
+                continue
+
+            seen_ids.add(sid)
+            owner = sid.split("/", 1)[0]
+            play_url = f"https://huggingface.co/spaces/{sid}"
+            raw_text = f"{title} | {desc} | Hugging Face static HTML5 Space (tags: {', '.join(tags[:6])})".strip(" |")
+            results.append(
+                {
+                    "title": title,
+                    "title_zh": "",
+                    "play_url": play_url,
+                    "repo_url": None,
+                    "post_url": f"{play_url}/tree/main",
+                    "author": f"@{owner}",
+                    "author_url": f"https://huggingface.co/{owner}",
+                    "raw_text": raw_text[:550],
+                    "readme_excerpt": "",
+                    "video_url": "",
+                    "image_url": "",
+                    "likes": int(sp.get("likes") or 0),
+                    "stars": 0,
+                    "posted_at": str(sp.get("lastModified") or sp.get("createdAt") or "")[:10],
+                    "source_channel": "hf_spaces",
+                    "extra_links": [f"{play_url}/tree/main"],
+                    "models_hint": ["AI 辅助编程"],
+                }
+            )
+
+    return results, errors
+
+
+def _extract_reddit_playable_url(post: dict[str, Any]) -> tuple[str, str | None]:
+    raw_u = normalize_url(post.get("url"))
+    selftext = str(post.get("selftext") or "")
+    repo_url: str | None = extract_github_repo(raw_u) if raw_u else None
+
+    def _is_direct_playable(u: str) -> bool:
+        if not u:
+            return False
+        if re.search(r"\.(?:png|jpe?g|gif|webp|mp4|mov|webm)(?:\?|$)", u, flags=re.I):
+            return False
+        host = urllib.parse.urlparse(u).netloc.lower()
+        if host in ("github.com", "www.github.com"):
+            return False
+        if any(host == bad or host.endswith("." + bad) for bad in NON_PLAYABLE_HOSTS):
+            return False
+        return "." in host
+
+    play_url = raw_u if _is_direct_playable(raw_u) else ""
+
+    text_urls = [normalize_url(m.rstrip(".,);:!*\"'")) for m in URL_RE.findall(selftext)]
+    for u in text_urls:
+        if not u:
+            continue
+        if not repo_url:
+            r = extract_github_repo(u)
+            if r:
+                repo_url = r
+        if not play_url and _is_direct_playable(u):
+            host = urllib.parse.urlparse(u).netloc.lower()
+            if any(host == h or host.endswith("." + h) for h in PLAYABLE_HOST_HINTS) or "game" in u.lower():
+                play_url = u
+
+    if not play_url and repo_url:
+        # Allow open-source game repo posts if no separate hosted demo URL was pasted
+        play_url = repo_url
+    return play_url, repo_url
+
+
+def collect_from_reddit(
+    feeds: list[dict[str, Any]],
+    fetcher: Callable[[str], str] | None = None,
+    limit_per_feed: int = 15,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    fetch = fetcher or (lambda u: default_http_fetch(u, timeout=8))
+
+    def _one_feed(cfg: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+        sub = str(cfg.get("subreddit") or "").strip().lstrip("r/")
+        if not sub:
+            return [], []
+        q = str(cfg.get("query") or "").strip()
+        api_url = (
+            f"https://api.pullpush.io/reddit/search/submission/"
+            f"?subreddit={urllib.parse.quote(sub)}&sort=desc&sort_type=created_utc&size={limit_per_feed}"
+        )
+        if q:
+            api_url += f"&q={urllib.parse.quote(q)}"
+        try:
+            payload = json.loads(fetch(api_url))
+            posts = payload.get("data") or []
+        except Exception as exc:
+            return [], [f"reddit:{sub}: {exc}"]
+
+        out: list[dict[str, Any]] = []
+        for p in posts:
+            if not isinstance(p, dict):
+                continue
+            title = html.unescape(str(p.get("title") or "")).strip()
+            selftext = html.unescape(str(p.get("selftext") or "")).strip()
+            if not title or selftext in ("[removed]", "[deleted]"):
+                continue
+            if sub.lower() != "webgames" and not _looks_like_actual_game_repo(title, selftext, [sub]):
+                continue
+
+            play_url, repo_url = _extract_reddit_playable_url(p)
+            if not play_url:
+                continue
+
+            media = p.get("secure_media") or p.get("media") or {}
+            rv = media.get("reddit_video") if isinstance(media, dict) else None
+            video_url = html.unescape(str(rv.get("fallback_url") or "")).strip() if isinstance(rv, dict) else ""
+
+            permalink = str(p.get("permalink") or "").strip()
+            post_url = f"https://www.reddit.com{permalink}" if permalink.startswith("/") else normalize_url(permalink)
+            author = str(p.get("author") or "").strip()
+            if author in ("[deleted]", "AutoModerator"):
+                author = ""
+            ts = p.get("created_utc")
+            posted_at = ""
+            if ts:
+                try:
+                    posted_at = datetime.datetime.fromtimestamp(float(ts), datetime.timezone.utc).strftime("%Y-%m-%d")
+                except Exception:
+                    posted_at = ""
+
+            raw_text = f"{title} | {selftext[:350]} | Reddit r/{sub}".strip(" |")
+            out.append(
+                {
+                    "title": title[:140],
+                    "title_zh": "",
+                    "play_url": play_url,
+                    "repo_url": repo_url,
+                    "post_url": post_url,
+                    "author": f"@{author}" if author else "",
+                    "author_url": f"https://www.reddit.com/user/{author}" if author else "",
+                    "raw_text": raw_text[:600],
+                    "readme_excerpt": "",
+                    "video_url": video_url,
+                    "image_url": "",
+                    "likes": max(1, int(p.get("score") or 0)),
+                    "stars": 0,
+                    "posted_at": posted_at,
+                    "source_channel": f"reddit:{sub}",
+                    "extra_links": [],
+                    "models_hint": [],
+                }
+            )
+        return out, []
+
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    if fetcher is None and len(feeds) > 2:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+            for items_r, errs_r in ex.map(_one_feed, feeds):
+                results.extend(items_r)
+                errors.extend(errs_r)
+    else:
+        for cfg in feeds:
+            items_r, errs_r = _one_feed(cfg)
+            results.extend(items_r)
+            errors.extend(errs_r)
+    return results, errors
+
+
 def collect_public_candidates(
     sources_cfg: dict[str, Any],
     queries_cfg: dict[str, Any],
@@ -559,42 +1091,58 @@ def collect_public_candidates(
     hn_per_q = 15 if bootstrap else 8
     itch_limit = 20 if bootstrap else 10
     spawn_limit = 30 if bootstrap else 15
+    patch_limit = 35 if bootstrap else 20
+    websim_limit = 35 if bootstrap else 20
+    devin_limit = 35 if bootstrap else 20
+    hf_per_q = 15 if bootstrap else 10
+    reddit_per_f = 20 if bootstrap else 12
 
-    cc0_items, cc0_errs = collect_from_cc0_lists(
-        sources_cfg.get("cc0_lists") or [],
-        fetcher=fetcher,
-        limit_per_list=cc0_limit,
-    )
-    gh_items, gh_errs = collect_from_github_search(
-        queries_cfg.get("github_queries") or [],
-        fetcher=fetcher,
-        per_query=gh_per_q,
-    )
-    hn_items, hn_errs = collect_from_show_hn(
-        queries_cfg.get("show_hn_queries") or [],
-        fetcher=fetcher,
-        hits_per_query=hn_per_q,
-        by_date=not bootstrap,
-    )
-    itch_items, itch_errs = collect_from_itch_rss(
-        sources_cfg.get("itch_rss_feeds") or [],
-        fetcher=fetcher,
-        limit_per_feed=itch_limit,
-    )
-    spawn_items, spawn_errs = collect_from_spawn(
-        str(sources_cfg.get("spawn_url") or ""),
-        fetcher=fetcher,
-        limit=spawn_limit,
-    )
+    source_jobs: list[tuple[str, Callable[[], tuple[list[dict[str, Any]], list[str]]]]] = [
+        ("cc0", lambda: collect_from_cc0_lists(sources_cfg.get("cc0_lists") or [], fetcher=fetcher, limit_per_list=cc0_limit)),
+        ("github", lambda: collect_from_github_search(queries_cfg.get("github_queries") or [], fetcher=fetcher, per_query=gh_per_q)),
+        ("show_hn", lambda: collect_from_show_hn(queries_cfg.get("show_hn_queries") or [], fetcher=fetcher, hits_per_query=hn_per_q, by_date=not bootstrap)),
+        ("itch", lambda: collect_from_itch_rss(sources_cfg.get("itch_rss_feeds") or [], fetcher=fetcher, limit_per_feed=itch_limit)),
+        ("spawn", lambda: collect_from_spawn(str(sources_cfg.get("spawn_url") or ""), fetcher=fetcher, limit=spawn_limit)),
+        ("patch_gg", lambda: collect_from_patch_gg(str(sources_cfg.get("patch_url") or ""), fetcher=fetcher, limit=patch_limit)),
+        ("websim", lambda: collect_from_websim(str(sources_cfg.get("websim_feed_url") or ""), fetcher=fetcher, limit=websim_limit)),
+        ("devin_arcade", lambda: collect_from_devin_arcade(str(sources_cfg.get("devin_arcade_sitemap_url") or ""), fetcher=fetcher, limit=devin_limit)),
+        ("hf_spaces", lambda: collect_from_hf_spaces(sources_cfg.get("hf_space_queries") or [], fetcher=fetcher, limit_per_query=hf_per_q)),
+        ("reddit", lambda: collect_from_reddit(sources_cfg.get("reddit_feeds") or [], fetcher=fetcher, limit_per_feed=reddit_per_f)),
+    ]
 
-    combined = cc0_items + gh_items + hn_items + itch_items + spawn_items
+    results_map: dict[str, tuple[list[dict[str, Any]], list[str]]] = {}
+    if fetcher is None:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(source_jobs)) as ex:
+            fut_map = {ex.submit(fn): name for name, fn in source_jobs}
+            for fut in concurrent.futures.as_completed(fut_map):
+                name = fut_map[fut]
+                try:
+                    results_map[name] = fut.result()
+                except Exception as exc:
+                    results_map[name] = ([], [f"{name}: {exc}"])
+    else:
+        for name, fn in source_jobs:
+            results_map[name] = fn()
+
+    combined: list[dict[str, Any]] = []
+    all_errors: list[str] = []
+    for name, _ in source_jobs:
+        items_s, errs_s = results_map.get(name, ([], []))
+        combined.extend(items_s)
+        all_errors.extend(errs_s)
+
     report = {
-        "cc0_found": len(cc0_items),
-        "github_found": len(gh_items),
-        "show_hn_found": len(hn_items),
-        "itch_found": len(itch_items),
-        "spawn_found": len(spawn_items),
+        "cc0_found": len(results_map["cc0"][0]),
+        "github_found": len(results_map["github"][0]),
+        "show_hn_found": len(results_map["show_hn"][0]),
+        "itch_found": len(results_map["itch"][0]),
+        "spawn_found": len(results_map["spawn"][0]),
+        "patch_gg_found": len(results_map["patch_gg"][0]),
+        "websim_found": len(results_map["websim"][0]),
+        "devin_arcade_found": len(results_map["devin_arcade"][0]),
+        "hf_spaces_found": len(results_map["hf_spaces"][0]),
+        "reddit_found": len(results_map["reddit"][0]),
         "total_found": len(combined),
-        "errors": cc0_errs + gh_errs + hn_errs + itch_errs + spawn_errs,
+        "errors": all_errors,
     }
     return combined, report

@@ -326,6 +326,11 @@ APP_JS = r"""(function () {
     'Show HN': 'Show HN',
     'itch.io': 'itch.io',
     'Spawn.co': 'Spawn.co',
+    'Patch.gg': 'Patch.gg',
+    'Websim': 'Websim',
+    'Devin Arcade': 'Devin Arcade',
+    'HF Spaces': 'HF Spaces',
+    'Reddit': 'Reddit',
     '其他来源': 'Community',
   };
 
@@ -502,6 +507,11 @@ APP_JS = r"""(function () {
     if (sc === 'show_hn') return 'Show HN';
     if (sc.startsWith('itch')) return 'itch.io';
     if (sc === 'spawn') return 'Spawn.co';
+    if (sc === 'patch_gg') return 'Patch.gg';
+    if (sc === 'websim') return 'Websim';
+    if (sc === 'devin_arcade') return 'Devin Arcade';
+    if (sc === 'hf_spaces') return 'HF Spaces';
+    if (sc.startsWith('reddit')) return 'Reddit';
     return '其他来源';
   }
 
@@ -509,8 +519,13 @@ APP_JS = r"""(function () {
     const u = String(url || '').toLowerCase();
     if (u.includes('x.com/') || u.includes('twitter.com/')) return IS_EN ? 'X Post' : 'X 原帖';
     if (u.includes('news.ycombinator.com/')) return IS_EN ? 'HN Thread' : 'HN 讨论';
+    if (u.includes('reddit.com/')) return IS_EN ? 'Reddit' : 'Reddit 贴';
     if (u.includes('itch.io/')) return IS_EN ? 'itch.io' : 'itch 主页';
     if (u.includes('spawn.co/')) return IS_EN ? 'Spawn' : 'Spawn 页';
+    if (u.includes('patch.gg/')) return IS_EN ? 'Patch.gg' : 'Patch 页';
+    if (u.includes('websim.com/')) return IS_EN ? 'Websim' : 'Websim 页';
+    if (u.includes('devinarcade.com/')) return IS_EN ? 'Devin Arcade' : 'Devin 页';
+    if (u.includes('huggingface.co/spaces/')) return IS_EN ? 'HF Space' : 'HF 源码';
     return IS_EN ? 'Post' : '原帖';
   }
 

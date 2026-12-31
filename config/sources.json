@@ -55,9 +55,80 @@
       "name": "itch-js13k",
       "url": "https://itch.io/games/free/platform-web/tag-js13k.xml",
       "tag": "js13k"
+    },
+    {
+      "name": "itch-threejs-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-threejs.xml",
+      "tag": "threejs"
+    },
+    {
+      "name": "itch-threejs-top",
+      "url": "https://itch.io/games/free/platform-web/tag-threejs.xml",
+      "tag": "threejs"
+    },
+    {
+      "name": "itch-webgl-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-webgl.xml",
+      "tag": "webgl"
+    },
+    {
+      "name": "itch-vibe-coding-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-vibe-coding.xml",
+      "tag": "ai-vibe-coding"
+    },
+    {
+      "name": "itch-claude-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-claude.xml",
+      "tag": "ai-claude"
+    },
+    {
+      "name": "itch-chatgpt-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-chatgpt.xml",
+      "tag": "ai-chatgpt"
+    },
+    {
+      "name": "itch-ai-tag-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-ai.xml",
+      "tag": "ai"
+    },
+    {
+      "name": "itch-3d-new",
+      "url": "https://itch.io/games/newest/free/platform-web/tag-3d.xml",
+      "tag": "3d"
     }
   ],
   "spawn_url": "https://www.spawn.co/",
+  "patch_url": "https://patch.gg/",
+  "websim_feed_url": "https://websim.com/api/v1/feed/trending?limit=40",
+  "devin_arcade_sitemap_url": "https://devinarcade.com/sitemap.xml",
+  "hf_space_queries": [
+    "browser game",
+    "3d game",
+    "threejs game",
+    "vibe coding game"
+  ],
+  "reddit_feeds": [
+    {
+      "subreddit": "WebGames",
+      "query": ""
+    },
+    {
+      "subreddit": "threejs",
+      "query": "game"
+    },
+    {
+      "subreddit": "vibecoding",
+      "query": "game"
+    },
+    {
+      "subreddit": "ClaudeAI",
+      "query": "game"
+    },
+    {
+      "subreddit": "OpenAI",
+      "query": "game"
+    }
+  ],
   "hosting_domains": [
     "github.io",
     "vercel.app",
@@ -72,7 +143,12 @@
     "usecrayon.ai",
     "claude.ai",
     "codepen.io",
-    "js13kgames.com"
+    "js13kgames.com",
+    "websim.com",
+    "devinarcade.com",
+    "huggingface.co",
+    "hf.space",
+    "rosebud.ai"
   ],
   "blocked_domains": [
     "x.com",

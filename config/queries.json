@@ -20,7 +20,13 @@
     "topic:webgl-game stars:>10",
     "\"claude code\" game in:readme,description",
     "\"built with cursor\" game in:readme,description",
-    "\"browser game\" threejs stars:>15"
+    "\"browser game\" threejs stars:>15",
+    "\"gpt-6.3\" OR \"astra\" game in:readme,description",
+    "\"opus 5.6\" OR \"fable 5.2\" game in:readme,description",
+    "\"gemini 3\" game in:readme,description",
+    "\"webgpu\" \"browser game\" in:readme,description,topics",
+    "\"vibe coded\" game in:readme,description",
+    "\"three.js\" \"browser game\" in:readme,description"
   ],
   "show_hn_queries": [
     "browser game",

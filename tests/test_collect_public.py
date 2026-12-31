@@ -2,10 +2,15 @@ import json
 import unittest
 from scripts.collect_public import (
     collect_from_cc0_lists,
+    collect_from_devin_arcade,
     collect_from_github_search,
+    collect_from_hf_spaces,
     collect_from_itch_rss,
+    collect_from_patch_gg,
+    collect_from_reddit,
     collect_from_show_hn,
     collect_from_spawn,
+    collect_from_websim,
     collect_public_candidates,
 )
 
@@ -225,6 +230,179 @@ class TestCollectPublic(unittest.TestCase):
         self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["play_url"], "https://www.spawn.co/@alice/dungeon-pinball")
         self.assertEqual(items[0]["author"], "@alice")
+
+    def test_collect_from_patch_gg_extracts_games_and_meta(self):
+        home_html = (
+            '<a href="/games/acd576/frieren-magic">Frieren</a>'
+            '<a href="/games/acd576/frieren-magic">Dup</a>'
+            '<a href="/games/bob/star-arena">Star Arena</a>'
+        )
+        game_html = (
+            '<meta property="og:title" content="Frieren&#x27;s Grimoire"/>'
+            '<meta property="og:description" content="Explore nine living regions and master 70 spells."/>'
+            '<meta property="og:image" content="https://patch.gg/api/cards/game/acd576/frieren-magic"/>'
+            '<video src="https://cdn.patch.gg/media/levels/aa/bb/hash/960.mp4"></video>'
+        )
+
+        def fake_fetch(url):
+            if url.rstrip("/") == "https://patch.gg":
+                return home_html
+            if "frieren-magic" in url:
+                return game_html
+            return "<title>Star Arena</title>"
+
+        items, errs = collect_from_patch_gg("https://patch.gg/", fetcher=fake_fetch, limit=5)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["play_url"], "https://patch.gg/games/acd576/frieren-magic")
+        self.assertEqual(items[0]["title"], "Frieren's Grimoire")
+        self.assertEqual(items[0]["author"], "@acd576")
+        self.assertEqual(items[0]["video_url"], "https://cdn.patch.gg/media/levels/aa/bb/hash/960.mp4")
+        self.assertEqual(items[0]["source_channel"], "patch_gg")
+
+    def test_collect_from_websim_extracts_games_prompts_and_videos(self):
+        payload = json.dumps(
+            {
+                "feed": {
+                    "data": [
+                        {
+                            "likes": 2102,
+                            "project": {
+                                "id": "abc123",
+                                "title": "Minecraft Village Simulator [V2]",
+                                "slug": "ai-minecraft-village",
+                                "description": "3D village building simulator game",
+                                "created_at": "2026-12-28T10:00:00Z",
+                                "created_by": {"username": "RealDan"},
+                                "thumbnail": {"url": "https://project-screenshots.websim.com/thumb1"},
+                                "video": {"url": "https://api.websim.com/blobs/demo1.mp4"},
+                            },
+                            "site": {
+                                "model": "gemini-3-flash",
+                                "link_url": "/p/abc123",
+                                "prompt": {"type": "plaintext", "text": "Build a 3D Three.js voxel village game with villagers"},
+                            },
+                        },
+                        {
+                            "likes": 900,
+                            "project": {
+                                "id": "spam99",
+                                "title": "AI will add whatever you comment Multiplayer",
+                                "slug": "comment-adder",
+                                "description": "comment to add random text",
+                                "created_at": "2026-12-28T10:00:00Z",
+                                "created_by": {"username": "Spammer"},
+                            },
+                            "site": {"model": "", "link_url": "/p/spam99"},
+                        },
+                    ]
+                }
+            }
+        )
+        items, errs = collect_from_websim("https://websim.com/api/v1/feed/trending?limit=10", fetcher=lambda u: payload, limit=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["play_url"], "https://websim.com/p/abc123")
+        self.assertEqual(items[0]["video_url"], "https://api.websim.com/blobs/demo1.mp4")
+        self.assertEqual(items[0]["image_url"], "https://project-screenshots.websim.com/thumb1")
+        self.assertIn("Three.js voxel", items[0]["prompt_excerpt"])
+        self.assertIn("Gemini", items[0]["models_hint"][0])
+        self.assertEqual(items[0]["source_channel"], "websim")
+
+    def test_collect_from_devin_arcade_parses_sitemap_and_game_pages(self):
+        sitemap = """<?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://devinarcade.com/</loc></url>
+          <url><loc>https://devinarcade.com/g/neon-drift</loc></url>
+          <url><loc>https://devinarcade.com/g/lanternfall</loc></url>
+        </urlset>"""
+        page_html = (
+            '<meta property="og:title" content="Neon Drift: play free online · Devin Arcade" />'
+            '<meta property="og:description" content="Fly down a neon synthwave highway in a three-lane 3D runner." />'
+            '<img src="https://play.devinarcade.com/x/y/thumbnail.png" />'
+        )
+
+        def fake_fetch(url):
+            if url.endswith("sitemap.xml"):
+                return sitemap
+            return page_html
+
+        items, errs = collect_from_devin_arcade("https://devinarcade.com/sitemap.xml", fetcher=fake_fetch, limit=5)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["play_url"], "https://devinarcade.com/g/neon-drift")
+        self.assertEqual(items[0]["title"], "Neon Drift")
+        self.assertEqual(items[0]["image_url"], "https://play.devinarcade.com/x/y/thumbnail.png")
+        self.assertEqual(items[0]["source_channel"], "devin_arcade")
+
+    def test_collect_from_hf_spaces_filters_static_playable_games(self):
+        payload = json.dumps(
+            [
+                {
+                    "id": "JohnVeds15/arcade-3d-games",
+                    "sdk": "static",
+                    "likes": 18,
+                    "lastModified": "2026-12-22T00:00:00Z",
+                    "cardData": {
+                        "title": "Arcade 3D",
+                        "short_description": "Playable Three.js mini-games built with AI",
+                        "tags": ["deepsite-v3"],
+                    },
+                },
+                {
+                    "id": "org/gradio-asset-tool",
+                    "sdk": "gradio",
+                    "likes": 120,
+                    "lastModified": "2026-12-22T00:00:00Z",
+                    "cardData": {"title": "Game Asset Studio", "short_description": "3D asset tool"},
+                },
+            ]
+        )
+        items, errs = collect_from_hf_spaces(["3d game"], fetcher=lambda u: payload, limit_per_query=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["play_url"], "https://huggingface.co/spaces/JohnVeds15/arcade-3d-games")
+        self.assertEqual(items[0]["source_channel"], "hf_spaces")
+        self.assertEqual(items[0]["author"], "@JohnVeds15")
+
+    def test_collect_from_reddit_extracts_playable_links_and_video(self):
+        payload = json.dumps(
+            {
+                "data": [
+                    {
+                        "title": "Built a 3D Three.js flight game with Claude",
+                        "url": "https://v.redd.it/xyz123",
+                        "selftext": "Play here: https://sky-flight.vercel.app and code at https://github.com/pilot/sky-flight",
+                        "permalink": "/r/threejs/comments/abc/flight_game/",
+                        "author": "pilotdev",
+                        "score": 45,
+                        "created_utc": 1798000000,
+                        "secure_media": {"reddit_video": {"fallback_url": "https://v.redd.it/xyz123/DASH_720.mp4"}},
+                    },
+                    {
+                        "title": "Cool screenshot only",
+                        "url": "https://i.redd.it/pic.png",
+                        "selftext": "no link yet",
+                        "permalink": "/r/threejs/comments/def/pic/",
+                        "author": "artist",
+                        "score": 99,
+                        "created_utc": 1798000000,
+                    },
+                ]
+            }
+        )
+        items, errs = collect_from_reddit(
+            [{"subreddit": "threejs", "query": "game"}],
+            fetcher=lambda u: payload,
+            limit_per_feed=10,
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["play_url"], "https://sky-flight.vercel.app")
+        self.assertEqual(items[0]["repo_url"], "https://github.com/pilot/sky-flight")
+        self.assertEqual(items[0]["video_url"], "https://v.redd.it/xyz123/DASH_720.mp4")
+        self.assertEqual(items[0]["post_url"], "https://www.reddit.com/r/threejs/comments/abc/flight_game/")
+        self.assertEqual(items[0]["source_channel"], "reddit:threejs")
 
 
 if __name__ == "__main__":

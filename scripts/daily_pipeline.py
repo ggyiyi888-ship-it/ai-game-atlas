@@ -177,12 +177,14 @@ def run_collect_stage(
         )
         print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
-    print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn)...", file=sys.stderr, flush=True)
+    print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn + Patch.gg + Websim + Devin Arcade + HF Spaces + Reddit)...", file=sys.stderr, flush=True)
     pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
     print(
         f"[stage1] public done: cc0={pub_report.get('cc0_found')} gh={pub_report.get('github_found')} "
         f"hn={pub_report.get('show_hn_found')} itch={pub_report.get('itch_found')} spawn={pub_report.get('spawn_found')} "
-        f"errs={len(pub_report.get('errors',[]))}",
+        f"patch={pub_report.get('patch_gg_found')} websim={pub_report.get('websim_found')} "
+        f"devin={pub_report.get('devin_arcade_found')} hf={pub_report.get('hf_spaces_found')} "
+        f"reddit={pub_report.get('reddit_found')} errs={len(pub_report.get('errors',[]))}",
         file=sys.stderr,
         flush=True,
     )
@@ -329,28 +331,43 @@ def run_commit_batch(
 
     published_added = 0
     open_source_added = 0
+    skipped_no_video = 0
     assets_dir = root / "docs" / "assets"
-    to_add: list[dict[str, Any]] = []
+    eligible: list[dict[str, Any]] = []
     for item in entries:
-        if len(to_add) >= max_new:
-            break
-        if is_duplicate(item, games + to_add, seen):
+        if is_duplicate(item, games + eligible, seen):
             continue
         norm = _normalize_approved_entry(item, used_ids, today)
         if not norm["play_url"]:
             continue
-        to_add.append(norm)
+        eligible.append(norm)
 
-    if not skip_gifs and to_add:
+    def _accept_entry(norm: dict[str, Any]) -> None:
+        nonlocal published_added, open_source_added
+        if not norm.get("gif"):
+            norm["gif"] = "assets/no-preview.svg"
+        games.append(norm)
+        mark_seen(norm, seen, "accepted")
+        published_added += 1
+        if norm["is_open_source"]:
+            open_source_added += 1
+        # Grow tracked X creator list automatically
+        if "x.com/" in norm.get("post_url", "") and norm.get("author"):
+            handle = norm["author"].lstrip("@").strip()
+            if handle and handle.lower() not in creators_lower:
+                creators.append(handle)
+                creators_lower.add(handle.lower())
+
+    def _generate_wave_media(wave: list[dict[str, Any]]) -> None:
         fast_items = [
             n
-            for n in to_add
-            if not n.get("preview_video") and not n.get("preview_poster") and (n.get("video_url") or n.get("image_url") or n.get("preview_gif_url"))
+            for n in wave
+            if not n.get("preview_video") and not n.get("preview_poster") and (n.get("video_url") or n.get("image_url") or n.get("preview_gif_url") or "patch.gg" in str(n.get("play_url") or "").lower() or "spawn.co" in str(n.get("play_url") or "").lower())
         ]
         slow_items = [
             n
-            for n in to_add
-            if not n.get("preview_video") and not n.get("preview_poster") and not (n.get("video_url") or n.get("image_url") or n.get("preview_gif_url"))
+            for n in wave
+            if not n.get("preview_video") and not n.get("preview_poster") and n not in fast_items
         ]
         if fast_items:
             print(f"[media] generating {len(fast_items)} HD previews (6 workers)...", file=sys.stderr, flush=True)
@@ -382,30 +399,35 @@ def run_commit_batch(
                 n["preview_video"] = ""
                 n["preview_poster"] = ""
 
-    skipped_no_video = 0
-    for norm in to_add:
-        if not skip_gifs and not _has_valid_preview_video(root, norm):
-            _cleanup_skipped_media(root, norm)
-            mark_seen(norm, seen, "no_video")
-            skipped_no_video += 1
-            print(f"[media] skip {norm['id']}: no valid preview video", file=sys.stderr, flush=True)
-            continue
-
-        if not norm.get("gif"):
-            norm["gif"] = "assets/no-preview.svg"
-
-        games.append(norm)
-        mark_seen(norm, seen, "accepted")
-        published_added += 1
-        if norm["is_open_source"]:
-            open_source_added += 1
-
-        # Grow tracked X creator list automatically
-        if "x.com/" in norm.get("post_url", "") and norm.get("author"):
-            handle = norm["author"].lstrip("@").strip()
-            if handle and handle.lower() not in creators_lower:
-                creators.append(handle)
-                creators_lower.add(handle.lower())
+    if skip_gifs:
+        for norm in eligible[:max_new]:
+            _accept_entry(norm)
+    else:
+        cursor = 0
+        wave_idx = 0
+        while published_added < max_new and cursor < len(eligible):
+            needed = max_new - published_added
+            wave = eligible[cursor : cursor + needed]
+            cursor += len(wave)
+            wave_idx += 1
+            if wave_idx > 1:
+                print(
+                    f"[media] backfill wave {wave_idx}: trying {len(wave)} more candidates "
+                    f"(published={published_added}/{max_new}, skipped={skipped_no_video})",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            _generate_wave_media(wave)
+            for norm in wave:
+                if not _has_valid_preview_video(root, norm):
+                    _cleanup_skipped_media(root, norm)
+                    mark_seen(norm, seen, "no_video")
+                    skipped_no_video += 1
+                    print(f"[media] skip {norm['id']}: no valid preview video", file=sys.stderr, flush=True)
+                    continue
+                _accept_entry(norm)
+                if published_added >= max_new:
+                    break
 
     patrol_stats = {"checked": 0, "failed": 0, "archived": 0}
     if patrol_batch > 0 and games:
@@ -462,7 +484,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--push", action="store_true", help="Commit and push safe paths to GitHub origin")
     parser.add_argument("--no-push", action="store_true", help="Explicitly disable git push")
     parser.add_argument("--max-new", type=int, default=15, help="Max newly added games per commit run")
-    parser.add_argument("--max-candidates", type=int, default=30, help="Max verified candidates kept in Stage 1")
+    parser.add_argument("--max-candidates", type=int, default=55, help="Max verified candidates kept in Stage 1")
     parser.add_argument("--patrol", type=int, default=0, help="Number of existing active games to liveness-patrol")
     args = parser.parse_args(argv)
 
