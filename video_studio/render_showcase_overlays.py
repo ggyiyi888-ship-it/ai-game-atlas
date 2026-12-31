@@ -182,11 +182,11 @@ def _build_vertical_overlay_html(
 
 
 def _build_cover_html(headline: str, sub_badge: str, poster_uris: list[str]) -> str:
-    cells = []
-    for i in range(4):
-        uri = poster_uris[i] if i < len(poster_uris) else (poster_uris[0] if poster_uris else "")
-        bg = f"background-image:url('{uri}');" if uri else "background:#111827;"
-        cells.append(f'<div class="cell" style="{bg}"></div>')
+    """High-CTR bright diagonal split-screen thumbnail with zero promotional URL clutter."""
+    left_uri = poster_uris[0] if len(poster_uris) > 0 else ""
+    right_uri = poster_uris[1] if len(poster_uris) > 1 else left_uri
+    left_bg = f"background:url('{left_uri}') center/cover no-repeat;" if left_uri else "background:#0e2a47;"
+    right_bg = f"background:url('{right_uri}') center/cover no-repeat;" if right_uri else "background:#3b1408;"
 
     return f"""<!doctype html>
 <html>
@@ -195,50 +195,53 @@ def _build_cover_html(headline: str, sub_badge: str, poster_uris: list[str]) -> 
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    width: 1920px; height: 1080px; overflow: hidden; background: #070b14;
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 1920px; height: 1080px; overflow: hidden; background: #000; position: relative;
+    font-family: "Arial Black", "Impact", "Segoe UI", sans-serif;
   }}
-  .mosaic {{
-    position: absolute; inset: 0;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px;
-    filter: brightness(0.72) contrast(1.08) saturate(1.15);
+  .left {{
+    position: absolute; inset: 0; {left_bg}
+    clip-path: polygon(0 0, 55% 0, 45% 100%, 0 100%);
+    filter: contrast(1.12) saturate(1.26) brightness(1.05);
   }}
-  .cell {{ background-size: cover; background-position: center; }}
-  .vignette {{
-    position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(5, 9, 18, 0.38) 0%, rgba(5, 9, 18, 0.88) 82%);
+  .right {{
+    position: absolute; inset: 0; {right_bg}
+    clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%);
+    filter: contrast(1.14) saturate(1.26) brightness(1.06);
   }}
-  .center {{
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 0 110px; text-align: center; gap: 26px;
+  .slash {{ position: absolute; inset: 0; pointer-events: none; }}
+  .grad-top {{
+    position: absolute; left: 0; right: 0; top: 0; height: 340px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0) 100%);
   }}
-  .kicker {{
-    background: linear-gradient(135deg, #2ee6a6, #38bdf8);
-    color: #05131c; font-size: 40px; font-weight: 900; letter-spacing: 0.05em;
-    padding: 12px 34px; border-radius: 999px; text-transform: uppercase;
-    box-shadow: 0 14px 40px rgba(46, 230, 166, 0.45);
+  .grad-bot {{
+    position: absolute; left: 0; right: 0; bottom: 0; height: 250px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0) 100%);
   }}
   .title {{
-    color: #ffffff; font-size: 118px; font-weight: 950; line-height: 1.03; letter-spacing: -0.03em;
-    text-shadow: 0 10px 36px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0,0,0,1);
-    text-transform: uppercase;
+    position: absolute; top: 44px; left: 40px; right: 40px; text-align: center;
+    color: #ffffff; font-size: 164px; font-weight: 900; line-height: 0.96; letter-spacing: -0.02em;
+    -webkit-text-stroke: 9px #000000; paint-order: stroke fill;
+    text-shadow: 0 16px 36px rgba(0, 0, 0, 0.95); text-transform: uppercase;
   }}
-  .url-pill {{
-    background: rgba(10, 14, 24, 0.9); border: 3px solid #38bdf8;
-    color: #e0f2fe; font-size: 38px; font-weight: 800;
-    padding: 14px 36px; border-radius: 18px;
+  .sub {{
+    position: absolute; bottom: 42px; left: 40px; right: 40px; text-align: center;
+    color: #ffe600; font-size: 76px; font-weight: 900; letter-spacing: 0.03em;
+    -webkit-text-stroke: 6px #000000; paint-order: stroke fill;
+    text-shadow: 0 10px 24px rgba(0, 0, 0, 0.95); text-transform: uppercase;
   }}
 </style>
 </head>
 <body>
-  <div class="mosaic">{''.join(cells)}</div>
-  <div class="vignette"></div>
-  <div class="center">
-    <div class="kicker">{html.escape(sub_badge)}</div>
-    <div class="title">{html.escape(headline)}</div>
-    <div class="url-pill">▶ PLAY ALL FREE IN BROWSER · XIAYXI.COM/EN</div>
-  </div>
+  <div class="left"></div>
+  <div class="right"></div>
+  <svg class="slash" viewBox="0 0 1920 1080" width="1920" height="1080">
+    <line x1="1056" y1="-20" x2="864" y2="1100" stroke="#000000" stroke-width="26"/>
+    <line x1="1056" y1="-20" x2="864" y2="1100" stroke="#ffffff" stroke-width="12"/>
+  </svg>
+  <div class="grad-top"></div>
+  <div class="grad-bot"></div>
+  <div class="title">{html.escape(headline)}</div>
+  <div class="sub">{html.escape(sub_badge)}</div>
 </body>
 </html>"""
 
