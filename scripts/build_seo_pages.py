@@ -20,6 +20,7 @@ GSC_VERIFY_FILE = "googleb99b62ce83ffcda8.html"
 GSC_META_CONTENT = "CFL3ahf1MtnJh3rjKu5_LpT8X9cNA8o67KQfEgE13gI"
 ADSENSE_CLIENT = "ca-pub-1175815813540648"
 ADSENSE_PUB_ID = "pub-1175815813540648"
+_ACTIVE_CSS_VER = ""
 
 # Hand-crafted flagship deep-dive engineering articles (zh-CN)
 FLAGSHIP_ARTICLES: dict[str, dict[str, Any]] = {
@@ -112,8 +113,11 @@ def _page_shell(
     switch_href: str = "./en/index.html",
     lang: str = "zh-CN",
     repo_url: str = "https://github.com/ggyiyi888-ship-it/ai-game-atlas",
+    css_ver: str = "",
 ) -> str:
     is_en = lang.lower().startswith("en")
+    eff_css_ver = css_ver or _ACTIVE_CSS_VER
+    css_href_v = f"{css_href}?v={eff_css_ver}" if (eff_css_ver and "?" not in css_href) else css_href
     col_href = collections_href or ("../collections/index.html" if home_href.startswith("..") else "./collections/index.html")
     canonical = f"{BASE_URL}{canonical_path}"
     alt_zh_url = f"{BASE_URL}{alt_zh_path}"
@@ -149,7 +153,7 @@ def _page_shell(
   <link rel="alternate" hreflang="en" href="{html.escape(alt_en_url)}">
   <link rel="alternate" hreflang="x-default" href="{html.escape(alt_zh_url)}">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="{css_href}">
+  <link rel="stylesheet" href="{css_href_v}">
   <style>
     .doc-article {{ max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }}
     .doc-article h1 {{ margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }}
@@ -608,8 +612,11 @@ def build_seo_and_compliance_pages(
     custom_domain: str = CUSTOM_DOMAIN,
     deep_guides_path: Path | None = None,
     collections_path: Path | None = None,
+    css_ver: str = "",
 ) -> dict[str, Any]:
     """Build CNAME, ads.txt, bilingual compliance pages, bilingual guides, robots.txt & hreflang sitemap.xml."""
+    global _ACTIVE_CSS_VER
+    _ACTIVE_CSS_VER = css_ver
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com/ggyiyi888-ship-it/ai-game-atlas"
     issues_url = f"{repo_url}/issues"
     en_dir = docs_dir / "en"
@@ -650,6 +657,7 @@ def build_seo_and_compliance_pages(
             switch_href="./en/about.html",
             lang="zh-CN",
             repo_url=repo_url,
+            css_ver=css_ver,
         ),
         encoding="utf-8",
     )

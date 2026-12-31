@@ -156,8 +156,8 @@ class TestBuildSite(unittest.TestCase):
             # Relative paths only on en/index.html as well
             self.assertIsNone(re.search(r'(?:src|href)=["\']/(?!/)', en_index))
             self.assertIn('<html lang="en"', en_index)
-            self.assertIn('href="../styles.css"', en_index)
-            self.assertIn('src="../app.js"', en_index)
+            self.assertIn('href="../styles.css', en_index)
+            self.assertIn('src="../app.js', en_index)
             self.assertIn('href="./en/index.html"', zh_index)
             self.assertIn('href="../index.html"', en_index)
 

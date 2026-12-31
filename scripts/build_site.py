@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -74,10 +75,10 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--surface); font-size: 13px; color: var(--muted); transition: 0.15s;
 }
 .nav-btn:hover { color: var(--text); border-color: var(--border-hi); background: var(--surface-2); }
-.lang-group { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
-.lang-opt { padding: 4px 9px; border-radius: 7px; font-size: 12.5px; color: var(--muted); font-weight: 600; transition: 0.15s; line-height: 1.3; }
-.lang-opt:hover { color: var(--text); }
-.lang-opt.active { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(76, 194, 255, 0.35); cursor: default; }
+.lang-group { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
+.lang-opt { padding: 4px 10px; border-radius: 6px; font-size: 12.5px; color: var(--muted); font-weight: 600; transition: 0.15s; line-height: 1.3; text-decoration: none; }
+.lang-opt:hover { color: var(--text); background: var(--surface-2); }
+.lang-opt.active { background: var(--accent); color: #06131c; font-weight: 800; cursor: default; }
 
 .hero { padding: 34px 0 22px; }
 .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -0.03em; }
@@ -981,7 +982,8 @@ APP_JS = r"""(function () {
   if (Array.isArray(window.__ATLAS_DATA__)) {
     hydrate(window.__ATLAS_DATA__);
   }
-  fetch(ASSET_BASE + '/data/games.json')
+  const DATA_VER = String(window.__ATLAS_DATA_VER__ || '');
+  fetch(ASSET_BASE + '/data/games.json' + (DATA_VER ? '?v=' + DATA_VER : ''))
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(data => hydrate(data))
     .catch(() => {
@@ -999,7 +1001,15 @@ def _sanitize_md(text: str) -> str:
     return clean.replace("|", "\\|")
 
 
-def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date: str, lang: str = "zh-CN") -> str:
+def _render_index_html(
+    games: list[dict[str, Any]],
+    repo_slug: str,
+    updated_date: str,
+    lang: str = "zh-CN",
+    css_ver: str = "",
+    js_ver: str = "",
+    data_ver: str = "",
+) -> str:
     is_en = lang.lower().startswith("en")
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com"
     submit_url = f"{repo_url}/issues/new" if repo_slug else "https://github.com"
@@ -1013,8 +1023,8 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         title = "AI Game Atlas · Playable AI-Coded Browser Games & Open-Source Code"
         desc = f"Daily curated playable browser games built with AI coding models, featuring GitHub source code and technical breakdowns. Updated {updated_date}."
         canonical = f"https://{CUSTOM_DOMAIN}/en/"
-        css_href = "../styles.css"
-        js_href = "../app.js"
+        css_href = "../styles.css" + (f"?v={css_ver}" if css_ver else "")
+        js_href = "../app.js" + (f"?v={js_ver}" if js_ver else "")
         asset_base = ".."
         lang_code = "en"
         brand_sub = "Playable AI-Coded Games & Open-Source Lab"
@@ -1050,8 +1060,8 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         title = "AI Game Atlas · AI 代码游戏灵感与学习库"
         desc = f"每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {updated_date}。"
         canonical = f"https://{CUSTOM_DOMAIN}/"
-        css_href = "./styles.css"
-        js_href = "./app.js"
+        css_href = "./styles.css" + (f"?v={css_ver}" if css_ver else "")
+        js_href = "./app.js" + (f"?v={js_ver}" if js_ver else "")
         asset_base = "."
         lang_code = "zh"
         brand_sub = "AI 代码游戏灵感与学习库"
@@ -1185,7 +1195,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
     </div>
   </footer>
 
-  <script>window.__ATLAS_LANG__ = '{lang_code}'; window.__ATLAS_BASE__ = '{asset_base}'; window.__ATLAS_DATA__ = {inline_json};</script>
+  <script>window.__ATLAS_LANG__ = '{lang_code}'; window.__ATLAS_BASE__ = '{asset_base}'; window.__ATLAS_DATA_VER__ = '{data_ver}'; window.__ATLAS_DATA__ = {inline_json};</script>
   <script src="{js_href}"></script>
 </body>
 </html>
@@ -1316,8 +1326,17 @@ def build_site(
     save_json(docs_dir / "data" / "games.json", pub_games)
     (docs_dir / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
     (docs_dir / "app.js").write_text(APP_JS, encoding="utf-8")
-    (docs_dir / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN"), encoding="utf-8")
-    (docs_dir / "en" / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="en"), encoding="utf-8")
+    css_ver = hashlib.sha1(STYLES_CSS.encode("utf-8")).hexdigest()[:8]
+    js_ver = hashlib.sha1(APP_JS.encode("utf-8")).hexdigest()[:8]
+    data_ver = hashlib.sha1((docs_dir / "data" / "games.json").read_bytes()).hexdigest()[:8]
+    (docs_dir / "index.html").write_text(
+        _render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver),
+        encoding="utf-8",
+    )
+    (docs_dir / "en" / "index.html").write_text(
+        _render_index_html(pub_games, repo_slug, updated_date, lang="en", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver),
+        encoding="utf-8",
+    )
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
     resolved_deep = deep_guides_path if deep_guides_path is not None else (docs_dir.parent / "data" / "deep_guides.json")
     resolved_cols = collections_path if collections_path is not None else (docs_dir.parent / "data" / "collections.json")
@@ -1328,6 +1347,7 @@ def build_site(
         repo_slug=repo_slug,
         deep_guides_path=resolved_deep,
         collections_path=resolved_cols,
+        css_ver=css_ver,
     )
     readme_path.write_text(_render_readme(pub_games, repo_slug, updated_date), encoding="utf-8")
 

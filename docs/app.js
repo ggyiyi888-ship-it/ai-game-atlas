@@ -701,7 +701,8 @@
   if (Array.isArray(window.__ATLAS_DATA__)) {
     hydrate(window.__ATLAS_DATA__);
   }
-  fetch(ASSET_BASE + '/data/games.json')
+  const DATA_VER = String(window.__ATLAS_DATA_VER__ || '');
+  fetch(ASSET_BASE + '/data/games.json' + (DATA_VER ? '?v=' + DATA_VER : ''))
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(data => hydrate(data))
     .catch(() => {
