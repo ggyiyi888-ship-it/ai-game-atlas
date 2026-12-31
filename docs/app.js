@@ -76,6 +76,7 @@
     btnSource: '</> Code',
     btnSourceFull: '</> View GitHub Source',
     btnDetails: 'Details',
+    btnPrompt: '📝 Prompt',
     secOverview: 'Overview',
     secHow: 'How It Was Made & Key Takeaways',
     secPrompt: 'Original Author Prompt',
@@ -119,6 +120,7 @@
     btnSource: '</> 源码',
     btnSourceFull: '</> 查看 GitHub 源码',
     btnDetails: '拆解',
+    btnPrompt: '📝 提示词',
     secOverview: '作品简介',
     secHow: '制作方法与学习要点',
     secPrompt: '原作者原始提示词',
@@ -600,8 +602,16 @@
 
     const sumText = gameSummary(g);
     const howText = gameHow(g);
+    const promptText = String(g.prompt_excerpt || '').trim();
     if (sumText) body.appendChild(el('p', 'summary', sumText));
-    if (howText) body.appendChild(el('div', 'method-box', '💡 ' + howText));
+    if (promptText) {
+      const pBox = el('div', 'prompt-box', '📝 ' + promptText.replace(/\s+/g, ' '));
+      pBox.title = UI.secPrompt;
+      pBox.onclick = () => openModal(g);
+      body.appendChild(pBox);
+    } else if (howText) {
+      body.appendChild(el('div', 'method-box', '💡 ' + howText));
+    }
 
     const meta = el('div', 'card-meta');
     const left = el('span', '', `${g.author || UI.anonCreator} · ${displaySource(sourceBucket(g))}`);
@@ -617,7 +627,7 @@
     const isDemo = String(g.kind || 'game') === 'demo';
     if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatch : UI.btnPlay, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSource, g.repo_url));
-    const detailBtn = el('button', 'btn', UI.btnDetails);
+    const detailBtn = el('button', promptText ? 'btn btn-prompt' : 'btn', promptText ? UI.btnPrompt : UI.btnDetails);
     detailBtn.onclick = () => openModal(g);
     actions.appendChild(detailBtn);
     if (g.post_url && g.post_url !== g.play_url) {
@@ -706,7 +716,9 @@
     renderViewToggle();
 
     const list = filterAndSort();
-    const useGrouped = (state.viewMode === 'grouped' && state.genre === 'ALL' && !state.query.trim());
+    const useGrouped = (state.viewMode === 'grouped' && state.genre === 'ALL' && !state.query.trim() && !state.onlyPrompt);
+    const navPromptEl = document.getElementById('navPromptsLink');
+    if (navPromptEl) navPromptEl.classList.toggle('active', Boolean(state.onlyPrompt));
     els.resultCount.textContent = useGrouped
       ? UI.countGrouped(list.length)
       : UI.countFlat(Math.min(list.length, state.pageLimit), list.length, state.games.length);
@@ -765,6 +777,39 @@
   els.modalClose.addEventListener('click', closeModal);
   els.modalBackdrop.addEventListener('click', e => { if (e.target === els.modalBackdrop) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function openPromptsView(scrollToGrid) {
+    state.onlyPrompt = true;
+    state.onlyOpenSource = false;
+    state.onlyMethod = false;
+    state.onlyRecent7d = false;
+    state.genre = 'ALL';
+    state.source = 'ALL';
+    state.tech = 'ALL';
+    state.query = '';
+    state.pageLimit = 72;
+    if (els.search) els.search.value = '';
+    render();
+    if (scrollToGrid && els.gridWrap) {
+      els.gridWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  const navPromptLink = document.getElementById('navPromptsLink');
+  if (navPromptLink) {
+    navPromptLink.addEventListener('click', e => {
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, '', '#prompts');
+      openPromptsView(true);
+    });
+  }
+  if (window.location.hash === '#prompts') {
+    state.onlyPrompt = true;
+    state.pageLimit = 72;
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#prompts') openPromptsView(true);
+  });
 
   if (Array.isArray(window.__ATLAS_DATA__)) {
     hydrate(window.__ATLAS_DATA__);

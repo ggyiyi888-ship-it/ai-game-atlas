@@ -125,6 +125,7 @@ def _page_shell(
 
     brand_sub = "Playable AI-Coded Games & Open-Source Lab" if is_en else "AI 代码游戏灵感与学习库"
     nav_all = "All Games" if is_en else "全部游戏"
+    nav_prompts = "📝 Prompts" if is_en else "📝 提示词库"
     nav_collections = "📺 Video Picks" if is_en else "📺 视频合集"
     nav_guides = "Source Guides" if is_en else "源码拆解专栏"
     switch_label = "🌐 中文" if is_en else "🌐 EN"
@@ -185,6 +186,7 @@ def _page_shell(
       </a>
       <nav class="nav-links">
         <a class="nav-btn" href="{home_href}">{html.escape(nav_all)}</a>
+        <a class="nav-btn nav-prompt" href="{home_href}#prompts">{html.escape(nav_prompts)}</a>
         <a class="nav-btn" href="{col_href}">{html.escape(nav_collections)}</a>
         <a class="nav-btn" href="{guides_href}">{html.escape(nav_guides)}</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

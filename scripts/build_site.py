@@ -221,6 +221,20 @@ button, input, select { font: inherit; color: inherit; }
   padding: 6px 9px; border-radius: 0 7px 7px 0; font-size: 12.5px; color: #e9d7b8;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.prompt-box {
+  background: rgba(168, 127, 255, 0.09); border-left: 2px solid #a87fff;
+  padding: 6px 9px; border-radius: 0 7px 7px 0; font-size: 12.5px; color: #e4d4ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  transition: background 0.14s;
+}
+.prompt-box:hover { background: rgba(168, 127, 255, 0.17); }
+.nav-btn.nav-prompt {
+  border-color: rgba(168, 127, 255, 0.48); color: #d7c0ff; background: rgba(168, 127, 255, 0.11);
+}
+.nav-btn.nav-prompt:hover, .nav-btn.nav-prompt.active {
+  border-color: #b794ff; background: rgba(168, 127, 255, 0.24); color: #fff;
+}
 .card-meta {
   margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between;
   align-items: center; font-size: 12px; color: var(--muted);
@@ -236,6 +250,8 @@ button, input, select { font: inherit; color: inherit; }
 .btn-primary:hover { background: #74d1ff; }
 .btn-os { background: var(--mint-soft); color: var(--mint); border-color: rgba(46, 230, 166, 0.35); }
 .btn-os:hover { background: rgba(46, 230, 166, 0.24); }
+.btn-prompt { background: rgba(168, 127, 255, 0.16); color: #d8c2ff; border-color: rgba(168, 127, 255, 0.45); }
+.btn-prompt:hover { background: rgba(168, 127, 255, 0.28); color: #fff; }
 
 .empty-state {
   text-align: center; padding: 64px 20px; color: var(--muted);
@@ -375,6 +391,7 @@ APP_JS = r"""(function () {
     btnSource: '</> Code',
     btnSourceFull: '</> View GitHub Source',
     btnDetails: 'Details',
+    btnPrompt: '📝 Prompt',
     secOverview: 'Overview',
     secHow: 'How It Was Made & Key Takeaways',
     secPrompt: 'Original Author Prompt',
@@ -418,6 +435,7 @@ APP_JS = r"""(function () {
     btnSource: '</> 源码',
     btnSourceFull: '</> 查看 GitHub 源码',
     btnDetails: '拆解',
+    btnPrompt: '📝 提示词',
     secOverview: '作品简介',
     secHow: '制作方法与学习要点',
     secPrompt: '原作者原始提示词',
@@ -899,8 +917,16 @@ APP_JS = r"""(function () {
 
     const sumText = gameSummary(g);
     const howText = gameHow(g);
+    const promptText = String(g.prompt_excerpt || '').trim();
     if (sumText) body.appendChild(el('p', 'summary', sumText));
-    if (howText) body.appendChild(el('div', 'method-box', '💡 ' + howText));
+    if (promptText) {
+      const pBox = el('div', 'prompt-box', '📝 ' + promptText.replace(/\s+/g, ' '));
+      pBox.title = UI.secPrompt;
+      pBox.onclick = () => openModal(g);
+      body.appendChild(pBox);
+    } else if (howText) {
+      body.appendChild(el('div', 'method-box', '💡 ' + howText));
+    }
 
     const meta = el('div', 'card-meta');
     const left = el('span', '', `${g.author || UI.anonCreator} · ${displaySource(sourceBucket(g))}`);
@@ -916,7 +942,7 @@ APP_JS = r"""(function () {
     const isDemo = String(g.kind || 'game') === 'demo';
     if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatch : UI.btnPlay, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSource, g.repo_url));
-    const detailBtn = el('button', 'btn', UI.btnDetails);
+    const detailBtn = el('button', promptText ? 'btn btn-prompt' : 'btn', promptText ? UI.btnPrompt : UI.btnDetails);
     detailBtn.onclick = () => openModal(g);
     actions.appendChild(detailBtn);
     if (g.post_url && g.post_url !== g.play_url) {
@@ -1005,7 +1031,9 @@ APP_JS = r"""(function () {
     renderViewToggle();
 
     const list = filterAndSort();
-    const useGrouped = (state.viewMode === 'grouped' && state.genre === 'ALL' && !state.query.trim());
+    const useGrouped = (state.viewMode === 'grouped' && state.genre === 'ALL' && !state.query.trim() && !state.onlyPrompt);
+    const navPromptEl = document.getElementById('navPromptsLink');
+    if (navPromptEl) navPromptEl.classList.toggle('active', Boolean(state.onlyPrompt));
     els.resultCount.textContent = useGrouped
       ? UI.countGrouped(list.length)
       : UI.countFlat(Math.min(list.length, state.pageLimit), list.length, state.games.length);
@@ -1065,6 +1093,39 @@ APP_JS = r"""(function () {
   els.modalBackdrop.addEventListener('click', e => { if (e.target === els.modalBackdrop) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+  function openPromptsView(scrollToGrid) {
+    state.onlyPrompt = true;
+    state.onlyOpenSource = false;
+    state.onlyMethod = false;
+    state.onlyRecent7d = false;
+    state.genre = 'ALL';
+    state.source = 'ALL';
+    state.tech = 'ALL';
+    state.query = '';
+    state.pageLimit = 72;
+    if (els.search) els.search.value = '';
+    render();
+    if (scrollToGrid && els.gridWrap) {
+      els.gridWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  const navPromptLink = document.getElementById('navPromptsLink');
+  if (navPromptLink) {
+    navPromptLink.addEventListener('click', e => {
+      e.preventDefault();
+      if (history.replaceState) history.replaceState(null, '', '#prompts');
+      openPromptsView(true);
+    });
+  }
+  if (window.location.hash === '#prompts') {
+    state.onlyPrompt = true;
+    state.pageLimit = 72;
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#prompts') openPromptsView(true);
+  });
+
   if (Array.isArray(window.__ATLAS_DATA__)) {
     hydrate(window.__ATLAS_DATA__);
   }
@@ -1114,6 +1175,7 @@ def _render_index_html(
         asset_base = ".."
         lang_code = "en"
         brand_sub = "Playable AI-Coded Games & Open-Source Lab"
+        nav_prompts = "📝 Prompts"
         nav_collections = "📺 Video Picks"
         nav_guides = "Source Guides"
         nav_about = "About"
@@ -1151,6 +1213,7 @@ def _render_index_html(
         asset_base = "."
         lang_code = "zh"
         brand_sub = "AI 代码游戏灵感与学习库"
+        nav_prompts = "📝 提示词库"
         nav_collections = "📺 视频合集"
         nav_guides = "源码拆解专栏"
         nav_about = "关于我们"
@@ -1204,6 +1267,7 @@ def _render_index_html(
         <span class="brand-sub">{html.escape(brand_sub)}</span>
       </div>
       <nav class="nav-links">
+        <a class="nav-btn nav-prompt" id="navPromptsLink" href="#prompts">{html.escape(nav_prompts)}</a>
         <a class="nav-btn" href="./collections/index.html">{html.escape(nav_collections)}</a>
         <a class="nav-btn" href="./guides/index.html">{html.escape(nav_guides)}</a>
         <a class="nav-btn" href="./about.html">{html.escape(nav_about)}</a>
