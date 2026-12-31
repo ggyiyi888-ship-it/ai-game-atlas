@@ -14,6 +14,7 @@ GENRE_EN: dict[str, str] = {
     "策略/模拟": "Strategy & Sim",
     "益智/解谜": "Puzzle & Logic",
     "沙盒/3D 探索": "Sandbox & 3D World",
+    "AI 创意实验": "AI Demos & Experiments",
     "其他": "Experimental",
 }
 

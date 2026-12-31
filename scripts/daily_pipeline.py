@@ -40,6 +40,7 @@ from scripts.enrich_and_verify import (
 SAFE_GIT_STAGE_PATHS: tuple[str, ...] = (
     "data/games.json",
     "data/deep_guides.json",
+    "data/collections.json",
     "data/pending.json",
     "data/seen.json",
     "data/run-log.json",

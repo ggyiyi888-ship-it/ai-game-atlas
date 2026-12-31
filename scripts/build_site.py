@@ -289,7 +289,8 @@ APP_JS = r"""(function () {
     '策略/模拟': { icon: '♟️', order: 5, en: 'Strategy & Sim' },
     '益智/解谜': { icon: '🧩', order: 6, en: 'Puzzle & Logic' },
     '沙盒/3D 探索': { icon: '🌍', order: 7, en: 'Sandbox & 3D World' },
-    '其他': { icon: '✨', order: 8, en: 'Experimental' },
+    'AI 创意实验': { icon: '🧪', order: 8, en: 'AI Demos & Experiments' },
+    '其他': { icon: '✨', order: 9, en: 'Experimental' },
   };
 
   const TAG_EN_MAP = {
@@ -341,6 +342,8 @@ APP_JS = r"""(function () {
     badgeMethod: 'Build Notes',
     btnPlay: '▶ Play',
     btnPlayFull: '▶ Play in Browser',
+    btnWatch: '↗ Watch Demo',
+    btnWatchFull: '↗ Watch Demo / Workflow',
     btnSource: '</> Code',
     btnSourceFull: '</> View GitHub Source',
     btnDetails: 'Details',
@@ -374,6 +377,8 @@ APP_JS = r"""(function () {
     badgeMethod: '含制作方法',
     btnPlay: '▶ 试玩',
     btnPlayFull: '▶ 在线试玩',
+    btnWatch: '↗ 查看作品',
+    btnWatchFull: '↗ 查看演示与制作思路',
     btnSource: '</> 源码',
     btnSourceFull: '</> 查看 GitHub 源码',
     btnDetails: '拆解',
@@ -720,7 +725,8 @@ APP_JS = r"""(function () {
     }
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlayFull, g.play_url));
+    const isDemo = String(g.kind || 'game') === 'demo';
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatchFull : UI.btnPlayFull, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSourceFull, g.repo_url));
     if (g.post_url && g.post_url !== g.play_url) actions.appendChild(makeLink('btn', postButtonLabel(g.post_url), g.post_url));
     els.modalBody.appendChild(actions);
@@ -811,7 +817,8 @@ APP_JS = r"""(function () {
     body.appendChild(meta);
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlay, g.play_url));
+    const isDemo = String(g.kind || 'game') === 'demo';
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatch : UI.btnPlay, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSource, g.repo_url));
     const detailBtn = el('button', 'btn', UI.btnDetails);
     detailBtn.onclick = () => openModal(g);
@@ -971,6 +978,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         asset_base = ".."
         lang_code = "en"
         brand_sub = "Playable AI-Coded Games & Open-Source Lab"
+        nav_collections = "📺 Video Picks"
         nav_guides = "Source Guides"
         nav_about = "About"
         nav_repo = "GitHub ↗"
@@ -1007,6 +1015,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         asset_base = "."
         lang_code = "zh"
         brand_sub = "AI 代码游戏灵感与学习库"
+        nav_collections = "📺 视频合集"
         nav_guides = "源码拆解专栏"
         nav_about = "关于我们"
         nav_repo = "GitHub 仓库 ↗"
@@ -1059,6 +1068,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         <span class="brand-sub">{html.escape(brand_sub)}</span>
       </div>
       <nav class="nav-links">
+        <a class="nav-btn" href="./collections/index.html">{html.escape(nav_collections)}</a>
         <a class="nav-btn" href="./guides/index.html">{html.escape(nav_guides)}</a>
         <a class="nav-btn" href="./about.html">{html.escape(nav_about)}</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">{html.escape(nav_repo)}</a>
@@ -1125,6 +1135,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
     <div class="wrap footer-inner">
       <div>{html.escape(footer_copy)}</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./collections/index.html">{html.escape(nav_collections)}</a>
         <a href="./guides/index.html">{html.escape(f_guides)}</a>
         <a href="./about.html">{html.escape(f_about)}</a>
         <a href="./privacy.html">{html.escape(f_privacy)}</a>
@@ -1202,6 +1213,7 @@ def build_site(
     run_log: list[dict[str, Any]] | dict[str, Any] | None = None,
     repo_slug: str = "",
     deep_guides_path: Path | None = None,
+    collections_path: Path | None = None,
 ) -> dict[str, Any]:
     active = [g for g in games if g.get("status", "active") == "active"]
     active.sort(key=lambda g: (str(g.get("added_at") or ""), int(g.get("likes") or 0)), reverse=True)
@@ -1234,6 +1246,7 @@ def build_site(
         "models",
         "tech_stack",
         "genre",
+        "kind",
         "summary_zh",
         "how_it_was_made",
         "has_prompt_or_method",
@@ -1251,6 +1264,7 @@ def build_site(
     pub_games: list[dict[str, Any]] = []
     for g in active:
         row = {k: g.get(k) for k in public_fields}
+        row["kind"] = str(row.get("kind") or "game")
         summary_en, how_en = derive_english_fields(g)
         row["summary_en"] = summary_en
         row["how_it_was_made_en"] = how_en
@@ -1264,12 +1278,14 @@ def build_site(
     (docs_dir / "en" / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="en"), encoding="utf-8")
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
     resolved_deep = deep_guides_path if deep_guides_path is not None else (docs_dir.parent / "data" / "deep_guides.json")
+    resolved_cols = collections_path if collections_path is not None else (docs_dir.parent / "data" / "collections.json")
     seo_stats = build_seo_and_compliance_pages(
         pub_games,
         docs_dir,
         updated_date,
         repo_slug=repo_slug,
         deep_guides_path=resolved_deep,
+        collections_path=resolved_cols,
     )
     readme_path.write_text(_render_readme(pub_games, repo_slug, updated_date), encoding="utf-8")
 
@@ -1280,6 +1296,7 @@ def build_site(
         "guide_count": seo_stats["guide_count"],
         "en_guide_count": seo_stats["en_guide_count"],
         "deep_guide_count": seo_stats["deep_guide_count"],
+        "collection_count": seo_stats["collection_count"],
         "sitemap_urls": seo_stats["sitemap_urls"],
         "updated_date": updated_date,
     }

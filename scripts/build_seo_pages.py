@@ -102,6 +102,7 @@ def _page_shell(
     css_href: str = "./styles.css",
     home_href: str = "./index.html",
     guides_href: str = "./guides/index.html",
+    collections_href: str | None = None,
     about_href: str = "./about.html",
     privacy_href: str = "./privacy.html",
     disclaimer_href: str = "./disclaimer.html",
@@ -113,12 +114,14 @@ def _page_shell(
     repo_url: str = "https://github.com/ggyiyi888-ship-it/ai-game-atlas",
 ) -> str:
     is_en = lang.lower().startswith("en")
+    col_href = collections_href or ("../collections/index.html" if home_href.startswith("..") else "./collections/index.html")
     canonical = f"{BASE_URL}{canonical_path}"
     alt_zh_url = f"{BASE_URL}{alt_zh_path}"
     alt_en_url = f"{BASE_URL}{alt_en_path}"
 
     brand_sub = "Playable AI-Coded Games & Open-Source Lab" if is_en else "AI 代码游戏灵感与学习库"
     nav_all = "All Games" if is_en else "全部游戏"
+    nav_collections = "📺 Video Picks" if is_en else "📺 视频合集"
     nav_guides = "Source Guides" if is_en else "源码拆解专栏"
     switch_label = "🌐 中文" if is_en else "🌐 EN"
     switch_hreflang = "zh-CN" if is_en else "en"
@@ -178,6 +181,7 @@ def _page_shell(
       </a>
       <nav class="nav-links">
         <a class="nav-btn" href="{home_href}">{html.escape(nav_all)}</a>
+        <a class="nav-btn" href="{col_href}">{html.escape(nav_collections)}</a>
         <a class="nav-btn" href="{guides_href}">{html.escape(nav_guides)}</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="nav-btn lang-switch" href="{switch_href}" hreflang="{switch_hreflang}">{switch_label}</a>
@@ -192,6 +196,7 @@ def _page_shell(
       <div>{html.escape(footer_note)}</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="{home_href}">{html.escape(f_home)}</a>
+        <a href="{col_href}">{html.escape(nav_collections)}</a>
         <a href="{guides_href}">{html.escape(f_guides)}</a>
         <a href="{about_href}">{html.escape(f_about)}</a>
         <a href="{privacy_href}">{html.escape(f_privacy)}</a>
@@ -383,6 +388,218 @@ def _render_guide_article(
     )
 
 
+def load_collections(collections_path: Path | None = None) -> list[dict[str, Any]]:
+    """Load curated YouTube episode collections from data/collections.json."""
+    if not collections_path or not collections_path.exists():
+        return []
+    raw = load_json(collections_path, [])
+    if not isinstance(raw, list):
+        return []
+    return [c for c in raw if isinstance(c, dict) and str(c.get("slug") or "").strip()]
+
+
+def _extract_youtube_embed_id(url: str) -> str:
+    raw = str(url or "").strip()
+    if not raw:
+        return ""
+    for pat in (r"[?&]v=([A-Za-z0-9_-]{11})", r"youtu\.be/([A-Za-z0-9_-]{11})", r"/embed/([A-Za-z0-9_-]{11})"):
+        import re as _re
+
+        m = _re.search(pat, raw)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def _render_collection_page(
+    col: dict[str, Any],
+    games_by_id: dict[str, dict[str, Any]],
+    all_games: list[dict[str, Any]],
+    updated_date: str,
+    repo_url: str,
+    lang: str = "zh-CN",
+) -> str:
+    is_en = lang.lower().startswith("en")
+    slug = str(col["slug"]).strip()
+    title = str((col.get("title_en") if is_en else col.get("title_zh")) or col.get("title_en") or col.get("title_zh") or slug)
+    lead = str((col.get("lead_en") if is_en else col.get("lead_zh")) or col.get("lead_en") or col.get("lead_zh") or "")
+    pub_date = str(col.get("published_at") or updated_date)[:10]
+    media_prefix = "../../" if is_en else "../"
+
+    cards_html: list[str] = []
+    included_ids: set[str] = set()
+    open_source_cnt = 0
+
+    for idx, entry in enumerate(col.get("items") or [], start=1):
+        if not isinstance(entry, dict):
+            continue
+        num = int(entry.get("num") or idx)
+        ts = str(entry.get("timestamp") or "").strip()
+        gid = str(entry.get("game_id") or "").strip()
+        base_g = games_by_id.get(gid) if gid else None
+        if gid and not base_g and not entry.get("play_url"):
+            # Gracefully skip removed/offline game references with no inline fallback
+            continue
+
+        merged = dict(base_g) if base_g else {}
+        for k in ("title", "title_zh", "author", "play_url", "repo_url", "post_url", "models", "tech_stack", "genre", "kind", "preview_video", "preview_poster", "is_open_source"):
+            if entry.get(k) not in (None, ""):
+                merged[k] = entry[k]
+
+        if gid:
+            included_ids.add(gid)
+        if merged.get("is_open_source"):
+            open_source_cnt += 1
+
+        raw_en_title = str(merged.get("title") or gid or f"Pick #{num}")
+        if is_en and has_cjk(raw_en_title):
+            raw_en_title = (gid or f"pick-{num}").replace("-", " ").title()
+        item_title = raw_en_title if is_en else str(merged.get("title_zh") or merged.get("title") or gid or f"作品 #{num}")
+        kind = str(merged.get("kind") or "game")
+        raw_models = list(merged.get("models") or ["AI 辅助编程"])
+        models_disp = [translate_tag_en(m) for m in raw_models[:2]] if is_en else raw_models[:2]
+        raw_author = str(merged.get("author") or "").strip()
+        author_disp = (raw_author if raw_author and not has_cjk(raw_author) else "Indie Creator") if is_en else (raw_author or "独立开发者")
+
+        highlight = str((entry.get("highlight_en") if is_en else entry.get("highlight_zh")) or "").strip()
+        if not highlight or (is_en and has_cjk(highlight)):
+            if is_en:
+                s_en, _ = derive_english_fields(merged)
+                highlight = s_en
+            else:
+                highlight = str(merged.get("summary_zh") or "")
+
+        media_el = ""
+        if merged.get("preview_video"):
+            poster_attr = (
+                f' poster="{media_prefix}{html.escape(str(merged.get("preview_poster") or ""))}"'
+                if merged.get("preview_poster")
+                else ""
+            )
+            media_el = f'<video src="{media_prefix}{html.escape(str(merged["preview_video"]))}"{poster_attr} autoplay loop muted playsinline preload="metadata"></video>'
+        elif merged.get("preview_poster"):
+            media_el = f'<img src="{media_prefix}{html.escape(str(merged["preview_poster"]))}" alt="{html.escape(item_title)}" loading="lazy">'
+        else:
+            media_el = f'<img src="{media_prefix}assets/no-preview.svg" alt="{html.escape(item_title)}" loading="lazy">'
+
+        num_badge = f"#{num:02d}" + (f" · {ts}" if ts else "")
+        badges = [f'<span class="badge" style="background:rgba(10,13,20,0.88);color:var(--accent);border:1px solid rgba(76,194,255,0.45);">{html.escape(num_badge)}</span>']
+        if merged.get("is_open_source"):
+            badges.append(f'<span class="badge badge-os">{"Open Source" if is_en else "开源源码"}</span>')
+
+        tags_html = "".join(f'<span class="tag model">{html.escape(m)}</span>' for m in models_disp if m)
+        play_url = str(merged.get("play_url") or "")
+        repo_u = str(merged.get("repo_url") or "")
+        post_u = str(merged.get("post_url") or "")
+
+        acts = []
+        if play_url:
+            if kind == "demo":
+                p_lbl = "↗ Watch Demo" if is_en else "↗ 查看作品"
+            else:
+                p_lbl = "▶ Play Now" if is_en else "▶ 立即试玩"
+            acts.append(f'<a class="btn btn-primary" href="{html.escape(play_url)}" target="_blank" rel="noopener noreferrer">{p_lbl}</a>')
+        if repo_u:
+            acts.append(f'<a class="btn btn-os" href="{html.escape(repo_u)}" target="_blank" rel="noopener noreferrer">&lt;/&gt; {"Source" if is_en else "源码"}</a>')
+        if post_u and post_u != play_url:
+            acts.append(f'<a class="btn" href="{html.escape(post_u)}" target="_blank" rel="noopener noreferrer">{"Post ↗" if is_en else "原帖 ↗"}</a>')
+
+        cards_html.append(
+            f'<article class="card">'
+            f'<div class="thumb-wrap">{media_el}<div class="badges-overlay">{"".join(badges)}</div></div>'
+            f'<div class="card-body">'
+            f'<h3 class="card-title">{html.escape(item_title)}</h3>'
+            f'<div class="tags">{tags_html}</div>'
+            f'<p class="summary">{html.escape(highlight)}</p>'
+            f'<div class="card-meta"><span>{html.escape(author_disp)}</span><span>{html.escape(num_badge)}</span></div>'
+            f'<div class="card-actions">{"".join(acts)}</div>'
+            f'</div></article>'
+        )
+
+    yt_id = _extract_youtube_embed_id(str(col.get("youtube_url") or ""))
+    embed_html = ""
+    if yt_id:
+        embed_html = (
+            f'<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;'
+            f'border:1px solid var(--border-hi);margin:18px 0 28px;background:#000;">'
+            f'<iframe src="https://www.youtube.com/embed/{html.escape(yt_id)}" title="{html.escape(title)}" '
+            f'style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe></div>'
+        )
+
+    # Bottom discovery grid: 6 high-engagement playable games not in this episode
+    more_games = [
+        g for g in all_games
+        if str(g.get("id") or "") not in included_ids and str(g.get("kind") or "game") == "game" and g.get("play_url")
+    ][:6]
+    more_cards: list[str] = []
+    for mg in more_games:
+        mg_title = str(mg.get("title") or mg.get("id")) if is_en else str(mg.get("title_zh") or mg.get("title") or mg.get("id"))
+        if is_en and has_cjk(mg_title):
+            mg_title = str(mg.get("id") or "game").replace("-", " ").title()
+        mg_sum = (derive_english_fields(mg)[0] if is_en else str(mg.get("summary_zh") or ""))[:100]
+        more_cards.append(
+            f'<a class="guide-card" href="{html.escape(str(mg["play_url"]))}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="tag" style="align-self:flex-start;">{html.escape(translate_genre_en(mg.get("genre")) if is_en else str(mg.get("genre") or "游戏"))}</span>'
+            f'<h3>{html.escape(mg_title)}</h3>'
+            f'<p>{html.escape(mg_sum)}</p>'
+            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">{"▶ Play in Browser →" if is_en else "▶ 直接在线试玩 →"}</div></a>'
+        )
+
+    more_section = ""
+    if more_cards:
+        more_h2 = "More Playable AI Games You'll Love" if is_en else "更多热门可玩 AI 游戏推荐"
+        browse_all = f"Browse All {len(all_games)}+ Games →" if is_en else f"探索全部 {len(all_games)}+ 款游戏 →"
+        more_section = (
+            f'<section style="margin:44px 0 56px;">'
+            f'<div class="cat-section-head"><h2 class="cat-section-title">{more_h2}</h2>'
+            f'<a class="cat-more-btn" href="../index.html">{browse_all}</a></div>'
+            f'<div class="guide-grid">{"".join(more_cards)}</div></section>'
+        )
+
+    bread = (
+        f'<div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Video Picks</a> / {html.escape(slug.upper())}</div>'
+        if is_en
+        else f'<div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">视频合集</a> / {html.escape(slug.upper())}</div>'
+    )
+    stat_items = f"{len(cards_html)} Featured Picks" if is_en else f"本期共收录 {len(cards_html)} 款"
+    stat_os = f"{open_source_cnt} Open Source" if is_en else f"含 {open_source_cnt} 款开源"
+    body = f"""
+    <section class="hero" style="padding-bottom:14px;">
+      {bread}
+      <h1>{html.escape(title)}</h1>
+      <p>{html.escape(lead)}</p>
+      <div class="stats-grid">
+        <div class="stat-pill"><span class="stat-val accent">{len(cards_html)}</span><span class="stat-lbl">{html.escape(stat_items)}</span></div>
+        <div class="stat-pill"><span class="stat-val mint">{open_source_cnt}</span><span class="stat-lbl">{html.escape(stat_os)}</span></div>
+        <div class="stat-pill"><span class="stat-val">{html.escape(pub_date)}</span><span class="stat-lbl">{"Published" if is_en else "发布日期"}</span></div>
+      </div>
+    </section>
+    {embed_html}
+    <div class="grid flat">{"".join(cards_html)}</div>
+    {more_section}"""
+
+    zh_path = f"/collections/{slug}.html"
+    en_path = f"/en/collections/{slug}.html"
+    return _page_shell(
+        title=f"{title} - AI Game Atlas",
+        description=(lead or title)[:155],
+        body_html=body,
+        css_href="../../styles.css" if is_en else "../styles.css",
+        home_href="../index.html",
+        guides_href="../guides/index.html",
+        collections_href="./index.html",
+        about_href="../about.html",
+        privacy_href="../privacy.html",
+        disclaimer_href="../disclaimer.html",
+        canonical_path=en_path if is_en else zh_path,
+        alt_zh_path=zh_path,
+        alt_en_path=en_path,
+        switch_href=f"../../collections/{slug}.html" if is_en else f"../en/collections/{slug}.html",
+        lang="en" if is_en else "zh-CN",
+        repo_url=repo_url,
+    )
+
+
 def build_seo_and_compliance_pages(
     active_games: list[dict[str, Any]],
     docs_dir: Path,
@@ -390,6 +607,7 @@ def build_seo_and_compliance_pages(
     repo_slug: str = "ggyiyi888-ship-it/ai-game-atlas",
     custom_domain: str = CUSTOM_DOMAIN,
     deep_guides_path: Path | None = None,
+    collections_path: Path | None = None,
 ) -> dict[str, Any]:
     """Build CNAME, ads.txt, bilingual compliance pages, bilingual guides, robots.txt & hreflang sitemap.xml."""
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com/ggyiyi888-ship-it/ai-game-atlas"
@@ -730,6 +948,108 @@ def build_seo_and_compliance_pages(
         encoding="utf-8",
     )
 
+    # 3b. Bilingual YouTube Video Collections Hub & Episode Landing Pages
+    collections = load_collections(collections_path)
+    cols_zh_dir = docs_dir / "collections"
+    cols_en_dir = en_dir / "collections"
+    cols_zh_dir.mkdir(parents=True, exist_ok=True)
+    cols_en_dir.mkdir(parents=True, exist_ok=True)
+
+    games_by_id = {str(g.get("id") or ""): g for g in active_games if g.get("id")}
+    col_pairs: list[tuple[str, str]] = []
+    col_cards_zh: list[str] = []
+    col_cards_en: list[str] = []
+
+    for col in collections:
+        slug = str(col["slug"]).strip()
+        (cols_zh_dir / f"{slug}.html").write_text(
+            _render_collection_page(col, games_by_id, active_games, updated_date, repo_url, lang="zh-CN"),
+            encoding="utf-8",
+        )
+        (cols_en_dir / f"{slug}.html").write_text(
+            _render_collection_page(col, games_by_id, active_games, updated_date, repo_url, lang="en"),
+            encoding="utf-8",
+        )
+        col_pairs.append((f"/collections/{slug}.html", f"/en/collections/{slug}.html"))
+
+        cnt = len(col.get("items") or [])
+        t_zh = str(col.get("title_zh") or col.get("title_en") or slug)
+        l_zh = str(col.get("lead_zh") or col.get("lead_en") or "")[:120]
+        t_en = str(col.get("title_en") or slug)
+        l_en = str(col.get("lead_en") or "")[:130]
+        col_cards_zh.append(
+            f'<a class="guide-card" href="./{html.escape(slug)}.html">'
+            f'<span class="badge badge-os" style="align-self:flex-start;">视频同款 · {cnt} 款</span>'
+            f'<h3>{html.escape(t_zh)}</h3><p>{html.escape(l_zh)}</p>'
+            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">打开本期全部试玩链接 →</div></a>'
+        )
+        col_cards_en.append(
+            f'<a class="guide-card" href="./{html.escape(slug)}.html">'
+            f'<span class="badge badge-os" style="align-self:flex-start;">Video Episode · {cnt} Picks</span>'
+            f'<h3>{html.escape(t_en)}</h3><p>{html.escape(l_en)}</p>'
+            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">Play all picks from this video →</div></a>'
+        )
+
+    empty_zh = '<div class="empty-state">首期 YouTube 精选视频合集正在制作中，敬请期待！你可以先去<a href="../index.html" style="color:var(--accent);">首页探索全部游戏</a>。</div>'
+    empty_en = '<div class="empty-state">Our first YouTube showcase collection is landing soon. Explore <a href="../index.html" style="color:var(--accent);">all playable AI games</a> meanwhile!</div>'
+    col_hub_zh = f"""
+    <section class="hero" style="padding-bottom:10px;">
+      <div class="bread"><a href="../index.html">首页</a> / 视频合集</div>
+      <h1>📺 YouTube 节目同款 AI 游戏合集</h1>
+      <p>每期视频中展示的所有浏览器可玩游戏、开源源码与创意演示全部按章节编号整理于此，看完视频一键直达开玩。</p>
+    </section>
+    {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_zh) + '</div>' if col_cards_zh else empty_zh}"""
+    (cols_zh_dir / "index.html").write_text(
+        _page_shell(
+            "视频合集 · YouTube 同款 AI 游戏直达 - AI Game Atlas",
+            "汇总每期 AI Game Atlas YouTube 视频中展示的全部浏览器可玩游戏与开源仓库直达链接。",
+            col_hub_zh,
+            css_href="../styles.css",
+            home_href="../index.html",
+            guides_href="../guides/index.html",
+            collections_href="./index.html",
+            about_href="../about.html",
+            privacy_href="../privacy.html",
+            disclaimer_href="../disclaimer.html",
+            canonical_path="/collections/index.html",
+            alt_zh_path="/collections/index.html",
+            alt_en_path="/en/collections/index.html",
+            switch_href="../en/collections/index.html",
+            lang="zh-CN",
+            repo_url=repo_url,
+        ),
+        encoding="utf-8",
+    )
+
+    col_hub_en = f"""
+    <section class="hero" style="padding-bottom:10px;">
+      <div class="bread"><a href="../index.html">Home</a> / Video Picks</div>
+      <h1>📺 Playable AI Games Featured in Our Videos</h1>
+      <p>Every playable browser game, open-source repo, and AI simulation featured in our YouTube &amp; TikTok showcases — numbered by chapter for instant play.</p>
+    </section>
+    {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_en) + '</div>' if col_cards_en else empty_en}"""
+    (cols_en_dir / "index.html").write_text(
+        _page_shell(
+            "Video Picks · Playable AI Game Collections - AI Game Atlas",
+            "Play every AI browser game and explore every open-source repository featured in AI Game Atlas YouTube and TikTok episodes.",
+            col_hub_en,
+            css_href="../../styles.css",
+            home_href="../index.html",
+            guides_href="../guides/index.html",
+            collections_href="./index.html",
+            about_href="../about.html",
+            privacy_href="../privacy.html",
+            disclaimer_href="../disclaimer.html",
+            canonical_path="/en/collections/index.html",
+            alt_zh_path="/collections/index.html",
+            alt_en_path="/en/collections/index.html",
+            switch_href="../../collections/index.html",
+            lang="en",
+            repo_url=repo_url,
+        ),
+        encoding="utf-8",
+    )
+
     # 4. robots.txt + bilingual hreflang sitemap.xml
     (docs_dir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n",
@@ -737,10 +1057,12 @@ def build_seo_and_compliance_pages(
     )
     url_pairs: list[tuple[str, str]] = [
         ("/", "/en/"),
+        ("/collections/index.html", "/en/collections/index.html"),
         ("/guides/index.html", "/en/guides/index.html"),
         ("/about.html", "/en/about.html"),
         ("/privacy.html", "/en/privacy.html"),
         ("/disclaimer.html", "/en/disclaimer.html"),
+        *col_pairs,
         *guide_pairs,
     ]
     url_nodes: list[str] = []
@@ -774,5 +1096,6 @@ def build_seo_and_compliance_pages(
         "guide_count": len(guide_pairs),
         "en_guide_count": len(guide_pairs),
         "deep_guide_count": sum(1 for g in os_games[:guide_limit] if str(g["id"]) in deep_zh),
+        "collection_count": len(col_pairs),
         "sitemap_urls": len(url_pairs) * 2,
     }
