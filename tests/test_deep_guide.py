@@ -304,21 +304,28 @@ class TestDeepGuidePipeline(unittest.TestCase):
             self.assertIn("guide-quickstart", zh_deep)
             self.assertIn("file-map-table", zh_deep)
             self.assertIn("step-card", zh_deep)
+            self.assertIn("step-figure", zh_deep)
+            self.assertIn("<svg class=\"step-svg\"", zh_deep)
+            self.assertEqual(zh_deep.count('<div class="step-card">'), zh_deep.count('<figure class="step-figure">'))
             self.assertIn("copy-code-btn", zh_deep)
             self.assertIn("pitfall-list", zh_deep)
             self.assertIn("第 1 步：搭建空白 3D 舞台与方块主角", zh_deep)
 
             self.assertIn("step-card", en_deep)
+            self.assertEqual(en_deep.count('<div class="step-card">'), en_deep.count('<figure class="step-figure">'))
             self.assertIn("Step 1: Build a Minimal 3D Stage &amp; Player Cube", en_deep)
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_deep.replace(">中文<", "><")))
 
-            # Auto-generated guides for the other 33 OSS games should ALSO include rich step-by-step build tutorials!
+            # Auto-generated guides for the other 33 OSS games should ALSO include rich step-by-step build tutorials with illustrations!
             zh_auto = (docs_dir / "guides/auto-oss-game.html").read_text(encoding="utf-8")
             en_auto = (docs_dir / "en/guides/auto-oss-game.html").read_text(encoding="utf-8")
             self.assertIn("step-card", zh_auto)
+            self.assertEqual(zh_auto.count('<div class="step-card">'), 5)
+            self.assertEqual(zh_auto.count('<figure class="step-figure">'), 5)
             self.assertIn("copy-code-btn", zh_auto)
             self.assertIn("git clone https://github.com/u/auto-fps", zh_auto)
             self.assertIn("step-card", en_auto)
+            self.assertEqual(en_auto.count('<figure class="step-figure">'), 5)
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_auto.replace(">中文<", "><")))
 
 

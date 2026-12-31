@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.common import load_json
+from scripts.guide_diagrams import extract_guide_keyframes, render_step_diagram_svg
 from scripts.i18n_en import (
     FLAGSHIP_ARTICLES_EN,
     derive_english_fields,
@@ -200,11 +201,19 @@ def _page_shell(
     .step-exp {{ margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }}
     .step-prompt-lbl {{ font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }}
     .step-verify {{ margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }}
+    .step-figure {{ margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }}
+    .step-svg {{ width: 100%; height: auto; display: block; border-radius: 8px; }}
+    .step-img {{ width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }}
+    .step-figcaption {{ margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }}
+    .keyframe-strip {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }}
+    .keyframe-card {{ margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }}
+    .keyframe-card img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }}
+    .keyframe-card figcaption {{ padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }}
     .pitfall-list {{ display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }}
     .pitfall-item {{ background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }}
     .pitfall-prob {{ font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }}
     .pitfall-fix {{ font-size: 14px; color: #e2e8f5; line-height: 1.7; }}
-    @media (max-width: 680px) {{ .doc-article {{ padding: 22px 18px; }} .file-map-table {{ display: block; overflow-x: auto; }} }}
+    @media (max-width: 680px) {{ .doc-article {{ padding: 22px 18px; }} .file-map-table {{ display: block; overflow-x: auto; }} .keyframe-strip {{ grid-template-columns: 1fr; }} }}
   </style>
 </head>
 <body>
@@ -309,7 +318,14 @@ def _render_copy_pre(code_text: str, is_en: bool) -> str:
     )
 
 
-def _render_tutorial_blocks(block: dict[str, Any], is_en: bool) -> tuple[str, str]:
+def _render_tutorial_blocks(
+    block: dict[str, Any],
+    is_en: bool,
+    game_id: str = "",
+    raw_genre: str = "其他",
+    is_3d: bool = True,
+    media_prefix: str = "../",
+) -> tuple[str, str]:
     """Return (top_blocks_html, bottom_blocks_html) for quick-start, file map, step-by-step build, and pitfalls."""
     top_parts: list[str] = []
     bottom_parts: list[str] = []
@@ -383,11 +399,36 @@ def _render_tutorial_blocks(block: dict[str, Any], is_en: bool) -> tuple[str, st
             if st.get("verify"):
                 v_lbl = "✅ Checkpoint: " if is_en else "✅ 验收标准："
                 verify_html = f'<div class="step-verify"><strong>{v_lbl}</strong>{html.escape(str(st["verify"]))}</div>'
+            fig_html = ""
+            custom_img = str(st.get("image") or "").strip()
+            if custom_img:
+                cap_txt = str(st.get("image_caption") or st.get("goal") or st.get("title") or "")
+                img_src = custom_img if custom_img.startswith(("http://", "https://")) else f"{media_prefix}{custom_img.lstrip('/')}"
+                fig_html = (
+                    f'<figure class="step-figure">'
+                    f'<img class="step-img" loading="lazy" src="{html.escape(img_src)}" alt="{html.escape(cap_txt)}">'
+                    f'<figcaption class="step-figcaption">{html.escape(cap_txt)}</figcaption>'
+                    f'</figure>'
+                )
+            else:
+                svg_markup, svg_cap = render_step_diagram_svg(
+                    game_id=game_id,
+                    step_idx=idx,
+                    raw_genre=raw_genre,
+                    is_3d=is_3d,
+                    is_en=is_en,
+                )
+                fig_html = (
+                    f'<figure class="step-figure">{svg_markup}'
+                    f'<figcaption class="step-figcaption">{html.escape(svg_cap)}</figcaption>'
+                    f'</figure>'
+                )
             cards.append(
                 f'<div class="step-card">'
                 f'<div class="step-head"><span class="step-num">{badge}</span><h3>{html.escape(str(st.get("title") or ""))}</h3></div>'
                 f'{goal_html}'
                 f'<p class="step-exp">{html.escape(str(st.get("explanation") or ""))}</p>'
+                f'{fig_html}'
                 f'{prompt_html}{verify_html}</div>'
             )
         bottom_parts.append(f'<h2>{st_head}</h2>{st_intro}<div class="step-list">{"".join(cards)}</div>')
@@ -573,6 +614,7 @@ def _render_guide_article(
     lang: str = "zh-CN",
     deep_zh: dict[str, dict[str, Any]] | None = None,
     deep_en: dict[str, dict[str, Any]] | None = None,
+    docs_dir: Path | None = None,
 ) -> str:
     is_en = lang.lower().startswith("en")
     gid = str(g.get("id") or "")
@@ -620,24 +662,56 @@ def _render_guide_article(
         lbl = "Original Creator Post ↗" if is_en else "查看原作者发布页 ↗"
         actions.append(f'<a class="btn" href="{html.escape(post_url)}" target="_blank" rel="noopener noreferrer">{lbl}</a>')
 
+    is_3d = any(k in " ".join(techs).lower() for k in ("three", "webgl", "webgpu", "3d", "babylon"))
+
+    keyframe_html = ""
+    if docs_dir is not None:
+        kf_dir = docs_dir / "assets" / "media" / "guides"
+        mp4_src = docs_dir / "assets" / "media" / f"{gid}.mp4"
+        if mp4_src.exists() and not (kf_dir / f"{gid}_f1.webp").exists():
+            extract_guide_keyframes(mp4_src, kf_dir, gid)
+        kf_cards = []
+        kf_labels = (
+            ("Frame 1 · Opening Atmosphere", "Frame 2 · Core Gameplay Action", "Frame 3 · Visual & HUD Detail")
+            if is_en
+            else ("实机画面 1 · 场景光影基调", "实机画面 2 · 核心交互动态", "实机画面 3 · 细节与氛围效果")
+        )
+        for k_i, k_lbl in enumerate(kf_labels, 1):
+            kf_file = kf_dir / f"{gid}_f{k_i}.webp"
+            if kf_file.exists():
+                kf_cards.append(
+                    f'<figure class="keyframe-card">'
+                    f'<img loading="lazy" src="{media_prefix}assets/media/guides/{html.escape(gid)}_f{k_i}.webp" alt="{html.escape(title_display)} - {k_lbl}">'
+                    f'<figcaption>{k_lbl}</figcaption>'
+                    f'</figure>'
+                )
+        if kf_cards:
+            kf_head = "🎬 Real Gameplay Keyframes (Visual Reference)" if is_en else "🎬 实机关键帧分解（开工前先看目标画面）"
+            keyframe_html = f'<h2>{kf_head}</h2><div class="keyframe-strip">{"".join(kf_cards)}</div>'
+
     if flagship:
         h1 = flagship["headline"]
         lead = flagship["lead"]
-        top_tut, bottom_tut = _render_tutorial_blocks(flagship, is_en)
+        top_tut, bottom_tut = _render_tutorial_blocks(
+            flagship, is_en, game_id=gid, raw_genre=raw_genre, is_3d=is_3d, media_prefix=media_prefix
+        )
         sec_blocks = [f"<h2>{html.escape(sh)}</h2><p>{html.escape(sp)}</p>" for sh, sp in flagship["sections"]]
         take_lis = "".join(f"<li>{html.escape(t)}</li>" for t in flagship["takeaways"])
         take_heading = "Key Takeaways for AI Game Builders" if is_en else "可复用的开发启发"
-        sections_html = top_tut + "".join(sec_blocks) + bottom_tut + f"<h2>{take_heading}</h2><ul>{take_lis}</ul>"
+        sections_html = keyframe_html + top_tut + "".join(sec_blocks) + bottom_tut + f"<h2>{take_heading}</h2><ul>{take_lis}</ul>"
     else:
         auto_tut = _build_auto_tutorial_block(orig_title, raw_genre, genre, techs, models, code_url, is_en)
-        top_tut, bottom_tut = _render_tutorial_blocks(auto_tut, is_en)
+        top_tut, bottom_tut = _render_tutorial_blocks(
+            auto_tut, is_en, game_id=gid, raw_genre=raw_genre, is_3d=is_3d, media_prefix=media_prefix
+        )
         if is_en:
             summary_en, how_en = derive_english_fields(g)
             h1 = f"{orig_title}: Open-Source AI Game Breakdown & Step-by-Step Build Guide"
             lead = summary_en
             tech_desc = ", ".join(techs)
             sections_html = (
-                top_tut
+                keyframe_html
+                + top_tut
                 + f"<h2>1. Overview &amp; Core Gameplay</h2>"
                 f"<p><strong>{html.escape(orig_title)}</strong> is an open-source <strong>{html.escape(genre)}</strong> web game by <strong>{html.escape(author)}</strong>, built with <strong>{html.escape(models)}</strong> for instant browser play. {html.escape(summary_en)}</p>"
                 f"<h2>2. Tech Stack &amp; Architecture Notes</h2>"
@@ -651,7 +725,8 @@ def _render_guide_article(
             lead = summary
             tech_desc = "、".join(techs)
             sections_html = (
-                top_tut
+                keyframe_html
+                + top_tut
                 + f"<h2>一、项目定位与核心玩法</h2>"
                 f"<p><strong>{html.escape(orig_title)}</strong> 属于 <strong>{html.escape(genre)}</strong> 品类，由 <strong>{html.escape(author)}</strong> 借助 <strong>{html.escape(models)}</strong> 开发并在浏览器端直接运行。{html.escape(summary)}</p>"
                 f"<h2>二、技术栈与原作者实现思路</h2>"
@@ -1191,11 +1266,11 @@ def build_seo_and_compliance_pages(
     for g in os_games[:guide_limit]:
         gid = str(g["id"])
         (guides_zh_dir / f"{gid}.html").write_text(
-            _render_guide_article(g, updated_date, repo_url, lang="zh-CN", deep_zh=deep_zh, deep_en=deep_en),
+            _render_guide_article(g, updated_date, repo_url, lang="zh-CN", deep_zh=deep_zh, deep_en=deep_en, docs_dir=docs_dir),
             encoding="utf-8",
         )
         (guides_en_dir / f"{gid}.html").write_text(
-            _render_guide_article(g, updated_date, repo_url, lang="en", deep_zh=deep_zh, deep_en=deep_en),
+            _render_guide_article(g, updated_date, repo_url, lang="en", deep_zh=deep_zh, deep_en=deep_en, docs_dir=docs_dir),
             encoding="utf-8",
         )
         guide_pairs.append((f"/guides/{gid}.html", f"/en/guides/{gid}.html"))
