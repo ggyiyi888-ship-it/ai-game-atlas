@@ -29,6 +29,7 @@ from scripts.common import (
     save_json,
     slugify_id,
 )
+from scripts.deep_guide_helper import fetch_repo_dossier, pick_next_deep_guide_target, validate_and_save_deep_guide
 from scripts.enrich_and_verify import (
     check_url_live,
     heuristic_enrich,
@@ -38,6 +39,7 @@ from scripts.enrich_and_verify import (
 
 SAFE_GIT_STAGE_PATHS: tuple[str, ...] = (
     "data/games.json",
+    "data/deep_guides.json",
     "data/pending.json",
     "data/seen.json",
     "data/run-log.json",
@@ -447,6 +449,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="AI Game Atlas daily collection and publishing pipeline")
     parser.add_argument("--collect", action="store_true", help="Stage 1: collect and verify candidates into data/candidates.json")
     parser.add_argument("--commit-batch", type=str, default="", help="Stage 3: commit reviewed JSON batch into site")
+    parser.add_argument("--pick-deep-guide", action="store_true", help="Pick next uncovered open-source game and fetch GitHub source dossier into data/deep_guide_dossier.json")
+    parser.add_argument("--save-deep-guide", type=str, default="", help="Validate and merge bilingual deep-dive guide JSON into data/deep_guides.json and rebuild site")
     parser.add_argument("--auto-heuristic", action="store_true", help="All-in-one script-only mode using rule-based summaries")
     parser.add_argument("--import-cc0-all", action="store_true", help="Import all remaining live games from all configured CC0 lists")
     parser.add_argument("--build-only", action="store_true", help="Rebuild docs/ and README.md from existing data/games.json")
@@ -468,7 +472,49 @@ def main(argv: list[str] | None = None) -> int:
         games = load_json(root / "data/games.json", [])
         run_log = load_json(root / "data/run-log.json", [])
         stats = build_site(games, root / "docs", root / "README.md", run_log=run_log, repo_slug=detect_repo_slug(root))
-        print(json.dumps({"action": "build_only", "site_stats": stats}, ensure_ascii=False, indent=2))
+        git_res = {"pushed": False, "committed": False, "message": "未请求自动推送"}
+        if do_push:
+            git_res = _safe_git_sync_and_push(root, f"docs({_today()}): rebuild site ({stats['active_count']} games, {stats['deep_guide_count']} deep guides)")
+        print(json.dumps({"action": "build_only", "site_stats": stats, "git": git_res}, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.pick_deep_guide:
+        games = load_json(root / "data/games.json", [])
+        existing = load_json(root / "data/deep_guides.json", {})
+        target = pick_next_deep_guide_target(games, existing, today=_today())
+        if not target:
+            print(json.dumps({"picked": False, "message": "所有开源游戏均已完成深度精读"}, ensure_ascii=False, indent=2))
+            return 0
+        dossier = fetch_repo_dossier(target)
+        dossier_path = root / "data/deep_guide_dossier.json"
+        save_json(dossier_path, dossier)
+        print(
+            json.dumps(
+                {
+                    "picked": True,
+                    "game_id": target["id"],
+                    "title": target.get("title"),
+                    "repo_url": dossier["game"]["repo_url"],
+                    "dossier_file": str(dossier_path),
+                    "source_files": [s["path"] for s in dossier["source_samples"]],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    if args.save_deep_guide:
+        payload = load_json(Path(args.save_deep_guide), {})
+        save_res = validate_and_save_deep_guide(root, payload)
+        games = load_json(root / "data/games.json", [])
+        run_log = load_json(root / "data/run-log.json", [])
+        stats = build_site(games, root / "docs", root / "README.md", run_log=run_log, repo_slug=detect_repo_slug(root))
+        git_res = {"pushed": False, "committed": False, "message": "未请求自动推送"}
+        if do_push:
+            msg = f"docs({_today()}): add bilingual deep-dive guide for {save_res['game_id']} (total {stats['deep_guide_count']} deep guides)"
+            git_res = _safe_git_sync_and_push(root, msg)
+        print(json.dumps({"deep_guide": save_res, "site_stats": stats, "git": git_res}, ensure_ascii=False, indent=2))
         return 0
 
     if args.collect:

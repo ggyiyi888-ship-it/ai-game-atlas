@@ -1201,6 +1201,7 @@ def build_site(
     readme_path: Path,
     run_log: list[dict[str, Any]] | dict[str, Any] | None = None,
     repo_slug: str = "",
+    deep_guides_path: Path | None = None,
 ) -> dict[str, Any]:
     active = [g for g in games if g.get("status", "active") == "active"]
     active.sort(key=lambda g: (str(g.get("added_at") or ""), int(g.get("likes") or 0)), reverse=True)
@@ -1262,7 +1263,14 @@ def build_site(
     (docs_dir / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN"), encoding="utf-8")
     (docs_dir / "en" / "index.html").write_text(_render_index_html(pub_games, repo_slug, updated_date, lang="en"), encoding="utf-8")
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
-    seo_stats = build_seo_and_compliance_pages(pub_games, docs_dir, updated_date, repo_slug=repo_slug)
+    resolved_deep = deep_guides_path if deep_guides_path is not None else (docs_dir.parent / "data" / "deep_guides.json")
+    seo_stats = build_seo_and_compliance_pages(
+        pub_games,
+        docs_dir,
+        updated_date,
+        repo_slug=repo_slug,
+        deep_guides_path=resolved_deep,
+    )
     readme_path.write_text(_render_readme(pub_games, repo_slug, updated_date), encoding="utf-8")
 
     return {
@@ -1271,6 +1279,7 @@ def build_site(
         "method_count": sum(1 for g in pub_games if g.get("has_prompt_or_method")),
         "guide_count": seo_stats["guide_count"],
         "en_guide_count": seo_stats["en_guide_count"],
+        "deep_guide_count": seo_stats["deep_guide_count"],
         "sitemap_urls": seo_stats["sitemap_urls"],
         "updated_date": updated_date,
     }

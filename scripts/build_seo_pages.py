@@ -5,6 +5,7 @@ import html
 from pathlib import Path
 from typing import Any
 
+from scripts.common import load_json
 from scripts.i18n_en import (
     FLAGSHIP_ARTICLES_EN,
     derive_english_fields,
@@ -203,11 +204,38 @@ def _page_shell(
 """
 
 
+def load_deep_guides(deep_guides_path: Path | None = None) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Merge built-in flagship deep-dive articles with dynamic data/deep_guides.json entries."""
+    zh_map: dict[str, dict[str, Any]] = {k: dict(v) for k, v in FLAGSHIP_ARTICLES.items()}
+    en_map: dict[str, dict[str, Any]] = {k: dict(v) for k, v in FLAGSHIP_ARTICLES_EN.items()}
+    if deep_guides_path and deep_guides_path.exists():
+        raw = load_json(deep_guides_path, {})
+        if isinstance(raw, dict):
+            for gid, item in raw.items():
+                if not isinstance(item, dict):
+                    continue
+                reviewed = list(item.get("source_files_reviewed") or [])
+                created_at = str(item.get("created_at") or "")
+                if isinstance(item.get("zh"), dict) and item["zh"].get("headline"):
+                    z = dict(item["zh"])
+                    z["source_files_reviewed"] = reviewed
+                    z["created_at"] = created_at
+                    zh_map[str(gid)] = z
+                if isinstance(item.get("en"), dict) and item["en"].get("headline"):
+                    e = dict(item["en"])
+                    e["source_files_reviewed"] = reviewed
+                    e["created_at"] = created_at
+                    en_map[str(gid)] = e
+    return zh_map, en_map
+
+
 def _render_guide_article(
     g: dict[str, Any],
     updated_date: str,
     repo_url: str,
     lang: str = "zh-CN",
+    deep_zh: dict[str, dict[str, Any]] | None = None,
+    deep_en: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     is_en = lang.lower().startswith("en")
     gid = str(g.get("id") or "")
@@ -216,7 +244,9 @@ def _render_guide_article(
         orig_title = gid.replace("-", " ").title()
     title_display = orig_title if is_en else str(g.get("title_zh") or g.get("title") or gid)
 
-    flagship = (FLAGSHIP_ARTICLES_EN if is_en else FLAGSHIP_ARTICLES).get(gid)
+    zh_store = deep_zh if deep_zh is not None else FLAGSHIP_ARTICLES
+    en_store = deep_en if deep_en is not None else FLAGSHIP_ARTICLES_EN
+    flagship = (en_store if is_en else zh_store).get(gid)
     raw_models = list(g.get("models") or ["AI 辅助编程"])
     raw_techs = list(g.get("tech_stack") or ["HTML5 / JS"])
     models = ", ".join(dict.fromkeys(translate_tag_en(m) for m in raw_models)) if is_en else ", ".join(raw_models)
@@ -313,6 +343,12 @@ def _render_guide_article(
             f'<span>更新：{html.escape(updated_date)}</span>'
         )
 
+    reviewed_html = ""
+    if flagship and flagship.get("source_files_reviewed"):
+        files_chips = "".join(f'<span class="tag">{html.escape(str(fp))}</span>' for fp in flagship["source_files_reviewed"])
+        lbl = "Source files reviewed:" if is_en else "精读源码文件："
+        reviewed_html = f'<div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">{lbl}</span>{files_chips}</div>'
+
     body = f"""
     <article class="doc-article">
       {bread}
@@ -320,6 +356,7 @@ def _render_guide_article(
       <div class="doc-meta">{meta}</div>
       <div class="tags" style="margin-bottom:14px;">{tag_badges}</div>
       <div class="doc-lead">{html.escape(lead)}</div>
+      {reviewed_html}
       {media_html}
       <div class="doc-actions">{''.join(actions)}</div>
       {sections_html}
@@ -352,6 +389,7 @@ def build_seo_and_compliance_pages(
     updated_date: str,
     repo_slug: str = "ggyiyi888-ship-it/ai-game-atlas",
     custom_domain: str = CUSTOM_DOMAIN,
+    deep_guides_path: Path | None = None,
 ) -> dict[str, Any]:
     """Build CNAME, ads.txt, bilingual compliance pages, bilingual guides, robots.txt & hreflang sitemap.xml."""
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com/ggyiyi888-ship-it/ai-game-atlas"
@@ -572,6 +610,7 @@ def build_seo_and_compliance_pages(
     )
 
     # 3. Independent SEO Guide Pages (both zh-CN and en!)
+    deep_zh, deep_en = load_deep_guides(deep_guides_path)
     guides_zh_dir = docs_dir / "guides"
     guides_en_dir = en_dir / "guides"
     guides_zh_dir.mkdir(parents=True, exist_ok=True)
@@ -580,22 +619,30 @@ def build_seo_and_compliance_pages(
     os_games = [g for g in active_games if g.get("is_open_source") and g.get("repo_url")]
     os_games.sort(
         key=lambda g: (
-            1 if g.get("id") in FLAGSHIP_ARTICLES else 0,
+            1 if g.get("id") in deep_zh else 0,
+            str((deep_zh.get(str(g.get("id") or "")) or {}).get("created_at") or ""),
             int(g.get("likes") or 0) + int(g.get("stars") or 0) * 5,
         ),
         reverse=True,
     )
 
+    guide_limit = max(60, len(deep_zh) + 45)
     guide_pairs: list[tuple[str, str]] = []
     hub_cards_zh: list[str] = []
     hub_cards_en: list[str] = []
-    for g in os_games[:45]:
+    for g in os_games[:guide_limit]:
         gid = str(g["id"])
-        (guides_zh_dir / f"{gid}.html").write_text(_render_guide_article(g, updated_date, repo_url, lang="zh-CN"), encoding="utf-8")
-        (guides_en_dir / f"{gid}.html").write_text(_render_guide_article(g, updated_date, repo_url, lang="en"), encoding="utf-8")
+        (guides_zh_dir / f"{gid}.html").write_text(
+            _render_guide_article(g, updated_date, repo_url, lang="zh-CN", deep_zh=deep_zh, deep_en=deep_en),
+            encoding="utf-8",
+        )
+        (guides_en_dir / f"{gid}.html").write_text(
+            _render_guide_article(g, updated_date, repo_url, lang="en", deep_zh=deep_zh, deep_en=deep_en),
+            encoding="utf-8",
+        )
         guide_pairs.append((f"/guides/{gid}.html", f"/en/guides/{gid}.html"))
 
-        flag_zh = FLAGSHIP_ARTICLES.get(gid)
+        flag_zh = deep_zh.get(gid)
         card_title_zh = flag_zh["headline"] if flag_zh else f"{g.get('title_zh') or g.get('title')} · 源码拆解"
         card_desc_zh = (flag_zh["lead"] if flag_zh else str(g.get("summary_zh") or ""))[:110]
         badge_zh = (
@@ -609,7 +656,7 @@ def build_seo_and_compliance_pages(
             f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">阅读拆解详情 →</div></a>'
         )
 
-        flag_en = FLAGSHIP_ARTICLES_EN.get(gid)
+        flag_en = deep_en.get(gid)
         summary_en, _ = derive_english_fields(g)
         raw_en_title = str(g.get("title") or gid)
         if has_cjk(raw_en_title):
@@ -726,5 +773,6 @@ def build_seo_and_compliance_pages(
     return {
         "guide_count": len(guide_pairs),
         "en_guide_count": len(guide_pairs),
+        "deep_guide_count": sum(1 for g in os_games[:guide_limit] if str(g["id"]) in deep_zh),
         "sitemap_urls": len(url_pairs) * 2,
     }

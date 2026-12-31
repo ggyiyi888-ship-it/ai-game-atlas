@@ -1,0 +1,69 @@
+{
+  "openfrontio": {
+    "created_at": "2026-12-31",
+    "repo_url": "https://github.com/openfrontio/openfrontio",
+    "source_files_reviewed": [
+      "CLAUDE.md",
+      "src/client/render/CLAUDE.md",
+      "packages/engine-lib/src/mapgen/TerrainBytes.ts",
+      "packages/engine-lib/src/mapgen/Thumbnail.ts",
+      "src/client/render/gl/shaders/world-text/world-text.vert.glsl"
+    ],
+    "zh": {
+      "headline": "《OpenFrontIO》3000+ Star 源码深潜：帧同步确定性 Web Worker 引擎、单字节地形编码与 60fps WebGL2 渲染架构",
+      "lead": "OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的超大规模开源多人实时战略（RTS）游戏，仓库包含 5,200+ 个文件与完整的 TypeScript 分层工程。翻开它的 CLAUDE.md、地形字节编码与 WebGL2 着色器源码，能学到一套可直接复用到大型 Web 游戏与 AI 协作开发中的工业级架构。",
+      "sections": [
+        [
+          "一、确定性帧同步引擎：服务器不跑逻辑，全靠 Web Worker + DetMath 保持比特级一致",
+          "查阅根目录 CLAUDE.md 可以发现，OpenFrontIO 的多人同步并不是传统「服务器算状态再下发」，而是经典的确定性帧同步（Intent → Turn → Execution）：客户端把玩家操作打包为经 Zod 校验且用自研二进制协议（packages/zbin 与 ZbinWire.ts）压缩的 Intent 发给 Node.js 服务器，服务器只负责按 tick 汇集成 Turn 广播给全体客户端，真正的状态演进在每个玩家本地的 Web Worker（packages/engine/src/worker/Worker.worker.ts）里以约 10Hz 独立运行。为了防止不同浏览器、不同 CPU 上浮点数微小误差导致不同步（Desync），项目通过 Oxlint 和 tests/LayerBoundaries.test.ts 硬性封禁了引擎包里的 Math.random、Date.now 以及原生 Math.sin/pow/exp/log/atan2，强制统一走种子伪随机数与 packages/engine-lib/src/DetMath.ts 里的确定性数学实现，并把架构切成 engine-api、engine-lib、engine、shared 四层单向依赖。"
+        ],
+        [
+          "二、10Hz 模拟与 60fps WebGL2 渲染彻底解耦：复写单份 FrameData 与 GPU 实例化文字着色器",
+          "在 src/client/render/CLAUDE.md 里，作者把主线程卡顿问题拆得非常干净：底层模拟只有 10Hz，而视觉层要求 60fps 丝滑缩放。客户端镜像 GameView.update() 在每次 tick 到来时原地复写同一个长生命周期 FrameData 对象（避免高频创建对象触发 GC 抖动），再经 frame/Upload.ts 统一分发到 WebGL2 多通道管线 GPURenderer（gl/Renderer.ts）按 60fps 刷新。更精彩的是 src/client/render/gl/shaders/world-text/world-text.vert.glsl（GLSL 300 es）：地图上的海量国家名与飘字全部采用实例化绘制，字形度量直接存进一张 RGBA32F 浮点纹理 uGlyphMetrics 通过 texelFetch 读取，并用一行缩放夹紧公式 effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom) 保证在极端缩小时文字仍维持可读的最小屏幕尺寸，而不会糊成噪点。"
+        ],
+        [
+          "三、把整张世界地图压进 1 字节/格：TerrainBytes.ts 的位打包与 256 项查表法",
+          "大型领土 RTS 往往有上百万个地块，内存与带宽压力极大。翻开 packages/engine-lib/src/mapgen/TerrainBytes.ts 就能看到极其老道的位运算设计：每个格子仅占 1 个字节——最高位 bit 7（0x80）标记陆地/水域，bit 6（0x40）标记海岸线，bit 5（0x20）标记深海，低 5 位（0x1f）记录海拔高度或水深，其中陆地且幅值等于 31（0x9f）专门留作不可通行山地。在遍历整张大地图的热点循环中，代码甚至省掉了位判断分支，直接预生成 256 字节的静态查找表 KIND = Uint8Array.from({ length: 256 }, ...) 做 O(1) 查表；生成缩略图与小地图时（downscaledTile 与 Thumbnail.ts），对 2×2 四格做保守降采样——只要包含水域优先保留水域，其次保留不可通行障壁，确保战略海峡与山脉关隘在小地图上绝不会凭空消失。"
+        ],
+        [
+          "四、5,200 文件大型项目怎么让 AI 写代码不翻车？分层 CLAUDE.md + 技能评测 + 自动化边界测试",
+          "除了游戏本身，OpenFrontIO 的仓库结构本身就是 AI 辅助大型工程的教科书案例：根目录有全局 CLAUDE.md 明确禁止首页静态引入重型游戏客户端（强制异步分包加载）、列清四层包依赖红线；渲染子目录还有专属的 src/client/render/CLAUDE.md 交代完整的渲染管线数据流；同时在 .claude/skills/ 下沉淀了可复用的发版与本地运行技能（甚至自带 evals/evals.json 测试集）以及 GitHub Actions 中的 claude-code-review.yml。把隐性架构纪律转成文档 + 自动化 lint 与架构单测，才是让 AI 参与中大型游戏迭代而不失控的关键。"
+        ]
+      ],
+      "takeaways": [
+        "多人浏览器 RTS 或大规模单位模拟优先考虑「服务器中转 Intent + 客户端 Web Worker 确定性模拟」，配合自定义确定性数学库（DetMath）与二进制协议可大幅压低服务器成本与带宽。",
+        "把低频游戏逻辑（10Hz）与高频 WebGL2 渲染（60fps）通过原地复用的 FrameData 解耦，并用 RGBA32F 数据纹理 + 实例化着色器处理海量地图文字与状态。",
+        "高频访问的二维网格地图优先使用单字节位打包（Uint8Array）+ 256 项预计算查找表，兼顾零对象 GC 压力与极限传输体积。",
+        "项目规模变大后，为关键子系统配备独立 CLAUDE.md / AGENTS.md 并用架构边界测试（LayerBoundaries.test.ts）自动兜底，能显著提升 AI 编程的稳定性。"
+      ]
+    },
+    "en": {
+      "headline": "OpenFrontIO Source Breakdown (3,000+ Stars): Deterministic Web Worker Lockstep, 1-Byte Terrain Bit-Packing & 60fps WebGL2",
+      "lead": "OpenFrontIO (openfrontio/openfrontio) is a rare production-scale open-source multiplayer browser RTS spanning 5,200+ files in TypeScript. Reading its CLAUDE.md specs, bit-packed terrain encoder, and GLSL 300 es shaders reveals industrial-strength browser game architecture and AI-assisted engineering discipline.",
+      "sections": [
+        [
+          "1. Deterministic Lockstep in a Web Worker: Intent Relay + Bit-Identical DetMath",
+          "As documented in the root CLAUDE.md, OpenFrontIO does not run game simulation on the server. Instead, each client packs player actions into Zod-validated Intents serialized via a compact custom binary wire format (packages/zbin and ZbinWire.ts). The Node.js server simply bundles all Intents for each tick into a Turn and broadcasts it over WebSockets; every client then runs the full simulation deterministically at ~10Hz inside a dedicated Web Worker (packages/engine/src/worker/Worker.worker.ts). To prevent cross-browser floating-point desyncs, Oxlint and tests/LayerBoundaries.test.ts strictly forbid Math.random, Date.now, and approximated native Math calls (sin, pow, exp, log, atan2) inside the engine packages, enforcing a seeded PRNG plus packages/engine-lib/src/DetMath.ts across a strict four-layer package graph (engine-api, engine-lib, engine, shared)."
+        ],
+        [
+          "2. Decoupling 10Hz Simulation from 60fps WebGL2: In-Place FrameData & Instanced World Text",
+          "Inside src/client/render/CLAUDE.md, the rendering pipeline solves main-thread frame pacing cleanly: simulation runs at ~10Hz off-thread while WebGL2 draws at 60fps. On each tick, GameView.update() mutates a single long-lived FrameData object in place — avoiding per-frame GC spikes — and frame/Upload.ts dispatches dirty state into GPURenderer (gl/Renderer.ts). A standout detail sits in src/client/render/gl/shaders/world-text/world-text.vert.glsl (#version 300 es): thousands of map labels and floating popups render via hardware instancing, fetching glyph metrics directly from an RGBA32F DataTexture (uGlyphMetrics) using texelFetch. A single zoom-aware formula — effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom) — guarantees popups never collapse into unreadable sub-pixel noise when players zoom all the way out."
+        ],
+        [
+          "3. Packing Whole-World Maps Into 1 Byte per Tile: TerrainBytes.ts & 256-Byte LUTs",
+          "Large territorial RTS maps span millions of tiles, making memory layout critical. In packages/engine-lib/src/mapgen/TerrainBytes.ts, every tile fits inside a single byte: bit 7 (0x80) flags land vs. water, bit 6 (0x40) marks shorelines, bit 5 (0x20) marks ocean, and bits 0-4 (0x1f) store elevation or water depth, reserving land magnitude 31 (0x9f) for impassable mountains. Tight map loops avoid repeated bit-masking branches by precomputing a 256-entry lookup table (KIND = Uint8Array.from({ length: 256 }, ...)). When generating half-resolution minimaps and thumbnails (downscaledTile and Thumbnail.ts), each 2x2 block applies conservative priority — water first, then impassable barriers, then land — so narrow straits and mountain walls never disappear on strategic overview maps."
+        ],
+        [
+          "4. Scaling AI-Assisted Engineering Across 5,200 Files: Scoped CLAUDE.md, Skills & Automated Layer Tests",
+          "Beyond its engine, OpenFrontIO is a blueprint for keeping AI coding agents productive in a large live repo. The root CLAUDE.md enforces bundle boundaries (the landing page may never statically import the game client), while subsystem guides like src/client/render/CLAUDE.md map every rendering pass and convention. The repo even ships versioned .claude/skills/ with evaluation suites (evals/evals.json) and a claude-code-review.yml workflow. Turning implicit architecture norms into executable lint rules and boundary tests keeps both human and AI contributions fast and safe."
+        ]
+      ],
+      "takeaways": [
+        "For multiplayer browser RTS or large-unit simulations, relay compact binary Intents and execute deterministic lockstep simulation in a Web Worker backed by a deterministic math module (DetMath).",
+        "Separate low-frequency simulation ticks (10Hz) from 60fps WebGL2 rendering using a single mutated FrameData buffer, and use RGBA32F glyph DataTextures with instanced shaders for crisp zoom-invariant world text.",
+        "Pack dense grid maps into 1-byte Uint8Array tiles paired with a 256-entry lookup table and conservative 2x2 downscaling so chokepoints survive minimap generation.",
+        "Pair scoped subsystem CLAUDE.md / AGENTS.md docs with automated boundary tests (LayerBoundaries.test.ts) so AI coding workflows scale cleanly across thousands of files."
+      ]
+    }
+  }
+}

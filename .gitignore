@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 data/candidates.json
 data/approved_batch.json
+data/deep_guide_dossier.json
+data/new_deep_guide.json
 .superpowers/
 .env
 video_studio/.venv/
