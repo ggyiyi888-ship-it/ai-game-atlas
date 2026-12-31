@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>vibe-gp: Open-Source AI Game Breakdown &amp; Tech Stack - AI Game Atlas</title>
+  <title>vibe-gp: Open-Source AI Game Breakdown &amp; Step-by-Step Build Guide - AI Game Atlas</title>
   <meta name="description" content="F1-style racing game built with three.js WebGPURenderer and TSL node materials">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/en/guides/vibe-gp.html">
@@ -30,7 +30,38 @@
     .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .bread a { color: var(--accent); }
-    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -55,7 +86,7 @@
     
     <article class="doc-article">
       <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / vibe-gp</div>
-      <h1>vibe-gp: Open-Source AI Game Breakdown &amp; Tech Stack</h1>
+      <h1>vibe-gp: Open-Source AI Game Breakdown &amp; Step-by-Step Build Guide</h1>
       <div class="doc-meta"><span>Creator: @OccupiedPorcupine</span><span>·</span><span>Genre: Racing &amp; Physics</span><span>·</span><span>Model: AI-Assisted</span><span>·</span><span>Updated: 2027-01-01</span></div>
       <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGPU</span><span class="tag">Procedural / Zero-Asset</span></div>
       <div class="doc-lead">F1-style racing game built with three.js WebGPURenderer and TSL node materials</div>
@@ -63,7 +94,11 @@
       <div class="doc-media"><video src="../../assets/media/vibe-gp.mp4" poster="../../assets/media/vibe-gp.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://occupiedporcupine.github.io/vibe-gp" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn btn-os" href="https://github.com/occupiedporcupine/vibe-gp" target="_blank" rel="noopener noreferrer">&lt;/&gt; View GitHub Source</a></div>
       
-      <h2>1. Overview &amp; Core Gameplay</h2><p><strong>vibe-gp</strong> is an open-source <strong>Racing &amp; Physics</strong> web game by <strong>@OccupiedPorcupine</strong>, built with <strong>AI-Assisted</strong> for instant browser play. F1-style racing game built with three.js WebGPURenderer and TSL node materials</p><h2>2. Tech Stack &amp; Implementation Notes</h2><p>Core stack: <strong>Three.js, WebGPU, Procedural / Zero-Asset</strong>. Open-source project (see GitHub README): # Vibe GP [](https://occupiedporcupine.github.io/vibe-gp/) Vibe GP is a Formula 1-style racing game that runs in the browser. You drive a current-era open-wheel car round real circ</p><h2>3. How to Study This Open-Source Repo</h2><ul><li>Launch the playable build above first to observe camera feel, input latency, and rendering framerate before opening the code.</li><li>Clone the GitHub repository and trace the entry HTML and main game loop to see how state updates, input handling, and rendering are decoupled.</li><li>When prototyping a similar game with AI, lock down a minimal playable loop and single scene first before layering post-processing shaders and audio.</li></ul>
+      <section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Beginner-Friendly (Step-by-Step)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">30–60 min for a playable MVP</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Browser + Cursor / Claude / ChatGPT + Node.js</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>git clone https://github.com/occupiedporcupine/vibe-gp
+cd vibe-gp
+# If package.json exists: npm install &amp;&amp; npm run dev
+# Otherwise start a local static server:
+npx serve .</pre></div></section><h2>1. Overview &amp; Core Gameplay</h2><p><strong>vibe-gp</strong> is an open-source <strong>Racing &amp; Physics</strong> web game by <strong>@OccupiedPorcupine</strong>, built with <strong>AI-Assisted</strong> for instant browser play. F1-style racing game built with three.js WebGPURenderer and TSL node materials</p><h2>2. Tech Stack &amp; Architecture Notes</h2><p>Core stack: <strong>Three.js, WebGPU, Procedural / Zero-Asset</strong>. Open-source project (see GitHub README): # Vibe GP [](https://occupiedporcupine.github.io/vibe-gp/) Vibe GP is a Formula 1-style racing game that runs in the browser. You drive a current-era open-wheel car round real circ</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Step 1: Run the Original Repo &amp; Dissect the Entry Loop</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Play the original build locally and spot where rendering, input, and state live.</div><p class="step-exp">Before writing a single line, clone vibe-gp from GitHub and run it locally. Open Chrome DevTools (F12) and inspect the entry HTML and main JS/TS file so you know whether it runs on Three.js (WebGL) and how its requestAnimationFrame loop ticks.</p><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>I just cloned https://github.com/occupiedporcupine/vibe-gp. Read the entry HTML and main game loop files, then explain in plain beginner-friendly language: (1) what the 4 most important files do, (2) how the main loop updates physics and rendering, and (3) what minimal MVP we should build first.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>The original game opens in your browser and you have a clear 4-file mental map.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Step 2: Lock a Minimal Playable Stage (Three.js (WebGL))</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Render a clean lit stage with responsive core player controls — zero clutter.</div><p class="step-exp">Most beginners fail by asking AI for the whole game at once. Start with a clean 3-file folder (index.html, style.css, game.js) focused strictly on responsive acceleration, drift/steering physics, and spring follow camera, using simple geometric placeholder shapes so you can feel the movement immediately.</p><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Help me build a beginner-friendly Racing &amp; Physics browser game inspired by vibe-gp using Three.js (WebGL) in a clean 3-file folder (index.html, style.css, game.js). In Step 1 ONLY implement: responsive acceleration, drift/steering physics, and spring follow camera. Use clean procedural geometry (no external images/models yet) and clamp deltaTime to 0.05s for smooth 60fps.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Opening http://localhost renders smoothly at 60fps and controls respond instantly with zero console errors.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Step 3: Add Core Gameplay Rules, Collisions &amp; Feedback</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Turn the movement sandbox into a real playable game loop with win/loss stakes.</div><p class="step-exp">Now layer the heart of vibe-gp&#x27;s genre onto your working prototype: track boundaries, checkpoints, ramps/obstacles, and tire/speed trails. Keep each rule in its own small function so you can tune speed, difficulty, and feel without breaking rendering.</p><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Keep our working movement and scene intact. Now add the core gameplay loop: track boundaries, checkpoints, ramps/obstacles, and tire/speed trails. Put tuning constants (speed, gravity, cooldowns, spawn rates) in a single CONFIG object at the top of the file so I can tweak game feel easily.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>You can play a full loop from start to win/game-over and tweak numbers inside CONFIG cleanly.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Step 4: Layer Visual Atmosphere, HUD &amp; Procedural Web Audio</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Make it look and sound alive without downloading heavy external assets.</div><p class="step-exp">Atmosphere is what makes AI-coded games feel impressive. Add lighting contrast, subtle screen shake or particles, plus lap timer, speedometer HUD, and RPM-modulated Web Audio engine sound generated 100% with the built-in browser Web Audio API.</p><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Upgrade visual polish and game juice without external assets: add lap timer, speedometer HUD, and RPM-modulated Web Audio engine sound, a clean start overlay + instant R-key restart, and improve lighting contrast/fog so foreground objects pop clearly against the background.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Audio triggers cleanly after the first click/keypress, HUD updates accurately, and pressing R restarts cleanly.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Step 5: Performance Audit &amp; Publish Your Own Version Online</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Eliminate lag spikes and publish a shareable browser link for free.</div><p class="step-exp">Ask the AI to audit per-frame object allocations (preventing GC stutters) and resize handling, then deploy the folder directly to GitHub Pages, Cloudflare Pages, or Vercel.</p><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Review my game code for beginner performance traps: (1) eliminate unnecessary new object/material allocations inside the animation loop, (2) ensure window resize and mobile/touch fallback work cleanly, and (3) fix any edge-case bugs when restarting.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Framerate stays steady over 2 minutes of play, resizing the browser never stretches the canvas, and restarting resets all state.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Double-clicking index.html shows a blank page or CORS error</div><div class="pitfall-fix">🔧 Modern ES modules and WebGL textures are blocked on file:// URLs. Always run a local server (`npx serve .` or `python -m http.server 8000`) and visit http://localhost.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Asking AI to add 5 features at once breaks working code</div><div class="pitfall-fix">🔧 Commit or copy a backup after each passing step, and only ask for 1 focused mechanic per prompt.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Audio doesn&#x27;t play when the page loads</div><div class="pitfall-fix">🔧 Browsers mute Web Audio until a user gesture. Always call `audioCtx.resume()` inside the Start button click or first keydown handler.</div></div></div>
     </article>
   </main>
   <footer>
@@ -79,5 +114,32 @@
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
 </body>
 </html>

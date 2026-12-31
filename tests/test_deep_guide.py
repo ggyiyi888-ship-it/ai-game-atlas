@@ -161,6 +161,166 @@ class TestDeepGuidePipeline(unittest.TestCase):
             self.assertIn("Deep-Dive Breakdown", en_hub)
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_html.replace(">中文<", "><")))
 
+    def test_structured_step_by_step_tutorial_validation_and_rendering(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "data").mkdir(parents=True, exist_ok=True)
+            games = [
+                {
+                    "id": "demo-step-game",
+                    "title": "Demo Step Game",
+                    "title_zh": "分步教学示例游戏",
+                    "play_url": "https://demo-step.example.com",
+                    "repo_url": "https://github.com/u/demo-step",
+                    "is_open_source": True,
+                    "author": "@u",
+                    "models": ["Claude"],
+                    "tech_stack": ["Three.js", "WebGL2"],
+                    "genre": "动作/平台",
+                    "summary_zh": "一款 3D 动作平台开源小游戏。",
+                    "how_it_was_made": "用 Three.js 与程序化网格搭建关卡。",
+                    "has_prompt_or_method": True,
+                    "added_at": "2027-01-01",
+                    "status": "active",
+                },
+                {
+                    "id": "auto-oss-game",
+                    "title": "Auto OSS FPS",
+                    "title_zh": "自动指南 FPS",
+                    "play_url": "https://auto-fps.example.com",
+                    "repo_url": "https://github.com/u/auto-fps",
+                    "is_open_source": True,
+                    "author": "@u2",
+                    "models": ["GPT-6.3 Astra"],
+                    "tech_stack": ["Three.js", "单文件"],
+                    "genre": "射击 FPS",
+                    "summary_zh": "单文件浏览器 FPS 射击游戏。",
+                    "how_it_was_made": "单 HTML 文件实现第一人称射击。",
+                    "has_prompt_or_method": True,
+                    "added_at": "2027-01-01",
+                    "status": "active",
+                },
+            ]
+            (root / "data/games.json").write_text(json.dumps(games), encoding="utf-8")
+
+            rich_payload = {
+                "game_id": "demo-step-game",
+                "source_files_reviewed": ["index.html", "src/game.js"],
+                "zh": {
+                    "headline": "《Demo Step Game》手把手小白源码拆解",
+                    "lead": "这份教程从零基础视角拆解整个 3D 平台跳跃游戏的源码结构，并给出 5 个可直接复制执行的步骤。",
+                    "quick_start": {
+                        "difficulty": "入门友好",
+                        "time_estimate": "约 30 分钟",
+                        "tools": "现代浏览器 + Cursor / Claude / ChatGPT",
+                        "run_cmd": "git clone https://github.com/u/demo-step.git && cd demo-step && npx serve .",
+                    },
+                    "file_map": [
+                        ["index.html", "游戏入口页", "加载 Three.js 与画布容器"],
+                        ["src/game.js", "主循环与跳跃物理", "控制角色速度、重力与碰撞"],
+                    ],
+                    "sections": [
+                        ["一、大白话看懂游戏是怎么跑起来的", "这是一款典型的三层结构网页游戏：画面层画方块，物理层算重力，输入层读键盘。" * 4],
+                        ["二、核心代码拆解（src/game.js）", "在 src/game.js 中，每帧通过 deltaTime 更新垂直速度和地面碰撞，确保不同刷新率手感一致。" * 4],
+                        ["三、为什么小白最容易写崩", "不要一次把关卡、音效、菜单全丢给 AI，拆成最小可跑版本再一步步加功能。" * 4],
+                    ],
+                    "build_steps": [
+                        {
+                            "title": "第 1 步：搭建空白 3D 舞台与方块主角",
+                            "goal": "浏览器里出现一个蓝天地板和可移动的方块",
+                            "explanation": "先把 Three.js 场景、灯光、相机和玩家立方体跑通，验证本地服务没有报错。",
+                            "prompt": "帮我创建一个单文件 index.html，用 Three.js 搭建一个带平行光、网格地面和蓝色玩家方块的 3D 场景，支持 WASD 移动。",
+                            "verify": "打开页面按 WASD 方块平滑移动，控制台无红字报错。",
+                        },
+                        {
+                            "title": "第 2 步：加入重力跳跃与平台碰撞",
+                            "goal": "方块能按空格跳起并稳稳落在悬浮平台上",
+                            "explanation": "给主角加上垂直速度 vy 和重力加速度，每帧做 AABB 碰撞检测并处理落地重置。",
+                            "prompt": "在刚才代码基础上加入空格跳跃、重力物理和 5 块高低错落的平台，支持站在平台顶面和掉落重生。",
+                            "verify": "按空格可跳上第一块平台，掉出地图自动回到起点。",
+                        },
+                    ],
+                    "pitfalls": [
+                        ["直接双击 index.html 白屏报错 CORS", "不要双击文件，用 npx serve . 或 python -m http.server 启动本地服务访问 http://localhost:3000。"],
+                    ],
+                    "takeaways": ["先跑最小舞台再加物理", "每一步都先验收再发下一条提示词", "用本地 HTTP 服务避免跨域报错"],
+                },
+                "en": {
+                    "headline": "Demo Step Game: Beginner Step-by-Step Source Breakdown & Build Guide",
+                    "lead": "This hands-on tutorial breaks down the 3D platformer source code in plain English and walks you through building a playable clone step by step.",
+                    "quick_start": {
+                        "difficulty": "Beginner-friendly",
+                        "time_estimate": "~30 minutes",
+                        "tools": "Modern browser + Cursor / Claude / ChatGPT",
+                        "run_cmd": "git clone https://github.com/u/demo-step.git && cd demo-step && npx serve .",
+                    },
+                    "file_map": [
+                        ["index.html", "Entry page", "Loads Three.js and the WebGL canvas"],
+                        ["src/game.js", "Main loop & jump physics", "Drives velocity, gravity, and AABB collisions"],
+                    ],
+                    "sections": [
+                        ["1. How the Game Works in Plain English", "The codebase separates scene rendering, jump physics, and keyboard input into three tiny responsibilities so every tweak stays predictable. " * 3],
+                        ["2. Core Code Walkthrough (src/game.js)", "Inside src/game.js, every frame integrates vertical velocity using clamped deltaTime so jump arcs feel identical on 60Hz and 144Hz monitors. " * 3],
+                        ["3. Why One-Shot Prompts Usually Break", "Asking an AI for levels, audio, menus, and shaders all at once causes silent state bugs; locking one verifiable milestone per step avoids collapse. " * 3],
+                    ],
+                    "build_steps": [
+                        {
+                            "title": "Step 1: Build a Minimal 3D Stage & Player Cube",
+                            "goal": "See a lit ground plane and a WASD-controlled cube in your browser",
+                            "explanation": "Wire up the Three.js scene, directional light, follow camera, and player cube first to confirm everything renders cleanly.",
+                            "prompt": "Create a single index.html using Three.js with a directional light, gridded ground plane, and a blue player cube moving smoothly with WASD.",
+                            "verify": "Pressing WASD moves the cube smoothly with zero red console errors.",
+                        },
+                        {
+                            "title": "Step 2: Add Gravity Jumping & Platform Collisions",
+                            "goal": "Jump with Spacebar and land solidly on floating platforms",
+                            "explanation": "Add vertical velocity and gravity with AABB collision boxes plus fall-respawn handling.",
+                            "prompt": "Extend the scene with Spacebar jumping, gravity, and five staggered platforms with solid top landings and automatic respawn if falling off.",
+                            "verify": "Jumping onto platforms feels crisp and falling resets you to spawn.",
+                        },
+                    ],
+                    "pitfalls": [
+                        ["Blank white screen / CORS error when double-clicking HTML", "Serve the folder over HTTP using npx serve . or python -m http.server instead of file:// URLs."],
+                    ],
+                    "takeaways": ["Lock the minimal stage before adding physics", "Verify every step visually before sending the next prompt", "Always test over a local HTTP server"],
+                },
+            }
+
+            # Reject CJK leaked inside English build_steps
+            bad_en = json.loads(json.dumps(rich_payload))
+            bad_en["en"]["build_steps"][0]["prompt"] = "Create a scene 中文泄露"
+            with self.assertRaises(ValueError):
+                validate_and_save_deep_guide(root, bad_en)
+
+            res = validate_and_save_deep_guide(root, rich_payload)
+            self.assertTrue(res["saved"])
+
+            docs_dir = root / "docs"
+            readme = root / "README.md"
+            build_site(games, docs_dir, readme, repo_slug="ggyiyi888-ship-it/ai-game-atlas", deep_guides_path=root / "data/deep_guides.json")
+
+            zh_deep = (docs_dir / "guides/demo-step-game.html").read_text(encoding="utf-8")
+            en_deep = (docs_dir / "en/guides/demo-step-game.html").read_text(encoding="utf-8")
+            self.assertIn("guide-quickstart", zh_deep)
+            self.assertIn("file-map-table", zh_deep)
+            self.assertIn("step-card", zh_deep)
+            self.assertIn("copy-code-btn", zh_deep)
+            self.assertIn("pitfall-list", zh_deep)
+            self.assertIn("第 1 步：搭建空白 3D 舞台与方块主角", zh_deep)
+
+            self.assertIn("step-card", en_deep)
+            self.assertIn("Step 1: Build a Minimal 3D Stage &amp; Player Cube", en_deep)
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_deep.replace(">中文<", "><")))
+
+            # Auto-generated guides for the other 33 OSS games should ALSO include rich step-by-step build tutorials!
+            zh_auto = (docs_dir / "guides/auto-oss-game.html").read_text(encoding="utf-8")
+            en_auto = (docs_dir / "en/guides/auto-oss-game.html").read_text(encoding="utf-8")
+            self.assertIn("step-card", zh_auto)
+            self.assertIn("copy-code-btn", zh_auto)
+            self.assertIn("git clone https://github.com/u/auto-fps", zh_auto)
+            self.assertIn("step-card", en_auto)
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_auto.replace(">中文<", "><")))
+
 
 if __name__ == "__main__":
     unittest.main()

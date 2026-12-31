@@ -1,6 +1,6 @@
 {
   "openfrontio": {
-    "created_at": "2026-12-31",
+    "created_at": "2027-01-01",
     "repo_url": "https://github.com/openfrontio/openfrontio",
     "source_files_reviewed": [
       "CLAUDE.md",
@@ -10,59 +10,942 @@
       "src/client/render/gl/shaders/world-text/world-text.vert.glsl"
     ],
     "zh": {
-      "headline": "《OpenFrontIO》3000+ Star 源码深潜：帧同步确定性 Web Worker 引擎、单字节地形编码与 60fps WebGL2 渲染架构",
-      "lead": "OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的超大规模开源多人实时战略（RTS）游戏，仓库包含 5,200+ 个文件与完整的 TypeScript 分层工程。翻开它的 CLAUDE.md、地形字节编码与 WebGL2 着色器源码，能学到一套可直接复用到大型 Web 游戏与 AI 协作开发中的工业级架构。",
+      "headline": "《OpenFrontIO》3000+ Star 彻底拆解与小白手把手教程：看懂单字节世界地图、Web Worker 帧同步，亲手做迷你领土扩张 RTS",
+      "lead": "OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的 5,200+ 文件超大规模开源多人实时战略（RTS）游戏。别被庞大仓库吓到——这篇教程先用大白话拆清它最值钱的 3 招（服务器不算逻辑的帧同步、1 字节装下地形的位压缩、10Hz 模拟与 60fps 渲染解耦），再带你 5 步亲手用 AI 做出一款流畅跑几万格领土扩张的浏览器迷你 RTS！",
       "sections": [
         [
-          "一、确定性帧同步引擎：服务器不跑逻辑，全靠 Web Worker + DetMath 保持比特级一致",
-          "查阅根目录 CLAUDE.md 可以发现，OpenFrontIO 的多人同步并不是传统「服务器算状态再下发」，而是经典的确定性帧同步（Intent → Turn → Execution）：客户端把玩家操作打包为经 Zod 校验且用自研二进制协议（packages/zbin 与 ZbinWire.ts）压缩的 Intent 发给 Node.js 服务器，服务器只负责按 tick 汇集成 Turn 广播给全体客户端，真正的状态演进在每个玩家本地的 Web Worker（packages/engine/src/worker/Worker.worker.ts）里以约 10Hz 独立运行。为了防止不同浏览器、不同 CPU 上浮点数微小误差导致不同步（Desync），项目通过 Oxlint 和 tests/LayerBoundaries.test.ts 硬性封禁了引擎包里的 Math.random、Date.now 以及原生 Math.sin/pow/exp/log/atan2，强制统一走种子伪随机数与 packages/engine-lib/src/DetMath.ts 里的确定性数学实现，并把架构切成 engine-api、engine-lib、engine、shared 四层单向依赖。"
+          "一、大白话看懂「确定性帧同步」：为什么几百人同图对战服务器却几乎不花钱？",
+          "传统多人游戏是服务器拼命算完 100 万格地图再发给所有人，带宽和 CPU 账单直接爆炸。OpenFrontIO 采用了经典 RTS 的「确定性帧同步（Intent → Turn → Execution）」：客户端只把你的操作指令（比如「第 50 回合，我用 40% 兵力进攻相邻红国」，打包成极小的二进制 Intent）发给 Node.js 服务器；服务器根本不算胜负，只把大家的操作打包成一个 Turn 广播出去；每个玩家电脑里的后台线程 Web Worker（`Worker.worker.ts`）以每秒 10 次（10Hz）独立跑完全相同的逻辑。为了防止 Mac 和 Windows 算 `Math.sin` 差小数点后第 15 位导致「战局分裂（Desync）」，项目硬性封禁了 `Math.random`、`Date.now` 与原生三角函数，全部走固定种子随机数和 `DetMath.ts`！"
         ],
         [
-          "二、10Hz 模拟与 60fps WebGL2 渲染彻底解耦：复写单份 FrameData 与 GPU 实例化文字着色器",
-          "在 src/client/render/CLAUDE.md 里，作者把主线程卡顿问题拆得非常干净：底层模拟只有 10Hz，而视觉层要求 60fps 丝滑缩放。客户端镜像 GameView.update() 在每次 tick 到来时原地复写同一个长生命周期 FrameData 对象（避免高频创建对象触发 GC 抖动），再经 frame/Upload.ts 统一分发到 WebGL2 多通道管线 GPURenderer（gl/Renderer.ts）按 60fps 刷新。更精彩的是 src/client/render/gl/shaders/world-text/world-text.vert.glsl（GLSL 300 es）：地图上的海量国家名与飘字全部采用实例化绘制，字形度量直接存进一张 RGBA32F 浮点纹理 uGlyphMetrics 通过 texelFetch 读取，并用一行缩放夹紧公式 effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom) 保证在极端缩小时文字仍维持可读的最小屏幕尺寸，而不会糊成噪点。"
+          "二、把整张世界地图压进「每格 1 字节」（TerrainBytes.ts）：小白也能看懂的省内存神技",
+          "如果地图是 1000×1000 = 100 万个格子，每个格子都建一个 JS 对象 `{ isLand: true, height: 12, owner: 3 }`，光是对象头就要吃掉 100MB 内存，一帧遍历直接卡死。翻开 `TerrainBytes.ts` 会看到极简优雅的 `Uint8Array`（100 万格只占 1MB！）：1 个字节有 8 个二进制开关，最高位 bit 7（0x80）记陆地/海洋，bit 6（0x40）记海岸线，bit 5（0x20）记深海，低 5 位（0x1f）记高度，陆地最高值 31（0x9f）留给不可通行高山；热点循环里甚至连位运算都省了，直接建一张 256 项预计算表 `KIND[byte]` 一步查出地形类型！"
         ],
         [
-          "三、把整张世界地图压进 1 字节/格：TerrainBytes.ts 的位打包与 256 项查表法",
-          "大型领土 RTS 往往有上百万个地块，内存与带宽压力极大。翻开 packages/engine-lib/src/mapgen/TerrainBytes.ts 就能看到极其老道的位运算设计：每个格子仅占 1 个字节——最高位 bit 7（0x80）标记陆地/水域，bit 6（0x40）标记海岸线，bit 5（0x20）标记深海，低 5 位（0x1f）记录海拔高度或水深，其中陆地且幅值等于 31（0x9f）专门留作不可通行山地。在遍历整张大地图的热点循环中，代码甚至省掉了位判断分支，直接预生成 256 字节的静态查找表 KIND = Uint8Array.from({ length: 256 }, ...) 做 O(1) 查表；生成缩略图与小地图时（downscaledTile 与 Thumbnail.ts），对 2×2 四格做保守降采样——只要包含水域优先保留水域，其次保留不可通行障壁，确保战略海峡与山脉关隘在小地图上绝不会凭空消失。"
+          "三、10Hz 逻辑与 60fps 画面解耦 + 缩放不变糊的地图国名（world-text.vert.glsl）",
+          "在 `src/client/render/CLAUDE.md` 中可以看到极干净的职责划分：后台领土扩张每秒只推进 10 次（10Hz），而你鼠标拖拽平移、滚轮缩放必须保持 60fps 丝滑。每次逻辑更新时，客户端只「原地改写」同一个长生命周期 `FrameData`（不反复创建新对象，彻底消灭 GC 卡顿），再由 `GPURenderer` 60fps 刷屏。画几百个国家名称时，`world-text.vert.glsl` 用 GPU 实例化绘制，加上一行缩放保底公式 `effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom)`，哪怕把世界地图缩到很小，文字依然清晰可读不会糊成马赛克。"
         ],
         [
-          "四、5,200 文件大型项目怎么让 AI 写代码不翻车？分层 CLAUDE.md + 技能评测 + 自动化边界测试",
-          "除了游戏本身，OpenFrontIO 的仓库结构本身就是 AI 辅助大型工程的教科书案例：根目录有全局 CLAUDE.md 明确禁止首页静态引入重型游戏客户端（强制异步分包加载）、列清四层包依赖红线；渲染子目录还有专属的 src/client/render/CLAUDE.md 交代完整的渲染管线数据流；同时在 .claude/skills/ 下沉淀了可复用的发版与本地运行技能（甚至自带 evals/evals.json 测试集）以及 GitHub Actions 中的 claude-code-review.yml。把隐性架构纪律转成文档 + 自动化 lint 与架构单测，才是让 AI 参与中大型游戏迭代而不失控的关键。"
+          "四、5,200 文件大型仓库怎么让 AI 写代码不翻车？分层 CLAUDE.md + 边界测试",
+          "OpenFrontIO 本身就是 AI 协作大型游戏的典范：根目录一份总 `CLAUDE.md` 管全局规矩，渲染目录里再放一份专属 `src/client/render/CLAUDE.md` 讲清数据流，并用自动化测试 `LayerBoundaries.test.ts` 锁死模块依赖方向。你的小游戏一旦超过 5 个文件，也用这一招给核心模块写份简短说明文档，AI 就再也不会把代码改得牵一发而动全身。"
         ]
       ],
       "takeaways": [
-        "多人浏览器 RTS 或大规模单位模拟优先考虑「服务器中转 Intent + 客户端 Web Worker 确定性模拟」，配合自定义确定性数学库（DetMath）与二进制协议可大幅压低服务器成本与带宽。",
-        "把低频游戏逻辑（10Hz）与高频 WebGL2 渲染（60fps）通过原地复用的 FrameData 解耦，并用 RGBA32F 数据纹理 + 实例化着色器处理海量地图文字与状态。",
-        "高频访问的二维网格地图优先使用单字节位打包（Uint8Array）+ 256 项预计算查找表，兼顾零对象 GC 压力与极限传输体积。",
-        "项目规模变大后，为关键子系统配备独立 CLAUDE.md / AGENTS.md 并用架构边界测试（LayerBoundaries.test.ts）自动兜底，能显著提升 AI 编程的稳定性。"
+        "大规模二维网格游戏的核心数据结构就是扁平 `Uint8Array` / `Int16Array` + `ImageData` 整块刷屏，零对象 GC 压力。",
+        "将低频逻辑（10Hz）与高频交互渲染（60fps）彻底解耦，复杂战略计算照样能拥有丝滑缩放手感。",
+        "多人联机想省服务器成本，优先研究「只转发极小操作指令 + 确定性数学（固定种子 PRNG / DetMath）」的帧同步思路。",
+        "项目变大后，用分级 `CLAUDE.md` + 自动化依赖检查把架构纪律写死，AI 协作才能稳步扩展到上千文件。"
+      ],
+      "quick_start": {
+        "difficulty": "零基础可跟着做单机/AI 对战迷你领土 RTS（多人联机适合进阶）",
+        "time_estimate": "约 45～65 分钟做出丝滑抢地盘领土扩张游戏",
+        "tools": "浏览器 + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/openfrontio/openfrontio.git\ncd openfrontio\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "CLAUDE.md",
+          "全局架构红线手册",
+          "写清四层包单向依赖、禁止首页引入重型游戏代码，以及工程测试命令。"
+        ],
+        [
+          "src/client/render/CLAUDE.md",
+          "渲染子系统专属地图",
+          "交代 10Hz 模拟如何通过原地复用 FrameData 交给 60fps WebGL2 渲染器。"
+        ],
+        [
+          "packages/engine-lib/src/mapgen/TerrainBytes.ts",
+          "1 字节地形位打包 + 256 项查表",
+          "把海/陆/海岸/山地/海拔全部塞进 1 个字节（Uint8Array），内存和传输体积压到极致。"
+        ],
+        [
+          "packages/engine-lib/src/mapgen/Thumbnail.ts",
+          "保守降采样缩略图",
+          "缩小地图时优先保留海峡和山脉关隘，防止战略要道在小地图上消失。"
+        ],
+        [
+          "packages/engine-lib/src/DetMath.ts",
+          "确定性数学库",
+          "禁用原生 Math.random / sin 误差，保证不同电脑、不同浏览器算出的战局逐比特一致。"
+        ],
+        [
+          "src/client/render/gl/shaders/world-text/world-text.vert.glsl",
+          "GPU 实例化地图文字着色器",
+          "把几百个国家名称一次画完，并夹紧最小屏幕字号防止缩放糊成噪点。"
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "第 1 步：用 1 个 Uint8Array + ImageData 秒画出 400×250 程序化世界岛屿地图",
+          "goal": "浏览器里瞬间生成一片带海洋、海岸线、绿地和高山的精致世界地图，支持鼠标滚轮缩放拖拽",
+          "explanation": "直接套用 OpenFrontIO 的核心省内存绝招！千万不要建 10 万个 `<div>` 或 JS 对象，而是用 `Uint8Array(400 * 250)` 存地形类型（0=海洋、1=陆地、2=山地），用 Canvas 的 `ImageData` 一口气把 10 万像素整块贴到屏幕上，再做平滑平移缩放相机。",
+          "prompt": "帮我用原生 HTML5 Canvas + JS（index.html + src/map.js）做一个参考 OpenFrontIO 风格的迷你领土扩张 RTS 地图底座：1）用多层 2D 噪声生成 400×250 格岛屿大陆地图，地形状态存入单个 Uint8Array（0=海洋、1=可占陆地、2=不可通行高山）；2）通过离屏 Canvas 的 ImageData 一次性把 10 万格绘制出来（海洋深蓝、海岸浅蓝、陆地淡绿、山地深灰）；3）支持鼠标滚轮以光标为中心丝滑缩放、右键或中键拖拽平移。",
+          "verify": "打开页面秒开地图，滚轮放大缩小和拖拽全程 60fps 丝滑无卡顿。"
+        },
+        {
+          "title": "第 2 步：加上领土归属数组（owner）与点击开局选点扩张",
+          "goal": "开局点击任意一块绿地建立你的国家，自动在地图上刷出 15 个不同颜色的 AI 邻国",
+          "explanation": "再开一张同样大小（400×250）的 `Int16Array` 存每个像素属于哪位玩家（`-1` 为无主之地，`0` 是玩家，`1~15` 是 AI 国家），外加每个国家的兵力（troops）和颜色配置。地图渲染层只需把已占领格子涂上对应国家颜色，国境线像素描深色边框，立刻就有《OpenFrontIO》那味儿了！",
+          "prompt": "新建 src/sim.js 实现国家数据与开局选点：1）用 Int16Array(400*250) 记录每格归属 owner，用数组存储每个国家的名称、颜色、兵力、领土格数；2）开局提示玩家点击任意陆地放下首都（初始占领半径 8 格），同时在剩余陆地随机生成 15 个配色鲜明、互不重叠的 AI 国家；3）渲染时自动把国界边缘像素（相邻四格 owner 不同）画成深色边界线，并在每个国家领土中心标出国家名与当前兵力。",
+          "verify": "点击地图瞬间出现你的国家与 15 个彩色 AI 邻国，国境线清晰锐利，中心文字准确。"
+        },
+        {
+          "title": "第 3 步：实现 10Hz 领土前沿扩张（BFS 边境推进）与点击进攻邻国",
+          "goal": "兵力随领土自动增长，左键点击无主之地或敌国，边境线像洪水一样丝滑往外吞并！",
+          "explanation": "这正是领土 RTS 最上头的爽感来源！记住 OpenFrontIO 的「10Hz 逻辑与 60fps 画面解耦」：逻辑每 100ms 跑一次 tick——按当前面积增长兵力，并在每个正在进攻的队列里，沿着当前国境线（边境格集合）向相邻目标格按兵力消耗向外扩展，画布继续保持 60fps 丝滑缩放。",
+          "prompt": "在 src/sim.js 中加入 10Hz 模拟循环与点击扩张/进攻玩法：1）模拟逻辑固定 10Hz（每 100ms 一步），渲染独立 60fps；2）每个国家每 tick 按领土面积与当前人口上限曲线自动涨兵；3）左键点击相邻的无主土地或敌国，按底部比例滑条（默认 35% 兵力）发起持续扩张——用边境队列沿海岸/山地绕行推进，进攻敌国时双方按攻防损耗扣兵；4）给 15 个 AI 国家加上简单策略（优先吞并无主地，兵力明显占优时进攻弱邻）。",
+          "verify": "点击空白地领土平滑扩散，点敌国时边境线实时拉锯推进，同时拖拽缩放地图完全不卡。"
+        },
+        {
+          "title": "第 4 步：加入固定种子随机 + 兵力比例滑条、小地图与海运登陆",
+          "goal": "底部可一键拖出 20%/50%/80% 派兵滑条，跨海点击能派出运兵船登陆新岛屿，右上角带小地图",
+          "explanation": "加两项让策略深度暴涨的小功能：1）用固定种子伪随机数（Mulberry32，替代 `Math.random`）让输入相同地图种子总能复现一模一样的地图；2）当玩家点击隔海相望的岛屿时，从己方最近海岸派出一艘白色小船沿直线航行过去建立滩头阵地！",
+          "prompt": "增强策略体验与确定性设计：1）用 Mulberry32 固定种子伪随机数替代所有 Math.random，支持在界面输入地图种子重开同图；2）底部加派兵比例滑条（10%～90%）和 1x/2x/4x 模拟倍速按钮；3）当点击不接壤的隔海陆地时，从己方最近海岸发射一艘可视化运兵船渡海，靠岸后开辟新桥头堡；4）右上角加缩略小地图和领土占比 Top 5 排行榜。",
+          "verify": "派兵船跨海抢滩成功，调 4x 倍速流畅无掉帧，输入同一个种子刷新能生成完全相同的地图。"
+        },
+        {
+          "title": "第 5 步：加 Web Audio 宣战/吞并提示音 + 结算界面与单文件分享",
+          "goal": "拿下敌国首都或统一 80% 陆地弹出胜利战报，配有低沉战鼓/号角合成音，可直接发给朋友玩",
+          "explanation": "最后打磨收尾体验：把地图重绘改成「仅逻辑 tick 有改动时才重绘离屏像素缓冲区」，平时拖动镜头零重绘开销，再补上纯 Web Audio 的行军鼓点与胜利音效。",
+          "prompt": "完善游戏闭环与性能收尾：1）优化渲染——仅在 10Hz tick 发生领土变化时刷新离屏 ImageData，60fps 帧循环只负责按相机缩放贴图和画船只/文字，极大幅降低 CPU 占用；2）加 Web Audio 合成的温和出兵鼓点、跨海登船水声和灭国提示音；3）当玩家占领超过 80% 陆地或领土归零时，弹出带耗时、击溃国家数和「换张新图再战」按钮的战报面板。",
+          "verify": "玩完整局灭国到胜利全程丝滑 60fps，弹窗战报数据准确，点击「再战」干净重开新地图。"
+        }
+      ],
+      "pitfalls": [
+        [
+          "用几十万个 JS 对象存地图格子，开局就卡死",
+          "必须用扁平类型化数组 `Uint8Array` / `Int16Array` + `idx = y * width + x` 寻址，10 万格只占不到 300KB 内存。"
+        ],
+        [
+          "每帧 60 次都把 10 万像素全量重算涂色，笔记本风扇起飞",
+          "逻辑只在 10Hz 跑，只有领土发生变化的那一次 tick 才更新离屏 Canvas 的 `ImageData`；其余帧只做极快的 `drawImage` 缩放平移。"
+        ],
+        [
+          "国家名在地图缩小后挤在一起看不清",
+          "学 OpenFrontIO 的思路：按领土格数动态决定字号，并过滤掉极小飞地的文字，保持最小可读像素下限。"
+        ]
       ]
     },
     "en": {
-      "headline": "OpenFrontIO Source Breakdown (3,000+ Stars): Deterministic Web Worker Lockstep, 1-Byte Terrain Bit-Packing & 60fps WebGL2",
-      "lead": "OpenFrontIO (openfrontio/openfrontio) is a rare production-scale open-source multiplayer browser RTS spanning 5,200+ files in TypeScript. Reading its CLAUDE.md specs, bit-packed terrain encoder, and GLSL 300 es shaders reveals industrial-strength browser game architecture and AI-assisted engineering discipline.",
+      "headline": "OpenFrontIO Deep-Dive & Step-by-Step Build Guide: 1-Byte World Maps, 10Hz/60fps Decoupling & Building a Mini Territorial RTS",
+      "lead": "OpenFrontIO (openfrontio/openfrontio) is a rare 5,200+ file open-source multiplayer browser RTS. Don't get intimidated by its size—this guide explains its three highest-value engineering tricks (deterministic lockstep, 1-byte bit-packed terrain, and 10Hz/60fps decoupling) in plain English, then walks you through building your own smooth 100,000-tile territorial expansion RTS in 5 steps.",
       "sections": [
         [
-          "1. Deterministic Lockstep in a Web Worker: Intent Relay + Bit-Identical DetMath",
-          "As documented in the root CLAUDE.md, OpenFrontIO does not run game simulation on the server. Instead, each client packs player actions into Zod-validated Intents serialized via a compact custom binary wire format (packages/zbin and ZbinWire.ts). The Node.js server simply bundles all Intents for each tick into a Turn and broadcasts it over WebSockets; every client then runs the full simulation deterministically at ~10Hz inside a dedicated Web Worker (packages/engine/src/worker/Worker.worker.ts). To prevent cross-browser floating-point desyncs, Oxlint and tests/LayerBoundaries.test.ts strictly forbid Math.random, Date.now, and approximated native Math calls (sin, pow, exp, log, atan2) inside the engine packages, enforcing a seeded PRNG plus packages/engine-lib/src/DetMath.ts across a strict four-layer package graph (engine-api, engine-lib, engine, shared)."
+          "1. Deterministic Lockstep in Plain English: How Hundreds Play on Tiny Servers",
+          "Running a million-tile simulation on a central server costs a fortune in CPU and bandwidth. OpenFrontIO uses classic RTS deterministic lockstep (Intent -> Turn -> Execution): each browser only sends tiny binary player actions (Intents) to Node.js, the server bundles each tick's Intents into a Turn broadcast, and every client's dedicated Web Worker (`Worker.worker.ts`) runs the exact same 10Hz simulation locally. To stop cross-CPU floating-point drift from causing desyncs, the engine bans `Math.random`, `Date.now`, and native transcendental `Math` calls in favor of a seeded PRNG plus `DetMath.ts`."
         ],
         [
-          "2. Decoupling 10Hz Simulation from 60fps WebGL2: In-Place FrameData & Instanced World Text",
-          "Inside src/client/render/CLAUDE.md, the rendering pipeline solves main-thread frame pacing cleanly: simulation runs at ~10Hz off-thread while WebGL2 draws at 60fps. On each tick, GameView.update() mutates a single long-lived FrameData object in place — avoiding per-frame GC spikes — and frame/Upload.ts dispatches dirty state into GPURenderer (gl/Renderer.ts). A standout detail sits in src/client/render/gl/shaders/world-text/world-text.vert.glsl (#version 300 es): thousands of map labels and floating popups render via hardware instancing, fetching glyph metrics directly from an RGBA32F DataTexture (uGlyphMetrics) using texelFetch. A single zoom-aware formula — effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom) — guarantees popups never collapse into unreadable sub-pixel noise when players zoom all the way out."
+          "2. Packing an Entire World Into 1 Byte per Tile (TerrainBytes.ts)",
+          "Storing 1,000,000 map tiles as JavaScript objects blows past 100 MB of RAM and stalls garbage collection. `TerrainBytes.ts` packs every tile into one `Uint8Array` byte (1 MB total!): bit 7 flags land vs. water, bit 6 marks shoreline, bit 5 marks deep ocean, and bits 0–4 encode elevation—reserving land value 31 (`0x9f`) for impassable mountains. Tight loops skip bit-mask branching completely using a precomputed 256-entry lookup table `KIND[byte]`."
         ],
         [
-          "3. Packing Whole-World Maps Into 1 Byte per Tile: TerrainBytes.ts & 256-Byte LUTs",
-          "Large territorial RTS maps span millions of tiles, making memory layout critical. In packages/engine-lib/src/mapgen/TerrainBytes.ts, every tile fits inside a single byte: bit 7 (0x80) flags land vs. water, bit 6 (0x40) marks shorelines, bit 5 (0x20) marks ocean, and bits 0-4 (0x1f) store elevation or water depth, reserving land magnitude 31 (0x9f) for impassable mountains. Tight map loops avoid repeated bit-masking branches by precomputing a 256-entry lookup table (KIND = Uint8Array.from({ length: 256 }, ...)). When generating half-resolution minimaps and thumbnails (downscaledTile and Thumbnail.ts), each 2x2 block applies conservative priority — water first, then impassable barriers, then land — so narrow straits and mountain walls never disappear on strategic overview maps."
+          "3. Decoupling 10Hz Simulation From 60fps Pan/Zoom & Readable Map Labels",
+          "As laid out in `src/client/render/CLAUDE.md`, territory ticks run off-thread at 10Hz while camera pan/zoom renders at 60fps. Each tick mutates one long-lived `FrameData` object in place to prevent GC hitches. For hundreds of country names, `world-text.vert.glsl` uses GPU instancing plus a single zoom-clamped floor (`effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom)`) so labels never blur into unreadable speckles when zoomed out."
         ],
         [
-          "4. Scaling AI-Assisted Engineering Across 5,200 Files: Scoped CLAUDE.md, Skills & Automated Layer Tests",
-          "Beyond its engine, OpenFrontIO is a blueprint for keeping AI coding agents productive in a large live repo. The root CLAUDE.md enforces bundle boundaries (the landing page may never statically import the game client), while subsystem guides like src/client/render/CLAUDE.md map every rendering pass and convention. The repo even ships versioned .claude/skills/ with evaluation suites (evals/evals.json) and a claude-code-review.yml workflow. Turning implicit architecture norms into executable lint rules and boundary tests keeps both human and AI contributions fast and safe."
+          "4. Keeping AI Coding Sane Across 5,200 Files: Scoped CLAUDE.md + Layer Tests",
+          "OpenFrontIO is a masterclass in scaling AI engineering: a root `CLAUDE.md` sets global laws, subsystem docs like `src/client/render/CLAUDE.md` document rendering flows, and `LayerBoundaries.test.ts` enforces import boundaries automatically. Even for a 10-file hobby game, keeping a short architecture note prevents AI edits from tangling your modules."
         ]
       ],
       "takeaways": [
-        "For multiplayer browser RTS or large-unit simulations, relay compact binary Intents and execute deterministic lockstep simulation in a Web Worker backed by a deterministic math module (DetMath).",
-        "Separate low-frequency simulation ticks (10Hz) from 60fps WebGL2 rendering using a single mutated FrameData buffer, and use RGBA32F glyph DataTextures with instanced shaders for crisp zoom-invariant world text.",
-        "Pack dense grid maps into 1-byte Uint8Array tiles paired with a 256-entry lookup table and conservative 2x2 downscaling so chokepoints survive minimap generation.",
-        "Pair scoped subsystem CLAUDE.md / AGENTS.md docs with automated boundary tests (LayerBoundaries.test.ts) so AI coding workflows scale cleanly across thousands of files."
+        "Flat TypedArrays (`Uint8Array` / `Int16Array`) paired with dirty-cached `ImageData` make 100k-tile browser RTS maps effortless.",
+        "Decoupling 10Hz simulation from 60fps camera rendering keeps strategy games ultra-responsive even during huge battles.",
+        "Deterministic seeded PRNGs and lockstep Intent relaying slash multiplayer server costs compared to server-side state simulation.",
+        "Scoped `CLAUDE.md` docs plus automated layer boundary tests let AI workflows scale cleanly into multi-thousand-file repos."
+      ],
+      "quick_start": {
+        "difficulty": "Beginner-Friendly for Single-Player/AI Territorial RTS Clone (Multiplayer Advanced)",
+        "time_estimate": "45–65 min for a smooth 100k-tile territorial expansion prototype",
+        "tools": "Browser + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/openfrontio/openfrontio.git\ncd openfrontio\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "CLAUDE.md",
+          "Root Architecture Guardrails",
+          "Documents the strict four-layer package boundaries, async client bundling, and test commands."
+        ],
+        [
+          "src/client/render/CLAUDE.md",
+          "Renderer Subsystem Guide",
+          "Explains how 10Hz Worker ticks overwrite one reusable FrameData buffer for the 60fps WebGL2 renderer."
+        ],
+        [
+          "packages/engine-lib/src/mapgen/TerrainBytes.ts",
+          "1-Byte Terrain Bit-Packing + 256 LUT",
+          "Packs land, coast, ocean, mountain, and elevation into a single Uint8Array byte per tile."
+        ],
+        [
+          "packages/engine-lib/src/mapgen/Thumbnail.ts",
+          "Conservative 2x2 Downscaler",
+          "Preserves water straits and mountain chokepoints when shrinking maps for minimaps."
+        ],
+        [
+          "packages/engine-lib/src/DetMath.ts",
+          "Deterministic Math Library",
+          "Replaces non-deterministic Math.random/sin calls so all browsers compute bit-identical games."
+        ],
+        [
+          "src/client/render/gl/shaders/world-text/world-text.vert.glsl",
+          "Instanced World Text Shader",
+          "Draws hundreds of nation labels in one pass with zoom-clamped minimum screen readability."
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "Step 1: Render a 100,000-Tile Procedural World Map via Uint8Array + ImageData",
+          "goal": "Generate a crisp 400x250 island world with oceans, coasts, and mountains that pans and zooms at 60fps.",
+          "explanation": "Copy OpenFrontIO's memory discipline from line 1: store all 100,000 tiles in a single flat `Uint8Array` (`0=water, 1=land, 2=mountain`) and blit pixels via an offscreen Canvas `ImageData` buffer with smooth wheel-zoom and drag-pan.",
+          "prompt": "Build the map foundation for an OpenFrontIO-inspired territorial RTS using vanilla HTML5 Canvas and JS (index.html + src/map.js): (1) generate a 400x250 procedural island map using layered 2D noise stored in one flat Uint8Array (0=ocean, 1=land, 2=impassable mountain), (2) render all 100,000 tiles into an offscreen Canvas ImageData (deep blue ocean, light coast, green land, slate mountains), (3) implement cursor-centered mouse wheel zoom and right/middle-drag panning at 60fps.",
+          "verify": "Map renders instantaneously and zooming/panning feels silky smooth at 60fps."
+        },
+        {
+          "title": "Step 2: Add Territory Ownership Array, Spawn Click & 15 AI Nations",
+          "goal": "Click any green land tile to found your nation alongside 15 colorful AI rivals with sharp borders.",
+          "explanation": "Add a matching `Int16Array(400 * 250)` tracking each tile's owner (`-1` unclaimed, `0` player, `1..15` AI). Draw darker border pixels wherever a tile's 4 neighbors have a different owner, and label each nation's centroid with its name and troop count.",
+          "prompt": "Create src/sim.js for nation ownership and spawning: (1) allocate an Int16Array(400*250) for tile owners plus a nation state list (name, vivid color, troops, tile count), (2) let the player click any land tile to spawn an 8-tile radius capital, then spawn 15 spaced-out AI nations, (3) draw dark nation border outlines wherever adjacent tiles differ in owner and display each nation's name and troop count at its territory center.",
+          "verify": "Clicking spawns your territory cleanly surrounded by 15 AI nations with crisp colored borders and labels."
+        },
+        {
+          "title": "Step 3: Add 10Hz Frontier Expansion & Click-to-Attack Gameplay",
+          "goal": "Watch your borders flood organically into neutral land and push back enemy fronts on click.",
+          "explanation": "Apply OpenFrontIO's core decoupling: run simulation ticks at a steady 10Hz (every 100ms) growing troops based on territory and expanding active attack queues along border tiles around coastlines and mountains, while camera rendering stays at 60fps.",
+          "prompt": "Add a decoupled 10Hz simulation loop and expansion mechanics to src/sim.js: (1) run simulation ticks at 10Hz while Canvas rendering stays at 60fps, (2) grow each nation's troops every tick using an S-curve population cap tied to land count, (3) left-clicking adjacent neutral or enemy territory launches a continuous frontier expansion committing the selected troop ratio (default 35%) along bordering land tiles, (4) give AI nations simple autonomous expansion and opportunistic attacks.",
+          "verify": "Clicking neutral land floods outward smoothly, attacking neighbors creates live border tug-of-war, and zooming stays butter smooth."
+        },
+        {
+          "title": "Step 4: Add Seeded PRNG, Troop Ratio Slider, Minimap & Naval Landings",
+          "goal": "Control attack commitment (10%–90%), dispatch transport boats across water to invade islands, and replay seeds.",
+          "explanation": "Replace `Math.random` with a tiny deterministic Mulberry32 seeded PRNG so the same map seed reproduces identical continents, add a bottom troop slider + speed toggle (1x/2x/4x), and launch naval boats when clicking across oceans.",
+          "prompt": "Add strategic depth and determinism: (1) replace all Math.random calls with a Mulberry32 seeded PRNG and add a map seed input so players can replay exact worlds, (2) add a bottom troop commitment slider (10%-90%) and 1x/2x/4x speed controls, (3) clicking across ocean launches a visible transport boat from your nearest shoreline tile that establishes a beachhead upon landing, (4) add a corner minimap and Top 5 territory leaderboard.",
+          "verify": "Naval boats cross water to open new fronts, 4x speed runs smoothly, and entering the same seed recreates the exact map."
+        },
+        {
+          "title": "Step 5: Dirty-Tick Pixel Caching, Web Audio Cues & Victory Screen",
+          "goal": "Refresh pixel buffers only when territory actually changes and finish with war drums + victory stats.",
+          "explanation": "Optimize CPU usage dramatically by redrawing the offscreen `ImageData` ONLY on 10Hz ticks where tiles changed—leaving 60fps frames to a cheap GPU-accelerated `drawImage` blit—plus Web Audio war drums and a clean victory/defeat report.",
+          "prompt": "Finalize performance and game polish: (1) cache the offscreen terrain+ownership ImageData so it only updates on 10Hz ticks when tiles change, while 60fps frames only draw the cached canvas, boats, and labels, (2) add procedural Web Audio war drums on attack, splash sounds on naval launches, and fanfare on capturing a nation, (3) trigger a Victory/Defeat modal at 80% land control or elimination with stats and a Play Again button.",
+          "verify": "A full match through victory stays cool and steady at 60fps with crisp audio feedback and clean reset."
+        }
+      ],
+      "pitfalls": [
+        [
+          "Storing 100,000 tile objects freezes the browser tab",
+          "Always use flat TypedArrays (`Uint8Array` / `Int16Array`) indexed by `y * width + x`—under 300 KB total."
+        ],
+        [
+          "Rewriting all 100,000 ImageData pixels 60 times per second spikes CPU",
+          "Only update the offscreen `ImageData` on 10Hz logic ticks when tiles change; let 60fps frames simply `drawImage` the cached buffer."
+        ],
+        [
+          "Country labels overlap into unreadable clutter when zoomed out",
+          "Scale label font sizes by territory area with a clamped minimum screen size and hide labels for tiny enclaves."
+        ]
+      ]
+    }
+  },
+  "worm-rider": {
+    "created_at": "2027-01-01",
+    "repo_url": "https://github.com/amirmushichge/worm-rider",
+    "source_files_reviewed": [
+      "look-frame-01.html",
+      "lab.html",
+      "src/worm.js",
+      "src/wormrig.js",
+      "src/world.js",
+      "src/game.js",
+      "src/audio.js",
+      "src/capture.js"
+    ],
+    "zh": {
+      "headline": "《Worm Rider》彻底拆解与小白手把手教程：仅 16 个原生 JS 文件，0 模型 0 贴图做出《沙丘》3D 沙虫骑行",
+      "lead": "很多零基础新手用 AI 做 3D 游戏，第一句话就让 AI 生成整个开放世界，结果画面又糊又卡还一堆报错。翻开 amirmushichge/worm-rider 仅 220 KB、3400 行的 16 个原生 JS 文件，你会发现它之所以能在 10 条提示词里做出电影质感，靠的不是魔法，而是一套小白完全能照抄的「先调灯光 → 再做单件资产实验室 → 最后拼成游戏」分步打法。",
+      "sections": [
+        [
+          "一、大白话看懂：为什么作者 10 条提示词没写崩？先建「影棚」再拼「游戏」",
+          "小白让 AI 写 3D 游戏最容易踩的坑，是把天空、沙丘、主角、怪物、UI、声音全塞进同一个文件里一起改——改沙虫时把光照改黑了，改光照时把控制改挂了。Worm Rider 作者用了电影工业里极其聪明的一招：第 1 步先做一个完全不能玩的静态网页 look-frame-01.html，只把《沙丘》那种金橙色低角度夕阳、热浪远雾和沙粒质感调到一眼惊艳；第 2 步再建一个独立「资产影棚」lab.html，网址后面加上 ?a=worm 就只显示沙虫，加上 ?a=rock 就只显示岩石，每个物件都在同一套阳光下单独调到 90 分；直到所有零件都达标，第 3 步才拼进 world.js 和 game.js。你照着这个顺序给 AI 下指令，上下文清爽、修改互不干扰，成功率直接翻倍。"
+        ],
+        [
+          "二、核心黑科技拆解（src/wormrig.js）：用「面条弯折器」让显卡免费算沙虫动画",
+          "如果沙虫有几万个三角面，每帧在 JavaScript 里循环算每个点的新位置，浏览器马上掉到 15 帧。Worm Rider 在 src/worm.js 里先建了一条笔直像火车一样的沙虫，然后在仅 111 行的 src/wormrig.js 里做了个「轨迹传送带」：每帧只记录沙虫身体中心线（脊柱）上几十个点的位置 P、朝向切线 T 和法线 N，把这组数字装进一张 N×3 像素的浮点数据贴图（DataTexture，叫 tSpine）交给显卡。显卡的顶点着色器（通过 Three.js 的 mat.onBeforeCompile 注入不到 10 行 GLSL）在画每个点时，只用 texelFetch 查一下自己所处位置对应的脊柱方向，当场把直模型弯成贴合沙丘起伏的 S 形，顺手乘上正弦波 1 + uPulse * sin(position.z * 0.21 + uWTime * 2.4) 做出肉体呼吸起伏感。最老道的细节：作者把同一份 bendable() 折弯逻辑也套在了投影材质 customDepthMaterial 上——不然沙虫钻进沙丘弯了，地上的影子却还是笔直一根棍子，一秒穿帮！"
+        ],
+        [
+          "三、68 行纯代码沙丘声场（src/audio.js）与「视觉欺骗」稳 60 帧秘诀",
+          "整个项目体积只有 220 KB，一个音频文件都没放。src/audio.js 靠浏览器自带的 Web Audio API，先把一份白噪声送进动态压缩器 DynamicsCompressor，再劈成三路滤波器：85Hz 低通滤出「地底闷雷轰鸣（rumble）」、2600Hz 带通滤出「沙粒刮擦声（hiss）」、140Hz 低通滤出「钻入沙下的闷响（under）」，底下再铺一层 37Hz 超低频正弦波。三个通道的音量直接绑定沙虫当前的（速度 speed、是否在沙面 surface、下潜深度 depth），加速钻沙瞬间轰鸣拉满，极具临场感。性能上作者同样果断做减法：不搞耗显卡的实时沙丘挖坑网格，而是贴一条跟随沙虫尾巴生成的「破沙沟槽丝带（furrow ribbon）」加上扬尘粒子；动态实时阴影也只渲染主角周围 150 米，远处沙丘直接用光照烘焙，低配笔记本都能稳跑 60fps。"
+        ]
+      ],
+      "takeaways": [
+        "做 3D AI 游戏千万别一口气生成全套世界：先用 look-frame 定光影，再用 lab.html 逐个调资产，最后再拼玩法。",
+        "长条生物动画入门先用「历史轨迹点队列」60 行跑通，追求极致性能再升级 GPU 浮点纹理（DataTexture）折弯。",
+        "善用「视觉欺骗」：破沙丝带 + 扬尘粒子 + 跟随主角的 150 米局部动态阴影，比真挖地形省 90% 算力还更像电影。",
+        "Web Audio 白噪声 + 2～3 路滤波器就能用几十行代码合成极具沉浸感的环境声场，零素材体积飞快加载。"
+      ],
+      "quick_start": {
+        "difficulty": "零基础可跟着复刻（无需 Blender / 无需打包工具）",
+        "time_estimate": "约 45～60 分钟做出可玩沙虫骑行原型",
+        "tools": "浏览器 + Cursor / Claude / ChatGPT + Node.js（或 Python）",
+        "run_cmd": "git clone https://github.com/amirmushichge/worm-rider.git\ncd worm-rider\nnpx serve ."
+      },
+      "file_map": [
+        [
+          "look-frame-01.html",
+          "静态基准帧（定调子）",
+          "不含任何玩法，只用来定死沙漠太阳角度、沙丘色调、热雾和画面明暗对比。"
+        ],
+        [
+          "lab.html",
+          "独立资产实验室",
+          "通过网址参数 ?a=truck|rock|worm 单独查看卡车、岩石和沙虫，像影棚打光一样逐件打磨。"
+        ],
+        [
+          "src/worm.js",
+          "沙虫纯代码建模",
+          "不用任何 .glb 模型，全靠圆柱体环片和锯齿环程序化拼出一条笔直的巨型沙虫。"
+        ],
+        [
+          "src/wormrig.js",
+          "沙虫折弯引擎（仅 111 行）",
+          "把沙虫爬行轨迹写进一张数据贴图传给显卡，让笔直沙虫在 GPU 里丝滑钻沙拐弯。"
+        ],
+        [
+          "src/world.js",
+          "沙漠地形与扬尘",
+          "生成连绵沙丘、破沙拖痕丝带（furrow ribbon）和沙尘粒子，不做卡顿的真地形挖洞。"
+        ],
+        [
+          "src/game.js",
+          "主角操控与游戏主循环",
+          "负责方向转向、速度推进、钩爪骑乘镜头震动以及胜负/计时逻辑。"
+        ],
+        [
+          "src/audio.js",
+          "68 行纯代码沙丘声场",
+          "零 MP3 音频文件，靠 Web Audio 滤波器实时合成地底轰鸣、沙砾摩擦和潜沙闷响。"
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "第 1 步：建「定妆照」页面，先把沙漠夕阳光影调出电影感",
+          "goal": "浏览器里出现一片金橙色起伏沙丘、低角度太阳光与远景热浪雾效",
+          "explanation": "先不要写任何操控和沙虫！新建空文件夹 my-worm-rider，只做一个静态 HTML，把《沙丘》的色调、天空渐变、指数雾和程序化波浪沙丘地形调到你看着舒服为止。这一步能帮你把后面所有场景的美术基准钉死。",
+          "prompt": "帮我新建一个 index.html（使用 Three.js CDN，不依赖打包工具）。这一步先不做玩法和角色，只做一个电影感沙漠静态基准场景：1）用正弦叠加函数生成 400×400 的起伏沙丘网格，带程序化暖金色沙纹材质；2）低角度暖橙色平行太阳光 + 柔和天空半球光 + 暖色远景指数雾（FogExp2）；3）支持鼠标拖动 OrbitControls 环顾欣赏，开启 ACESFilmicToneMapping 色调映射。",
+          "verify": "用 `npx serve .` 打开页面，能看到层次分明的金色起伏沙丘和柔和夕阳雾效，控制台无报错。"
+        },
+        {
+          "title": "第 2 步：独立搭建沙虫「资产实验室」，纯代码捏出巨型沙虫",
+          "goal": "建一个独立的 lab.html，在夕阳光照下单独旋转检查你的多节环状沙虫模型",
+          "explanation": "照抄原作者的 lab.html 思路：不要急着把沙虫塞进主游戏，先单独写一个 src/worm.js 模块导出笔直的分节沙虫（40～60 节逐渐收窄的环形甲壳、暗色缝隙和圆环锯齿口器），在 lab.html 里专门调好比例和材质。",
+          "prompt": "新建 src/worm.js 和 lab.html。在 src/worm.js 中写一个 buildWormMesh() 函数，用纯 Three.js 几何体（零外部模型）拼出一条长 30 米、笔直沿 Z 轴排列的巨型沙虫：包含 48 节带粗细变化与棱脊的圆柱/圆环甲壳、头部张开的环形锯齿口器、哑光沙土粗糙质感材质，并开启 castShadow。再建一个 lab.html 引入它，在刚才同样的沙漠夕阳光照下用 OrbitControls 预览沙虫。",
+          "verify": "打开 lab.html 能清晰看到细节丰富、比例威武的巨型沙虫，且带有明显明暗立体感。"
+        },
+        {
+          "title": "第 3 步：让沙虫丝滑游动、钻沙与贴地转弯（小白友好版脊柱跟随）",
+          "goal": "沙虫能按 A/D 左右转弯、按 W/S 加速钻沙，每一节身体自然沿着头部轨迹弯曲跟随",
+          "explanation": "原版用 GPU 浮点纹理折弯比较硬核，小白入门可以先用「历史轨迹点队列（Trail Array）」让 48 节身体逐节对齐到头部刚走过的路径点，效果一样丝滑且代码只有 60 行；等跑通后再升级成 GPU 着色器版本！同时让沙虫根据当前位置查一下沙丘高度函数 getDuneHeight(x, z)，就能自动贴着沙丘上下起伏或钻入沙下。",
+          "prompt": "新建 src/game.js 并改造 index.html，把沙虫放进沙漠场景里动起来：1）把沙丘高度计算抽成通用函数 getDuneHeight(x, z)；2）记录沙虫头部走过的 200 个历史轨迹点，让后面 47 节身体按固定间距沿着轨迹自动定位和朝向（LookAt），并加轻微呼吸脉动；3）键盘 A/D 控制左右转向，W 加速、Space 控制潜沙/破沙跃出，第三人称平滑弹性相机紧跟在沙虫背上方。",
+          "verify": "按 A/D 沙虫能甩出漂亮的 S 形弧线，按 Space 能扎进沙丘再破沙冲出，身体每一节衔接顺滑不撕裂。"
+        },
+        {
+          "title": "第 4 步：加入破沙拖痕、扬尘粒子与镜头震动（把电影冲击力拉满）",
+          "goal": "沙虫贴沙滑行和破沙瞬间，身后拖出深色沟痕、炸开沙尘烟雾，镜头微微震颤",
+          "explanation": "记住原作者的减法秘诀：不要真去挖沙丘网格！用对象池循环复用的半透明沙尘粒子，配合沙虫破沙瞬间的相机微震和 FOV 视野拉伸，就能用极低算力做出大片级的力量感。",
+          "prompt": "在 src/game.js 基础上增加视觉冲击反馈（注意用对象池复用粒子，不在动画循环里反复 new 材质）：1）沙虫贴近沙面或破沙跃出时，在头部和身体两侧持续喷出暖黄色半透明扬尘粒子；2）在沙虫经过的沙面上留下一条渐隐的深色破沙拖痕丝带；3）高速冲刺和破沙瞬间触发轻微镜头震动与相机 FOV 从 60 平滑拉到 72。",
+          "verify": "破沙瞬间扬尘四起、镜头有明显冲刺推背感，且连续玩 1 分钟帧率稳定不掉帧。"
+        },
+        {
+          "title": "第 5 步：加上 68 行纯代码 Web Audio 沙丘声场与极简 HUD",
+          "goal": "不用任何 MP3，沙虫加速时地底轰鸣与沙粒摩擦声随速度实时变化，外加速度表与得分目标",
+          "explanation": "照搬 src/audio.js 的核心思路：用白噪声 + 低通/带通滤波器合成地底轰鸣与沙尘嘶嘶声，音量实时跟随速度和潜沙状态；再在沙漠里刷出几个发光香料柱或检查点光环，立刻就有完整游戏循环！",
+          "prompt": "新建 src/audio.js 实现零音频文件的 Web Audio 沙丘声场：用循环白噪声接 85Hz 低通滤波（地底轰鸣）和 2400Hz 带通滤波（沙砾摩擦），叠加 38Hz 低频正弦波，提供 updateAudio(speed, isSubmerged) 实时调节音量；再在 index.html 加上点击开始解锁音频的启动遮罩、左上角速度/连击 HUD，以及沙漠中随机刷新的 8 个发光目标光环（穿过得分并触发重低音提示）。",
+          "verify": "点击开始后立刻听到随速度变化的沙丘轰鸣声，潜沙时声音变沉闷，穿过光环有清脆反馈与加分。"
+        }
+      ],
+      "pitfalls": [
+        [
+          "沙虫钻进沙丘后，影子还是直的或影子消失不见",
+          "Three.js 默认阴影不会跟着自定义顶点着色器变形。用分节 Group 方案会自动带正确阴影；若进阶改成顶点着色器，记得像原版 wormrig.js 一样同步设置 customDepthMaterial。"
+        ],
+        [
+          "沙丘太大导致动态阴影边缘锯齿严重像马赛克",
+          "不要让平行光阴影相机（shadow.camera）覆盖整张 400 米地图。像原作者那样把阴影盒锁定在主角周围 ±75 米并每帧跟随主角移动，阴影立刻清晰 4 倍！"
+        ],
+        [
+          "粒子喷多了玩一分钟就开始卡顿",
+          "绝不能每帧 `new THREE.Mesh()` 生成新沙尘。提前建一个 120 颗粒子的固定池子循环改位置和透明度，内存零增长。"
+        ]
+      ]
+    },
+    "en": {
+      "headline": "Worm Rider Deep-Dive & Beginner Build Guide: Dune-Style 3D Sandworm Riding in 16 Vanilla JS Files (Zero Models, Zero Textures)",
+      "lead": "Most beginners ask an AI to generate a complete 3D open world in one giant prompt—and end up with blurry visuals and broken physics. Opening amirmushichge/worm-rider (just 220 KB, 3,400 lines, 16 vanilla JS files) reveals an approachable workflow any builder can copy: lock lighting in a static frame, polish assets in an isolated lab, then assemble gameplay step by step.",
+      "sections": [
+        [
+          "1. Why 10 Prompts Didn't Collapse: Build a Lighting Studio Before the Game",
+          "Beginners usually dump sky, terrain, monster, controls, HUD, and audio into a single file—then fixing steering accidentally ruins the lighting. Worm Rider copies film VFX discipline: first build look-frame-01.html (zero gameplay) solely to nail low-angle golden sunlight, distance fog, and sand contrast; next build lab.html (?a=worm, ?a=rock) to polish each procedural asset under that exact lighting; only then wire world.js and game.js together. Following this three-stage order keeps every AI prompt small, verifiable, and safe."
+        ],
+        [
+          "2. Core Shader Trick (src/wormrig.js): Bending a Straight Worm on the GPU",
+          "Updating tens of thousands of vertices in JavaScript every frame tanks browser FPS. Instead, src/worm.js builds the worm completely straight, and 111-line src/wormrig.js writes the spine trail's position P, tangent T, and normal N into a tiny N x 3 float DataTexture (tSpine). A short GLSL snippet injected via mat.onBeforeCompile reads tSpine with texelFetch, curves every vertex along the path, and adds a sinusoidal breathing pulse. Crucially, the exact same bendable() hook is mirrored onto customDepthMaterial—otherwise the worm curves through dunes while casting a rigid straight shadow."
+        ],
+        [
+          "3. 68-Line Procedural Audio (src/audio.js) & Smart 60fps Illusions",
+          "With zero audio files, src/audio.js routes Web Audio noise through a DynamicsCompressor into three parallel filters (85 Hz low-pass rumble, 2600 Hz band-pass sand hiss, 140 Hz muffled burrow) layered over a 37 Hz sub-sine wave, continuously modulated by speed and depth. On the visual side, the author skips expensive real-time terrain deformation in favor of a trailing furrow ribbon plus pooled dust particles, and confines dynamic shadows to a 150 m box tracking the player so laptops stay locked at 60fps."
+        ]
+      ],
+      "takeaways": [
+        "Lock lighting in a static look-dev page and polish assets in an isolated `lab.html` before wiring full gameplay.",
+        "Start flexible-creature animation with a simple 60-line trail-point follower before optimizing into a GPU DataTexture shader.",
+        "Visual illusions (furrow ribbons, pooled dust, and a player-tracking 150m shadow frustum) beat brute-force terrain sculpting in browser WebGL.",
+        "A 68-line Web Audio noise-and-filter rig delivers rich cinematic soundscapes with zero external MP3 downloads."
+      ],
+      "quick_start": {
+        "difficulty": "Beginner-Friendly (No Blender, No Bundler Required)",
+        "time_estimate": "45–60 min for a playable sandworm prototype",
+        "tools": "Browser + Cursor / Claude / ChatGPT + Node.js (or Python)",
+        "run_cmd": "git clone https://github.com/amirmushichge/worm-rider.git\ncd worm-rider\nnpx serve ."
+      },
+      "file_map": [
+        [
+          "look-frame-01.html",
+          "Static Look-Dev Frame",
+          "Zero gameplay—strictly locks desert sun angle, warm palette, atmospheric fog, and contrast."
+        ],
+        [
+          "lab.html",
+          "Isolated Asset Lab",
+          "Loads single objects via ?a=truck|rock|worm so each asset is lit and polished independently."
+        ],
+        [
+          "src/worm.js",
+          "Procedural Worm Mesh",
+          "Builds a straight segmented giant sandworm purely with Three.js rings and teeth—zero .glb files."
+        ],
+        [
+          "src/wormrig.js",
+          "GPU Spine Bender (111 lines)",
+          "Uploads spine trail frames in an N x 3 float DataTexture so the vertex shader bends the worm smoothly."
+        ],
+        [
+          "src/world.js",
+          "Dunes, Furrows & Dust",
+          "Generates rolling dunes, a trailing furrow ribbon, and dust bursts without costly terrain mesh sculpting."
+        ],
+        [
+          "src/game.js",
+          "Controls & Main Loop",
+          "Handles steering, burrowing, spring follow camera, screen shake, and scoring."
+        ],
+        [
+          "src/audio.js",
+          "68-Line Procedural Soundscape",
+          "Synthesizes subterranean rumble and sand hiss live via Web Audio filters—zero MP3s."
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "Step 1: Lock the Desert Lighting in a Static Look-Dev Page",
+          "goal": "Render golden rolling dunes, low-angle sunlight, and warm desert haze in your browser.",
+          "explanation": "Skip gameplay completely on Step 1. Create a folder `my-worm-rider` with a single `index.html` and lock your desert atmosphere first so every future object inherits cohesive cinema lighting.",
+          "prompt": "Create a standalone index.html using Three.js from CDN (no bundler). Do NOT add gameplay yet—build only a cinematic desert look-dev scene: (1) a 400x400 rolling dune mesh generated with layered sine waves and warm matte sand shading, (2) low-angle golden directional sunlight + hemisphere sky fill + warm FogExp2 distance haze, (3) ACESFilmicToneMapping and OrbitControls so I can inspect the lighting.",
+          "verify": "Run `npx serve .` and verify golden dunes with clear light/shadow contrast and zero console errors."
+        },
+        {
+          "title": "Step 2: Build an Isolated Asset Lab & Procedural Sandworm",
+          "goal": "Inspect your procedural 48-segment sandworm solo inside `lab.html` under matching desert sunlight.",
+          "explanation": "Mirror the author's `lab.html` workflow: put worm mesh generation in `src/worm.js` using pure Three.js geometry (tapered ridged segments plus a ringed toothed maw) and tune its silhouette in isolation.",
+          "prompt": "Create src/worm.js exporting buildWormMesh() and a separate lab.html preview page. Build a straight 30m procedural sandworm along the Z axis using pure Three.js primitives (no external models): 48 tapered segmented rings with dark recessed joints, a wide circular toothed mouth, matte dusty shading, and castShadow enabled. Preview it in lab.html with OrbitControls under the same desert lighting.",
+          "verify": "Opening lab.html displays a detailed segmented sandworm you can orbit around cleanly."
+        },
+        {
+          "title": "Step 3: Drive Smooth S-Curve Steering & Sand Burrowing",
+          "goal": "Steer with A/D, boost with W, and dive/breach with Space while all 48 body segments follow smoothly.",
+          "explanation": "Before attempting GPU DataTexture shaders, beginners can get silky motion in 60 lines using a Trail Array of the head's recent 200 positions so each trailing segment follows along the path and queries `getDuneHeight(x, z)` to hug or dive under dunes.",
+          "prompt": "Create src/game.js and wire it into index.html: (1) export a shared getDuneHeight(x, z) function, (2) record the worm head's last 200 trail positions so all 47 body segments follow smoothly along the path with subtle breathing scale pulses, (3) add A/D steering, W boost, Space burrow/breach, and a smooth spring follow camera.",
+          "verify": "Steering carves clean S-curves across dunes and pressing Space dives beneath the sand and breaches smoothly."
+        },
+        {
+          "title": "Step 4: Add Pooled Dust Bursts, Furrow Trail & Camera Shake",
+          "goal": "Deliver explosive sand breach feedback without dropping a single frame.",
+          "explanation": "Skip real-time terrain sculpting—use a pre-allocated pool of 120 dust particles, a fading dark furrow ribbon on the sand surface, and dynamic FOV boost + micro camera shake during breaches.",
+          "prompt": "Upgrade src/game.js with pooled visual juice (never allocate new meshes/materials inside the animation loop): (1) a fixed 120-particle dust pool bursting around the head whenever skimming or breaching sand, (2) a fading dark furrow ribbon left behind on the dune surface, and (3) subtle camera shake plus smooth FOV widening from 60 to 72 at top speed.",
+          "verify": "Breaching sends up dense dust plumes with tactile speed sensation while FPS stays steady after 60 seconds."
+        },
+        {
+          "title": "Step 5: Synthesize Zero-Asset Dune Audio & Minimal Gameplay Loop",
+          "goal": "Hear speed-reactive subterranean rumble and chase glowing spice beacons across the desert.",
+          "explanation": "Copy `src/audio.js`: route Web Audio white noise through an 85 Hz low-pass rumble filter and 2400 Hz band-pass hiss filter modulated by speed and depth, paired with a start screen and glowing desert checkpoint rings.",
+          "prompt": "Create src/audio.js for zero-asset Web Audio synthesis: mix looped white noise through an 85 Hz low-pass filter (rumble) and 2400 Hz band-pass filter (sand hiss) plus a 38 Hz sub-sine, controlled by updateAudio(speed, isSubmerged). Add a click-to-start overlay that resumes AudioContext, a clean speed/score HUD, and 8 glowing desert checkpoint rings to dash through.",
+          "verify": "Clicking Start unlocks dynamic rumble audio that muffles underground, and passing through rings scores cleanly."
+        }
+      ],
+      "pitfalls": [
+        [
+          "Worm bends through dunes but its shadow stays straight or vanishes",
+          "Custom vertex shaders don't deform Three.js shadow passes automatically. Grouped trail segments cast accurate shadows out of the box; if upgrading to a vertex shader, mirror the deformation in `customDepthMaterial`."
+        ],
+        [
+          "Blocky, pixelated shadows across the huge desert",
+          "Never stretch one directional shadow camera over 400m. Lock a tight +/-75m shadow frustum that follows the player every frame for crisp shadows."
+        ],
+        [
+          "FPS drops steadily after 1 minute of riding",
+          "Avoid creating new dust meshes every frame—reuse a pre-allocated particle pool and reset positions/opacity in place."
+        ]
+      ]
+    }
+  },
+  "a-one-shot-browser-game-with-no-libraries": {
+    "created_at": "2027-01-01",
+    "repo_url": "https://github.com/vinilana/browser-game-engine",
+    "source_files_reviewed": [
+      "src/renderer/RenderPipeline.js",
+      "src/renderer/TextureSynth.js",
+      "src/renderer/cloudNoise.worker.js",
+      "src/games/voxelcraft/VoxelCraft.js",
+      "src/games/reinos/Reinos.js"
+    ],
+    "zh": {
+      "headline": "《Aether Engine》彻底拆解与小白手把手教程：用代码造出零贴图 PBR 体素世界与 3A 光影管线",
+      "lead": "vinilana/browser-game-engine 表面看像是一款浏览器里的写实《我的世界》，翻开 87 个文件才发现它是一套完整自研的 WebGL2 延迟渲染引擎，同一套底座直接跑着体素沙盒 VoxelCraft 和 RTS 游戏 Reinos。这篇教程先把晦涩的 11 步图形管线翻译成小白听得懂的「画画流水线」，再带你一步步用 AI 做出带程序化 PBR 材质和丝滑光影的迷你体素游戏。",
+      "sections": [
+        [
+          "一、大白话看懂 11 步延迟 HDR 渲染管线（RenderPipeline.js）：就像流水线画油画",
+          "小白看到「3-MRT G-Buffer」「SSAO」「TAA」「Tonemap」这些缩写很容易头大，其实它的逻辑特别像工厂喷漆流水线：普通渲染是画一个方块就算一次全部灯光（100 盏灯就算 100 遍）；而延迟渲染先用 3 张画板（G-Buffer）一口气记下每个像素的「本色、朝向、光滑度」，然后统一打光、给墙角缝隙加自然暗角（SSAO）、叠加半透明水面与玻璃、再做时间抗锯齿（TAA）抹平锯齿、给太阳和火把加柔和发光（Bloom），最后用自动曝光和色调映射（Tonemap）把过曝高光压成电影胶片质感。"
+        ],
+        [
+          "二、图形学老手才懂的防翻车细节：16 点抖动与「第一人称手部独立层」",
+          "翻开 RenderPipeline.js 顶部你会看到一组 16 采样的 Halton(2, 3) 序列数字——大白话讲，就是每一帧把镜头极其微弱地晃动不到半个像素，再把前后几帧平均融合（TAA），原本锯齿满满的方块边缘瞬间变得像 4K 一样柔滑。但 TAA 有个经典坑：如果你手里拿着镐子或火把快速转头，历史帧融合会把武器拉出一长条难看的残影！作者专门新建了独立的 overlayScene 和 overlayCamera 来单独画第一人称手部与道具，并硬性安排在 TAA 之后、Tonemap 之前叠上去，一眼就把「业余 Demo」和「3A 手感」拉开了差距。"
+        ],
+        [
+          "三、为什么零贴图还能做出凹凸石头质感？（TextureSynth.js + 后台云层线程）",
+          "新手最头疼去哪找免费高清游戏贴图。214 行的 TextureSynth.js 给出完美答案：它先按方块名（如 stone、grass、wood）生成固定随机种子，用无缝平铺噪声（TileNoise）在 Float32Array 数组里画出一张「高低起伏地图（高度场）」，再对比相邻像素的高低差自动推导出法线贴图（让阳光照在石缝上有立体明暗）和缝隙遮蔽（Cavity AO），瞬间合成 Albedo、Normal、Roughness 三张完整 PBR 贴图。同时，算起来最耗时的三维云层噪声被扔进了 cloudNoise.worker.js 独立后台线程，彻底避免主画面卡顿。"
+        ]
+      ],
+      "takeaways": [
+        "体素类 3D 游戏性能命门是「剔除不可见内部面 + 合并区块网格」，把 Draw Call 从上万压到个位数。",
+        "用离屏 Canvas / Float32 高度场自动推导法线与粗糙度，0 外部素材也能做出高级 PBR 立体质感。",
+        "第一人称手持道具务必走独立 overlay 深度层（并在 TAA 之后合成），同时根治穿墙和挥动拖影。",
+        "把渲染底座和玩法逻辑按目录拆开，AI 每次迭代只动小模块，甚至能复用底座快速孵化第二款游戏。"
+      ],
+      "quick_start": {
+        "difficulty": "零基础可跟着做迷你体素版（深度管线适合进阶研读）",
+        "time_estimate": "约 50～75 分钟跑出带光影与程序化方块的体素原型",
+        "tools": "浏览器 + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/vinilana/browser-game-engine.git\ncd browser-game-engine\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "src/renderer/RenderPipeline.js",
+          "11 步画面流水线（536 行）",
+          "把阴影、天空、光照、抗锯齿、泛光和色调映射按严格顺序串成 3A 画质。"
+        ],
+        [
+          "src/renderer/TextureSynth.js",
+          "零贴图 PBR 材质生成器（214 行）",
+          "输入方块名称字符串，用噪声公式现场算出颜色、凹凸法线和粗糙度三张贴图。"
+        ],
+        [
+          "src/renderer/cloudNoise.worker.js",
+          "后台线程云层计算",
+          "把吃性能的 3D 体积云噪声挪到 Web Worker 后台算，主画面丝毫不掉帧。"
+        ],
+        [
+          "src/games/voxelcraft/VoxelCraft.js",
+          "体素沙盒玩法层",
+          "只管地形分块、挖方块、放方块和第一人称移动，渲染全部交给引擎底座。"
+        ],
+        [
+          "src/games/reinos/Reinos.js",
+          "RTS 策略玩法层",
+          "复用了同一套底座，换个俯视角相机和兵种逻辑就变出第二款完全不同的游戏。"
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "第 1 步：搭出「只画看得见的面」的高效体素区块（Chunk Meshing）",
+          "goal": "浏览器里秒加载 32×32 的起伏体素山地，且不会因为几万个方块直接卡死",
+          "explanation": "小白写体素游戏最大误区，是直接 `for` 循环创建 10,000 个 `THREE.BoxGeometry`——这会导致 10,000 次绘制调用（Draw Call）瞬间卡成 PPT。正确做法是「剔除被遮挡的内部面」，把整个区块（Chunk）合拼成 1 个大网格（BufferGeometry）一次画完！",
+          "prompt": "帮我用 Three.js（ES Module + 本地单目录 index.html 和 src/chunk.js）搭建一个高性能迷你体素地形：1）用 2D 噪声生成 32×32、高度 1～14 层的草地/泥土/石头体素地图；2）编写区块网格合并函数，只生成「相邻位置为空」的暴露方块表面（隐藏内部不可见面），整块地形合并成单个 BufferGeometry 绘制；3）配暖色太阳平行光与蓝天背景，用 OrbitControls 预览。",
+          "verify": "打开页面秒开 60fps，按 F12 在控制台打印 `renderer.info.render.calls` 确认绘制调用小于 10 次。"
+        },
+        {
+          "title": "第 2 步：纯代码合成零贴图 PBR 方块材质（复刻 TextureSynth 思路）",
+          "goal": "不用下载一张图片，草地、石头、木头方块自动长出颗粒纹理和立体凹凸光影",
+          "explanation": "复刻原作者 TextureSynth.js 的核心技巧：在内存里的离屏 `<canvas>` 上用确定性随机噪声画出 64×64 像素纹理（Albedo），再根据亮度差算出凹凸高度图（bumpMap/normalMap），并用 `NearestFilter` 保留清晰的体素像素锐度。",
+          "prompt": "新建 src/textureSynth.js，纯代码生成草地、泥土、石头、木板 4 种 64×64 像素风 PBR 纹理：1）基于固定种子生成无缝平铺噪声纹理作为 colorMap（NearestFilter 防止糊掉）；2）根据同份高度场像素梯度自动算出 normalMap 和 roughnessMap；3）把这些材质应用到刚才的体素地形上，打开太阳阴影对比立体质感。",
+          "verify": "凑近看石头和草方块能看到细腻颗粒感，阳光斜射时表面有明显的凹凸高光变化。"
+        },
+        {
+          "title": "第 3 步：加上第一人称漫游、鼠标瞄准高亮与挖/放方块",
+          "goal": "像《我的世界》一样按 WASD 行走跳跃、鼠标锁屏转头，左键挖方块、右键放方块",
+          "explanation": "给场景接上 PointerLock 第一人称控制、方块 AABB 碰撞箱防止穿墙，再用 Three.js 的 `Raycaster` 从屏幕准星发射一条射线检测指向哪个方块的哪个面——左键删掉该坐标方块并重建区块网格，右键沿着法线方向放新方块！",
+          "prompt": "新建 src/player.js 并接入 index.html：1）点击画面锁定鼠标实现第一人称视角和 WASD 移动 + 空格跳跃 + 重力与方块碰撞（不穿墙不掉地）；2）屏幕中央画十字准星，用 Raycaster 高亮当前瞄准的方块边框；3）鼠标左键破坏方块、右键在相邻面放置方块、数字键 1-4 切换方块类型，修改后即时重建区块网格。",
+          "verify": "能顺畅走上台阶、挖洞搭桥，且挖放方块时无明显卡顿。"
+        },
+        {
+          "title": "第 4 步：加第一人称手持道具层 + 电影级昼夜光影与泛光",
+          "goal": "右下角出现不会穿墙也不拖影的手持方块/镐子，并加上温暖太阳泛光与昼夜循环",
+          "explanation": "直接用上原作者在 RenderPipeline.js 里的神级细节：用独立相机/清除深度缓冲绘制第一人称手持方块，保证凑近墙壁时手绝不会插进墙里！再开启 `ACESFilmicToneMapping` 和昼夜太阳角度变化，画面瞬间升维。",
+          "prompt": "提升画面质感与第一人称临场感：1）参考 overlayScene 思路，在主场景渲染完成后清空深度缓冲，叠加渲染一个独立的第一人称手持方块模型（走路轻轻上下晃动、点击挥动动画，且贴墙永不穿模）；2）加入平滑昼夜循环（白天暖阳、黄昏金红、夜晚深蓝月光）和柔和天际雾效。",
+          "verify": "紧贴墙壁转头时手持方块绝不穿进墙里，按快捷键可预览清晨/黄昏/夜晚光影变化。"
+        },
+        {
+          "title": "第 5 步：加 Web Audio 挖矿脚步声 + 架构分层，为做第二款游戏留接口",
+          "goal": "挖石头、踩草地、放木头各有不同合成音效，且核心引擎与玩法解耦清晰",
+          "explanation": "学习 Aether Engine 能一套引擎跑 VoxelCraft 和 Reinos 两款游戏的秘诀：把渲染、材质、音效留在 `src/engine/`，把玩家和地图规则留在 `src/game/`，以后想改造成塔防或 RTS 只需换掉 `src/game/`！",
+          "prompt": "新建 src/audio.js 用纯 Web Audio 合成草地脚步声、挖石头碎裂声、放置方块清脆木击声；并把项目整理成清晰的 src/engine/（材质、音频、光照）与 src/game/（区块、玩家）两层目录结构，同时加上左上角 FPS 与方块快捷栏 HUD。",
+          "verify": "挖放不同材质方块声音有明显区分，目录整洁，随时可以基于同一套 engine 扩展新玩法。"
+        }
+      ],
+      "pitfalls": [
+        [
+          "直接循环建几千个 BoxGeometry 导致浏览器卡死",
+          "体素游戏必须做「隐藏面剔除 + 合并 BufferGeometry」，不要每个方块建一个独立 Mesh。"
+        ],
+        [
+          "程序化生成的像素方块糊成一团马赛克",
+          "把纹理的 `magFilter` 设为 `THREE.NearestFilter`，关闭模糊双线性插值，像素体素立刻锐利。"
+        ],
+        [
+          "贴近墙壁时第一人称手臂/方块插进墙体内部",
+          "用单独的 overlayScene 在主场景画完后执行 `renderer.clearDepth()` 再叠加绘制手持模型，永不穿模。"
+        ]
+      ]
+    },
+    "en": {
+      "headline": "Aether Engine Deep-Dive & Step-by-Step Build Guide: Procedural PBR Voxels & 11-Pass Deferred HDR in Browser WebGL2",
+      "lead": "At first glance vinilana/browser-game-engine looks like a photorealistic Minecraft demo, yet its 87 modules form a full deferred HDR WebGL2 engine powering two separate games—VoxelCraft and the RTS Reinos. This guide translates its 11-pass graphics pipeline into plain English and walks you step by step through building your own procedural-PBR voxel game with AI.",
+      "sections": [
+        [
+          "1. Understanding the 11-Pass Deferred HDR Pipeline in Plain English",
+          "Terms like 3-MRT G-Buffer, SSAO, TAA, and Tonemap sound intimidating, but the pipeline works like an assembly line: instead of recalculating every light on every triangle, the engine first records each pixel's base color, surface normal, and roughness onto three buffers (G-Buffer). Next it evaluates lighting once per screen pixel, adds soft crevice shading (SSAO), draws transparent water/glass, smooths jagged edges across frames (TAA), adds sunlight glow (Bloom), and compresses bright HDR highlights into cinema contrast (Tonemap)."
+        ],
+        [
+          "2. Veteran Graphics Polish: 16-Sample Halton Jitter & Anti-Ghosting Overlay Scene",
+          "At the top of RenderPipeline.js sits a 16-sample Halton(2, 3) sub-pixel jitter sequence that nudges the projection matrix slightly each frame so temporal accumulation (TAA) wipes out blocky voxel aliasing. The catch with TAA is ugly ghosting trails behind fast-moving first-person tools—so the author renders hands and torches in a separate `overlayScene` + `overlayCamera` composited strictly AFTER TAA and BEFORE Tonemap."
+        ],
+        [
+          "3. Crisp Stone & Grass Without Image Downloads (TextureSynth.js + Cloud Worker)",
+          "Instead of hunting for licensed texture packs, 214-line TextureSynth.js hashes each block name into a deterministic seed, evaluates seamless TileNoise into a Float32 height field, and automatically derives tangent-space normals and cavity ambient occlusion to pack full PBR texture sets on startup. Meanwhile, expensive 3D volumetric cloud noise runs off-thread inside `cloudNoise.worker.js` to keep frame times flat."
+        ]
+      ],
+      "takeaways": [
+        "Hidden-face culling plus chunk mesh merging is the #1 optimization that makes browser voxel games run at 60fps.",
+        "Deriving normal and roughness maps from a procedural height field unlocks rich PBR materials with zero image assets.",
+        "Composite first-person hands/weapons in a dedicated overlay pass after TAA to avoid both wall clipping and motion ghosting.",
+        "Separating `engine/` from `game/` lets you reuse the same rendering foundation across completely different game genres."
+      ],
+      "quick_start": {
+        "difficulty": "Beginner-Friendly for Mini Voxel Clone (Advanced Pipeline Study)",
+        "time_estimate": "50–75 min for a lit procedural-PBR voxel prototype",
+        "tools": "Browser + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/vinilana/browser-game-engine.git\ncd browser-game-engine\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "src/renderer/RenderPipeline.js",
+          "11-Pass Render Graph (536 lines)",
+          "Chains shadows, sky, G-Buffer lighting, SSAO, TAA, Bloom, and Tonemap in strict order."
+        ],
+        [
+          "src/renderer/TextureSynth.js",
+          "Zero-Asset PBR Synth (214 lines)",
+          "Generates deterministic Albedo, Normal+Height, and Roughness/AO maps purely in Float32 code."
+        ],
+        [
+          "src/renderer/cloudNoise.worker.js",
+          "Off-Thread Cloud Worker",
+          "Computes heavy 3D volumetric cloud noise in a Web Worker so main-thread FPS never stutters."
+        ],
+        [
+          "src/games/voxelcraft/VoxelCraft.js",
+          "Voxel Sandbox Layer",
+          "Owns chunk voxels, mining/building, and player controls while delegating all visuals to the engine."
+        ],
+        [
+          "src/games/reinos/Reinos.js",
+          "RTS Gameplay Layer",
+          "Reuses the exact same engine base with a top-down camera and unit commands to ship a second genre."
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "Step 1: Build a Fast Face-Culled Voxel Chunk Mesh",
+          "goal": "Render a 32x32 rolling voxel hillside at 60fps in under 10 draw calls.",
+          "explanation": "Never spawn 10,000 separate `BoxGeometry` meshes—browsers choke on draw calls. Cull every hidden interior face shared by two solid blocks and merge all visible faces into one `BufferGeometry` per chunk.",
+          "prompt": "Create a lightweight Three.js voxel prototype (index.html + src/chunk.js): (1) generate a 32x32 hillside (heights 1-14) of grass, dirt, and stone using 2D layered noise, (2) build a chunk mesher that emits ONLY exposed faces bordering air and merges the chunk into a single BufferGeometry, (3) add warm directional sunlight, blue sky, and OrbitControls.",
+          "verify": "Page opens at steady 60fps and `renderer.info.render.calls` stays under 10 in DevTools."
+        },
+        {
+          "title": "Step 2: Synthesize Zero-Asset PBR Block Textures in Code",
+          "goal": "Give grass, dirt, stone, and wood crisp tactile grain and sunlit bumps with zero image files.",
+          "explanation": "Recreate TextureSynth.js in miniature: generate seeded 64x64 procedural noise on offscreen canvases, derive normal and roughness maps from pixel height gradients, and set `THREE.NearestFilter` so voxel texels stay razor sharp.",
+          "prompt": "Create src/textureSynth.js that procedurally synthesizes 64x64 pixel-crisp PBR textures for grass, dirt, stone, and planks using a seeded seamless noise function: generate colorMap (with NearestFilter), normalMap derived from height gradients, and roughnessMap, then apply them to our chunk mesh with shadows enabled.",
+          "verify": "Inspecting blocks up close shows sharp pixel grain with clear angled highlights on stone crevices."
+        },
+        {
+          "title": "Step 3: Add First-Person Controls, Raycast Highlight & Mining/Building",
+          "goal": "Walk, jump, look around with Pointer Lock, left-click to mine, and right-click to place blocks.",
+          "explanation": "Wire WASD + Space jumping with AABB voxel collision so you never clip through hills, then cast a center-screen Raycaster to highlight the targeted face and rebuild the chunk mesh whenever a block changes.",
+          "prompt": "Create src/player.js and connect it to index.html: (1) Pointer Lock mouse look, WASD movement, Space jump, gravity, and solid AABB voxel collision, (2) a centered crosshair with wireframe highlight on the targeted block, (3) left-click to remove a block, right-click on the hit face normal to place a block, keys 1-4 to switch block types, rebuilding the chunk mesh immediately.",
+          "verify": "You can climb hills, dig tunnels, and build bridges smoothly without clipping or frame hitches."
+        },
+        {
+          "title": "Step 4: Add a Non-Clipping First-Person Overlay Hand & Day-Night Mood",
+          "goal": "Hold a bobbing block/tool in the corner that never clips into walls, lit by dynamic skies.",
+          "explanation": "Apply Aether Engine's `overlayScene` pattern: after drawing the world, call `renderer.clearDepth()` and render a dedicated first-person hand scene on top, then add smooth day/sunset/night lighting transitions.",
+          "prompt": "Add first-person immersion and atmospheric lighting: (1) render a held block in a separate overlayScene after calling renderer.clearDepth() so it bobs while walking, swings on click, and never clips into walls, (2) add ACESFilmicToneMapping, warm horizon fog, and a smooth day-sunset-night cycle.",
+          "verify": "Walking face-first into a wall never clips the held block, and sunset lighting casts dramatic warm contrast."
+        },
+        {
+          "title": "Step 5: Add Procedural Web Audio & Clean Engine/Game Separation",
+          "goal": "Hear distinct stone/grass/wood sounds and leave a reusable engine structure for future genres.",
+          "explanation": "Split reusable systems (`src/engine/` for textures, audio, lighting) from gameplay (`src/game/` for chunks and player) just like Aether Engine does to power both VoxelCraft and Reinos.",
+          "prompt": "Create src/audio.js using pure Web Audio synthesis for grass footsteps, stone crunch mining, and crisp wooden block placement. Organize modules cleanly into src/engine/ and src/game/, and add a compact FPS counter plus 1-4 block hotbar HUD.",
+          "verify": "Each block material plays a distinct sound on click/step, HUD updates cleanly, and code stays neatly modular."
+        }
+      ],
+      "pitfalls": [
+        [
+          "Spawning one BoxGeometry per voxel freezes the browser",
+          "Always cull hidden shared faces and merge each chunk into a single BufferGeometry to keep draw calls low."
+        ],
+        [
+          "Procedural pixel textures look blurry and muddy",
+          "Set `texture.magFilter = THREE.NearestFilter` and disable mipmap blur for crisp voxel blocks."
+        ],
+        [
+          "First-person held item pokes through walls when standing close",
+          "Render the held item in a separate `overlayScene` after `renderer.clearDepth()`."
+        ]
+      ]
+    }
+  },
+  "tailfin-an-open-source-flight-sim-for-the-browse": {
+    "created_at": "2027-01-01",
+    "repo_url": "https://github.com/felixpy/tailfin",
+    "source_files_reviewed": [
+      "AGENTS.md",
+      "src/world/atlas-streamer.ts",
+      "src/clouds/cloud-raymarch-shader.ts",
+      "src/clouds/cloud-composite-shader.ts",
+      "src/clouds/cloud-sampling.ts",
+      "src/clouds/cloud-volume.ts"
+    ],
+    "zh": {
+      "headline": "《Tailfin》彻底拆解与小白手把手教程：看懂 WebGPU 体积云、浮动原点与 7 行神级 AGENTS.md，从零造浏览器飞行模拟",
+      "lead": "felixpy/tailfin 是浏览器端极为罕见的生产级开源飞行模拟器，用 Three.js WebGPU 串起了真实地球卫星地形、穿云不鬼影的体积云和气动物理。别被专业名词吓退——这篇文章先把大地图抖动、体积云防鬼影和 AGENTS.md 验收红线讲成大白话，再带你用 5 个步骤亲手用 AI 做出一款能穿云、能翻滚的 3D 飞行模拟器。",
+      "sections": [
+        [
+          "一、大白话看懂「Floating Origin 浮动原点」：为什么飞出 50 公里飞机就开始发抖？",
+          "电脑显卡用 32 位小数记录坐标。当你站在坐标 `(0, 0, 0)` 附近时，小数精度能细到 0.0001 米，飞机丝滑无比；但如果你开着飞机往外飞出 50 公里（坐标变成 `50000.123`），小数点后能保留的位数越来越少，机身零件和仪表盘就开始像帕金森一样高频发抖！Tailfin 在 `atlas-streamer.ts` 里用了一个极其巧妙的「跑步机」办法：永远让飞机待在 `(0, 0, 0)` 附近，飞机往前飞 1 公里，就把整片地形、云层、AI 航班和空投物资反向平移 1 公里。玩家感觉自己在环游地球，而显卡永远在最高精度的原点附近画画，抖动彻底消失。"
+        ],
+        [
+          "二、穿云为什么容易出现「机翼鬼影」？看懂 Tailfin 的体积云防穿帮设计",
+          "普通游戏里的云是几张纸片贴图，飞机穿过去一眼假；Tailfin 做了真正的 3D 体积云。体积云算力很贵，通常要借用上一帧的画面做混合省算力，结果高速飞行的机翼一扫过去，就会在云里留下一条黑乎乎的残影（Ghosting）。Tailfin 用了两招配合根治：第一，光线步进阶段（`cloud-raymarch-shader.ts`）只计算飞机后面的云层，不让机翼把云的历史缓存挖破；第二，合成阶段（`cloud-composite-shader.ts`）给机身套一个隐形包围球单独算前景薄雾。再加上画面超过 100 万像素时 `cloud-sampling.ts` 自动隔列抽算、急转弯立即满血恢复，让网页端也能流畅钻进翻滚云海。"
+        ],
+        [
+          "三、小白最该抄走的神技：仓库根目录里只有 7 行的 AGENTS.md",
+          "比起几千行高深着色器，新手最应该立刻抄进自己项目的是 Tailfin 根目录仅 7 行的 `AGENTS.md`！作者没有写空泛的「把代码写好」，而是把飞行模拟最容易翻车的现象直接写成硬性验收红线：对照现实世界检查飞机与地形比例（lost scale）、盯紧切换画面时的卡顿（judder）和重影（ghosting）、禁止用虚假简化蒙混玩家。以后你用 Cursor / Claude 写任何游戏，只要也在根目录放一份 5～10 行的「防翻车验收清单」，AI 输出质量会立刻上一个大台阶。"
+        ]
+      ],
+      "takeaways": [
+        "开写代码前先建一份 8～12 行的 AGENTS.md，把比例、帧率、常见翻车点写成硬规矩，AI 迭代稳十倍。",
+        "飞行与太空类 3D 游戏一定要用四元数（Quaternion）做局部轴旋转，彻底告别垂直翻滚万向节锁。",
+        "大地图一定要上「浮动原点（Floating Origin）」，把世界往回挪，让主角永远留在最高精度原点附近。",
+        "小白复刻体积云可以先用 InstancedMesh 云团 + 钻云动态雾效 + 翼尖拉烟，低成本也能做出震撼破云感。"
+      ],
+      "quick_start": {
+        "difficulty": "零基础可跟着做 3D 穿云飞行版（WebGPU 着色器适合进阶）",
+        "time_estimate": "约 45～65 分钟跑出带云海、山地与仪表的飞行模拟原型",
+        "tools": "浏览器 + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/felixpy/tailfin.git\ncd tailfin\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "AGENTS.md",
+          "全仓库最值钱的 7 行质量红线",
+          "明文规定 AI 改代码必须检查真实比例、卡顿（judder）和重影（ghosting），杜绝糊弄。"
+        ],
+        [
+          "src/world/atlas-streamer.ts",
+          "卫星地球流式加载 + 浮动原点",
+          "飞机每飞远一段就把坐标原点拉回机身脚下，根治大地图 32 位浮点颤动。"
+        ],
+        [
+          "src/clouds/cloud-raymarch-shader.ts",
+          "体积云光线步进着色器",
+          "只积分飞机后方的云墙，防止移动的机翼在时域缓存里挖出黑洞鬼影。"
+        ],
+        [
+          "src/clouds/cloud-composite-shader.ts",
+          "前景机身与云雾合成",
+          "用机身包围球识别前景云雾厚度，保证机翼穿云自然又不误伤远景空投物。"
+        ],
+        [
+          "src/clouds/cloud-sampling.ts",
+          "动态隔列降采样器",
+          "屏幕超 100 万像素自动隔列采样稳 60 帧，切镜头或急转弯立刻切回全采样防拖影。"
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "第 1 步：先写一份 8 行「防翻车验收清单（AGENTS.md）」再开工",
+          "goal": "立住项目规矩，防止后面 AI 越改越乱、比例失调或偷工减料",
+          "explanation": "学 Tailfin 的第一步不是写代码，而是新建文件夹 `my-flight-sim`，先放一个 `AGENTS.md` 告诉 AI 我们的尺寸单位、帧率底线和手感要求。每次让 AI 改功能时它都会自动照章办事。",
+          "prompt": "帮我在当前目录新建一份简短实用的 AGENTS.md（不超过 12 行），为我们的 Three.js 3D 浏览器飞行模拟器定下 5 条开发红线：1）1 单位 = 1 米，飞机翼展约 12 米，山脉高 200～500 米，严禁比例失真；2）所有操控基于 deltaTime，严禁帧率相关速度漂移；3）保持 60fps，动画循环内禁止频繁 new 对象；4）每次修改后保留可直接按 R 重生到跑道上空的快捷方式。",
+          "verify": "目录里生成了清晰简短的 AGENTS.md，每条标准都能直观用肉眼验收。"
+        },
+        {
+          "title": "第 2 步：纯代码搭出低多边形战斗机与「无限循环山海地形」",
+          "goal": "浏览器里出现一架带机翼/尾翼/螺旋桨的飞机，飞在连绵群山与湛蓝海面之上",
+          "explanation": "不用加载几十兆的地球卫星数据！小白先用程序化 2D 噪声画一片 2000×2000 米的岛屿山脉与反光海面，并用类似「浮动原点」的简化技巧：飞机飞出边界时无缝重铺地形区块，怎么飞都飞不到尽头。",
+          "prompt": "基于 Three.js（index.html + src/terrain.js + src/plane.js）搭建飞行模拟的基础舞台：1）src/plane.js 用基础几何体拼出一架造型帅气的单引擎飞机（机身、主翼、水平/垂直尾翼、会旋转的螺旋桨和驾驶舱玻璃）；2）src/terrain.js 用多层噪声生成 1600×1600 米的雪顶绿山岛屿 + 蓝色微反光海面；3）配天空渐变穹顶、暖色太阳平行光和柔和远景蓝雾。",
+          "verify": "运行 `npx serve .` 能在蓝天群山上空清晰看到飞机和旋转螺旋桨，画面明亮通透。"
+        },
+        {
+          "title": "第 3 步：写出丝滑的俯仰/滚转/偏航气动手感与弹性追尾相机",
+          "goal": "按 W/S 拉升俯冲、A/D 侧倾滚转自动带出转弯、Shift/Ctrl 加减油门，手感像真飞机",
+          "explanation": "小白写飞行游戏最容易把飞机写成「平移方块」，拐弯僵硬。真正的秘诀是让左右翻滚（Roll）自然带动航向偏转（Banked Turn），同时爬升掉速、俯冲加速，相机带一点延迟回正，拉杆瞬间就有大片感！",
+          "prompt": "新建 src/flightPhysics.js 并接入主循环：实现易上手但有气动质感的飞行物理：1）W/S 控制机头俯仰（Pitch），A/D 控制机翼滚转（Roll），滚转角度自动产生平滑偏航转弯；2）Shift/Ctrl 调节油门（速度 40～140 m/s），爬升略微减速、俯冲加速；3）第三人称弹性跟随相机随速度和转弯轻微偏移，撞地或入海自动触发提示并按 R 键秒重生。",
+          "verify": "压坡度左转时飞机自然倾斜划出大圆弧，俯冲时速度明显飙升，拉起机头流畅不翻转卡死。"
+        },
+        {
+          "title": "第 4 步：铺上一层可穿行的 3D 蓬松云海 + 翼尖拉烟",
+          "goal": "在海拔 180～300 米高空铺满多层蓬松积云，飞机穿过云层时有白雾包裹与翼尖尾迹",
+          "explanation": "纯 WebGPU 体积云着色器对新手门槛较高，小白可以先用「多球体 InstancedMesh 云团 + 穿过云层时动态拉高局部雾浓度」做出 80% 相似的震撼穿云感，而且 60 帧稳如磐石！",
+          "prompt": "新建 src/clouds.js 为飞行场景加入高空立体云海与速度表现：1）在高度 160～320 米之间用 InstancedMesh 生成 60 朵由多个半透明蓬松球体组合的 3D 云团（受太阳暖光与底部浅蓝背光着色）；2）检测飞机与云团的距离，钻进云里时平滑加深屏幕白雾感，冲出云层豁然开朗；3）在左右翼尖加上高速转弯时显现的白色气流拉烟丝带。",
+          "verify": "拉升高度钻进云海瞬间视野变朦胧，破云而出时豁然见到夕阳山峰，帧率依然稳 60fps。"
+        },
+        {
+          "title": "第 5 步：加上航空 HUD 抬头显示、穿环挑战与引擎风声合成",
+          "goal": "屏幕叠加极客感绿色航空 HUD（空速/高度/人工地平线）+ 空中光环赛道 + 随油门变化的螺旋桨音",
+          "explanation": "飞行模拟的灵魂一半在仪表！用轻量 SVG/Canvas 叠一层居中「人工地平线（随滚转和俯仰实时旋转倾斜）」，再配 Web Audio 锯齿波引擎声和风噪，整款作品立刻像专业模拟大作。",
+          "prompt": "最后加上专业飞行氛围与可玩目标：1）在屏幕上叠加极简半透明航空 HUD，包含实时空速（KT）、高度（FT）、油门条和随飞机俯仰/滚转实时联动的人工地平线；2）在山谷与云层之间放置 10 个发光穿行检查环，依次穿过计时挑战；3）新建 src/audio.js 用 Web Audio 合成随油门变调的螺旋桨轰鸣 + 随空速变大的呼啸风声。",
+          "verify": "机身倾斜时人工地平线同步精准倾斜，加减油门引擎声调实时变化，能跑完 10 个空中光环全程。"
+        }
+      ],
+      "pitfalls": [
+        [
+          "飞机垂直拉升 90 度时突然疯狂乱转（万向节锁 Gimbal Lock）",
+          "别直接累加 `rotation.x/y/z` 欧拉角！务必使用 `quaternion`（四元数）沿机身局部轴做增量旋转，怎么翻筋斗都不卡死。"
+        ],
+        [
+          "飞离原点几十公里后机身与画面开始抖动",
+          "这就是经典 32 位浮点精度问题：一旦飞机离原点超过 5000 米，把飞机和所有场景物体同时减去飞机坐标，把原点拉回 0。"
+        ],
+        [
+          "云朵画了上百朵后浏览器直接掉到 20 帧",
+          "所有云球合并用单个 `THREE.InstancedMesh` 绘制，不要建上千个独立云 Mesh。"
+        ]
+      ]
+    },
+    "en": {
+      "headline": "Tailfin Deep-Dive & Step-by-Step Build Guide: Floating Origin, Ghost-Free Volumetric Clouds & a 7-Line AGENTS.md",
+      "lead": "felixpy/tailfin is a rare production-grade open-source WebGPU browser flight simulator featuring satellite terrain streaming, volumetric clouds, and aerodynamic feel. Here we translate its Floating Origin math, ghost-free cloud compositing, and 7-line AGENTS.md into plain English—then guide you step by step to build your own 3D cloud-piercing flight sim with AI.",
+      "sections": [
+        [
+          "1. Floating Origin Explained Simply: Why Planes Shake 50 km From Spawn",
+          "GPUs store vertex positions in 32-bit floats. Near `(0, 0, 0)`, coordinates are accurate to fractions of a millimeter; fly 50 kilometers away (`50000.123`) and precision collapses so wings and cockpit gauges vibrate visibly. Inside `atlas-streamer.ts`, Tailfin solves this like a treadmill: the airplane always stays near `(0, 0, 0)` while terrain tiles, clouds, AI traffic, and dropped cargo shift backward whenever distance crosses a threshold. Players roam a vast planet while the GPU always renders at peak precision."
+        ],
+        [
+          "2. Eliminating Wing Ghosting Inside Volumetric Clouds",
+          "Real-time volumetric clouds rely on temporal frame blending to hit 60fps—which normally leaves ugly dark ghost trails behind fast-moving wings. Tailfin prevents this cleanly: `cloud-raymarch-shader.ts` marches only cloud volume behind the plane so wings don't corrupt temporal history, while `cloud-composite-shader.ts` applies a tight airframe-radius bounding sphere for smooth foreground mist. Above 1 million pixels, `cloud-sampling.ts` alternates columns for speed and instantly restores full sampling on camera cuts or hard banks."
+        ],
+        [
+          "3. The Highest-ROI Habit to Copy: A 7-Line AGENTS.md",
+          "Before touching shaders, copy Tailfin's 7-line `AGENTS.md` habit. Instead of vague advice like 'write clean code', it names concrete visual failures—lost scale, frame judder, temporal ghosting, and misleading physics simplifications—and commands the AI to audit against real-world reference. Putting a 5–10 line acceptance rubric at the root of your own game repo dramatically raises AI coding quality."
+        ]
+      ],
+      "takeaways": [
+        "Start every AI game project with a concise 8-line `AGENTS.md` naming concrete visual and physics red lines.",
+        "Always use Quaternions for 3D flight/space controls to avoid vertical-loop gimbal lock.",
+        "Implement Floating Origin early on large maps so 32-bit GPU precision stays rock-solid everywhere.",
+        "Instanced cloud clusters plus proximity mist and wingtip trails deliver cinematic cloud-flying at 60fps without complex shaders."
+      ],
+      "quick_start": {
+        "difficulty": "Beginner-Friendly for 3D Flight Clone (Advanced WebGPU Study)",
+        "time_estimate": "45–65 min for a playable cloud-flying prototype with HUD",
+        "tools": "Browser + Cursor / Claude / ChatGPT + Node.js",
+        "run_cmd": "git clone https://github.com/felixpy/tailfin.git\ncd tailfin\nnpm install && npm run dev"
+      },
+      "file_map": [
+        [
+          "AGENTS.md",
+          "The 7-Line Quality Rubric",
+          "Explicitly instructs AI agents to inspect real-world scale, judder, and ghosting—eliminating lazy shortcuts."
+        ],
+        [
+          "src/world/atlas-streamer.ts",
+          "Satellite Streamer + Floating Origin",
+          "Recenters local coordinates beneath the aircraft continuously to kill 32-bit float jitter."
+        ],
+        [
+          "src/clouds/cloud-raymarch-shader.ts",
+          "Volumetric Cloud Raymarcher",
+          "Integrates only cloud walls behind the aircraft so moving wings never carve black holes in history buffers."
+        ],
+        [
+          "src/clouds/cloud-composite-shader.ts",
+          "Foreground Wing Fog Composite",
+          "Uses a bounding sphere around the airframe to blend foreground mist cleanly without breaking distant drops."
+        ],
+        [
+          "src/clouds/cloud-sampling.ts",
+          "Dynamic Checkerboard Sampler",
+          "Drops to alternating column raymarching above 1M pixels and snaps to full-res during sharp turns or camera cuts."
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "Step 1: Write an 8-Line AGENTS.md Quality Rubric First",
+          "goal": "Establish real-world scale, 60fps discipline, and easy reset rules before generating code.",
+          "explanation": "Mirror Tailfin's strongest engineering habit: create `my-flight-sim/AGENTS.md` first so every subsequent AI prompt respects consistent meters, quaternion rotation, and zero per-frame allocations.",
+          "prompt": "Create a concise AGENTS.md (under 12 lines) defining 4 strict rules for our Three.js browser flight simulator: (1) 1 unit = 1 meter, wingspan ~12m, mountains 200-500m high with realistic scale, (2) frame-rate independent deltaTime physics using quaternions (never Euler gimbal lock), (3) steady 60fps with zero per-frame object allocations, (4) keep an instant R-key airborne respawn.",
+          "verify": "AGENTS.md sits in the project root with crisp, testable rules."
+        },
+        {
+          "title": "Step 2: Build a Procedural Prop Plane Over Island Mountains",
+          "goal": "See a styled propeller aircraft flying above sunlit mountains and blue ocean.",
+          "explanation": "Start clean without gigabytes of satellite tiles: build a procedural 1600x1600m mountain island + ocean mesh and a crisp multi-part propeller plane with a spinning prop.",
+          "prompt": "Using Three.js (index.html + src/plane.js + src/terrain.js): (1) build a stylized single-engine aircraft in src/plane.js with fuselage, wings, tail stabilizers, glass canopy, and spinning propeller, (2) generate a 1600x1600m layered-noise mountain island surrounded by sunlit reflective ocean in src/terrain.js, (3) add a gradient sky dome, warm directional sun, and soft blue distance fog.",
+          "verify": "Running `npx serve .` renders the aircraft cleanly above sunlit peaks and water."
+        },
+        {
+          "title": "Step 3: Implement Quaternion Flight Physics & Banked Turns",
+          "goal": "Pitch with W/S, roll into smooth banked turns with A/D, throttle with Shift/Ctrl, and chase with a spring camera.",
+          "explanation": "Avoid stiff arcade box movement by rotating via local quaternions, linking roll angle to natural yaw turning, dropping speed slightly during climbs, and accelerating cleanly in dives.",
+          "prompt": "Create src/flightPhysics.js wired into the animation loop: (1) quaternion-based local Pitch (W/S) and Roll (A/D) where banking naturally produces smooth yaw turns without gimbal lock, (2) Shift/Ctrl throttle (40-140 m/s) with realistic climb drag and dive acceleration, (3) spring-damped third-person chase camera and terrain/water collision reset via R key.",
+          "verify": "Rolling left carves a graceful banked arc, diving builds speed, and doing a full vertical loop never flips wildly."
+        },
+        {
+          "title": "Step 4: Add a 3D Instanced Cloud Deck & Wingtip Trails",
+          "goal": "Punch through fluffy sunlit clouds at 200m altitude with immersive mist and wingtip ribbons.",
+          "explanation": "Before attempting WebGPU raymarching, beginners can achieve dramatic cloud-piercing visuals at rock-solid 60fps using an `InstancedMesh` cloud layer plus proximity-driven white fog when flying inside a cloud.",
+          "prompt": "Create src/clouds.js: (1) scatter 60 fluffy multi-puff 3D clouds between 160m and 320m altitude rendered efficiently with THREE.InstancedMesh and warm top / cool underside shading, (2) measure plane-to-cloud distance to smoothly intensify cockpit mist when piercing a cloud, (3) add crisp white wingtip vapor trails during high-G turns.",
+          "verify": "Climbing through the cloud deck wraps the view in mist and breaking above reveals sunlit peaks at steady 60fps."
+        },
+        {
+          "title": "Step 5: Overlay an Aviation HUD, Sky Rings & Procedural Engine Audio",
+          "goal": "Fly through 10 sky rings guided by a live artificial horizon HUD and throttle-reactive engine sound.",
+          "explanation": "Add a crisp minimal SVG/Canvas HUD showing airspeed, altitude, throttle, and a tilting artificial horizon—plus Web Audio propeller hum and rush of wind scaled by speed.",
+          "prompt": "Add aviation polish and a playable challenge: (1) overlay a clean translucent green aviation HUD with airspeed (KT), altitude (FT), throttle gauge, and a live artificial horizon synced to aircraft pitch and roll, (2) place 10 glowing sky checkpoint rings winding through peaks and clouds with a lap timer, (3) create src/audio.js synthesizing throttle-modulated propeller hum and airspeed wind noise via Web Audio.",
+          "verify": "Artificial horizon tilts smoothly with the plane, engine pitch climbs with throttle, and all 10 sky rings score cleanly."
+        }
+      ],
+      "pitfalls": [
+        [
+          "Plane snaps or spins uncontrollably when pitching straight up 90 degrees",
+          "That is Euler Gimbal Lock. Always apply local pitch/roll/yaw deltas using `THREE.Quaternion` instead of mutating `rotation.x/y/z`."
+        ],
+        [
+          "Aircraft mesh jitters after flying far from the start",
+          "Shift the plane and world back toward `(0,0,0)` whenever horizontal distance exceeds 5,000m (Floating Origin)."
+        ],
+        [
+          "Hundreds of clouds crush frame rate",
+          "Batch every cloud puff inside a single `THREE.InstancedMesh` instead of spawning hundreds of separate meshes."
+        ]
       ]
     }
   }

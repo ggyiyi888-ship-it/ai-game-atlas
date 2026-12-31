@@ -173,7 +173,38 @@ def _page_shell(
     .guide-card p {{ margin: 0; font-size: 13.5px; color: var(--muted); }}
     .bread {{ font-size: 13px; color: var(--muted); margin-bottom: 14px; }}
     .bread a {{ color: var(--accent); }}
-    @media (max-width: 680px) {{ .doc-article {{ padding: 22px 18px; }} }}
+    .guide-quickstart {{ background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }}
+    .guide-quickstart h3 {{ margin: 0 0 12px; font-size: 16px; color: var(--accent); }}
+    .qs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }}
+    .qs-item {{ background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }}
+    .qs-label {{ font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }}
+    .qs-val {{ font-size: 13.5px; color: #eef3fb; font-weight: 600; }}
+    .code-copy-wrap {{ position: relative; margin-top: 8px; }}
+    .copy-code-btn {{
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }}
+    .copy-code-btn:hover {{ background: rgba(168, 127, 255, 0.24); color: #fff; }}
+    .code-copy-wrap pre {{ margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    .file-map-table {{ width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }}
+    .file-map-table th {{ text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }}
+    .file-map-table td {{ padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }}
+    .file-map-table code {{ background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }}
+    .step-list {{ display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }}
+    .step-card {{ background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }}
+    .step-head {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }}
+    .step-num {{ display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }}
+    .step-head h3 {{ margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }}
+    .step-goal {{ font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }}
+    .step-exp {{ margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }}
+    .step-prompt-lbl {{ font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }}
+    .step-verify {{ margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }}
+    .pitfall-list {{ display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }}
+    .pitfall-item {{ background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }}
+    .pitfall-prob {{ font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }}
+    .pitfall-fix {{ font-size: 14px; color: #e2e8f5; line-height: 1.7; }}
+    @media (max-width: 680px) {{ .doc-article {{ padding: 22px 18px; }} .file-map-table {{ display: block; overflow-x: auto; }} }}
   </style>
 </head>
 <body>
@@ -210,6 +241,33 @@ def _page_shell(
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {{
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {{
+      btn.textContent = doneLabel;
+      setTimeout(function () {{ btn.textContent = orig; }}, 1600);
+    }};
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(text).then(ok).catch(function () {{}});
+    }} else {{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {{ document.execCommand('copy'); ok(); }} catch (_) {{}}
+      document.body.removeChild(ta);
+    }}
+  }});
+  </script>
 </body>
 </html>
 """
@@ -240,6 +298,274 @@ def load_deep_guides(deep_guides_path: Path | None = None) -> tuple[dict[str, di
     return zh_map, en_map
 
 
+def _render_copy_pre(code_text: str, is_en: bool) -> str:
+    btn_lbl = "📋 Copy" if is_en else "📋 复制"
+    done_lbl = "✅ Copied" if is_en else "✅ 已复制"
+    return (
+        f'<div class="code-copy-wrap">'
+        f'<button type="button" class="copy-code-btn" data-done-label="{done_lbl}">{btn_lbl}</button>'
+        f'<pre>{html.escape(code_text)}</pre>'
+        f'</div>'
+    )
+
+
+def _render_tutorial_blocks(block: dict[str, Any], is_en: bool) -> tuple[str, str]:
+    """Return (top_blocks_html, bottom_blocks_html) for quick-start, file map, step-by-step build, and pitfalls."""
+    top_parts: list[str] = []
+    bottom_parts: list[str] = []
+
+    qs = block.get("quick_start")
+    if isinstance(qs, dict) and qs:
+        qs_head = "🚀 Quick Start: What You Need Before Building" if is_en else "🚀 零基础开工准备清单"
+        items_html = []
+        label_map = (
+            [("difficulty", "Difficulty"), ("time_estimate", "Est. Time"), ("tools", "Recommended Tools")]
+            if is_en
+            else [("difficulty", "上手难度"), ("time_estimate", "预计耗时"), ("tools", "准备工具")]
+        )
+        for k, lbl in label_map:
+            if qs.get(k):
+                items_html.append(
+                    f'<div class="qs-item"><div class="qs-label">{lbl}</div><div class="qs-val">{html.escape(str(qs[k]))}</div></div>'
+                )
+        cmd_html = ""
+        if qs.get("run_cmd"):
+            cmd_lbl = "Clone &amp; run original repo locally:" if is_en else "一键把原作者源码拉到本地运行："
+            cmd_html = f'<div class="qs-label" style="margin-top:8px;">{cmd_lbl}</div>' + _render_copy_pre(str(qs["run_cmd"]), is_en)
+        top_parts.append(
+            f'<section class="guide-quickstart"><h3>{qs_head}</h3>'
+            f'<div class="qs-grid">{"".join(items_html)}</div>{cmd_html}</section>'
+        )
+
+    fmap = block.get("file_map")
+    if isinstance(fmap, list) and fmap:
+        fm_head = "🗂️ Core File Map (Only Read These Files First)" if is_en else "🗂️ 核心文件地图（小白打开仓库先看这几个文件）"
+        th1, th2, th3 = ("File Path", "What It Does", "Key Detail to Inspect") if is_en else ("文件路径", "它负责什么", "小白重点看哪里")
+        rows_html = "".join(
+            f'<tr><td><code>{html.escape(str(r[0]))}</code></td>'
+            f'<td>{html.escape(str(r[1]))}</td>'
+            f'<td>{html.escape(str(r[2]) if len(r) > 2 else "")}</td></tr>'
+            for r in fmap
+            if isinstance(r, (list, tuple)) and len(r) >= 2
+        )
+        top_parts.append(
+            f'<h2>{fm_head}</h2>'
+            f'<table class="file-map-table"><thead><tr><th>{th1}</th><th>{th2}</th><th>{th3}</th></tr></thead>'
+            f'<tbody>{rows_html}</tbody></table>'
+        )
+
+    steps = block.get("build_steps")
+    if isinstance(steps, list) and steps:
+        st_head = (
+            "🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI"
+            if is_en
+            else "🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）"
+        )
+        st_intro = (
+            "<p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p>"
+            if is_en
+            else "<p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p>"
+        )
+        cards = []
+        for idx, st in enumerate(steps, 1):
+            if not isinstance(st, dict):
+                continue
+            badge = f"STEP {idx}" if is_en else f"第 {idx} 步"
+            goal_html = ""
+            if st.get("goal"):
+                g_lbl = "🎯 Goal: " if is_en else "🎯 本步目标："
+                goal_html = f'<div class="step-goal"><strong>{g_lbl}</strong>{html.escape(str(st["goal"]))}</div>'
+            prompt_html = ""
+            if st.get("prompt"):
+                p_lbl = "💬 Copy-Paste AI Prompt for This Step:" if is_en else "💬 本步可直接复制发给 AI 的提示词："
+                prompt_html = f'<div class="step-prompt-lbl">{p_lbl}</div>' + _render_copy_pre(str(st["prompt"]), is_en)
+            verify_html = ""
+            if st.get("verify"):
+                v_lbl = "✅ Checkpoint: " if is_en else "✅ 验收标准："
+                verify_html = f'<div class="step-verify"><strong>{v_lbl}</strong>{html.escape(str(st["verify"]))}</div>'
+            cards.append(
+                f'<div class="step-card">'
+                f'<div class="step-head"><span class="step-num">{badge}</span><h3>{html.escape(str(st.get("title") or ""))}</h3></div>'
+                f'{goal_html}'
+                f'<p class="step-exp">{html.escape(str(st.get("explanation") or ""))}</p>'
+                f'{prompt_html}{verify_html}</div>'
+            )
+        bottom_parts.append(f'<h2>{st_head}</h2>{st_intro}<div class="step-list">{"".join(cards)}</div>')
+
+    pitfalls = block.get("pitfalls")
+    if isinstance(pitfalls, list) and pitfalls:
+        pf_head = "⚠️ Common Beginner Pitfalls & Quick Fixes" if is_en else "⚠️ 小白最容易踩的坑与救火方案"
+        pf_cards = "".join(
+            f'<div class="pitfall-item">'
+            f'<div class="pitfall-prob">⚠️ {html.escape(str(pf[0]))}</div>'
+            f'<div class="pitfall-fix">🔧 {html.escape(str(pf[1]))}</div>'
+            f'</div>'
+            for pf in pitfalls
+            if isinstance(pf, (list, tuple)) and len(pf) >= 2
+        )
+        bottom_parts.append(f'<h2>{pf_head}</h2><div class="pitfall-list">{pf_cards}</div>')
+
+    return "".join(top_parts), "".join(bottom_parts)
+
+
+def _build_auto_tutorial_block(
+    orig_title: str,
+    raw_genre: str,
+    genre_display: str,
+    techs: list[str],
+    models: str,
+    code_url: str,
+    is_en: bool,
+) -> dict[str, Any]:
+    """Generate a thorough, genre- and tech-stack-tailored 5-step beginner build guide for any OSS game."""
+    tech_blob = " ".join(techs).lower()
+    is_3d = any(k in tech_blob for k in ("three", "webgl", "webgpu", "3d", "babylon"))
+    is_single = "单文件" in tech_blob or "single-file" in tech_blob
+    is_native = any(k in tech_blob for k in ("unreal", "godot", "unity", "c#", "rust", "wasm"))
+    repo_slug = code_url.rstrip("/").rsplit("/", 1)[-1] if code_url else "my-ai-game"
+
+    if code_url:
+        if is_native:
+            run_cmd = f"git clone {code_url}\ncd {repo_slug}\n# Follow README.md build/run instructions for the engine"
+        else:
+            run_cmd = f"git clone {code_url}\ncd {repo_slug}\n# If package.json exists: npm install && npm run dev\n# Otherwise start a local static server:\nnpx serve ."
+    else:
+        run_cmd = "mkdir my-ai-game && cd my-ai-game && npx serve ."
+
+    stack_label = "Three.js (WebGL)" if is_3d else "HTML5 Canvas 2D"
+    genre_mechanics_zh = {
+        "射击 FPS": ("第一人称视角移动、鼠标锁屏瞄准与准星射线命中检测", "加入 2 种敌人巡逻/追踪、弹道火花粒子和击中反馈", "加入波次计时、血量/弹药 HUD 和 Web Audio 枪声合成"),
+        "RPG/冒险": ("角色移动、镜头平滑跟随与可探索地图场景", "加入 NPC 对话/任务触发点、基础战斗或收集物品机制", "加入状态栏 HUD、任务进度提示、存档与程序化氛围音效"),
+        "动作/平台": ("流畅角色移动、跳跃重力、土狼时间（Coyote Time）与地形碰撞", "加入机关障碍、敌人或连击反馈、受击顿帧和粒子特效", "加入关卡终点/计分、死亡秒重生和节奏感 Web Audio 音效"),
+        "竞速/物理": ("车辆/飞行器加速、转向惯性、漂移手感与跟随相机", "加入赛道边界/检查点、坡道或障碍物以及速度拖尾特效", "加入圈速计时器、小地图/速度表 HUD 与随转速变化的引擎合成音"),
+        "策略/模拟": ("清晰的网格/地图视角、鼠标拖拽缩放与核心资源数值面板", "加入单位/建筑放置、自动产出或 AI 对手决策循环", "加入波次/回合节奏控制、加速暂停按钮与关键事件提示音效"),
+        "益智/解谜": ("精准的棋盘/机关网格布局与顺滑的点击或键盘响应", "加入核心解谜规则校验、撤销（Undo）与重开（Reset）功能", "加入 5 个由浅入深的内置关卡、通关动画与清脆交互音效"),
+        "沙盒/3D 探索": ("开放自由漫游视角、动态天空光照与程序化生成地形", "加入可交互元素（建造、破坏、采集或传送点）与物理反馈", "加入小地图/指南针、昼夜光线过渡与沉浸式环境风声合成"),
+    }
+    genre_mechanics_en = {
+        "射击 FPS": ("first-person WASD movement, Pointer Lock mouse look, and raycast hit detection", "2 enemy behaviors, muzzle flash / hit sparks, and knockback feedback", "wave counter, health/ammo HUD, and Web Audio procedural gunshots"),
+        "RPG/冒险": ("smooth character movement, follow camera, and an explorable starter map", "interactive NPC dialogue or quest triggers, pickups, and core combat", "status HUD, quest tracker, localStorage save, and ambient Web Audio"),
+        "动作/平台": ("crisp movement, gravity jumping with coyote time, and solid platform collisions", "hazards, enemies or combo attacks, hit-stop, and dust particles", "goal trigger, instant respawn, score HUD, and Web Audio jump/hit SFX"),
+        "竞速/物理": ("responsive acceleration, drift/steering physics, and spring follow camera", "track boundaries, checkpoints, ramps/obstacles, and tire/speed trails", "lap timer, speedometer HUD, and RPM-modulated Web Audio engine sound"),
+        "策略/模拟": ("clear map/grid camera with pan/zoom and core resource economy", "unit or building placement, production ticks, and basic AI opponent logic", "speed/pause controls, victory/loss states, and crisp UI audio cues"),
+        "益智/解谜": ("clean interactive grid/board layout with snappy mouse & keyboard controls", "core rule validation, step-by-step Undo, and instant level Reset", "5 progressive handcrafted levels, win transition, and Web Audio chimes"),
+        "沙盒/3D 探索": ("free-roam camera, atmospheric lighting, and procedural terrain generation", "core world interaction (building, carving, collecting, or portals)", "compass/HUD, day-night lighting cycle, and procedural ambient soundscape"),
+    }
+
+    if is_en:
+        m1, m2, m3 = genre_mechanics_en.get(
+            raw_genre,
+            ("core player controls, camera framing, and a clean game loop", "main interactive objects, collision rules, and visual feedback", "HUD score/restart flow, polish effects, and Web Audio SFX"),
+        )
+        file_note = "single standalone index.html file" if is_single else "clean 3-file folder (index.html, style.css, game.js)"
+        return {
+            "quick_start": {
+                "difficulty": "Beginner-Friendly (Step-by-Step)" if not is_native else "Intermediate (Native Engine)",
+                "time_estimate": "30–60 min for a playable MVP",
+                "tools": "Browser + Cursor / Claude / ChatGPT" + (" + Node.js" if not is_single else ""),
+                "run_cmd": run_cmd,
+            },
+            "build_steps": [
+                {
+                    "title": f"Step 1: Run the Original Repo & Dissect the Entry Loop",
+                    "goal": "Play the original build locally and spot where rendering, input, and state live.",
+                    "explanation": f"Before writing a single line, clone {orig_title} from GitHub and run it locally. Open Chrome DevTools (F12) and inspect the entry HTML and main JS/TS file so you know whether it runs on {stack_label} and how its requestAnimationFrame loop ticks.",
+                    "prompt": f"I just cloned {code_url or orig_title}. Read the entry HTML and main game loop files, then explain in plain beginner-friendly language: (1) what the 4 most important files do, (2) how the main loop updates physics and rendering, and (3) what minimal MVP we should build first.",
+                    "verify": "The original game opens in your browser and you have a clear 4-file mental map.",
+                },
+                {
+                    "title": f"Step 2: Lock a Minimal Playable Stage ({stack_label})",
+                    "goal": "Render a clean lit stage with responsive core player controls — zero clutter.",
+                    "explanation": f"Most beginners fail by asking AI for the whole game at once. Start with a {file_note} focused strictly on {m1}, using simple geometric placeholder shapes so you can feel the movement immediately.",
+                    "prompt": f"Help me build a beginner-friendly {genre_display} browser game inspired by {orig_title} using {stack_label} in a {file_note}. In Step 1 ONLY implement: {m1}. Use clean procedural geometry (no external images/models yet) and clamp deltaTime to 0.05s for smooth 60fps.",
+                    "verify": "Opening http://localhost renders smoothly at 60fps and controls respond instantly with zero console errors.",
+                },
+                {
+                    "title": "Step 3: Add Core Gameplay Rules, Collisions & Feedback",
+                    "goal": "Turn the movement sandbox into a real playable game loop with win/loss stakes.",
+                    "explanation": f"Now layer the heart of {orig_title}'s genre onto your working prototype: {m2}. Keep each rule in its own small function so you can tune speed, difficulty, and feel without breaking rendering.",
+                    "prompt": f"Keep our working movement and scene intact. Now add the core gameplay loop: {m2}. Put tuning constants (speed, gravity, cooldowns, spawn rates) in a single CONFIG object at the top of the file so I can tweak game feel easily.",
+                    "verify": "You can play a full loop from start to win/game-over and tweak numbers inside CONFIG cleanly.",
+                },
+                {
+                    "title": "Step 4: Layer Visual Atmosphere, HUD & Procedural Web Audio",
+                    "goal": "Make it look and sound alive without downloading heavy external assets.",
+                    "explanation": f"Atmosphere is what makes AI-coded games feel impressive. Add lighting contrast, subtle screen shake or particles, plus {m3} generated 100% with the built-in browser Web Audio API.",
+                    "prompt": f"Upgrade visual polish and game juice without external assets: add {m3}, a clean start overlay + instant R-key restart, and improve lighting contrast/fog so foreground objects pop clearly against the background.",
+                    "verify": "Audio triggers cleanly after the first click/keypress, HUD updates accurately, and pressing R restarts cleanly.",
+                },
+                {
+                    "title": "Step 5: Performance Audit & Publish Your Own Version Online",
+                    "goal": "Eliminate lag spikes and publish a shareable browser link for free.",
+                    "explanation": "Ask the AI to audit per-frame object allocations (preventing GC stutters) and resize handling, then deploy the folder directly to GitHub Pages, Cloudflare Pages, or Vercel.",
+                    "prompt": "Review my game code for beginner performance traps: (1) eliminate unnecessary new object/material allocations inside the animation loop, (2) ensure window resize and mobile/touch fallback work cleanly, and (3) fix any edge-case bugs when restarting.",
+                    "verify": "Framerate stays steady over 2 minutes of play, resizing the browser never stretches the canvas, and restarting resets all state.",
+                },
+            ],
+            "pitfalls": [
+                ["Double-clicking index.html shows a blank page or CORS error", "Modern ES modules and WebGL textures are blocked on file:// URLs. Always run a local server (`npx serve .` or `python -m http.server 8000`) and visit http://localhost."],
+                ["Asking AI to add 5 features at once breaks working code", "Commit or copy a backup after each passing step, and only ask for 1 focused mechanic per prompt."],
+                ["Audio doesn't play when the page loads", "Browsers mute Web Audio until a user gesture. Always call `audioCtx.resume()` inside the Start button click or first keydown handler."],
+            ],
+        }
+
+    m1, m2, m3 = genre_mechanics_zh.get(
+        raw_genre,
+        ("核心主角操控、相机视角与稳定的主循环", "核心交互元素、碰撞规则与画面反馈", "界面 HUD、重开流程与 Web Audio 程序化音效"),
+    )
+    file_note = "单个可直接运行的 index.html 文件" if is_single else "清爽的 3 文件目录（index.html、style.css、game.js）"
+    return {
+        "quick_start": {
+            "difficulty": "零基础可跟着 AI 复刻" if not is_native else "进阶（需对应本地引擎）",
+            "time_estimate": "约 30～60 分钟跑出可玩原型",
+            "tools": "浏览器 + Cursor / Claude / ChatGPT" + (" + Node.js" if not is_single else ""),
+            "run_cmd": run_cmd,
+        },
+        "build_steps": [
+            {
+                "title": "第 1 步：先把原作者源码拉到本地跑起来，摸清骨架",
+                "goal": "在自己电脑浏览器里跑通原版，并看懂哪几个文件最核心",
+                "explanation": f"小白学开源游戏最忌讳一上来硬啃几百行代码。先用上面的命令把《{orig_title}》克隆到本地跑起来玩两分钟，再让 AI 帮你通读入口文件，把「渲染画面、处理输入、算游戏逻辑」三块拆明白。",
+                "prompt": f"我刚把开源游戏 {code_url or orig_title} 克隆到了本地。请你帮我通读入口 HTML 和核心 JS/TS 文件，用完全零基础小白也能听懂的大白话告诉我：1）最核心的 4 个文件分别管什么；2）游戏主循环每一帧依次做了什么；3）如果我要从零做一个精简复刻版，第一步先做什么最稳。",
+                "verify": "本地浏览器能正常打开试玩，且你已经清楚整个项目最核心的 3～4 个文件。",
+            },
+            {
+                "title": f"第 2 步：先搭出最小可动舞台（{stack_label}）",
+                "goal": "画面里出现清晰光照、场景底座和能丝滑操控的主角，不贪多",
+                "explanation": f"新手最容易翻车的原因就是第一句话就把所有系统全塞给 AI。我们先把目标缩小到极致：用{file_note}，只实现「{m1}」，角色和场景先用纯几何体占位，确保手感和帧率立得住。",
+                "prompt": f"请帮我用 {stack_label} 做一个参考《{orig_title}》风格的{genre_display}网页游戏，代码组织为{file_note}。这一步先不要加菜单、音效和复杂关卡，只专注做好：{m1}。全部用代码生成基础几何体（不依赖外部图片和模型），主循环里限制最大 deltaTime=0.05 防止切屏瞬移。",
+                "verify": "通过本地服务打开页面，画面 60fps 流畅运行、操控跟手，按 F12 看控制台没有任何红字报错。",
+            },
+            {
+                "title": "第 3 步：加上核心玩法规则、碰撞与胜负循环",
+                "goal": "从“能动的测试场景”升级成有挑战、有输赢的真正小游戏",
+                "explanation": f"舞台稳了之后，再往里加核心玩法：{m2}。特别关键的一个技巧是要求 AI 把速度、重力、刷怪间隔等参数集中放在文件顶部的 `CONFIG` 配置对象里，方便你随时微调手感。",
+                "prompt": f"请保留刚才已经跑通的场景与操控代码不要大改。现在加入核心玩法循环：{m2}。请把所有手感与难度数值（移动速度、冷却时间、生成频率等）统一抽到文件顶部的 CONFIG 常量对象里，方便我后续自己调参数。",
+                "verify": "能完整体验「开局 → 互动挑战 → 得分或失败 → 重开」闭环，修改 CONFIG 里的数字能立刻看到手感变化。",
+            },
+            {
+                "title": "第 4 步：拉满氛围光影、UI 界面与零素材程序化音效",
+                "goal": "不用找一张贴图和一段 MP3，就让游戏有“成品感”",
+                "explanation": f"AI 写出的游戏有没有高级感，八成靠光影层次、微反馈和音效。这一步给游戏加上{m3}，并让 AI 用浏览器自带的 Web Audio API 纯代码合成音效，体积零膨胀。",
+                "prompt": f"在不引入外部图片和音频文件的前提下，帮我提升游戏的成品观感和打击/操作反馈：1）加入{m3}；2）加一个清爽的开始界面和按 R 键秒重开功能；3）优化场景光照对比度与雾效/阴影，让主角和障碍物一眼就能分清。",
+                "verify": "点击开始后音效正常触发，界面 HUD 实时刷新，按 R 键能干净重置所有状态不残留旧物体。",
+            },
+            {
+                "title": "第 5 步：排雷稳帧，并免费发布成在线试玩网址",
+                "goal": "修掉隐性卡顿和缩放变形，把自己的作品发给朋友点开就玩",
+                "explanation": "很多小白做完游戏玩两分钟就开始掉帧，通常是因为每一帧都在重复创建临时对象触发垃圾回收。让 AI 做一次专门的性能与边界体检，验收通过后就能直接免费部署到 GitHub Pages 或 Cloudflare Pages。",
+                "prompt": "请帮我做一轮发布前体检并直接修复代码：1）检查主循环里有没有每帧重复创建对象或材质导致内存泄漏/掉帧；2）确保浏览器窗口缩放时画布自适应不变形；3）检查连续重开 5 次后定时器、粒子和分数是否完全清空不叠加。",
+                "verify": "连续玩 2 分钟帧率平稳，拖动缩放浏览器窗口画面不变形，连按多次重开无异常。",
+            },
+        ],
+        "pitfalls": [
+            ["直接双击 index.html 打开白屏，控制台报 CORS 错误", "现代浏览器禁止本地 file:// 协议加载 ES 模块或纹理。请用终端执行 `npx serve .` 或 `python -m http.server 8000`，再访问 http://localhost 即可解决。"],
+            ["一次让 AI 改四五个功能，结果把原本能跑的画面改崩了", "每完成一步验收通过，就先复制备份一份（或 `git commit` 一次）；每次对话只提 1 个明确小目标，翻车立刻回退。"],
+            ["代码写了音效，但打开网页完全没声音", "浏览器安全策略要求必须由用户点击或按键后才能播放声音。确保在「开始游戏」按钮点击事件里调用 `audioCtx.resume()`。"],
+        ],
+    }
+
+
 def _render_guide_article(
     g: dict[str, Any],
     updated_date: str,
@@ -260,9 +586,10 @@ def _render_guide_article(
     flagship = (en_store if is_en else zh_store).get(gid)
     raw_models = list(g.get("models") or ["AI 辅助编程"])
     raw_techs = list(g.get("tech_stack") or ["HTML5 / JS"])
+    raw_genre = str(g.get("genre") or "其他")
     models = ", ".join(dict.fromkeys(translate_tag_en(m) for m in raw_models)) if is_en else ", ".join(raw_models)
     techs = list(dict.fromkeys(translate_tag_en(t) for t in raw_techs)) if is_en else raw_techs
-    genre = translate_genre_en(g.get("genre")) if is_en else str(g.get("genre") or "其他")
+    genre = translate_genre_en(raw_genre) if is_en else raw_genre
     raw_author = str(g.get("author") or "").strip()
     author = (raw_author if raw_author and not has_cjk(raw_author) else "Community Creator") if is_en else (raw_author or "社区作者")
 
@@ -296,45 +623,41 @@ def _render_guide_article(
     if flagship:
         h1 = flagship["headline"]
         lead = flagship["lead"]
+        top_tut, bottom_tut = _render_tutorial_blocks(flagship, is_en)
         sec_blocks = [f"<h2>{html.escape(sh)}</h2><p>{html.escape(sp)}</p>" for sh, sp in flagship["sections"]]
         take_lis = "".join(f"<li>{html.escape(t)}</li>" for t in flagship["takeaways"])
         take_heading = "Key Takeaways for AI Game Builders" if is_en else "可复用的开发启发"
-        sections_html = "".join(sec_blocks) + f"<h2>{take_heading}</h2><ul>{take_lis}</ul>"
-    elif is_en:
-        summary_en, how_en = derive_english_fields(g)
-        h1 = f"{orig_title}: Open-Source AI Game Breakdown & Tech Stack"
-        lead = summary_en
-        tech_desc = ", ".join(techs)
-        sections_html = (
-            f"<h2>1. Overview &amp; Core Gameplay</h2>"
-            f"<p><strong>{html.escape(orig_title)}</strong> is an open-source <strong>{html.escape(genre)}</strong> web game by <strong>{html.escape(author)}</strong>, built with <strong>{html.escape(models)}</strong> for instant browser play. {html.escape(summary_en)}</p>"
-            f"<h2>2. Tech Stack &amp; Implementation Notes</h2>"
-            f"<p>Core stack: <strong>{html.escape(tech_desc)}</strong>. {html.escape(how_en)}</p>"
-            f"<h2>3. How to Study This Open-Source Repo</h2>"
-            f"<ul>"
-            f"<li>Launch the playable build above first to observe camera feel, input latency, and rendering framerate before opening the code.</li>"
-            f"<li>Clone the GitHub repository and trace the entry HTML and main game loop to see how state updates, input handling, and rendering are decoupled.</li>"
-            f"<li>When prototyping a similar game with AI, lock down a minimal playable loop and single scene first before layering post-processing shaders and audio.</li>"
-            f"</ul>"
-        )
+        sections_html = top_tut + "".join(sec_blocks) + bottom_tut + f"<h2>{take_heading}</h2><ul>{take_lis}</ul>"
     else:
-        h1 = f"{title_display}：开源 AI 游戏实现思路与技术栈拆解"
-        summary = str(g.get("summary_zh") or f"由 {author} 打造的浏览器可玩 AI 代码游戏。")
-        how = str(g.get("how_it_was_made") or "该项目完全基于 Web 前端技术栈运行，推荐直接克隆其 GitHub 仓库学习主循环与渲染实现。")
-        lead = summary
-        tech_desc = "、".join(techs)
-        sections_html = (
-            f"<h2>一、项目定位与核心玩法</h2>"
-            f"<p><strong>{html.escape(orig_title)}</strong> 属于 <strong>{html.escape(genre)}</strong> 品类，由 <strong>{html.escape(author)}</strong> 借助 <strong>{html.escape(models)}</strong> 开发并在浏览器端直接运行。{html.escape(summary)}</p>"
-            f"<h2>二、技术栈与实现方法拆解</h2>"
-            f"<p>核心技术栈采用 <strong>{html.escape(tech_desc)}</strong>。{html.escape(how)}</p>"
-            f"<h2>三、开源学习建议</h2>"
-            f"<ul>"
-            f"<li>先点击上方试玩链接体验核心交互手感、镜头反馈与帧率表现，再带着问题去读源码。</li>"
-            f"<li>克隆仓库后优先阅读入口 HTML 与主循环文件，重点观察状态更新、输入响应与渲染解耦方式。</li>"
-            f"<li>如需用 AI 复刻同类原型，建议先让 AI 搭建最小可运行主循环与单个核心场景，再迭代视觉特效与音效。</li>"
-            f"</ul>"
-        )
+        auto_tut = _build_auto_tutorial_block(orig_title, raw_genre, genre, techs, models, code_url, is_en)
+        top_tut, bottom_tut = _render_tutorial_blocks(auto_tut, is_en)
+        if is_en:
+            summary_en, how_en = derive_english_fields(g)
+            h1 = f"{orig_title}: Open-Source AI Game Breakdown & Step-by-Step Build Guide"
+            lead = summary_en
+            tech_desc = ", ".join(techs)
+            sections_html = (
+                top_tut
+                + f"<h2>1. Overview &amp; Core Gameplay</h2>"
+                f"<p><strong>{html.escape(orig_title)}</strong> is an open-source <strong>{html.escape(genre)}</strong> web game by <strong>{html.escape(author)}</strong>, built with <strong>{html.escape(models)}</strong> for instant browser play. {html.escape(summary_en)}</p>"
+                f"<h2>2. Tech Stack &amp; Architecture Notes</h2>"
+                f"<p>Core stack: <strong>{html.escape(tech_desc)}</strong>. {html.escape(how_en)}</p>"
+                + bottom_tut
+            )
+        else:
+            h1 = f"{title_display}：开源 AI 游戏彻底拆解与小白从零复刻教程"
+            summary = str(g.get("summary_zh") or f"由 {author} 打造的浏览器可玩 AI 代码游戏。")
+            how = str(g.get("how_it_was_made") or "该项目完全基于 Web 前端技术栈运行，推荐先克隆其 GitHub 仓库再按下方步骤拆解复刻。")
+            lead = summary
+            tech_desc = "、".join(techs)
+            sections_html = (
+                top_tut
+                + f"<h2>一、项目定位与核心玩法</h2>"
+                f"<p><strong>{html.escape(orig_title)}</strong> 属于 <strong>{html.escape(genre)}</strong> 品类，由 <strong>{html.escape(author)}</strong> 借助 <strong>{html.escape(models)}</strong> 开发并在浏览器端直接运行。{html.escape(summary)}</p>"
+                f"<h2>二、技术栈与原作者实现思路</h2>"
+                f"<p>核心技术栈采用 <strong>{html.escape(tech_desc)}</strong>。{html.escape(how)}</p>"
+                + bottom_tut
+            )
 
     tag_badges = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in techs)
     if is_en:
@@ -364,10 +687,7 @@ def _render_guide_article(
     raw_prompt = str(g.get("prompt_excerpt") or "").strip()
     if raw_prompt and (not is_en or not has_cjk(raw_prompt)):
         p_head = "Original Author Prompt" if is_en else "原作者原始提示词"
-        prompt_html = (
-            f'<h2>{p_head}</h2>'
-            f'<pre class="prompt-pre">{html.escape(raw_prompt)}</pre>'
-        )
+        prompt_html = f'<h2>📝 {p_head}</h2>' + _render_copy_pre(raw_prompt, is_en)
 
     body = f"""
     <article class="doc-article">
@@ -884,14 +1204,14 @@ def build_seo_and_compliance_pages(
         card_title_zh = flag_zh["headline"] if flag_zh else f"{g.get('title_zh') or g.get('title')} · 源码拆解"
         card_desc_zh = (flag_zh["lead"] if flag_zh else str(g.get("summary_zh") or ""))[:110]
         badge_zh = (
-            '<span class="badge badge-os" style="align-self:flex-start;">深度源码精读</span>'
+            '<span class="badge badge-os" style="align-self:flex-start;">深度源码精读 · 含手把手教程</span>'
             if flag_zh
-            else '<span class="tag" style="align-self:flex-start;">开源项目解析</span>'
+            else '<span class="tag" style="align-self:flex-start;">开源拆解 · 5 步实战教程</span>'
         )
         hub_cards_zh.append(
             f'<a class="guide-card" href="./{html.escape(gid)}.html">'
             f'{badge_zh}<h3>{html.escape(card_title_zh)}</h3><p>{html.escape(card_desc_zh)}</p>'
-            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">阅读拆解详情 →</div></a>'
+            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">进入手把手拆解教程 →</div></a>'
         )
 
         flag_en = deep_en.get(gid)
@@ -899,30 +1219,30 @@ def build_seo_and_compliance_pages(
         raw_en_title = str(g.get("title") or gid)
         if has_cjk(raw_en_title):
             raw_en_title = gid.replace("-", " ").title()
-        card_title_en = flag_en["headline"] if flag_en else f"{raw_en_title} · Source Breakdown"
+        card_title_en = flag_en["headline"] if flag_en else f"{raw_en_title} · Step-by-Step Build Guide"
         card_desc_en = (flag_en["lead"] if flag_en else summary_en)[:140]
         badge_en = (
-            '<span class="badge badge-os" style="align-self:flex-start;">Deep-Dive Breakdown</span>'
+            '<span class="badge badge-os" style="align-self:flex-start;">Deep-Dive Breakdown · Step-by-Step</span>'
             if flag_en
-            else '<span class="tag" style="align-self:flex-start;">Open-Source Study</span>'
+            else '<span class="tag" style="align-self:flex-start;">Open-Source · 5-Step Tutorial</span>'
         )
         hub_cards_en.append(
             f'<a class="guide-card" href="./{html.escape(gid)}.html">'
             f'{badge_en}<h3>{html.escape(card_title_en)}</h3><p>{html.escape(card_desc_en)}</p>'
-            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">Read breakdown →</div></a>'
+            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">Open step-by-step guide →</div></a>'
         )
 
     hub_zh = f"""
     <section class="hero" style="padding-bottom:10px;">
       <div class="bread"><a href="../index.html">首页</a> / 开源源码拆解专栏</div>
-      <h1>AI 游戏开源源码拆解专栏</h1>
-      <p>挑选最具学习价值的 GitHub 开源浏览器 AI 游戏，逐项拆解它们的渲染管线、着色器巧思、零贴图程序化生成与 AI 工程协作流程。</p>
+      <h1>AI 游戏源码拆解与小白手把手教程专栏</h1>
+      <p>不只是看懂原理——每篇均配备零基础开工清单、核心文件地图、大白话架构解析，以及可直接复制给 AI 的分步实战提示词与验收标准，跟着步骤一步步做出属于你的浏览器游戏。</p>
     </section>
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_zh)}</div>"""
     (guides_zh_dir / "index.html").write_text(
         _page_shell(
-            "AI 游戏开源源码拆解专栏 - AI Game Atlas",
-            "精选开源浏览器 AI 游戏深度技术拆解与架构分析，涵盖 Three.js、WebGL2 延迟渲染、WebGPU 体积云与纯代码游戏开发。",
+            "AI 游戏源码拆解与小白手把手教程专栏 - AI Game Atlas",
+            "面向零基础与独立开发者的开源 AI 浏览器游戏彻底拆解与 5 步手把手实战教程，每步配备可复制提示词与避坑指南。",
             hub_zh,
             css_href="../styles.css",
             home_href="../index.html",
@@ -942,9 +1262,9 @@ def build_seo_and_compliance_pages(
 
     hub_en = f"""
     <section class="hero" style="padding-bottom:10px;">
-      <div class="bread"><a href="../index.html">Home</a> / Open-Source Breakdowns</div>
-      <h1>Open-Source AI Game Architecture &amp; Code Guides</h1>
-      <p>Curated technical breakdowns of standout open-source browser AI games — covering Three.js shaders, WebGL2 deferred HDR pipelines, WebGPU volumetric clouds, and procedural assets.</p>
+      <div class="bread"><a href="../index.html">Home</a> / Open-Source Build Guides</div>
+      <h1>Open-Source AI Game Breakdowns &amp; Step-by-Step Build Guides</h1>
+      <p>Go beyond reading code—every guide includes a beginner quick-start checklist, core file map, plain-English breakdowns, and copy-paste step-by-step AI prompts so you can build each game yourself.</p>
     </section>
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_en)}</div>"""
     (guides_en_dir / "index.html").write_text(

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>《OpenFrontIO》3000+ Star 源码深潜：帧同步确定性 Web Worker 引擎、单字节地形编码与 60fps WebGL2 渲染架构 - AI Game Atlas</title>
-  <meta name="description" content="OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的超大规模开源多人实时战略（RTS）游戏，仓库包含 5,200+ 个文件与完整的 TypeScript 分层工程。翻开它的 CLAUDE.md、地形字节编码与 WebGL2 着色器源码，能学到一套可直接复用到大型 Web 游">
+  <title>《OpenFrontIO》3000+ Star 彻底拆解与小白手把手教程：看懂单字节世界地图、Web Worker 帧同步，亲手做迷你领土扩张 RTS - AI Game Atlas</title>
+  <meta name="description" content="OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的 5,200+ 文件超大规模开源多人实时战略（RTS）游戏。别被庞大仓库吓到——这篇教程先用大白话拆清它最值钱的 3 招（服务器不算逻辑的帧同步、1 字节装下地形的位压缩、10Hz 模拟与 60fps 渲染解耦），再带你 ">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/openfrontio.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/openfrontio.html">
@@ -30,7 +30,38 @@
     .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .bread a { color: var(--accent); }
-    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -55,14 +86,14 @@
     
     <article class="doc-article">
       <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / OpenFrontIO</div>
-      <h1>《OpenFrontIO》3000+ Star 源码深潜：帧同步确定性 Web Worker 引擎、单字节地形编码与 60fps WebGL2 渲染架构</h1>
+      <h1>《OpenFrontIO》3000+ Star 彻底拆解与小白手把手教程：看懂单字节世界地图、Web Worker 帧同步，亲手做迷你领土扩张 RTS</h1>
       <div class="doc-meta"><span>作者：@openfrontio</span><span>·</span><span>品类：策略/模拟</span><span>·</span><span>模型：AI 辅助编程</span><span>·</span><span>更新：2027-01-01</span></div>
       <div class="tags" style="margin-bottom:14px;"><span class="tag">HTML5 / JS</span></div>
-      <div class="doc-lead">OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的超大规模开源多人实时战略（RTS）游戏，仓库包含 5,200+ 个文件与完整的 TypeScript 分层工程。翻开它的 CLAUDE.md、地形字节编码与 WebGL2 着色器源码，能学到一套可直接复用到大型 Web 游戏与 AI 协作开发中的工业级架构。</div>
+      <div class="doc-lead">OpenFrontIO（openfrontio/openfrontio）是浏览器端少见的 5,200+ 文件超大规模开源多人实时战略（RTS）游戏。别被庞大仓库吓到——这篇教程先用大白话拆清它最值钱的 3 招（服务器不算逻辑的帧同步、1 字节装下地形的位压缩、10Hz 模拟与 60fps 渲染解耦），再带你 5 步亲手用 AI 做出一款流畅跑几万格领土扩张的浏览器迷你 RTS！</div>
       <div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">精读源码文件：</span><span class="tag">CLAUDE.md</span><span class="tag">src/client/render/CLAUDE.md</span><span class="tag">packages/engine-lib/src/mapgen/TerrainBytes.ts</span><span class="tag">packages/engine-lib/src/mapgen/Thumbnail.ts</span><span class="tag">src/client/render/gl/shaders/world-text/world-text.vert.glsl</span></div>
       <div class="doc-media"><video src="../assets/media/openfrontio.mp4" poster="../assets/media/openfrontio.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://openfront.io" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/openfrontio/openfrontio" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a></div>
-      <h2>原作者原始提示词</h2><pre class="prompt-pre"># CLAUDE.md
+      <h2>📝 原作者原始提示词</h2><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre># CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -79,8 +110,10 @@ npm run lint # Oxlint
 npm run lint:fix # Oxlint with auto-fix
 npm run format # Oxfmt
 npm run build-prod # Production build
-npm run typecheck # tsc for</pre>
-      <h2>一、确定性帧同步引擎：服务器不跑逻辑，全靠 Web Worker + DetMath 保持比特级一致</h2><p>查阅根目录 CLAUDE.md 可以发现，OpenFrontIO 的多人同步并不是传统「服务器算状态再下发」，而是经典的确定性帧同步（Intent → Turn → Execution）：客户端把玩家操作打包为经 Zod 校验且用自研二进制协议（packages/zbin 与 ZbinWire.ts）压缩的 Intent 发给 Node.js 服务器，服务器只负责按 tick 汇集成 Turn 广播给全体客户端，真正的状态演进在每个玩家本地的 Web Worker（packages/engine/src/worker/Worker.worker.ts）里以约 10Hz 独立运行。为了防止不同浏览器、不同 CPU 上浮点数微小误差导致不同步（Desync），项目通过 Oxlint 和 tests/LayerBoundaries.test.ts 硬性封禁了引擎包里的 Math.random、Date.now 以及原生 Math.sin/pow/exp/log/atan2，强制统一走种子伪随机数与 packages/engine-lib/src/DetMath.ts 里的确定性数学实现，并把架构切成 engine-api、engine-lib、engine、shared 四层单向依赖。</p><h2>二、10Hz 模拟与 60fps WebGL2 渲染彻底解耦：复写单份 FrameData 与 GPU 实例化文字着色器</h2><p>在 src/client/render/CLAUDE.md 里，作者把主线程卡顿问题拆得非常干净：底层模拟只有 10Hz，而视觉层要求 60fps 丝滑缩放。客户端镜像 GameView.update() 在每次 tick 到来时原地复写同一个长生命周期 FrameData 对象（避免高频创建对象触发 GC 抖动），再经 frame/Upload.ts 统一分发到 WebGL2 多通道管线 GPURenderer（gl/Renderer.ts）按 60fps 刷新。更精彩的是 src/client/render/gl/shaders/world-text/world-text.vert.glsl（GLSL 300 es）：地图上的海量国家名与飘字全部采用实例化绘制，字形度量直接存进一张 RGBA32F 浮点纹理 uGlyphMetrics 通过 texelFetch 读取，并用一行缩放夹紧公式 effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom) 保证在极端缩小时文字仍维持可读的最小屏幕尺寸，而不会糊成噪点。</p><h2>三、把整张世界地图压进 1 字节/格：TerrainBytes.ts 的位打包与 256 项查表法</h2><p>大型领土 RTS 往往有上百万个地块，内存与带宽压力极大。翻开 packages/engine-lib/src/mapgen/TerrainBytes.ts 就能看到极其老道的位运算设计：每个格子仅占 1 个字节——最高位 bit 7（0x80）标记陆地/水域，bit 6（0x40）标记海岸线，bit 5（0x20）标记深海，低 5 位（0x1f）记录海拔高度或水深，其中陆地且幅值等于 31（0x9f）专门留作不可通行山地。在遍历整张大地图的热点循环中，代码甚至省掉了位判断分支，直接预生成 256 字节的静态查找表 KIND = Uint8Array.from({ length: 256 }, ...) 做 O(1) 查表；生成缩略图与小地图时（downscaledTile 与 Thumbnail.ts），对 2×2 四格做保守降采样——只要包含水域优先保留水域，其次保留不可通行障壁，确保战略海峡与山脉关隘在小地图上绝不会凭空消失。</p><h2>四、5,200 文件大型项目怎么让 AI 写代码不翻车？分层 CLAUDE.md + 技能评测 + 自动化边界测试</h2><p>除了游戏本身，OpenFrontIO 的仓库结构本身就是 AI 辅助大型工程的教科书案例：根目录有全局 CLAUDE.md 明确禁止首页静态引入重型游戏客户端（强制异步分包加载）、列清四层包依赖红线；渲染子目录还有专属的 src/client/render/CLAUDE.md 交代完整的渲染管线数据流；同时在 .claude/skills/ 下沉淀了可复用的发版与本地运行技能（甚至自带 evals/evals.json 测试集）以及 GitHub Actions 中的 claude-code-review.yml。把隐性架构纪律转成文档 + 自动化 lint 与架构单测，才是让 AI 参与中大型游戏迭代而不失控的关键。</p><h2>可复用的开发启发</h2><ul><li>多人浏览器 RTS 或大规模单位模拟优先考虑「服务器中转 Intent + 客户端 Web Worker 确定性模拟」，配合自定义确定性数学库（DetMath）与二进制协议可大幅压低服务器成本与带宽。</li><li>把低频游戏逻辑（10Hz）与高频 WebGL2 渲染（60fps）通过原地复用的 FrameData 解耦，并用 RGBA32F 数据纹理 + 实例化着色器处理海量地图文字与状态。</li><li>高频访问的二维网格地图优先使用单字节位打包（Uint8Array）+ 256 项预计算查找表，兼顾零对象 GC 压力与极限传输体积。</li><li>项目规模变大后，为关键子系统配备独立 CLAUDE.md / AGENTS.md 并用架构边界测试（LayerBoundaries.test.ts）自动兜底，能显著提升 AI 编程的稳定性。</li></ul>
+npm run typecheck # tsc for</pre></div>
+      <section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">零基础可跟着做单机/AI 对战迷你领土 RTS（多人联机适合进阶）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">约 45～65 分钟做出丝滑抢地盘领土扩张游戏</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">浏览器 + Cursor / Claude / ChatGPT + Node.js</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>git clone https://github.com/openfrontio/openfrontio.git
+cd openfrontio
+npm install &amp;&amp; npm run dev</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>全局架构红线手册</td><td>写清四层包单向依赖、禁止首页引入重型游戏代码，以及工程测试命令。</td></tr><tr><td><code>src/client/render/CLAUDE.md</code></td><td>渲染子系统专属地图</td><td>交代 10Hz 模拟如何通过原地复用 FrameData 交给 60fps WebGL2 渲染器。</td></tr><tr><td><code>packages/engine-lib/src/mapgen/TerrainBytes.ts</code></td><td>1 字节地形位打包 + 256 项查表</td><td>把海/陆/海岸/山地/海拔全部塞进 1 个字节（Uint8Array），内存和传输体积压到极致。</td></tr><tr><td><code>packages/engine-lib/src/mapgen/Thumbnail.ts</code></td><td>保守降采样缩略图</td><td>缩小地图时优先保留海峡和山脉关隘，防止战略要道在小地图上消失。</td></tr><tr><td><code>packages/engine-lib/src/DetMath.ts</code></td><td>确定性数学库</td><td>禁用原生 Math.random / sin 误差，保证不同电脑、不同浏览器算出的战局逐比特一致。</td></tr><tr><td><code>src/client/render/gl/shaders/world-text/world-text.vert.glsl</code></td><td>GPU 实例化地图文字着色器</td><td>把几百个国家名称一次画完，并夹紧最小屏幕字号防止缩放糊成噪点。</td></tr></tbody></table><h2>一、大白话看懂「确定性帧同步」：为什么几百人同图对战服务器却几乎不花钱？</h2><p>传统多人游戏是服务器拼命算完 100 万格地图再发给所有人，带宽和 CPU 账单直接爆炸。OpenFrontIO 采用了经典 RTS 的「确定性帧同步（Intent → Turn → Execution）」：客户端只把你的操作指令（比如「第 50 回合，我用 40% 兵力进攻相邻红国」，打包成极小的二进制 Intent）发给 Node.js 服务器；服务器根本不算胜负，只把大家的操作打包成一个 Turn 广播出去；每个玩家电脑里的后台线程 Web Worker（`Worker.worker.ts`）以每秒 10 次（10Hz）独立跑完全相同的逻辑。为了防止 Mac 和 Windows 算 `Math.sin` 差小数点后第 15 位导致「战局分裂（Desync）」，项目硬性封禁了 `Math.random`、`Date.now` 与原生三角函数，全部走固定种子随机数和 `DetMath.ts`！</p><h2>二、把整张世界地图压进「每格 1 字节」（TerrainBytes.ts）：小白也能看懂的省内存神技</h2><p>如果地图是 1000×1000 = 100 万个格子，每个格子都建一个 JS 对象 `{ isLand: true, height: 12, owner: 3 }`，光是对象头就要吃掉 100MB 内存，一帧遍历直接卡死。翻开 `TerrainBytes.ts` 会看到极简优雅的 `Uint8Array`（100 万格只占 1MB！）：1 个字节有 8 个二进制开关，最高位 bit 7（0x80）记陆地/海洋，bit 6（0x40）记海岸线，bit 5（0x20）记深海，低 5 位（0x1f）记高度，陆地最高值 31（0x9f）留给不可通行高山；热点循环里甚至连位运算都省了，直接建一张 256 项预计算表 `KIND[byte]` 一步查出地形类型！</p><h2>三、10Hz 逻辑与 60fps 画面解耦 + 缩放不变糊的地图国名（world-text.vert.glsl）</h2><p>在 `src/client/render/CLAUDE.md` 中可以看到极干净的职责划分：后台领土扩张每秒只推进 10 次（10Hz），而你鼠标拖拽平移、滚轮缩放必须保持 60fps 丝滑。每次逻辑更新时，客户端只「原地改写」同一个长生命周期 `FrameData`（不反复创建新对象，彻底消灭 GC 卡顿），再由 `GPURenderer` 60fps 刷屏。画几百个国家名称时，`world-text.vert.glsl` 用 GPU 实例化绘制，加上一行缩放保底公式 `effectiveScale = max(aScaleOutline.x, uMinScreenScale / uZoom)`，哪怕把世界地图缩到很小，文字依然清晰可读不会糊成马赛克。</p><h2>四、5,200 文件大型仓库怎么让 AI 写代码不翻车？分层 CLAUDE.md + 边界测试</h2><p>OpenFrontIO 本身就是 AI 协作大型游戏的典范：根目录一份总 `CLAUDE.md` 管全局规矩，渲染目录里再放一份专属 `src/client/render/CLAUDE.md` 讲清数据流，并用自动化测试 `LayerBoundaries.test.ts` 锁死模块依赖方向。你的小游戏一旦超过 5 个文件，也用这一招给核心模块写份简短说明文档，AI 就再也不会把代码改得牵一发而动全身。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>第 1 步：用 1 个 Uint8Array + ImageData 秒画出 400×250 程序化世界岛屿地图</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>浏览器里瞬间生成一片带海洋、海岸线、绿地和高山的精致世界地图，支持鼠标滚轮缩放拖拽</div><p class="step-exp">直接套用 OpenFrontIO 的核心省内存绝招！千万不要建 10 万个 `&lt;div&gt;` 或 JS 对象，而是用 `Uint8Array(400 * 250)` 存地形类型（0=海洋、1=陆地、2=山地），用 Canvas 的 `ImageData` 一口气把 10 万像素整块贴到屏幕上，再做平滑平移缩放相机。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>帮我用原生 HTML5 Canvas + JS（index.html + src/map.js）做一个参考 OpenFrontIO 风格的迷你领土扩张 RTS 地图底座：1）用多层 2D 噪声生成 400×250 格岛屿大陆地图，地形状态存入单个 Uint8Array（0=海洋、1=可占陆地、2=不可通行高山）；2）通过离屏 Canvas 的 ImageData 一次性把 10 万格绘制出来（海洋深蓝、海岸浅蓝、陆地淡绿、山地深灰）；3）支持鼠标滚轮以光标为中心丝滑缩放、右键或中键拖拽平移。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>打开页面秒开地图，滚轮放大缩小和拖拽全程 60fps 丝滑无卡顿。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>第 2 步：加上领土归属数组（owner）与点击开局选点扩张</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>开局点击任意一块绿地建立你的国家，自动在地图上刷出 15 个不同颜色的 AI 邻国</div><p class="step-exp">再开一张同样大小（400×250）的 `Int16Array` 存每个像素属于哪位玩家（`-1` 为无主之地，`0` 是玩家，`1~15` 是 AI 国家），外加每个国家的兵力（troops）和颜色配置。地图渲染层只需把已占领格子涂上对应国家颜色，国境线像素描深色边框，立刻就有《OpenFrontIO》那味儿了！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/sim.js 实现国家数据与开局选点：1）用 Int16Array(400*250) 记录每格归属 owner，用数组存储每个国家的名称、颜色、兵力、领土格数；2）开局提示玩家点击任意陆地放下首都（初始占领半径 8 格），同时在剩余陆地随机生成 15 个配色鲜明、互不重叠的 AI 国家；3）渲染时自动把国界边缘像素（相邻四格 owner 不同）画成深色边界线，并在每个国家领土中心标出国家名与当前兵力。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>点击地图瞬间出现你的国家与 15 个彩色 AI 邻国，国境线清晰锐利，中心文字准确。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>第 3 步：实现 10Hz 领土前沿扩张（BFS 边境推进）与点击进攻邻国</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>兵力随领土自动增长，左键点击无主之地或敌国，边境线像洪水一样丝滑往外吞并！</div><p class="step-exp">这正是领土 RTS 最上头的爽感来源！记住 OpenFrontIO 的「10Hz 逻辑与 60fps 画面解耦」：逻辑每 100ms 跑一次 tick——按当前面积增长兵力，并在每个正在进攻的队列里，沿着当前国境线（边境格集合）向相邻目标格按兵力消耗向外扩展，画布继续保持 60fps 丝滑缩放。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>在 src/sim.js 中加入 10Hz 模拟循环与点击扩张/进攻玩法：1）模拟逻辑固定 10Hz（每 100ms 一步），渲染独立 60fps；2）每个国家每 tick 按领土面积与当前人口上限曲线自动涨兵；3）左键点击相邻的无主土地或敌国，按底部比例滑条（默认 35% 兵力）发起持续扩张——用边境队列沿海岸/山地绕行推进，进攻敌国时双方按攻防损耗扣兵；4）给 15 个 AI 国家加上简单策略（优先吞并无主地，兵力明显占优时进攻弱邻）。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>点击空白地领土平滑扩散，点敌国时边境线实时拉锯推进，同时拖拽缩放地图完全不卡。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>第 4 步：加入固定种子随机 + 兵力比例滑条、小地图与海运登陆</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>底部可一键拖出 20%/50%/80% 派兵滑条，跨海点击能派出运兵船登陆新岛屿，右上角带小地图</div><p class="step-exp">加两项让策略深度暴涨的小功能：1）用固定种子伪随机数（Mulberry32，替代 `Math.random`）让输入相同地图种子总能复现一模一样的地图；2）当玩家点击隔海相望的岛屿时，从己方最近海岸派出一艘白色小船沿直线航行过去建立滩头阵地！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>增强策略体验与确定性设计：1）用 Mulberry32 固定种子伪随机数替代所有 Math.random，支持在界面输入地图种子重开同图；2）底部加派兵比例滑条（10%～90%）和 1x/2x/4x 模拟倍速按钮；3）当点击不接壤的隔海陆地时，从己方最近海岸发射一艘可视化运兵船渡海，靠岸后开辟新桥头堡；4）右上角加缩略小地图和领土占比 Top 5 排行榜。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>派兵船跨海抢滩成功，调 4x 倍速流畅无掉帧，输入同一个种子刷新能生成完全相同的地图。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>第 5 步：加 Web Audio 宣战/吞并提示音 + 结算界面与单文件分享</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>拿下敌国首都或统一 80% 陆地弹出胜利战报，配有低沉战鼓/号角合成音，可直接发给朋友玩</div><p class="step-exp">最后打磨收尾体验：把地图重绘改成「仅逻辑 tick 有改动时才重绘离屏像素缓冲区」，平时拖动镜头零重绘开销，再补上纯 Web Audio 的行军鼓点与胜利音效。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>完善游戏闭环与性能收尾：1）优化渲染——仅在 10Hz tick 发生领土变化时刷新离屏 ImageData，60fps 帧循环只负责按相机缩放贴图和画船只/文字，极大幅降低 CPU 占用；2）加 Web Audio 合成的温和出兵鼓点、跨海登船水声和灭国提示音；3）当玩家占领超过 80% 陆地或领土归零时，弹出带耗时、击溃国家数和「换张新图再战」按钮的战报面板。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>玩完整局灭国到胜利全程丝滑 60fps，弹窗战报数据准确，点击「再战」干净重开新地图。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 用几十万个 JS 对象存地图格子，开局就卡死</div><div class="pitfall-fix">🔧 必须用扁平类型化数组 `Uint8Array` / `Int16Array` + `idx = y * width + x` 寻址，10 万格只占不到 300KB 内存。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 每帧 60 次都把 10 万像素全量重算涂色，笔记本风扇起飞</div><div class="pitfall-fix">🔧 逻辑只在 10Hz 跑，只有领土发生变化的那一次 tick 才更新离屏 Canvas 的 `ImageData`；其余帧只做极快的 `drawImage` 缩放平移。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 国家名在地图缩小后挤在一起看不清</div><div class="pitfall-fix">🔧 学 OpenFrontIO 的思路：按领土格数动态决定字号，并过滤掉极小飞地的文字，保持最小可读像素下限。</div></div></div><h2>可复用的开发启发</h2><ul><li>大规模二维网格游戏的核心数据结构就是扁平 `Uint8Array` / `Int16Array` + `ImageData` 整块刷屏，零对象 GC 压力。</li><li>将低频逻辑（10Hz）与高频交互渲染（60fps）彻底解耦，复杂战略计算照样能拥有丝滑缩放手感。</li><li>多人联机想省服务器成本，优先研究「只转发极小操作指令 + 确定性数学（固定种子 PRNG / DetMath）」的帧同步思路。</li><li>项目变大后，用分级 `CLAUDE.md` + 自动化依赖检查把架构纪律写死，AI 协作才能稳步扩展到上千文件。</li></ul>
     </article>
   </main>
   <footer>
@@ -96,5 +129,32 @@ npm run typecheck # tsc for</pre>
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
 </body>
 </html>

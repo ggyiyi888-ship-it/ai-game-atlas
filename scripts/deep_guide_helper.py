@@ -253,17 +253,79 @@ def _validate_locale_article(block: dict[str, Any], locale: str) -> dict[str, An
     if total_chars < min_total:
         raise ValueError(f"{locale} article too short ({total_chars} < {min_total} chars)")
 
+    # Optional structured beginner step-by-step tutorial fields
+    extra_texts: list[str] = []
+    clean_quick: dict[str, str] | None = None
+    raw_quick = block.get("quick_start")
+    if isinstance(raw_quick, dict):
+        clean_quick = {
+            k: str(raw_quick.get(k) or "").strip()
+            for k in ("difficulty", "time_estimate", "tools", "run_cmd")
+            if str(raw_quick.get(k) or "").strip()
+        }
+        extra_texts.extend(clean_quick.values())
+
+    clean_file_map: list[list[str]] = []
+    for row in block.get("file_map") or []:
+        if isinstance(row, (list, tuple)) and len(row) >= 2:
+            fp = str(row[0] or "").strip()
+            role = str(row[1] or "").strip()
+            detail = str(row[2] or "").strip() if len(row) >= 3 else ""
+            if fp and role:
+                clean_file_map.append([fp, role, detail])
+                extra_texts.extend([fp, role, detail])
+
+    clean_steps: list[dict[str, str]] = []
+    for st in block.get("build_steps") or []:
+        if not isinstance(st, dict):
+            raise ValueError(f"{locale}.build_steps entries must be objects")
+        st_title = str(st.get("title") or "").strip()
+        st_goal = str(st.get("goal") or "").strip()
+        st_exp = str(st.get("explanation") or "").strip()
+        st_prompt = str(st.get("prompt") or "").strip()
+        st_verify = str(st.get("verify") or "").strip()
+        if not st_title or not st_exp:
+            raise ValueError(f"{locale}.build_steps entry missing title or explanation")
+        clean_steps.append(
+            {
+                "title": st_title,
+                "goal": st_goal,
+                "explanation": st_exp,
+                "prompt": st_prompt,
+                "verify": st_verify,
+            }
+        )
+        extra_texts.extend([st_title, st_goal, st_exp, st_prompt, st_verify])
+
+    clean_pitfalls: list[list[str]] = []
+    for pf in block.get("pitfalls") or []:
+        if isinstance(pf, (list, tuple)) and len(pf) >= 2:
+            prob = str(pf[0] or "").strip()
+            fix = str(pf[1] or "").strip()
+            if prob and fix:
+                clean_pitfalls.append([prob, fix])
+                extra_texts.extend([prob, fix])
+
     if locale == "en":
-        all_en = " ".join([headline, lead, *(h + " " + b for h, b in sections), *takeaways])
+        all_en = " ".join([headline, lead, *(h + " " + b for h, b in sections), *takeaways, *extra_texts])
         if has_cjk(all_en):
             raise ValueError("English deep-dive article contains CJK characters")
 
-    return {
+    out: dict[str, Any] = {
         "headline": headline,
         "lead": lead,
         "sections": sections,
         "takeaways": takeaways,
     }
+    if clean_quick:
+        out["quick_start"] = clean_quick
+    if clean_file_map:
+        out["file_map"] = clean_file_map
+    if clean_steps:
+        out["build_steps"] = clean_steps
+    if clean_pitfalls:
+        out["pitfalls"] = clean_pitfalls
+    return out
 
 
 def validate_and_save_deep_guide(root: Path, payload: dict[str, Any]) -> dict[str, Any]:

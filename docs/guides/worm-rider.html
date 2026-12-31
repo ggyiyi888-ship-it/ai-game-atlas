@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>《Worm Rider》源码深度拆解：仅 16 个原生 JS、0 模型 0 贴图如何做出《沙丘》电影质感 - AI Game Atlas</title>
-  <meta name="description" content="很多人用 AI 写 3D 游戏时一上来就堆整个大世界，结果画面越改越糊。翻开 amirmushichge/worm-rider 的 16 个源码文件，能学到一套极度克制又高效的浏览器 3D 工程打法。">
+  <title>《Worm Rider》彻底拆解与小白手把手教程：仅 16 个原生 JS 文件，0 模型 0 贴图做出《沙丘》3D 沙虫骑行 - AI Game Atlas</title>
+  <meta name="description" content="很多零基础新手用 AI 做 3D 游戏，第一句话就让 AI 生成整个开放世界，结果画面又糊又卡还一堆报错。翻开 amirmushichge/worm-rider 仅 220 KB、3400 行的 16 个原生 JS 文件，你会发现它之所以能在 10 条提示词里做出电影质感，靠的不是魔法，而是一套小白完全能照抄">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/worm-rider.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/worm-rider.html">
@@ -30,7 +30,38 @@
     .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .bread a { color: var(--accent); }
-    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -55,15 +86,17 @@
     
     <article class="doc-article">
       <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Worm Rider · 沙虫骑士</div>
-      <h1>《Worm Rider》源码深度拆解：仅 16 个原生 JS、0 模型 0 贴图如何做出《沙丘》电影质感</h1>
+      <h1>《Worm Rider》彻底拆解与小白手把手教程：仅 16 个原生 JS 文件，0 模型 0 贴图做出《沙丘》3D 沙虫骑行</h1>
       <div class="doc-meta"><span>作者：@AmirMushich</span><span>·</span><span>品类：动作/平台</span><span>·</span><span>模型：Claude Fable 5.2</span><span>·</span><span>更新：2027-01-01</span></div>
       <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">纯代码无素材</span><span class="tag">Claude Code</span></div>
-      <div class="doc-lead">很多人用 AI 写 3D 游戏时一上来就堆整个大世界，结果画面越改越糊。翻开 amirmushichge/worm-rider 的 16 个源码文件，能学到一套极度克制又高效的浏览器 3D 工程打法。</div>
-      
+      <div class="doc-lead">很多零基础新手用 AI 做 3D 游戏，第一句话就让 AI 生成整个开放世界，结果画面又糊又卡还一堆报错。翻开 amirmushichge/worm-rider 仅 220 KB、3400 行的 16 个原生 JS 文件，你会发现它之所以能在 10 条提示词里做出电影质感，靠的不是魔法，而是一套小白完全能照抄的「先调灯光 → 再做单件资产实验室 → 最后拼成游戏」分步打法。</div>
+      <div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">精读源码文件：</span><span class="tag">look-frame-01.html</span><span class="tag">lab.html</span><span class="tag">src/worm.js</span><span class="tag">src/wormrig.js</span><span class="tag">src/world.js</span><span class="tag">src/game.js</span><span class="tag">src/audio.js</span><span class="tag">src/capture.js</span></div>
       <div class="doc-media"><video src="../assets/media/worm-rider.mp4" poster="../assets/media/worm-rider.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/amirmushichge/worm-rider" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/amirmushichge/worm-rider" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/AmirMushich/status/2119937977426338283" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
       
-      <h2>一、为什么单次会话没写崩？先搭「资产实验室」再拼游戏</h2><p>作者在 README 中公开了完整开发顺序：没有一上来生成整套开放世界，而是先做了一张静态基准帧 look-frame-01.html 定死沙漠阳光、雾效与光比；随后建立独立的资产实验室 lab.html（支持 ?a=truck|rock|worm 参数），把卡车、岩石和巨型沙虫分别放进真实光照下逐个调到电影级质感，达标后才拼进 world.js 与 game.js，甚至顺手写了 src/capture.js 来做锁 60fps 录屏与离线音频渲染。</p><h2>二、核心源码（src/wormrig.js）：直模型 + GPU 顶点着色器实时折弯</h2><p>全文件仅 111 行。沙虫网格在 worm.js 里其实是笔直建出来的；运动时程序并不在 CPU 里改写数万个顶点，而是每帧把一条轨迹脊柱上的位置 P、切线 T、法线 N 写入一张 N × 3 大小的浮点 DataTexture（tSpine）传给显卡。随后通过 mat.onBeforeCompile 注入不到 10 行 GLSL 的 spineFrame(position.z)，在顶点着色器里用 texelFetch 插值局部标架、外积求出副法线，并叠加正弦呼吸脉冲 1 + uPulse * sin(position.z * 0.21 + uWTime * 2.4)。最老道的细节在于连阴影深度材质 customDepthMaterial 也套了同一份 bendable() 折弯逻辑——否则沙虫钻沙弯了，地上的影子仍是直的一眼穿帮。</p><h2>三、68 行纯代码沙丘声场（src/audio.js）与务实工程减法</h2><p>在没有任何外部录音文件的降级模式下，src/audio.js 靠 Web Audio 的 DynamicsCompressor 接三路噪声滤波（85Hz 低通地底轰鸣 rumble、2600Hz 带通沙砾摩擦 hiss、140Hz 低通潜沙闷响 under）以及 37Hz 正弦超低频和 4 路微失谐锯齿波铺底，由 (speed, surface, depth) 三个物理量实时驱动。同时作者果断做减法：不搞昂贵的地形网格实时形变，改用拖痕丝带（furrow ribbon）和扬尘粒子模拟破沙；动态阴影只覆盖玩家周围 150 米，远处直接预烘焙。</p><h2>可复用的开发启发</h2><ul><li>做 AI 3D 游戏前先建静态基准帧和独立资产预览页（lab.html），隔离调光调材质。</li><li>长条形柔性生物优先用浮点纹理 + GPU 顶点着色器变形，记得同步处理 customDepthMaterial 阴影。</li><li>用视觉欺骗（拖痕丝带、150 米近景动态阴影、动态降分辨率）换取浏览器端稳定 60fps。</li></ul>
+      <section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">零基础可跟着复刻（无需 Blender / 无需打包工具）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">约 45～60 分钟做出可玩沙虫骑行原型</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">浏览器 + Cursor / Claude / ChatGPT + Node.js（或 Python）</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>git clone https://github.com/amirmushichge/worm-rider.git
+cd worm-rider
+npx serve .</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>look-frame-01.html</code></td><td>静态基准帧（定调子）</td><td>不含任何玩法，只用来定死沙漠太阳角度、沙丘色调、热雾和画面明暗对比。</td></tr><tr><td><code>lab.html</code></td><td>独立资产实验室</td><td>通过网址参数 ?a=truck|rock|worm 单独查看卡车、岩石和沙虫，像影棚打光一样逐件打磨。</td></tr><tr><td><code>src/worm.js</code></td><td>沙虫纯代码建模</td><td>不用任何 .glb 模型，全靠圆柱体环片和锯齿环程序化拼出一条笔直的巨型沙虫。</td></tr><tr><td><code>src/wormrig.js</code></td><td>沙虫折弯引擎（仅 111 行）</td><td>把沙虫爬行轨迹写进一张数据贴图传给显卡，让笔直沙虫在 GPU 里丝滑钻沙拐弯。</td></tr><tr><td><code>src/world.js</code></td><td>沙漠地形与扬尘</td><td>生成连绵沙丘、破沙拖痕丝带（furrow ribbon）和沙尘粒子，不做卡顿的真地形挖洞。</td></tr><tr><td><code>src/game.js</code></td><td>主角操控与游戏主循环</td><td>负责方向转向、速度推进、钩爪骑乘镜头震动以及胜负/计时逻辑。</td></tr><tr><td><code>src/audio.js</code></td><td>68 行纯代码沙丘声场</td><td>零 MP3 音频文件，靠 Web Audio 滤波器实时合成地底轰鸣、沙砾摩擦和潜沙闷响。</td></tr></tbody></table><h2>一、大白话看懂：为什么作者 10 条提示词没写崩？先建「影棚」再拼「游戏」</h2><p>小白让 AI 写 3D 游戏最容易踩的坑，是把天空、沙丘、主角、怪物、UI、声音全塞进同一个文件里一起改——改沙虫时把光照改黑了，改光照时把控制改挂了。Worm Rider 作者用了电影工业里极其聪明的一招：第 1 步先做一个完全不能玩的静态网页 look-frame-01.html，只把《沙丘》那种金橙色低角度夕阳、热浪远雾和沙粒质感调到一眼惊艳；第 2 步再建一个独立「资产影棚」lab.html，网址后面加上 ?a=worm 就只显示沙虫，加上 ?a=rock 就只显示岩石，每个物件都在同一套阳光下单独调到 90 分；直到所有零件都达标，第 3 步才拼进 world.js 和 game.js。你照着这个顺序给 AI 下指令，上下文清爽、修改互不干扰，成功率直接翻倍。</p><h2>二、核心黑科技拆解（src/wormrig.js）：用「面条弯折器」让显卡免费算沙虫动画</h2><p>如果沙虫有几万个三角面，每帧在 JavaScript 里循环算每个点的新位置，浏览器马上掉到 15 帧。Worm Rider 在 src/worm.js 里先建了一条笔直像火车一样的沙虫，然后在仅 111 行的 src/wormrig.js 里做了个「轨迹传送带」：每帧只记录沙虫身体中心线（脊柱）上几十个点的位置 P、朝向切线 T 和法线 N，把这组数字装进一张 N×3 像素的浮点数据贴图（DataTexture，叫 tSpine）交给显卡。显卡的顶点着色器（通过 Three.js 的 mat.onBeforeCompile 注入不到 10 行 GLSL）在画每个点时，只用 texelFetch 查一下自己所处位置对应的脊柱方向，当场把直模型弯成贴合沙丘起伏的 S 形，顺手乘上正弦波 1 + uPulse * sin(position.z * 0.21 + uWTime * 2.4) 做出肉体呼吸起伏感。最老道的细节：作者把同一份 bendable() 折弯逻辑也套在了投影材质 customDepthMaterial 上——不然沙虫钻进沙丘弯了，地上的影子却还是笔直一根棍子，一秒穿帮！</p><h2>三、68 行纯代码沙丘声场（src/audio.js）与「视觉欺骗」稳 60 帧秘诀</h2><p>整个项目体积只有 220 KB，一个音频文件都没放。src/audio.js 靠浏览器自带的 Web Audio API，先把一份白噪声送进动态压缩器 DynamicsCompressor，再劈成三路滤波器：85Hz 低通滤出「地底闷雷轰鸣（rumble）」、2600Hz 带通滤出「沙粒刮擦声（hiss）」、140Hz 低通滤出「钻入沙下的闷响（under）」，底下再铺一层 37Hz 超低频正弦波。三个通道的音量直接绑定沙虫当前的（速度 speed、是否在沙面 surface、下潜深度 depth），加速钻沙瞬间轰鸣拉满，极具临场感。性能上作者同样果断做减法：不搞耗显卡的实时沙丘挖坑网格，而是贴一条跟随沙虫尾巴生成的「破沙沟槽丝带（furrow ribbon）」加上扬尘粒子；动态实时阴影也只渲染主角周围 150 米，远处沙丘直接用光照烘焙，低配笔记本都能稳跑 60fps。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>第 1 步：建「定妆照」页面，先把沙漠夕阳光影调出电影感</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>浏览器里出现一片金橙色起伏沙丘、低角度太阳光与远景热浪雾效</div><p class="step-exp">先不要写任何操控和沙虫！新建空文件夹 my-worm-rider，只做一个静态 HTML，把《沙丘》的色调、天空渐变、指数雾和程序化波浪沙丘地形调到你看着舒服为止。这一步能帮你把后面所有场景的美术基准钉死。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>帮我新建一个 index.html（使用 Three.js CDN，不依赖打包工具）。这一步先不做玩法和角色，只做一个电影感沙漠静态基准场景：1）用正弦叠加函数生成 400×400 的起伏沙丘网格，带程序化暖金色沙纹材质；2）低角度暖橙色平行太阳光 + 柔和天空半球光 + 暖色远景指数雾（FogExp2）；3）支持鼠标拖动 OrbitControls 环顾欣赏，开启 ACESFilmicToneMapping 色调映射。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>用 `npx serve .` 打开页面，能看到层次分明的金色起伏沙丘和柔和夕阳雾效，控制台无报错。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>第 2 步：独立搭建沙虫「资产实验室」，纯代码捏出巨型沙虫</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>建一个独立的 lab.html，在夕阳光照下单独旋转检查你的多节环状沙虫模型</div><p class="step-exp">照抄原作者的 lab.html 思路：不要急着把沙虫塞进主游戏，先单独写一个 src/worm.js 模块导出笔直的分节沙虫（40～60 节逐渐收窄的环形甲壳、暗色缝隙和圆环锯齿口器），在 lab.html 里专门调好比例和材质。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/worm.js 和 lab.html。在 src/worm.js 中写一个 buildWormMesh() 函数，用纯 Three.js 几何体（零外部模型）拼出一条长 30 米、笔直沿 Z 轴排列的巨型沙虫：包含 48 节带粗细变化与棱脊的圆柱/圆环甲壳、头部张开的环形锯齿口器、哑光沙土粗糙质感材质，并开启 castShadow。再建一个 lab.html 引入它，在刚才同样的沙漠夕阳光照下用 OrbitControls 预览沙虫。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>打开 lab.html 能清晰看到细节丰富、比例威武的巨型沙虫，且带有明显明暗立体感。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>第 3 步：让沙虫丝滑游动、钻沙与贴地转弯（小白友好版脊柱跟随）</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>沙虫能按 A/D 左右转弯、按 W/S 加速钻沙，每一节身体自然沿着头部轨迹弯曲跟随</div><p class="step-exp">原版用 GPU 浮点纹理折弯比较硬核，小白入门可以先用「历史轨迹点队列（Trail Array）」让 48 节身体逐节对齐到头部刚走过的路径点，效果一样丝滑且代码只有 60 行；等跑通后再升级成 GPU 着色器版本！同时让沙虫根据当前位置查一下沙丘高度函数 getDuneHeight(x, z)，就能自动贴着沙丘上下起伏或钻入沙下。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/game.js 并改造 index.html，把沙虫放进沙漠场景里动起来：1）把沙丘高度计算抽成通用函数 getDuneHeight(x, z)；2）记录沙虫头部走过的 200 个历史轨迹点，让后面 47 节身体按固定间距沿着轨迹自动定位和朝向（LookAt），并加轻微呼吸脉动；3）键盘 A/D 控制左右转向，W 加速、Space 控制潜沙/破沙跃出，第三人称平滑弹性相机紧跟在沙虫背上方。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>按 A/D 沙虫能甩出漂亮的 S 形弧线，按 Space 能扎进沙丘再破沙冲出，身体每一节衔接顺滑不撕裂。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>第 4 步：加入破沙拖痕、扬尘粒子与镜头震动（把电影冲击力拉满）</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>沙虫贴沙滑行和破沙瞬间，身后拖出深色沟痕、炸开沙尘烟雾，镜头微微震颤</div><p class="step-exp">记住原作者的减法秘诀：不要真去挖沙丘网格！用对象池循环复用的半透明沙尘粒子，配合沙虫破沙瞬间的相机微震和 FOV 视野拉伸，就能用极低算力做出大片级的力量感。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>在 src/game.js 基础上增加视觉冲击反馈（注意用对象池复用粒子，不在动画循环里反复 new 材质）：1）沙虫贴近沙面或破沙跃出时，在头部和身体两侧持续喷出暖黄色半透明扬尘粒子；2）在沙虫经过的沙面上留下一条渐隐的深色破沙拖痕丝带；3）高速冲刺和破沙瞬间触发轻微镜头震动与相机 FOV 从 60 平滑拉到 72。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>破沙瞬间扬尘四起、镜头有明显冲刺推背感，且连续玩 1 分钟帧率稳定不掉帧。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>第 5 步：加上 68 行纯代码 Web Audio 沙丘声场与极简 HUD</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>不用任何 MP3，沙虫加速时地底轰鸣与沙粒摩擦声随速度实时变化，外加速度表与得分目标</div><p class="step-exp">照搬 src/audio.js 的核心思路：用白噪声 + 低通/带通滤波器合成地底轰鸣与沙尘嘶嘶声，音量实时跟随速度和潜沙状态；再在沙漠里刷出几个发光香料柱或检查点光环，立刻就有完整游戏循环！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/audio.js 实现零音频文件的 Web Audio 沙丘声场：用循环白噪声接 85Hz 低通滤波（地底轰鸣）和 2400Hz 带通滤波（沙砾摩擦），叠加 38Hz 低频正弦波，提供 updateAudio(speed, isSubmerged) 实时调节音量；再在 index.html 加上点击开始解锁音频的启动遮罩、左上角速度/连击 HUD，以及沙漠中随机刷新的 8 个发光目标光环（穿过得分并触发重低音提示）。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>点击开始后立刻听到随速度变化的沙丘轰鸣声，潜沙时声音变沉闷，穿过光环有清脆反馈与加分。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 沙虫钻进沙丘后，影子还是直的或影子消失不见</div><div class="pitfall-fix">🔧 Three.js 默认阴影不会跟着自定义顶点着色器变形。用分节 Group 方案会自动带正确阴影；若进阶改成顶点着色器，记得像原版 wormrig.js 一样同步设置 customDepthMaterial。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 沙丘太大导致动态阴影边缘锯齿严重像马赛克</div><div class="pitfall-fix">🔧 不要让平行光阴影相机（shadow.camera）覆盖整张 400 米地图。像原作者那样把阴影盒锁定在主角周围 ±75 米并每帧跟随主角移动，阴影立刻清晰 4 倍！</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 粒子喷多了玩一分钟就开始卡顿</div><div class="pitfall-fix">🔧 绝不能每帧 `new THREE.Mesh()` 生成新沙尘。提前建一个 120 颗粒子的固定池子循环改位置和透明度，内存零增长。</div></div></div><h2>可复用的开发启发</h2><ul><li>做 3D AI 游戏千万别一口气生成全套世界：先用 look-frame 定光影，再用 lab.html 逐个调资产，最后再拼玩法。</li><li>长条生物动画入门先用「历史轨迹点队列」60 行跑通，追求极致性能再升级 GPU 浮点纹理（DataTexture）折弯。</li><li>善用「视觉欺骗」：破沙丝带 + 扬尘粒子 + 跟随主角的 150 米局部动态阴影，比真挖地形省 90% 算力还更像电影。</li><li>Web Audio 白噪声 + 2～3 路滤波器就能用几十行代码合成极具沉浸感的环境声场，零素材体积飞快加载。</li></ul>
     </article>
   </main>
   <footer>
@@ -79,5 +112,32 @@
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
 </body>
 </html>

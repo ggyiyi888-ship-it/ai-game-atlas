@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>《Tailfin》架构深度拆解：WebGPU 实景地球体积云防机翼鬼影与 7 行神级 AGENTS.md - AI Game Atlas</title>
-  <meta name="description" content="felixpy/tailfin 是浏览器端少见的生产级开源 WebGPU 飞行模拟器，带完整的架构文档、自动化单测和卫星地球流式地形加载，非常值得研究它如何攻克大尺度 3D 模拟的经典难题。">
+  <title>《Tailfin》彻底拆解与小白手把手教程：看懂 WebGPU 体积云、浮动原点与 7 行神级 AGENTS.md，从零造浏览器飞行模拟 - AI Game Atlas</title>
+  <meta name="description" content="felixpy/tailfin 是浏览器端极为罕见的生产级开源飞行模拟器，用 Three.js WebGPU 串起了真实地球卫星地形、穿云不鬼影的体积云和气动物理。别被专业名词吓退——这篇文章先把大地图抖动、体积云防鬼影和 AGENTS.md 验收红线讲成大白话，再带你用 5 个步骤亲手用 AI 做出一款能穿">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html">
@@ -30,7 +30,38 @@
     .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .bread a { color: var(--accent); }
-    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -55,15 +86,17 @@
     
     <article class="doc-article">
       <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Tailfin · 实景地球浏览器飞行模拟</div>
-      <h1>《Tailfin》架构深度拆解：WebGPU 实景地球体积云防机翼鬼影与 7 行神级 AGENTS.md</h1>
+      <h1>《Tailfin》彻底拆解与小白手把手教程：看懂 WebGPU 体积云、浮动原点与 7 行神级 AGENTS.md，从零造浏览器飞行模拟</h1>
       <div class="doc-meta"><span>作者：@gofelixpy</span><span>·</span><span>品类：竞速/物理</span><span>·</span><span>模型：GPT-6.3 Astra</span><span>·</span><span>更新：2027-01-01</span></div>
       <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGPU</span><span class="tag">TSL Shader</span></div>
-      <div class="doc-lead">felixpy/tailfin 是浏览器端少见的生产级开源 WebGPU 飞行模拟器，带完整的架构文档、自动化单测和卫星地球流式地形加载，非常值得研究它如何攻克大尺度 3D 模拟的经典难题。</div>
-      
+      <div class="doc-lead">felixpy/tailfin 是浏览器端极为罕见的生产级开源飞行模拟器，用 Three.js WebGPU 串起了真实地球卫星地形、穿云不鬼影的体积云和气动物理。别被专业名词吓退——这篇文章先把大地图抖动、体积云防鬼影和 AGENTS.md 验收红线讲成大白话，再带你用 5 个步骤亲手用 AI 做出一款能穿云、能翻滚的 3D 飞行模拟器。</div>
+      <div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">精读源码文件：</span><span class="tag">AGENTS.md</span><span class="tag">src/world/atlas-streamer.ts</span><span class="tag">src/clouds/cloud-raymarch-shader.ts</span><span class="tag">src/clouds/cloud-composite-shader.ts</span><span class="tag">src/clouds/cloud-sampling.ts</span><span class="tag">src/clouds/cloud-volume.ts</span></div>
       <div class="doc-media"><video src="../assets/media/tailfin-an-open-source-flight-sim-for-the-browse.mp4" poster="../assets/media/tailfin-an-open-source-flight-sim-for-the-browse.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/felixpy/tailfin" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/felixpy/tailfin" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/gofelixpy/status/2132500262023799267" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
       
-      <h2>一、Floating Origin 浮动原点：彻底消灭大地图坐标抖动</h2><p>在大尺度地球飞行模拟中，飞机飞出几十公里后 32 位浮点精度会迅速劣化，导致机身和仪表盘高频颤动。Tailfin 的 atlas-streamer.ts 会随着飞机移动不断把局部坐标系原点重置回飞机脚下，同时同步重投影空域内的 AI 航班与已投放空投物资，让飞机永远处于高精度原点附近。</p><h2>二、体积云防机翼鬼影与超过 100 万像素自动隔列采样</h2><p>飞机高速穿过体积云时最难解决的是机翼在时域历史缓冲里留下的「鬼影（Ghosting）」。Tailfin 的 cloud-raymarch-shader.ts 先只积分飞机后方的云墙，防止移动的机翼把下一帧的历史缓冲挖出黑洞；合成阶段（cloud-composite-shader.ts）用一个跟当前机型等大的球体边界识别机身表面来计算前景雾气，而球外的空投物体仍走普通场景深度遮挡。为了稳帧，cloud-volume.ts 用两张随模拟时钟形变的移动 3D 网格缓存广域光照；当画面超过 100 万像素时，cloud-sampling.ts 自动切换为隔列交替光线步进，一遇到切镜头、急转弯、闪电或近雾立即满血切回全采样。</p><h2>三、根目录里仅有 7 行却最值钱的 AGENTS.md</h2><p>仓库根目录的 AGENTS.md 只有两段话，却精准封死了 AI 写 3D 游戏最容易偷懒的地方：明确要求 AI 在审查代码时对照真实世界参考检查尺度、物理关系与运动，揪出误导玩家的简化，并紧盯实时 WebGPU 切换时的卡顿（judder）、重影（ghosting）与比例失真（lost scale）。把什么叫「翻车」写成可执行的验收红线，AI 迭代出的工程质量才会质变。</p><h2>可复用的开发启发</h2><ul><li>大世界 3D 项目尽早引入 Floating Origin（浮动原点），避免后期全盘重构坐标系。</li><li>体积云与动态前景物体叠合时，通过球体/前景深度隔离防时域鬼影，并按画幅与镜头状态动态降采样。</li><li>给项目配一份简短具体的 AGENTS.md 质量底线清单，比写千字泛泛提示词有效得多。</li></ul>
+      <section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">零基础可跟着做 3D 穿云飞行版（WebGPU 着色器适合进阶）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">约 45～65 分钟跑出带云海、山地与仪表的飞行模拟原型</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">浏览器 + Cursor / Claude / ChatGPT + Node.js</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>git clone https://github.com/felixpy/tailfin.git
+cd tailfin
+npm install &amp;&amp; npm run dev</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>AGENTS.md</code></td><td>全仓库最值钱的 7 行质量红线</td><td>明文规定 AI 改代码必须检查真实比例、卡顿（judder）和重影（ghosting），杜绝糊弄。</td></tr><tr><td><code>src/world/atlas-streamer.ts</code></td><td>卫星地球流式加载 + 浮动原点</td><td>飞机每飞远一段就把坐标原点拉回机身脚下，根治大地图 32 位浮点颤动。</td></tr><tr><td><code>src/clouds/cloud-raymarch-shader.ts</code></td><td>体积云光线步进着色器</td><td>只积分飞机后方的云墙，防止移动的机翼在时域缓存里挖出黑洞鬼影。</td></tr><tr><td><code>src/clouds/cloud-composite-shader.ts</code></td><td>前景机身与云雾合成</td><td>用机身包围球识别前景云雾厚度，保证机翼穿云自然又不误伤远景空投物。</td></tr><tr><td><code>src/clouds/cloud-sampling.ts</code></td><td>动态隔列降采样器</td><td>屏幕超 100 万像素自动隔列采样稳 60 帧，切镜头或急转弯立刻切回全采样防拖影。</td></tr></tbody></table><h2>一、大白话看懂「Floating Origin 浮动原点」：为什么飞出 50 公里飞机就开始发抖？</h2><p>电脑显卡用 32 位小数记录坐标。当你站在坐标 `(0, 0, 0)` 附近时，小数精度能细到 0.0001 米，飞机丝滑无比；但如果你开着飞机往外飞出 50 公里（坐标变成 `50000.123`），小数点后能保留的位数越来越少，机身零件和仪表盘就开始像帕金森一样高频发抖！Tailfin 在 `atlas-streamer.ts` 里用了一个极其巧妙的「跑步机」办法：永远让飞机待在 `(0, 0, 0)` 附近，飞机往前飞 1 公里，就把整片地形、云层、AI 航班和空投物资反向平移 1 公里。玩家感觉自己在环游地球，而显卡永远在最高精度的原点附近画画，抖动彻底消失。</p><h2>二、穿云为什么容易出现「机翼鬼影」？看懂 Tailfin 的体积云防穿帮设计</h2><p>普通游戏里的云是几张纸片贴图，飞机穿过去一眼假；Tailfin 做了真正的 3D 体积云。体积云算力很贵，通常要借用上一帧的画面做混合省算力，结果高速飞行的机翼一扫过去，就会在云里留下一条黑乎乎的残影（Ghosting）。Tailfin 用了两招配合根治：第一，光线步进阶段（`cloud-raymarch-shader.ts`）只计算飞机后面的云层，不让机翼把云的历史缓存挖破；第二，合成阶段（`cloud-composite-shader.ts`）给机身套一个隐形包围球单独算前景薄雾。再加上画面超过 100 万像素时 `cloud-sampling.ts` 自动隔列抽算、急转弯立即满血恢复，让网页端也能流畅钻进翻滚云海。</p><h2>三、小白最该抄走的神技：仓库根目录里只有 7 行的 AGENTS.md</h2><p>比起几千行高深着色器，新手最应该立刻抄进自己项目的是 Tailfin 根目录仅 7 行的 `AGENTS.md`！作者没有写空泛的「把代码写好」，而是把飞行模拟最容易翻车的现象直接写成硬性验收红线：对照现实世界检查飞机与地形比例（lost scale）、盯紧切换画面时的卡顿（judder）和重影（ghosting）、禁止用虚假简化蒙混玩家。以后你用 Cursor / Claude 写任何游戏，只要也在根目录放一份 5～10 行的「防翻车验收清单」，AI 输出质量会立刻上一个大台阶。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>第 1 步：先写一份 8 行「防翻车验收清单（AGENTS.md）」再开工</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>立住项目规矩，防止后面 AI 越改越乱、比例失调或偷工减料</div><p class="step-exp">学 Tailfin 的第一步不是写代码，而是新建文件夹 `my-flight-sim`，先放一个 `AGENTS.md` 告诉 AI 我们的尺寸单位、帧率底线和手感要求。每次让 AI 改功能时它都会自动照章办事。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>帮我在当前目录新建一份简短实用的 AGENTS.md（不超过 12 行），为我们的 Three.js 3D 浏览器飞行模拟器定下 5 条开发红线：1）1 单位 = 1 米，飞机翼展约 12 米，山脉高 200～500 米，严禁比例失真；2）所有操控基于 deltaTime，严禁帧率相关速度漂移；3）保持 60fps，动画循环内禁止频繁 new 对象；4）每次修改后保留可直接按 R 重生到跑道上空的快捷方式。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>目录里生成了清晰简短的 AGENTS.md，每条标准都能直观用肉眼验收。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>第 2 步：纯代码搭出低多边形战斗机与「无限循环山海地形」</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>浏览器里出现一架带机翼/尾翼/螺旋桨的飞机，飞在连绵群山与湛蓝海面之上</div><p class="step-exp">不用加载几十兆的地球卫星数据！小白先用程序化 2D 噪声画一片 2000×2000 米的岛屿山脉与反光海面，并用类似「浮动原点」的简化技巧：飞机飞出边界时无缝重铺地形区块，怎么飞都飞不到尽头。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>基于 Three.js（index.html + src/terrain.js + src/plane.js）搭建飞行模拟的基础舞台：1）src/plane.js 用基础几何体拼出一架造型帅气的单引擎飞机（机身、主翼、水平/垂直尾翼、会旋转的螺旋桨和驾驶舱玻璃）；2）src/terrain.js 用多层噪声生成 1600×1600 米的雪顶绿山岛屿 + 蓝色微反光海面；3）配天空渐变穹顶、暖色太阳平行光和柔和远景蓝雾。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>运行 `npx serve .` 能在蓝天群山上空清晰看到飞机和旋转螺旋桨，画面明亮通透。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>第 3 步：写出丝滑的俯仰/滚转/偏航气动手感与弹性追尾相机</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>按 W/S 拉升俯冲、A/D 侧倾滚转自动带出转弯、Shift/Ctrl 加减油门，手感像真飞机</div><p class="step-exp">小白写飞行游戏最容易把飞机写成「平移方块」，拐弯僵硬。真正的秘诀是让左右翻滚（Roll）自然带动航向偏转（Banked Turn），同时爬升掉速、俯冲加速，相机带一点延迟回正，拉杆瞬间就有大片感！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/flightPhysics.js 并接入主循环：实现易上手但有气动质感的飞行物理：1）W/S 控制机头俯仰（Pitch），A/D 控制机翼滚转（Roll），滚转角度自动产生平滑偏航转弯；2）Shift/Ctrl 调节油门（速度 40～140 m/s），爬升略微减速、俯冲加速；3）第三人称弹性跟随相机随速度和转弯轻微偏移，撞地或入海自动触发提示并按 R 键秒重生。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>压坡度左转时飞机自然倾斜划出大圆弧，俯冲时速度明显飙升，拉起机头流畅不翻转卡死。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>第 4 步：铺上一层可穿行的 3D 蓬松云海 + 翼尖拉烟</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>在海拔 180～300 米高空铺满多层蓬松积云，飞机穿过云层时有白雾包裹与翼尖尾迹</div><p class="step-exp">纯 WebGPU 体积云着色器对新手门槛较高，小白可以先用「多球体 InstancedMesh 云团 + 穿过云层时动态拉高局部雾浓度」做出 80% 相似的震撼穿云感，而且 60 帧稳如磐石！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/clouds.js 为飞行场景加入高空立体云海与速度表现：1）在高度 160～320 米之间用 InstancedMesh 生成 60 朵由多个半透明蓬松球体组合的 3D 云团（受太阳暖光与底部浅蓝背光着色）；2）检测飞机与云团的距离，钻进云里时平滑加深屏幕白雾感，冲出云层豁然开朗；3）在左右翼尖加上高速转弯时显现的白色气流拉烟丝带。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>拉升高度钻进云海瞬间视野变朦胧，破云而出时豁然见到夕阳山峰，帧率依然稳 60fps。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>第 5 步：加上航空 HUD 抬头显示、穿环挑战与引擎风声合成</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>屏幕叠加极客感绿色航空 HUD（空速/高度/人工地平线）+ 空中光环赛道 + 随油门变化的螺旋桨音</div><p class="step-exp">飞行模拟的灵魂一半在仪表！用轻量 SVG/Canvas 叠一层居中「人工地平线（随滚转和俯仰实时旋转倾斜）」，再配 Web Audio 锯齿波引擎声和风噪，整款作品立刻像专业模拟大作。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>最后加上专业飞行氛围与可玩目标：1）在屏幕上叠加极简半透明航空 HUD，包含实时空速（KT）、高度（FT）、油门条和随飞机俯仰/滚转实时联动的人工地平线；2）在山谷与云层之间放置 10 个发光穿行检查环，依次穿过计时挑战；3）新建 src/audio.js 用 Web Audio 合成随油门变调的螺旋桨轰鸣 + 随空速变大的呼啸风声。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>机身倾斜时人工地平线同步精准倾斜，加减油门引擎声调实时变化，能跑完 10 个空中光环全程。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 飞机垂直拉升 90 度时突然疯狂乱转（万向节锁 Gimbal Lock）</div><div class="pitfall-fix">🔧 别直接累加 `rotation.x/y/z` 欧拉角！务必使用 `quaternion`（四元数）沿机身局部轴做增量旋转，怎么翻筋斗都不卡死。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 飞离原点几十公里后机身与画面开始抖动</div><div class="pitfall-fix">🔧 这就是经典 32 位浮点精度问题：一旦飞机离原点超过 5000 米，把飞机和所有场景物体同时减去飞机坐标，把原点拉回 0。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 云朵画了上百朵后浏览器直接掉到 20 帧</div><div class="pitfall-fix">🔧 所有云球合并用单个 `THREE.InstancedMesh` 绘制，不要建上千个独立云 Mesh。</div></div></div><h2>可复用的开发启发</h2><ul><li>开写代码前先建一份 8～12 行的 AGENTS.md，把比例、帧率、常见翻车点写成硬规矩，AI 迭代稳十倍。</li><li>飞行与太空类 3D 游戏一定要用四元数（Quaternion）做局部轴旋转，彻底告别垂直翻滚万向节锁。</li><li>大地图一定要上「浮动原点（Floating Origin）」，把世界往回挪，让主角永远留在最高精度原点附近。</li><li>小白复刻体积云可以先用 InstancedMesh 云团 + 钻云动态雾效 + 翼尖拉烟，低成本也能做出震撼破云感。</li></ul>
     </article>
   </main>
   <footer>
@@ -79,5 +112,32 @@
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
 </body>
 </html>

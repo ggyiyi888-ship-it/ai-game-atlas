@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>《Aether Engine》源码深度拆解：浏览器里的 11 级延迟 HDR 渲染管线与双游戏引擎架构 - AI Game Atlas</title>
-  <meta name="description" content="vinilana/browser-game-engine 表面看像一个体素演示，翻开 87 个模块文件才发现它是一套完整的自研 WebGL2 延迟渲染引擎，同一套底座上直接运行着超写实体素游戏 VoxelCraft 和帝国时代风 RTS 游戏 Reinos。">
+  <title>《Aether Engine》彻底拆解与小白手把手教程：用代码造出零贴图 PBR 体素世界与 3A 光影管线 - AI Game Atlas</title>
+  <meta name="description" content="vinilana/browser-game-engine 表面看像是一款浏览器里的写实《我的世界》，翻开 87 个文件才发现它是一套完整自研的 WebGL2 延迟渲染引擎，同一套底座直接跑着体素沙盒 VoxelCraft 和 RTS 游戏 Reinos。这篇教程先把晦涩的 11 步图形管线翻译成小白听得懂的「">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html">
@@ -30,7 +30,38 @@
     .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .bread a { color: var(--accent); }
-    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
@@ -55,15 +86,17 @@
     
     <article class="doc-article">
       <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / 零依赖单提示词浏览器游戏引擎</div>
-      <h1>《Aether Engine》源码深度拆解：浏览器里的 11 级延迟 HDR 渲染管线与双游戏引擎架构</h1>
+      <h1>《Aether Engine》彻底拆解与小白手把手教程：用代码造出零贴图 PBR 体素世界与 3A 光影管线</h1>
       <div class="doc-meta"><span>作者：@oviniciuslana</span><span>·</span><span>品类：动作/平台</span><span>·</span><span>模型：Claude Opus 5.5</span><span>·</span><span>更新：2027-01-01</span></div>
       <div class="tags" style="margin-bottom:14px;"><span class="tag">Canvas 2D</span><span class="tag">纯代码无素材</span><span class="tag">Web Audio</span></div>
-      <div class="doc-lead">vinilana/browser-game-engine 表面看像一个体素演示，翻开 87 个模块文件才发现它是一套完整的自研 WebGL2 延迟渲染引擎，同一套底座上直接运行着超写实体素游戏 VoxelCraft 和帝国时代风 RTS 游戏 Reinos。</div>
-      
+      <div class="doc-lead">vinilana/browser-game-engine 表面看像是一款浏览器里的写实《我的世界》，翻开 87 个文件才发现它是一套完整自研的 WebGL2 延迟渲染引擎，同一套底座直接跑着体素沙盒 VoxelCraft 和 RTS 游戏 Reinos。这篇教程先把晦涩的 11 步图形管线翻译成小白听得懂的「画画流水线」，再带你一步步用 AI 做出带程序化 PBR 材质和丝滑光影的迷你体素游戏。</div>
+      <div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">精读源码文件：</span><span class="tag">src/renderer/RenderPipeline.js</span><span class="tag">src/renderer/TextureSynth.js</span><span class="tag">src/renderer/cloudNoise.worker.js</span><span class="tag">src/games/voxelcraft/VoxelCraft.js</span><span class="tag">src/games/reinos/Reinos.js</span></div>
       <div class="doc-media"><video src="../assets/media/a-one-shot-browser-game-with-no-libraries.mp4" poster="../assets/media/a-one-shot-browser-game-with-no-libraries.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/vinilana/browser-game-engine" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/vinilana/browser-game-engine" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/oviniciuslana/status/2103086714772463953" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
       
-      <h2>一、536 行 RenderPipeline.js：在浏览器里搭建 3A 级 11 步渲染图</h2><p>项目仅借用 Three.js 封装 WebGL2 缓冲与着色器，自己手写了完整的延迟 HDR 渲染管线：ShadowCascades 级联阴影 → 大气散射天空 → 3 路多目标输出 G-Buffer（3 MRT）→ 屏幕空间环境光遮蔽 SSAO → 延迟主光照 → 前向透明通道（专门处理水体折射、玻璃与特效）→ 体积光散射 → 时间性抗锯齿 TAA → 多级泛光 Bloom → 自动曝光 → 色调映射 Tonemap。</p><h2>二、图形学老手细节：16 采样 Halton 序列与 overlayScene 防武器残影</h2><p>在 RenderPipeline.js 顶部可以看到标准的 16 采样 Halton(2, 3) 低差异抖动序列，用于逐帧亚像素微移投影矩阵来消除体素边缘锯齿。更关键的是作者单独声明了 overlayScene 与 overlayCamera 用来渲染第一人称手部和火把/工具，并明确安排在 TAA 之后、Tonemap 之前合成——因为第一人称手持道具如果进入 TAA 时域历史混合，快速转动视角时会拉出非常明显的残影。</p><h2>三、零贴图程序化 PBR（TextureSynth.js）与 Web Worker 异步云层</h2><p>214 行的 TextureSynth.js 按确定性字符串种子（seedFromString）和无缝平铺噪声（TileNoise）在 Float32Array 中生成每个方块的色彩与高度场，自动求导出切线空间法线与缝隙遮蔽（Cavity AO），最终打包成 Albedo、Normal+Height、Roughness/Metalness/AO/Emission 三张标准 RGBA8 PBR 贴图。重计算量的三维云层噪声则剥离到 cloudNoise.worker.js 后台线程运行，保证主渲染帧率稳定。</p><h2>可复用的开发启发</h2><ul><li>与其让 AI 零散堆叠单局玩法，不如先搭好清晰的渲染管线与通用资产底座，再复用出多款游戏。</li><li>第一人称武器/手部模型务必在 TAA 后单独叠加（overlayScene），彻底避免挥动拖影。</li><li>用代码高度场自动推导法线与 AO，零外部贴图也能做出逼近 3A 的 PBR 立体质感。</li></ul>
+      <section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">零基础可跟着做迷你体素版（深度管线适合进阶研读）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">约 50～75 分钟跑出带光影与程序化方块的体素原型</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">浏览器 + Cursor / Claude / ChatGPT + Node.js</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>git clone https://github.com/vinilana/browser-game-engine.git
+cd browser-game-engine
+npm install &amp;&amp; npm run dev</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>src/renderer/RenderPipeline.js</code></td><td>11 步画面流水线（536 行）</td><td>把阴影、天空、光照、抗锯齿、泛光和色调映射按严格顺序串成 3A 画质。</td></tr><tr><td><code>src/renderer/TextureSynth.js</code></td><td>零贴图 PBR 材质生成器（214 行）</td><td>输入方块名称字符串，用噪声公式现场算出颜色、凹凸法线和粗糙度三张贴图。</td></tr><tr><td><code>src/renderer/cloudNoise.worker.js</code></td><td>后台线程云层计算</td><td>把吃性能的 3D 体积云噪声挪到 Web Worker 后台算，主画面丝毫不掉帧。</td></tr><tr><td><code>src/games/voxelcraft/VoxelCraft.js</code></td><td>体素沙盒玩法层</td><td>只管地形分块、挖方块、放方块和第一人称移动，渲染全部交给引擎底座。</td></tr><tr><td><code>src/games/reinos/Reinos.js</code></td><td>RTS 策略玩法层</td><td>复用了同一套底座，换个俯视角相机和兵种逻辑就变出第二款完全不同的游戏。</td></tr></tbody></table><h2>一、大白话看懂 11 步延迟 HDR 渲染管线（RenderPipeline.js）：就像流水线画油画</h2><p>小白看到「3-MRT G-Buffer」「SSAO」「TAA」「Tonemap」这些缩写很容易头大，其实它的逻辑特别像工厂喷漆流水线：普通渲染是画一个方块就算一次全部灯光（100 盏灯就算 100 遍）；而延迟渲染先用 3 张画板（G-Buffer）一口气记下每个像素的「本色、朝向、光滑度」，然后统一打光、给墙角缝隙加自然暗角（SSAO）、叠加半透明水面与玻璃、再做时间抗锯齿（TAA）抹平锯齿、给太阳和火把加柔和发光（Bloom），最后用自动曝光和色调映射（Tonemap）把过曝高光压成电影胶片质感。</p><h2>二、图形学老手才懂的防翻车细节：16 点抖动与「第一人称手部独立层」</h2><p>翻开 RenderPipeline.js 顶部你会看到一组 16 采样的 Halton(2, 3) 序列数字——大白话讲，就是每一帧把镜头极其微弱地晃动不到半个像素，再把前后几帧平均融合（TAA），原本锯齿满满的方块边缘瞬间变得像 4K 一样柔滑。但 TAA 有个经典坑：如果你手里拿着镐子或火把快速转头，历史帧融合会把武器拉出一长条难看的残影！作者专门新建了独立的 overlayScene 和 overlayCamera 来单独画第一人称手部与道具，并硬性安排在 TAA 之后、Tonemap 之前叠上去，一眼就把「业余 Demo」和「3A 手感」拉开了差距。</p><h2>三、为什么零贴图还能做出凹凸石头质感？（TextureSynth.js + 后台云层线程）</h2><p>新手最头疼去哪找免费高清游戏贴图。214 行的 TextureSynth.js 给出完美答案：它先按方块名（如 stone、grass、wood）生成固定随机种子，用无缝平铺噪声（TileNoise）在 Float32Array 数组里画出一张「高低起伏地图（高度场）」，再对比相邻像素的高低差自动推导出法线贴图（让阳光照在石缝上有立体明暗）和缝隙遮蔽（Cavity AO），瞬间合成 Albedo、Normal、Roughness 三张完整 PBR 贴图。同时，算起来最耗时的三维云层噪声被扔进了 cloudNoise.worker.js 独立后台线程，彻底避免主画面卡顿。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>第 1 步：搭出「只画看得见的面」的高效体素区块（Chunk Meshing）</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>浏览器里秒加载 32×32 的起伏体素山地，且不会因为几万个方块直接卡死</div><p class="step-exp">小白写体素游戏最大误区，是直接 `for` 循环创建 10,000 个 `THREE.BoxGeometry`——这会导致 10,000 次绘制调用（Draw Call）瞬间卡成 PPT。正确做法是「剔除被遮挡的内部面」，把整个区块（Chunk）合拼成 1 个大网格（BufferGeometry）一次画完！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>帮我用 Three.js（ES Module + 本地单目录 index.html 和 src/chunk.js）搭建一个高性能迷你体素地形：1）用 2D 噪声生成 32×32、高度 1～14 层的草地/泥土/石头体素地图；2）编写区块网格合并函数，只生成「相邻位置为空」的暴露方块表面（隐藏内部不可见面），整块地形合并成单个 BufferGeometry 绘制；3）配暖色太阳平行光与蓝天背景，用 OrbitControls 预览。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>打开页面秒开 60fps，按 F12 在控制台打印 `renderer.info.render.calls` 确认绘制调用小于 10 次。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>第 2 步：纯代码合成零贴图 PBR 方块材质（复刻 TextureSynth 思路）</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>不用下载一张图片，草地、石头、木头方块自动长出颗粒纹理和立体凹凸光影</div><p class="step-exp">复刻原作者 TextureSynth.js 的核心技巧：在内存里的离屏 `&lt;canvas&gt;` 上用确定性随机噪声画出 64×64 像素纹理（Albedo），再根据亮度差算出凹凸高度图（bumpMap/normalMap），并用 `NearestFilter` 保留清晰的体素像素锐度。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/textureSynth.js，纯代码生成草地、泥土、石头、木板 4 种 64×64 像素风 PBR 纹理：1）基于固定种子生成无缝平铺噪声纹理作为 colorMap（NearestFilter 防止糊掉）；2）根据同份高度场像素梯度自动算出 normalMap 和 roughnessMap；3）把这些材质应用到刚才的体素地形上，打开太阳阴影对比立体质感。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>凑近看石头和草方块能看到细腻颗粒感，阳光斜射时表面有明显的凹凸高光变化。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>第 3 步：加上第一人称漫游、鼠标瞄准高亮与挖/放方块</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>像《我的世界》一样按 WASD 行走跳跃、鼠标锁屏转头，左键挖方块、右键放方块</div><p class="step-exp">给场景接上 PointerLock 第一人称控制、方块 AABB 碰撞箱防止穿墙，再用 Three.js 的 `Raycaster` 从屏幕准星发射一条射线检测指向哪个方块的哪个面——左键删掉该坐标方块并重建区块网格，右键沿着法线方向放新方块！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/player.js 并接入 index.html：1）点击画面锁定鼠标实现第一人称视角和 WASD 移动 + 空格跳跃 + 重力与方块碰撞（不穿墙不掉地）；2）屏幕中央画十字准星，用 Raycaster 高亮当前瞄准的方块边框；3）鼠标左键破坏方块、右键在相邻面放置方块、数字键 1-4 切换方块类型，修改后即时重建区块网格。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>能顺畅走上台阶、挖洞搭桥，且挖放方块时无明显卡顿。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>第 4 步：加第一人称手持道具层 + 电影级昼夜光影与泛光</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>右下角出现不会穿墙也不拖影的手持方块/镐子，并加上温暖太阳泛光与昼夜循环</div><p class="step-exp">直接用上原作者在 RenderPipeline.js 里的神级细节：用独立相机/清除深度缓冲绘制第一人称手持方块，保证凑近墙壁时手绝不会插进墙里！再开启 `ACESFilmicToneMapping` 和昼夜太阳角度变化，画面瞬间升维。</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>提升画面质感与第一人称临场感：1）参考 overlayScene 思路，在主场景渲染完成后清空深度缓冲，叠加渲染一个独立的第一人称手持方块模型（走路轻轻上下晃动、点击挥动动画，且贴墙永不穿模）；2）加入平滑昼夜循环（白天暖阳、黄昏金红、夜晚深蓝月光）和柔和天际雾效。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>紧贴墙壁转头时手持方块绝不穿进墙里，按快捷键可预览清晨/黄昏/夜晚光影变化。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>第 5 步：加 Web Audio 挖矿脚步声 + 架构分层，为做第二款游戏留接口</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>挖石头、踩草地、放木头各有不同合成音效，且核心引擎与玩法解耦清晰</div><p class="step-exp">学习 Aether Engine 能一套引擎跑 VoxelCraft 和 Reinos 两款游戏的秘诀：把渲染、材质、音效留在 `src/engine/`，把玩家和地图规则留在 `src/game/`，以后想改造成塔防或 RTS 只需换掉 `src/game/`！</p><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>新建 src/audio.js 用纯 Web Audio 合成草地脚步声、挖石头碎裂声、放置方块清脆木击声；并把项目整理成清晰的 src/engine/（材质、音频、光照）与 src/game/（区块、玩家）两层目录结构，同时加上左上角 FPS 与方块快捷栏 HUD。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>挖放不同材质方块声音有明显区分，目录整洁，随时可以基于同一套 engine 扩展新玩法。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 直接循环建几千个 BoxGeometry 导致浏览器卡死</div><div class="pitfall-fix">🔧 体素游戏必须做「隐藏面剔除 + 合并 BufferGeometry」，不要每个方块建一个独立 Mesh。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 程序化生成的像素方块糊成一团马赛克</div><div class="pitfall-fix">🔧 把纹理的 `magFilter` 设为 `THREE.NearestFilter`，关闭模糊双线性插值，像素体素立刻锐利。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 贴近墙壁时第一人称手臂/方块插进墙体内部</div><div class="pitfall-fix">🔧 用单独的 overlayScene 在主场景画完后执行 `renderer.clearDepth()` 再叠加绘制手持模型，永不穿模。</div></div></div><h2>可复用的开发启发</h2><ul><li>体素类 3D 游戏性能命门是「剔除不可见内部面 + 合并区块网格」，把 Draw Call 从上万压到个位数。</li><li>用离屏 Canvas / Float32 高度场自动推导法线与粗糙度，0 外部素材也能做出高级 PBR 立体质感。</li><li>第一人称手持道具务必走独立 overlay 深度层（并在 TAA 之后合成），同时根治穿墙和挥动拖影。</li><li>把渲染底座和玩法逻辑按目录拆开，AI 每次迭代只动小模块，甚至能复用底座快速孵化第二款游戏。</li></ul>
     </article>
   </main>
   <footer>
@@ -79,5 +112,32 @@
       </div>
     </div>
   </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
 </body>
 </html>
