@@ -183,8 +183,8 @@ class TestCollectionsAndDemos(unittest.TestCase):
             self.assertIn("Watch Demo", en_ep)
             self.assertNotIn("missing-removed-game", en_ep)
 
-            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_ep.replace("🌐 中文", "")))
-            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_hub.replace("🌐 中文", "")))
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_ep.replace(">中文<", "><")))
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_hub.replace(">中文<", "><")))
 
             self.assertIn('href="./collections/index.html"', zh_home)
             self.assertIn('href="./collections/index.html"', en_home)

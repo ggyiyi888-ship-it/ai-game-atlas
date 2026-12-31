@@ -82,6 +82,9 @@
     countFlat: (shown, match, total) => `Showing ${shown} of ${match} games (${total} total in atlas)`,
     catCount: (n) => `${n} games`,
     catMore: (n) => `View all ${n} →`,
+    justAddedTitle: '🆕 Just Added',
+    justAddedSub: 'Latest daily picks',
+    justAddedMore: 'Browse all newest →',
     loadErr: 'Could not load data/games.json. Please open via a local server or GitHub Pages.',
   } : {
     allGames: '🎮 全部游戏',
@@ -117,6 +120,9 @@
     countFlat: (shown, match, total) => `当前显示 ${shown} / ${match} 款游戏（库内总计 ${total} 款）`,
     catCount: (n) => `共 ${n} 款`,
     catMore: (n) => `查看该分类全部 ${n} 款 →`,
+    justAddedTitle: '🆕 最新收录',
+    justAddedSub: '每日自动更新上新',
+    justAddedMore: '按时间查看全部最新 →',
     loadErr: '未能加载 data/games.json，请通过本地服务器或 GitHub Pages 打开。',
   };
 
@@ -372,6 +378,8 @@
       }
       const dDiff = String(b.added_at || '').localeCompare(String(a.added_at || ''));
       if (dDiff !== 0) return dDiff;
+      const seqDiff = Number(b.added_seq || 0) - Number(a.added_seq || 0);
+      if (seqDiff !== 0) return seqDiff;
       return (Number(b.likes || 0) + Number(b.stars || 0) * 5) - (Number(a.likes || 0) + Number(a.stars || 0) * 5);
     });
     return list;
@@ -563,19 +571,49 @@
     });
 
     const wrap = el('div', 'grouped-wrap');
+
+    // Pin the 6 most recently added games right at the top so daily updates are immediately visible
+    if (state.sort === 'newest' && list.length > 0) {
+      const freshSec = el('section', 'cat-section');
+      const freshHead = el('div', 'cat-section-head');
+      const freshTitle = el('h2', 'cat-section-title');
+      freshTitle.appendChild(el('span', '', UI.justAddedTitle));
+      freshTitle.appendChild(el('span', 'cat-section-cnt', UI.justAddedSub));
+      freshHead.appendChild(freshTitle);
+
+      const freshMore = el('button', 'cat-more-btn', UI.justAddedMore);
+      freshMore.onclick = () => {
+        state.viewMode = 'flat';
+        state.sort = 'newest';
+        state.pageLimit = 36;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      freshHead.appendChild(freshMore);
+      freshSec.appendChild(freshHead);
+
+      const freshGrid = el('div', 'grid');
+      list.slice(0, 6).forEach(g => freshGrid.appendChild(renderCard(g)));
+      freshSec.appendChild(freshGrid);
+      wrap.appendChild(freshSec);
+    }
+
     Array.from(groups.entries())
       .sort((a, b) => ((GENRE_META[a[0]] || {}).order || 99) - ((GENRE_META[b[0]] || {}).order || 99))
       .forEach(([genreName, items]) => {
+        const sortedGenre = [...items].sort((a, b) =>
+          (Number(b.likes || 0) + Number(b.stars || 0) * 5) - (Number(a.likes || 0) + Number(a.stars || 0) * 5)
+        );
         const sec = el('section', 'cat-section');
         const head = el('div', 'cat-section-head');
         const icon = (GENRE_META[genreName] || {}).icon || '🎮';
         const title = el('h2', 'cat-section-title');
         title.appendChild(el('span', '', `${icon} ${displayGenre(genreName)}`));
-        title.appendChild(el('span', 'cat-section-cnt', UI.catCount(items.length)));
+        title.appendChild(el('span', 'cat-section-cnt', UI.catCount(sortedGenre.length)));
         head.appendChild(title);
 
-        if (items.length > 6) {
-          const moreBtn = el('button', 'cat-more-btn', UI.catMore(items.length));
+        if (sortedGenre.length > 6) {
+          const moreBtn = el('button', 'cat-more-btn', UI.catMore(sortedGenre.length));
           moreBtn.onclick = () => {
             state.genre = genreName;
             state.pageLimit = 60;
@@ -587,7 +625,7 @@
         sec.appendChild(head);
 
         const grid = el('div', 'grid');
-        items.slice(0, 6).forEach(g => grid.appendChild(renderCard(g)));
+        sortedGenre.slice(0, 6).forEach(g => grid.appendChild(renderCard(g)));
         sec.appendChild(grid);
         wrap.appendChild(sec);
       });

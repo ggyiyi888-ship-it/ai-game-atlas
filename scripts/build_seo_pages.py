@@ -184,7 +184,7 @@ def _page_shell(
         <a class="nav-btn" href="{col_href}">{html.escape(nav_collections)}</a>
         <a class="nav-btn" href="{guides_href}">{html.escape(nav_guides)}</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="nav-btn lang-switch" href="{switch_href}" hreflang="{switch_hreflang}">{switch_label}</a>
+        {f'<div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="{switch_href}" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>' if is_en else f'<div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="{switch_href}" hreflang="en">EN</a></div>'}
       </nav>
     </div>
   </header>

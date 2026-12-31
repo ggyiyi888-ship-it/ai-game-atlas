@@ -74,8 +74,10 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--surface); font-size: 13px; color: var(--muted); transition: 0.15s;
 }
 .nav-btn:hover { color: var(--text); border-color: var(--border-hi); background: var(--surface-2); }
-.lang-switch { color: var(--accent); border-color: rgba(76, 194, 255, 0.38); font-weight: 600; }
-.lang-switch:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.lang-group { display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
+.lang-opt { padding: 4px 9px; border-radius: 7px; font-size: 12.5px; color: var(--muted); font-weight: 600; transition: 0.15s; line-height: 1.3; }
+.lang-opt:hover { color: var(--text); }
+.lang-opt.active { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(76, 194, 255, 0.35); cursor: default; }
 
 .hero { padding: 34px 0 22px; }
 .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -0.03em; }
@@ -360,6 +362,9 @@ APP_JS = r"""(function () {
     countFlat: (shown, match, total) => `Showing ${shown} of ${match} games (${total} total in atlas)`,
     catCount: (n) => `${n} games`,
     catMore: (n) => `View all ${n} →`,
+    justAddedTitle: '🆕 Just Added',
+    justAddedSub: 'Latest daily picks',
+    justAddedMore: 'Browse all newest →',
     loadErr: 'Could not load data/games.json. Please open via a local server or GitHub Pages.',
   } : {
     allGames: '🎮 全部游戏',
@@ -395,6 +400,9 @@ APP_JS = r"""(function () {
     countFlat: (shown, match, total) => `当前显示 ${shown} / ${match} 款游戏（库内总计 ${total} 款）`,
     catCount: (n) => `共 ${n} 款`,
     catMore: (n) => `查看该分类全部 ${n} 款 →`,
+    justAddedTitle: '🆕 最新收录',
+    justAddedSub: '每日自动更新上新',
+    justAddedMore: '按时间查看全部最新 →',
     loadErr: '未能加载 data/games.json，请通过本地服务器或 GitHub Pages 打开。',
   };
 
@@ -650,6 +658,8 @@ APP_JS = r"""(function () {
       }
       const dDiff = String(b.added_at || '').localeCompare(String(a.added_at || ''));
       if (dDiff !== 0) return dDiff;
+      const seqDiff = Number(b.added_seq || 0) - Number(a.added_seq || 0);
+      if (seqDiff !== 0) return seqDiff;
       return (Number(b.likes || 0) + Number(b.stars || 0) * 5) - (Number(a.likes || 0) + Number(a.stars || 0) * 5);
     });
     return list;
@@ -841,19 +851,49 @@ APP_JS = r"""(function () {
     });
 
     const wrap = el('div', 'grouped-wrap');
+
+    // Pin the 6 most recently added games right at the top so daily updates are immediately visible
+    if (state.sort === 'newest' && list.length > 0) {
+      const freshSec = el('section', 'cat-section');
+      const freshHead = el('div', 'cat-section-head');
+      const freshTitle = el('h2', 'cat-section-title');
+      freshTitle.appendChild(el('span', '', UI.justAddedTitle));
+      freshTitle.appendChild(el('span', 'cat-section-cnt', UI.justAddedSub));
+      freshHead.appendChild(freshTitle);
+
+      const freshMore = el('button', 'cat-more-btn', UI.justAddedMore);
+      freshMore.onclick = () => {
+        state.viewMode = 'flat';
+        state.sort = 'newest';
+        state.pageLimit = 36;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      freshHead.appendChild(freshMore);
+      freshSec.appendChild(freshHead);
+
+      const freshGrid = el('div', 'grid');
+      list.slice(0, 6).forEach(g => freshGrid.appendChild(renderCard(g)));
+      freshSec.appendChild(freshGrid);
+      wrap.appendChild(freshSec);
+    }
+
     Array.from(groups.entries())
       .sort((a, b) => ((GENRE_META[a[0]] || {}).order || 99) - ((GENRE_META[b[0]] || {}).order || 99))
       .forEach(([genreName, items]) => {
+        const sortedGenre = [...items].sort((a, b) =>
+          (Number(b.likes || 0) + Number(b.stars || 0) * 5) - (Number(a.likes || 0) + Number(a.stars || 0) * 5)
+        );
         const sec = el('section', 'cat-section');
         const head = el('div', 'cat-section-head');
         const icon = (GENRE_META[genreName] || {}).icon || '🎮';
         const title = el('h2', 'cat-section-title');
         title.appendChild(el('span', '', `${icon} ${displayGenre(genreName)}`));
-        title.appendChild(el('span', 'cat-section-cnt', UI.catCount(items.length)));
+        title.appendChild(el('span', 'cat-section-cnt', UI.catCount(sortedGenre.length)));
         head.appendChild(title);
 
-        if (items.length > 6) {
-          const moreBtn = el('button', 'cat-more-btn', UI.catMore(items.length));
+        if (sortedGenre.length > 6) {
+          const moreBtn = el('button', 'cat-more-btn', UI.catMore(sortedGenre.length));
           moreBtn.onclick = () => {
             state.genre = genreName;
             state.pageLimit = 60;
@@ -865,7 +905,7 @@ APP_JS = r"""(function () {
         sec.appendChild(head);
 
         const grid = el('div', 'grid');
-        items.slice(0, 6).forEach(g => grid.appendChild(renderCard(g)));
+        sortedGenre.slice(0, 6).forEach(g => grid.appendChild(renderCard(g)));
         sec.appendChild(grid);
         wrap.appendChild(sec);
       });
@@ -1073,7 +1113,7 @@ def _render_index_html(games: list[dict[str, Any]], repo_slug: str, updated_date
         <a class="nav-btn" href="./about.html">{html.escape(nav_about)}</a>
         <a class="nav-btn" href="{html.escape(repo_url)}" target="_blank" rel="noopener noreferrer">{html.escape(nav_repo)}</a>
         <a class="nav-btn" href="{html.escape(submit_url)}" target="_blank" rel="noopener noreferrer">{html.escape(nav_submit)}</a>
-        <a class="nav-btn lang-switch" href="{switch_href}" hreflang="{switch_hreflang}">{switch_label}</a>
+        {f'<div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="{switch_href}" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>' if is_en else f'<div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="{switch_href}" hreflang="en">EN</a></div>'}
       </nav>
     </div>
   </header>
@@ -1215,8 +1255,9 @@ def build_site(
     deep_guides_path: Path | None = None,
     collections_path: Path | None = None,
 ) -> dict[str, Any]:
-    active = [g for g in games if g.get("status", "active") == "active"]
-    active.sort(key=lambda g: (str(g.get("added_at") or ""), int(g.get("likes") or 0)), reverse=True)
+    active_pairs = [(seq, g) for seq, g in enumerate(games, start=1) if g.get("status", "active") == "active"]
+    active_pairs.sort(key=lambda pair: (str(pair[1].get("added_at") or ""), pair[0]), reverse=True)
+    active = [g for _, g in active_pairs]
 
     docs_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / "data").mkdir(parents=True, exist_ok=True)
@@ -1262,9 +1303,10 @@ def build_site(
         "last_checked_at",
     )
     pub_games: list[dict[str, Any]] = []
-    for g in active:
+    for seq, g in active_pairs:
         row = {k: g.get(k) for k in public_fields}
         row["kind"] = str(row.get("kind") or "game")
+        row["added_seq"] = seq
         summary_en, how_en = derive_english_fields(g)
         row["summary_en"] = summary_en
         row["how_it_was_made_en"] = how_en

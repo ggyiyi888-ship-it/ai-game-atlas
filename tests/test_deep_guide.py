@@ -159,7 +159,7 @@ class TestDeepGuidePipeline(unittest.TestCase):
             self.assertIn("DungeonSlash Source Breakdown: Zero-Asset Gothic Roguelike Architecture", en_html)
             self.assertIn("src/main.js", en_html)
             self.assertIn("Deep-Dive Breakdown", en_hub)
-            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_html.replace("🌐 中文", "")))
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_html.replace(">中文<", "><")))
 
 
 if __name__ == "__main__":

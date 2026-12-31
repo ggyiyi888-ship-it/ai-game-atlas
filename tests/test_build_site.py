@@ -198,6 +198,41 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn('hreflang="en"', sitemap)
             self.assertGreaterEqual(stats["en_guide_count"], 2)
 
+    def test_newly_appended_same_day_games_receive_higher_added_seq_and_just_added_section(self):
+        sample_games = [
+            {
+                "id": "earlier-popular",
+                "title": "Earlier Popular",
+                "title_zh": "上午高赞游戏",
+                "play_url": "https://a.example.com",
+                "genre": "动作/平台",
+                "likes": 9999,
+                "added_at": "2026-12-31",
+                "status": "active",
+            },
+            {
+                "id": "tonight-new",
+                "title": "Tonight New",
+                "title_zh": "今晚新增游戏",
+                "play_url": "https://b.example.com",
+                "genre": "RPG/冒险",
+                "likes": 5,
+                "added_at": "2026-12-31",
+                "status": "active",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            docs_dir = Path(td) / "docs"
+            readme = Path(td) / "README.md"
+            build_site(sample_games, docs_dir, readme, repo_slug="ggyiyi888-ship-it/ai-game-atlas")
+            pub = json.loads((docs_dir / "data/games.json").read_text(encoding="utf-8"))
+            self.assertEqual(pub[0]["id"], "tonight-new")
+            self.assertGreater(pub[0]["added_seq"], pub[1]["added_seq"])
+            js = (docs_dir / "app.js").read_text(encoding="utf-8")
+            self.assertIn("added_seq", js)
+            self.assertIn("最新收录", js)
+            self.assertIn("Just Added", js)
+
 
 if __name__ == "__main__":
     unittest.main()
