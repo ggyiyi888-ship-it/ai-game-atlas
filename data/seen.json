@@ -834,7 +834,22 @@
     "https://patch.gg/play/bennykok/skyfall": "accepted",
     "https://ceylonrail.yasithfernando.com": "accepted",
     "https://max7.dev/sunbreak": "accepted",
-    "https://rupture.al3d.chatgpt.site": "accepted"
+    "https://rupture.al3d.chatgpt.site": "accepted",
+    "https://zubspace.gg": "no_video",
+    "https://dungeonslash.noghartt.dev": "accepted",
+    "https://apogee-sim.vercel.app": "no_video",
+    "https://billiards.tailuge.workers.dev": "no_video",
+    "https://killedbyapixel.github.io/SpaceHuggers": "no_video",
+    "http://js13kgames.com/entries/radius-raid": "no_video",
+    "https://killedbyapixel.github.io/BounceBack": "no_video",
+    "https://norman-the-necromancer.netlify.app": "no_video",
+    "https://action-3d.cheekygleam4096.chatgpt.site": "no_video",
+    "https://app.usecrayon.ai/play/992c2130-43da-416b-a577-aed9514d3057": "accepted",
+    "https://devinarcade.com/g/jenny-survives-a-frat-party": "accepted",
+    "https://qiaomu.t5t6.com/irondusk-yard-7": "no_video",
+    "https://www.spawn.co/@mt_96/recoil-angels": "accepted",
+    "https://www.spawn.co/@timtim/mosquito-simulator": "accepted",
+    "https://gvaliente.itch.io/varooom-3d": "accepted"
   },
   "repos": {
     "https://github.com/rezait00/breakwater": "accepted",
@@ -899,7 +914,15 @@
     "https://github.com/r74ncom/sandboxels": "accepted",
     "https://github.com/sandromaglione/inkline-town": "accepted",
     "https://github.com/loreandlag/paintfield": "accepted",
-    "https://github.com/egebese/living-room-tennis": "accepted"
+    "https://github.com/egebese/living-room-tennis": "accepted",
+    "https://github.com/pkieltyka/zubspace": "no_video",
+    "https://github.com/noghartt/dungeonslash": "accepted",
+    "https://github.com/0xnikter/apogee": "no_video",
+    "https://github.com/tailuge/billiards": "no_video",
+    "https://github.com/killedbyapixel/spacehuggers": "no_video",
+    "https://github.com/jackrugile/radius-raid-js13k": "no_video",
+    "https://github.com/killedbyapixel/bounceback": "no_video",
+    "https://github.com/danprince/norman-the-necromancer": "no_video"
   },
   "tweets": {
     "2131490871396663501": "accepted",
@@ -1637,6 +1660,10 @@
     "2133925096914035043": "accepted",
     "2133896508865228966": "accepted",
     "2133999191147905481": "accepted",
-    "2134096291579720119": "accepted"
+    "2134096291579720119": "accepted",
+    "2131776728871887106": "no_video",
+    "2120378493729222700": "accepted",
+    "2135249064426078284": "accepted",
+    "2120383046239285264": "no_video"
   }
 }

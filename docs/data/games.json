@@ -10587,6 +10587,43 @@
     "how_it_was_made_en": "Built with Canvas 2D using Claude Opus 5.6 to generate core gameplay mechanics and scene rendering."
   },
   {
+    "id": "skywake",
+    "title": "SKYWAKE",
+    "title_zh": "SKYWAKE 3D 飞行探索任务",
+    "play_url": "https://app.usecrayon.ai/play/992c2130-43da-416b-a577-aed9514d3057",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/aniketjart/status/2120378493729222700",
+    "source_channel": "cc0:awesome-fable-5.2",
+    "author": "@aniketjart",
+    "author_url": "https://x.com/aniketjart",
+    "models": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "Crayon",
+      "HTML5 / JS"
+    ],
+    "genre": "沙盒/3D 探索",
+    "summary_zh": "自由翱翔空域的 3D 飞行任务探索游戏，在云端穿梭并完成空中飞行挑战。",
+    "how_it_was_made": "结合 Claude Fable 5.2、Claude Opus 5.5、Crayon 平台与 Three.js 联合打造，实现浏览器端 3D 飞行物理与空域场景渲染。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/skywake.webp",
+    "preview_video": "assets/media/skywake.mp4",
+    "preview_poster": "assets/media/skywake.webp",
+    "likes": 82,
+    "stars": 0,
+    "posted_at": "2026-11-12",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Playable Sandbox & 3D World web game by @aniketjart, created with Claude Fable 5.2, Claude Opus 5.5 (Three.js, Crayon, HTML5 / JS).",
+    "how_it_was_made_en": "Built with Three.js, Crayon, HTML5 / JS using Claude Fable 5.2, Claude Opus 5.5 for instant browser play."
+  },
+  {
     "id": "treeline-downhill",
     "title": "Treeline Downhill",
     "title_zh": "Treeline Downhill",
@@ -14577,6 +14614,42 @@
     "how_it_was_made_en": "Built with HTML5 / JS using GPT-6.3 Astra to generate core gameplay mechanics and scene rendering."
   },
   {
+    "id": "jenny-survives-a-frat-party",
+    "title": "Jenny Survives a Frat Party",
+    "title_zh": "Jenny 大学派对求生（多结局剧情）",
+    "play_url": "https://devinarcade.com/g/jenny-survives-a-frat-party",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/xujennyc/status/2135249064426078284",
+    "source_channel": "cc0:awesome-opus-5.6",
+    "author": "@xujennyc",
+    "author_url": "https://x.com/xujennyc",
+    "models": [
+      "Claude Opus 5.6",
+      "GPT-6.3 Astra"
+    ],
+    "tech_stack": [
+      "HTML5 / JS",
+      "互动叙事"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "大学校园主题互动选择冒险游戏，扮演 Jenny 在派对各种突发状况下做出抉择，解锁不同分支结局。",
+    "how_it_was_made": "作者同时使用 GPT-6.3 Astra 与 Claude Opus 5.6 协同编写剧情分支、角色交互与浏览器前端逻辑，托管于 Devin Arcade。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/jenny-survives-a-frat-party.webp",
+    "preview_video": "assets/media/jenny-survives-a-frat-party.mp4",
+    "preview_poster": "assets/media/jenny-survives-a-frat-party.webp",
+    "likes": 34,
+    "stars": 0,
+    "posted_at": "2026-12-22",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Playable RPG & Adventure web game by @xujennyc, created with Claude Opus 5.6, GPT-6.3 Astra (HTML5 / JS, Interactive Fiction).",
+    "how_it_was_made_en": "Built with HTML5 / JS, Interactive Fiction using Claude Opus 5.6, GPT-6.3 Astra for instant browser play."
+  },
+  {
     "id": "harbor-lights-grand-prix",
     "title": "Harbor Lights Grand Prix",
     "title_zh": "Harbor Lights Grand Prix 港口大奖赛",
@@ -16047,6 +16120,41 @@
     "last_checked_at": "2026-12-31",
     "summary_en": "Playable Experimental web game by @kayshen_xu, created with GPT-6.3 Astra (HTML5 / JS).",
     "how_it_was_made_en": "Built with HTML5 / JS using GPT-6.3 Astra for instant browser play."
+  },
+  {
+    "id": "varooom-3d",
+    "title": "Varooom 3D",
+    "title_zh": "Varooom 3D 复古 60 帧竞速",
+    "play_url": "https://gvaliente.itch.io/varooom-3d",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://gvaliente.itch.io/varooom-3d",
+    "source_channel": "itch:open-source",
+    "author": "@gvaliente",
+    "author_url": "https://gvaliente.itch.io",
+    "models": [
+      "独立代码游戏"
+    ],
+    "tech_stack": [
+      "HTML5 / JS",
+      "3D 渲染"
+    ],
+    "genre": "竞速/物理",
+    "summary_zh": "itch.io 开源标签下的高帧率 3D 街机竞速游戏，主打 60FPS 丝滑过弯与复古赛道竞速体验。",
+    "how_it_was_made": "由独立开发者 @gvaliente 打造的轻量开源 60FPS 3D 赛车作品，发布于 itch.io open-source 分区。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/varooom-3d.webp",
+    "preview_video": "assets/media/varooom-3d.mp4",
+    "preview_poster": "assets/media/varooom-3d.webp",
+    "likes": 25,
+    "stars": 0,
+    "posted_at": "2021-07-02",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Playable Racing & Physics web game by @gvaliente, created with Indie Code (HTML5 / JS, 3D).",
+    "how_it_was_made_en": "Built with HTML5 / JS, 3D using Indie Code for instant browser play."
   },
   {
     "id": "pedra-branca",
@@ -17923,6 +18031,76 @@
     "last_checked_at": "2026-12-31",
     "summary_en": "Playable Experimental web game by @max7dev, created with GPT-6.3 Astra (HTML5 / JS).",
     "how_it_was_made_en": "Built with HTML5 / JS using GPT-6.3 Astra for instant browser play."
+  },
+  {
+    "id": "recoil-angels",
+    "title": "Recoil Angels",
+    "title_zh": "Recoil Angels 后坐力射击",
+    "play_url": "https://www.spawn.co/@mt_96/recoil-angels",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@mt_96/recoil-angels",
+    "source_channel": "spawn",
+    "author": "@mt_96",
+    "author_url": "https://www.spawn.co/@mt_96",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS",
+      "Spawn"
+    ],
+    "genre": "动作/平台",
+    "summary_zh": "托管于 Spawn.co 平台的 AI 原生浏览器动作射击游戏，利用武器后坐力与高速机动在网页端即时开玩。",
+    "how_it_was_made": "由创作者 @mt_96 在 Spawn.co 上通过 AI 生成并在线发布的可玩网页游戏。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/recoil-angels.webp",
+    "preview_video": "assets/media/recoil-angels.mp4",
+    "preview_poster": "assets/media/recoil-angels.webp",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Playable Action & Platformer web game by @mt_96, created with AI-Assisted (HTML5 / JS, Spawn).",
+    "how_it_was_made_en": "Built with HTML5 / JS, Spawn using AI-Assisted for instant browser play."
+  },
+  {
+    "id": "mosquito-simulator",
+    "title": "Mosquito Simulator",
+    "title_zh": "蚊子模拟器 Mosquito Simulator",
+    "play_url": "https://www.spawn.co/@timtim/mosquito-simulator",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://www.spawn.co/@timtim/mosquito-simulator",
+    "source_channel": "spawn",
+    "author": "@timtim",
+    "author_url": "https://www.spawn.co/@timtim",
+    "models": [
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS",
+      "Spawn"
+    ],
+    "genre": "策略/模拟",
+    "summary_zh": "Spawn.co 热门 AI 网页模拟游戏，以蚊子第一视角展开潜行嗡嗡骚扰与极限逃生。",
+    "how_it_was_made": "由创作者 @timtim 在 Spawn.co 平台使用 AI 辅助生成并托管发布的浏览器模拟游戏。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/mosquito-simulator.webp",
+    "preview_video": "assets/media/mosquito-simulator.mp4",
+    "preview_poster": "assets/media/mosquito-simulator.webp",
+    "likes": 20,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Playable Strategy & Sim web game by @timtim, created with AI-Assisted (HTML5 / JS, Spawn).",
+    "how_it_was_made_en": "Built with HTML5 / JS, Spawn using AI-Assisted for instant browser play."
   },
   {
     "id": "tire-money-drift-racing",
@@ -24295,6 +24473,43 @@
     "how_it_was_made_en": "Built with HTML5 / JS using Claude Opus 5.5 to generate core gameplay mechanics and scene rendering."
   },
   {
+    "id": "dungeonslash",
+    "title": "DungeonSlash – A procedural roguelike dungeon crawler in the browser",
+    "title_zh": "DungeonSlash 纯代码暗黑地牢肉鸽",
+    "play_url": "https://dungeonslash.noghartt.dev",
+    "repo_url": "https://github.com/noghartt/dungeonslash",
+    "is_open_source": true,
+    "post_url": "https://news.ycombinator.com/item?id=50689201",
+    "source_channel": "show_hn",
+    "author": "@Noghartt",
+    "author_url": "https://news.ycombinator.com/user?id=Noghartt",
+    "models": [
+      "多智能体编排",
+      "AI 辅助编程"
+    ],
+    "tech_stack": [
+      "HTML5 / JS",
+      "纯代码无素材",
+      "多智能体编排"
+    ],
+    "genre": "RPG/冒险",
+    "summary_zh": "第一人称哥特风自走棋地牢 Roguelike 浏览器游戏，包含网格背包、断肢与伤势系统、理智压力及类似 PoE 的天赋树，支持桌面与手机横屏游玩。",
+    "how_it_was_made": "作者使用自研多智能体（Agent Swarm）工具完成核心编码，自己负责审查与玩法机制校验；全作无任何外部素材文件，所有像素画面与音效均由代码程序化实时生成。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "extra_links": [],
+    "gif": "assets/media/dungeonslash.webp",
+    "preview_video": "assets/media/dungeonslash.mp4",
+    "preview_poster": "assets/media/dungeonslash.webp",
+    "likes": 2,
+    "stars": 2,
+    "posted_at": "2026-11-29",
+    "added_at": "2026-12-31",
+    "last_checked_at": "2026-12-31",
+    "summary_en": "Open-source playable RPG & Adventure browser game by @Noghartt, built with Multi-Agent, AI-Assisted and HTML5 / JS, Procedural / Zero-Asset, Multi-Agent.",
+    "how_it_was_made_en": "Built with HTML5 / JS, Procedural / Zero-Asset, Multi-Agent and Multi-Agent, AI-Assisted. Explore the GitHub repository to study its game loop, rendering, and AI coding workflow."
+  },
+  {
     "id": "a-honda-rc30-inspired-motorbike-racer",
     "title": "A Honda RC30-inspired motorbike racer",
     "title_zh": "RC30 风格摩托赛车",
@@ -25336,7 +25551,7 @@
     "stars": 0,
     "posted_at": "2026-12-15",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Open-source browser flight simulator powered by Three.js WebGPU and TSL shaders, streaming real-world satellite terrain tiles with volumetric clouds and aerodynamic physics.",
     "how_it_was_made_en": "Combines a floating-origin coordinate system to eliminate 32-bit float jitter, wing-ghosting-free volumetric cloud raymarching with dynamic checkerboard sampling, and a concise 7-line AGENTS.md quality rubric."
   },
@@ -25624,7 +25839,7 @@
     "stars": 0,
     "posted_at": "2026-12-13",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Realistic first-person shooter generated in just 18 minutes using GPT-6.3 Astra, complete with an AI-directed launch trailer and open-source Three.js/WebGL2 codebase.",
     "how_it_was_made_en": "Driven by a direct high-level prompt asking for a realistic browser FPS and matching trailer, making it a strong case study for long-horizon coding models."
   },
@@ -25908,7 +26123,7 @@
     "stars": 0,
     "posted_at": "2026-12-13",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Slay the Spire-inspired roguelike deckbuilder created in just two conversational turns, featuring a complete turn-based combat loop and card synergies.",
     "how_it_was_made_en": "Structured with clean state transitions for deck shuffling, energy economy, enemy intents, and relic buffs inside a lightweight browser codebase."
   },
@@ -26298,7 +26513,7 @@
     "stars": 0,
     "posted_at": "2026-12-24",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Atmospheric Japanese forest driving experience bathed in dappled sunlight, shipped as a smooth single-file HTML5 WebGL experience.",
     "how_it_was_made_en": "Focuses on lighting mood, foliage shadow filtering, and streamlined single-file packaging that runs offline in any modern browser."
   },
@@ -26334,7 +26549,7 @@
     "stars": 0,
     "posted_at": "2026-12-13",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "HDR-lit Minecraft-style voxel sandbox built in 19 minutes with block placement, destruction, and real-time day-night atmospheric lighting.",
     "how_it_was_made_en": "Uses chunk-meshed WebGL voxel rendering paired with HDR tone mapping and dynamic sky illumination generated through rapid AI iteration."
   },
@@ -26370,7 +26585,7 @@
     "stars": 0,
     "posted_at": "2026-12-01",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Open-source WebGL2 deferred HDR browser engine (Aether Engine) powering both a photorealistic voxel world (VoxelCraft) and an RTS game (Reinos) with procedural PBR textures and audio.",
     "how_it_was_made_en": "Implements an 11-pass deferred HDR render graph (cascaded shadows, 3-MRT G-buffer, SSAO, TAA with 16-sample Halton jitter, overlayScene for first-person tools, Bloom, and Tonemap) plus deterministic Float32 procedural PBR synthesis."
   },
@@ -26406,7 +26621,7 @@
     "stars": 0,
     "posted_at": "2026-11-10",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "3D desert action game where you ride a giant sandworm across procedural dunes — 220 KB and 3,400 lines of open-source vanilla JS with zero external models or textures.",
     "how_it_was_made_en": "Built in 16 native JS files by first locking lighting in a static look-dev frame and isolated asset lab (lab.html), then deforming a straight worm mesh on the GPU via a float spine DataTexture and customDepthMaterial shadow bending."
   },
@@ -26442,7 +26657,7 @@
     "stars": 0,
     "posted_at": "2026-11-17",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Custom 3D neighborhood flying mini-game built for a local café, recreating 7,970 surrounding buildings where you collect 5 coffee beans and land on the rooftop.",
     "how_it_was_made_en": "Streams real OpenStreetMap building footprints into Three.js geometry and layers playful arcade flight controls on top of a real-world neighborhood."
   },
@@ -26478,7 +26693,7 @@
     "stars": 0,
     "posted_at": "2026-12-25",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Cinematic Monaco F1 street circuit racer that swoops from a balcony into the cockpit, challenging you to charge from P4 to the podium in two laps.",
     "how_it_was_made_en": "Pairs a choreographed camera intro transition with arcade-sim cornering physics and dense street-circuit track dressing in Three.js."
   },
@@ -26514,7 +26729,7 @@
     "stars": 0,
     "posted_at": "2026-12-23",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Close-quarters arena melee brawler featuring real-time destructible environments, shipping both a Godot project and a Three.js browser prototype.",
     "how_it_was_made_en": "Demonstrates cross-engine prototyping with destructible arena geometry, hit-stop combat feel, and open-source Godot + WebGL implementations."
   },
@@ -26550,7 +26765,7 @@
     "stars": 0,
     "posted_at": "2026-12-25",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Chaotic arcade auto-rickshaw racer weaving between elevated metro pillars along Bengaluru's MG Road at breakneck speed.",
     "how_it_was_made_en": "Combines tight lane-dodging arcade physics, procedural urban traffic obstacles, and playful local flavor in an open-source web build."
   },
@@ -26586,7 +26801,7 @@
     "stars": 0,
     "posted_at": "2026-12-30",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Open-source 3D open-world motorcycle exploration simulator built with Three.js and WebGL2, playable on both desktop and mobile browsers.",
     "how_it_was_made_en": "Includes full vehicle suspension physics tuning, chunked terrain streaming, and responsive touch controls in an approachable GitHub repo."
   },
@@ -26622,7 +26837,7 @@
     "stars": 0,
     "posted_at": "2026-12-30",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Open-source 1:1 scale browser exploration experience recreating the Miraflores district of Lima, Peru directly in WebGL.",
     "how_it_was_made_en": "Uses real geographic data to reconstruct streets, coastal cliffs, and neighborhood scale with lightweight browser rendering."
   },
@@ -26658,7 +26873,7 @@
     "stars": 0,
     "posted_at": "2026-12-30",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Open-source 3D street-level city driving and free-roam browser game recreating the roads and landmarks of Fall River, Massachusetts.",
     "how_it_was_made_en": "Streams street-scale geometry and vehicle driving controls cleanly in JavaScript so players can explore a real town right in the browser."
   },
@@ -26694,7 +26909,7 @@
     "stars": 0,
     "posted_at": "2026-12-30",
     "added_at": "2026-12-30",
-    "last_checked_at": "2026-12-30",
+    "last_checked_at": "2026-12-31",
     "summary_en": "Lightweight open-source HTML5 endless runner playable instantly in the browser with a clean, beginner-friendly codebase.",
     "how_it_was_made_en": "A great starter repo for learning game loops, obstacle spawning, collision detection, and responsive controls in vanilla HTML5/JS."
   },

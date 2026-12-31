@@ -2,9 +2,9 @@
 
 每天自动发现并整理的**浏览器可玩 AI 代码游戏**索引站，面向游戏开发爱好者：既能直接点开试玩，也重点整理 **GitHub 开源源码** 与 **制作思路/提示词拆解**。
 
-- **已收录可玩游戏**：777 款
-- **含 GitHub 开源源码**：35 款
-- **含制作方法/提示词拆解**：777 款
+- **已收录可玩游戏**：783 款
+- **含 GitHub 开源源码**：36 款
+- **含制作方法/提示词拆解**：783 款
 - **最近更新**：2026-12-31
 - **在线浏览（带检索与多维筛选）**：https://ggyiyi888-ship-it.github.io/ai-game-atlas/
 
@@ -40,8 +40,8 @@
 | **Ashfall · 可破坏竞技场格斗** `开源` | 动作/平台 · Three.js · Godot | 非常稀缺的『同一玩法双引擎对照』仓库：可直接对比 AI 在 Three.js 网页原型和 Godot 正式工程里的架构组织差异。 | [试玩](https://github.com/duolahypercho/ashfall) · [源码](https://github.com/duolahypercho/ashfall) · [原帖](https://x.com/ziwenxu_/status/2135470236703117597) |
 | **Swalpa Adjust · 班加罗尔三轮车飙车** `开源` | 竞速/物理 · Three.js · HTML5 / JS | 用强地域题材包裹经典三线躲避/漂移街机核心循环，开源代码展示了轻量障碍物池化复用与节奏提速曲线。 | [试玩](https://github.com/ritikramuka/roadrash-bangalore) · [源码](https://github.com/ritikramuka/roadrash-bangalore) · [原帖](https://x.com/ritik_ramuka16/status/2136065761630446033) |
 | **Dustline 2D 越野赛车** `开源` | 动作/平台 · Canvas 2D | 开源项目（详见 GitHub README）：# Dustline An endless side-view rally for Windows x64. Cross the me | [试玩](https://github.com/w-ahmad/Dustline) · [源码](https://github.com/w-ahmad/dustline) · [原帖](https://x.com/_waheedahmad/status/2133179434199077363) |
+| **DungeonSlash 纯代码暗黑地牢肉鸽** `开源` | RPG/冒险 · HTML5 / JS · 纯代码无素材 | 作者使用自研多智能体（Agent Swarm）工具完成核心编码，自己负责审查与玩法机制校验；全作无任何外部素材文件，所有像素画面与音效均由代码程序化实时生成。 | [试玩](https://dungeonslash.noghartt.dev) · [源码](https://github.com/noghartt/dungeonslash) · [原帖](https://news.ycombinator.com/item?id=50689201) |
 | **frost-survival-defense** `开源` | 策略/模拟 · Three.js · WebGL2 | 开源项目（详见 GitHub README）：# 寒霜火爐 · Frostbound Furnace A browser-based 3D **tower-defense / su | [试玩](https://liu11-21.github.io/frost-survival-defense) · [源码](https://github.com/liu11-21/frost-survival-defense) |
-| **Vanilla Roguelike – My 5-Year Solo Ruby Project Now OSS** `开源` | 动作/平台 · 纯代码无素材 | 开源项目（详见 GitHub README）：# Vanilla Roguelike [](https://github.com/Davidslv/vanilla-roguelik | [试玩](https://github.com/Davidslv/vanilla-roguelike) · [源码](https://github.com/davidslv/vanilla-roguelike) · [原帖](https://news.ycombinator.com/item?id=45572984) |
 
 ## 免责声明与移除申请
 

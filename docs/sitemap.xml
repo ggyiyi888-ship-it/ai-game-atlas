@@ -464,6 +464,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/dustline.html"/>
   </url>
   <url>
+    <loc>https://xiayxi.com/guides/dungeonslash.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/dungeonslash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/dungeonslash.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/dungeonslash.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/dungeonslash.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/dungeonslash.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/dungeonslash.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/dungeonslash.html"/>
+  </url>
+  <url>
     <loc>https://xiayxi.com/guides/frost-survival-defense.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/frost-survival-defense.html"/>
