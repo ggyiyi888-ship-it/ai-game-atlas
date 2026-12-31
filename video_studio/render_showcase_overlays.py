@@ -289,8 +289,8 @@ def render_all_overlays(
     out_dir.mkdir(parents=True, exist_ok=True)
     items = list(ep.get("items") or [])
     total = len(items)
-    slug = str(ep.get("slug") or "ep01")
-    cta_short = f"▶ Play all {total} games → xiayxi.com/en/collections/{slug}"
+    cta_short = str(ep.get("outro_cta_text") or "")
+    allow_cta = bool(ep.get("show_video_cta", False)) and bool(cta_short)
 
     hud_paths: dict[int, Path] = {}
     short_paths: dict[int, Path] = {}
@@ -309,7 +309,7 @@ def render_all_overlays(
             is_oss = bool(it.get("is_open_source") if it.get("is_open_source") is not None else g.get("is_open_source"))
             author = str(it.get("author") or g.get("author") or "Indie Creator")
 
-            cta_txt = cta_short if should_show_cta(idx, total) else ""
+            cta_txt = cta_short if should_show_cta(idx, total, allow_cta=allow_cta) else ""
             html_str = _build_hud_html(idx + 1, total, title, model_badge, is_oss, author, cta_txt)
             page.set_content(html_str, wait_until="load")
             png_path = out_dir / f"hud_{idx + 1:02d}.png"
@@ -340,13 +340,14 @@ def render_all_overlays(
                 model_badge = str(models[0]) if models else "AI Coded"
                 author = str(it.get("author") or g.get("author") or "Indie Creator")
                 hook_short = str(it.get("short_hook") or it.get("chapter_title") or title)
+                short_cta = str(ep.get("short_cta_text") or "Playable demo & repo · link in bio")
                 vhtml = _build_vertical_overlay_html(
                     idx + 1,
                     title,
                     hook_short,
                     model_badge,
                     author,
-                    "▶ PLAY FREE: XIAYXI.COM/EN (LINK IN BIO)",
+                    short_cta,
                 )
                 vpage.set_content(vhtml, wait_until="load")
                 vpng = out_dir / f"short_hud_{idx + 1:02d}.png"

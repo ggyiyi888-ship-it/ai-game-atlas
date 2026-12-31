@@ -8,15 +8,11 @@ from pathlib import Path
 from typing import Any, Callable
 
 
-def should_show_cta(idx: int, total: int) -> bool:
-    """Show the website CTA pill only on intro (first), midpoint, and outro (last)."""
-    if total <= 0:
+def should_show_cta(idx: int, total: int, allow_cta: bool = False) -> bool:
+    """Keep video frames clean and content-first; never show mid-roll URL promos unless explicitly enabled."""
+    if not allow_cta or total <= 0:
         return False
-    if idx == 0 or idx == total - 1:
-        return True
-    if total >= 4 and idx == total // 2:
-        return True
-    return False
+    return idx == total - 1
 
 
 def fmt_mmss(seconds: float) -> str:
@@ -192,25 +188,22 @@ def build_showcase_publish_pack(
         "",
         "## Video Description (Copy & Paste)",
         "```text",
-        f"▶ Play all {len(timelines)} games & browse open-source repos from this video in one place:",
-        collection_url,
-        "",
         lead,
+        "",
+        f"Playable demos & open-source repos from this episode ({len(timelines)} projects):",
+        collection_url,
         "",
         "Chapters",
         *chapters,
         "",
         "Featured Creators:",
         *credits,
-        "",
-        "Explore 780+ playable AI-coded browser games & GitHub source breakdowns:",
-        "https://xiayxi.com/en/",
         "```",
         "",
         "## Pinned Comment (Copy & Paste)",
         "```text",
-        f"🎮 Want to play the games from this video? Every playable link + GitHub repo is organized by chapter here: {collection_url}",
-        "Which one impressed you the most? Drop the number below!",
+        f"All {len(timelines)} playable demos and GitHub repos discussed in this video are organized by chapter here: {collection_url}",
+        "Which build technique or game stood out most to you?",
         "```",
         "",
         "## Tags",

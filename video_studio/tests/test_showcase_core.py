@@ -62,10 +62,10 @@ class TestShowcaseCore(unittest.TestCase):
             )
             self.assertEqual(resolved.resolve(), local_mp4.resolve())
 
-    def test_cta_overlay_appears_only_on_intro_mid_outro(self):
+    def test_cta_overlay_hidden_by_default_for_clean_content_first_videos(self):
         total = 18
-        cta_indices = [i for i in range(total) if should_show_cta(i, total)]
-        self.assertEqual(cta_indices, [0, 9, 17])
+        self.assertEqual([i for i in range(total) if should_show_cta(i, total)], [])
+        self.assertEqual([i for i in range(total) if should_show_cta(i, total, allow_cta=True)], [17])
 
     def test_publish_pack_and_collection_entry_sync_timestamps(self):
         ep = {
