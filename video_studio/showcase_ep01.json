@@ -1,0 +1,317 @@
+{
+  "slug": "ep01",
+  "published_at": "2026-12-31",
+  "youtube_url": "",
+  "channel_name": "AI Game Atlas",
+  "cover_headline": "18 CRAZY AI BROWSER GAMES",
+  "cover_badge": "PLAYABLE RIGHT NOW · 2026",
+  "title_en": "18 Insane Playable Browser Games Built With AI (Play Right Now)",
+  "title_zh": "第 1 期：18 款用 AI 写出的逆天浏览器可玩游戏（点开即玩）",
+  "alt_titles": [
+    "AI Built 18 Playable Browser Games — Every Link Inside",
+    "18 Mind-Blowing Web Games Built With GPT-6.3 Astra & Claude Opus"
+  ],
+  "lead_en": "From an 18-minute realistic shooter and a zero-asset Dune sandworm to a WebGPU satellite flight sim and Karpathy's US strategy map — play all 18 AI-coded browser games and inspect their open-source repos below.",
+  "lead_zh": "从 18 分钟生成的写实 FPS、零贴图沙丘巨虫、WebGPU 实景卫星飞行模拟器，到 Karpathy 的美国文明策略地图——本期视频全部 18 款可玩浏览器游戏与开源源码直达。",
+  "tags": [
+    "AI games",
+    "browser games",
+    "GPT-6.3 Astra",
+    "Claude Opus 5.6",
+    "Claude Fable 5.2",
+    "vibe coding",
+    "open source games",
+    "Three.js",
+    "WebGPU"
+  ],
+  "items": [
+    {
+      "game_id": "breakwater",
+      "title": "Breakwater",
+      "chapter_title": "18-Minute Realistic FPS (Breakwater)",
+      "short_hook": "AI Built This Realistic FPS in 18 Minutes",
+      "author": "@RezAIT00",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": true,
+      "highlight_en": "Realistic browser FPS generated in 18 minutes — trailer included — with full Three.js open-source code.",
+      "highlight_zh": "仅用 18 分钟生成的写实风第一人称射击游戏，附完整 Three.js 开源代码。",
+      "narration_en": [
+        "What if someone built a realistic 3D shooter in your browser in just eighteen minutes?",
+        "This first game is called Breakwater, built with GPT-6.3 Astra, and the model didn't stop at the gameplay — it even directed and cut the launch trailer you're watching right now.",
+        "Today I've got eighteen crazy browser games people are building with AI, and every single playable link plus open-source repo is organized on one clean page in the description."
+      ]
+    },
+    {
+      "game_id": "aftershock",
+      "title": "Aftershock",
+      "chapter_title": "Destroy Everything Physics (Aftershock)",
+      "short_hook": "One Prompt Built a Full Destruction Sandbox",
+      "author": "@mattshumer_",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": false,
+      "highlight_en": "One-shot physics destruction sandbox where you collapse buildings and even a capsizing cruise liner.",
+      "highlight_zh": "一次生成的高赞实时物理破坏沙盒，次日还追加了巨型邮轮倾覆地图。",
+      "narration_en": [
+        "Usually in browser games, buildings are just solid boxes you walk around.",
+        "In Aftershock, everything shatters on impact. According to the creator, GPT-6.3 Astra generated the core physics sandbox on its very first shot.",
+        "And the next day he followed up by adding a massive sinking cruise ship map called Capsize. Watching an entire structure crumble inside a regular web tab still feels unreal."
+      ]
+    },
+    {
+      "game_id": "worm-rider",
+      "title": "Worm Rider",
+      "chapter_title": "Zero-Asset Dune Sandworm (Worm Rider)",
+      "short_hook": "Zero 3D Models. Zero Textures. 16 JS Files.",
+      "author": "@AmirMushich",
+      "models": ["Claude Fable 5.2"],
+      "is_open_source": true,
+      "highlight_en": "Dune-style 3D desert game written in 16 vanilla JS files — zero external models or textures.",
+      "highlight_zh": "仅 16 个原生 JS、0 模型 0 贴图硬写出的《沙丘》风巨型沙虫 3D 动作游戏。",
+      "narration_en": [
+        "Next up is Worm Rider, and the crazy part is what's missing from the project folder.",
+        "There are zero external 3D models, zero texture packs, and zero audio files. The entire Dune-style desert world runs on sixteen vanilla JavaScript files totaling just two hundred twenty kilobytes.",
+        "Instead of animating thousands of vertices on the CPU, it bends a straight worm mesh right inside the GPU vertex shader — and the whole repo is open source."
+      ]
+    },
+    {
+      "game_id": "tailfin-an-open-source-flight-sim-for-the-browse",
+      "title": "Tailfin",
+      "chapter_title": "Real-Earth WebGPU Flight Sim (Tailfin)",
+      "short_hook": "Open-Source WebGPU Flight Sim Over Real Earth",
+      "author": "@gofelixpy",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": true,
+      "highlight_en": "Browser flight simulator streaming real satellite terrain with WebGPU volumetric clouds.",
+      "highlight_zh": "使用 Three.js WebGPU 实时流式加载真实地球卫星地形与体积云的开源飞行模拟器。",
+      "narration_en": [
+        "If you've ever wanted Microsoft Flight Simulator without a hundred-gigabyte download, check out Tailfin.",
+        "It streams real-world satellite terrain tiles straight into your browser using Three.js WebGPU, complete with volumetric clouds and aerodynamic lift.",
+        "Under the hood it uses a floating coordinate origin so the aircraft never jitters even miles from takeoff, and anyone can inspect the TypeScript source code on GitHub."
+      ]
+    },
+    {
+      "game_id": "a-one-shot-browser-game-with-no-libraries",
+      "title": "Aether Engine",
+      "chapter_title": "One-Shot 11-Pass HDR Engine (Aether)",
+      "short_hook": "An 11-Pass Deferred HDR Engine in the Browser",
+      "author": "@oviniciuslana",
+      "models": ["Claude Opus 5.5"],
+      "is_open_source": true,
+      "highlight_en": "Custom WebGL2 deferred HDR browser engine powering both a realistic voxel game and an RTS.",
+      "highlight_zh": "浏览器自研 11 级延迟 HDR 渲染管线，同一套引擎底座跑通体素与 RTS 两款游戏。",
+      "narration_en": [
+        "At first glance this looks like a realistic voxel demo, until you open the GitHub repository.",
+        "It's actually a custom eleven-pass deferred HDR WebGL2 engine built with Claude Opus 5.5, complete with cascaded shadows, ambient occlusion, temporal anti-aliasing, and procedural PBR materials generated from scratch at startup.",
+        "Even wilder, the same browser engine runs both a realistic voxel world and a full strategy game."
+      ]
+    },
+    {
+      "game_id": "salmon-run",
+      "title": "Salmon Run",
+      "chapter_title": "Play As a Sashimi Slice (Salmon Run)",
+      "short_hook": "Remember That Viral AI Salmon Meme? Now It's Playable",
+      "author": "@petergostev",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": false,
+      "highlight_en": "Turns the classic AI 'salmon swimming in a river' sashimi meme into a surprisingly addictive browser game.",
+      "highlight_zh": "把当年 AI 画错的「河里游的三文鱼刺身」经典梗做成了魔性可玩网页游戏。",
+      "narration_en": [
+        "Remember the classic AI meme where people asked for a salmon swimming in a river and got raw salmon fillets floating downstream?",
+        "Well, someone turned that exact joke into a playable browser game using GPT-6.3 Astra.",
+        "You literally play as a slice of sashimi dodging rocks and leaping upstream — and somehow it's way more fun than it has any right to be."
+      ]
+    },
+    {
+      "game_id": "starry-nightrider",
+      "title": "Starry Nightrider",
+      "chapter_title": "Cycling Through Van Gogh's Starry Night",
+      "short_hook": "Ride a Bike Inside Van Gogh's Starry Night",
+      "author": "@ebbyamir",
+      "models": ["Claude Fable 5.2"],
+      "is_open_source": false,
+      "highlight_en": "Pedal as Vincent van Gogh through a living, swirling 3D painterly reimagining of The Starry Night.",
+      "highlight_zh": "化身梵高骑车穿梭于流动笔触构成的 3D《星夜》世界。",
+      "narration_en": [
+        "Most browser games aim for either retro pixel art or clean low-poly graphics.",
+        "Starry Nightrider goes somewhere completely different — you ride a bicycle as Vincent van Gogh straight through a living 3D version of The Starry Night.",
+        "Every hill, tree, and swirling sky glows with painterly brushstrokes, making it feel more like stepping inside an interactive canvas than playing an ordinary arcade game."
+      ]
+    },
+    {
+      "game_id": "saltline-first-person-shooter",
+      "title": "Saltline FPS",
+      "chapter_title": "8-Hour Autonomous Agent FPS (Saltline)",
+      "short_hook": "An AI Agent Coded This FPS for 8 Hours Straight",
+      "author": "@felixrieseberg",
+      "models": ["Claude Fable 5.2"],
+      "is_open_source": false,
+      "highlight_en": "One initial prompt, eight hours of zero-human autonomous iteration — models, textures, and audio all procedural.",
+      "highlight_zh": "一次性提示、零人工干预连续自主迭代 8 小时，模型贴图与音效全部代码合成。",
+      "narration_en": [
+        "This next shooter is an experiment by an Anthropic engineer called Saltline.",
+        "Instead of hand-holding every bug fix, he gave Claude Fable 5.2 a single prompt and let it iterate autonomously for eight straight hours with zero human edits.",
+        "Every weapon model, coastal texture, and sound effect was synthesized purely in code — giving a real glimpse of what long-horizon coding loops can pull off."
+      ]
+    },
+    {
+      "game_id": "blockworld-hdr",
+      "title": "Blockworld HDR",
+      "chapter_title": "19-Minute HDR Minecraft Clone",
+      "short_hook": "19 Minutes to Build an HDR Voxel Sandbox",
+      "author": "@RezAIT00",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": true,
+      "highlight_en": "HDR-lit voxel sandbox built in 19 minutes with block building, destruction, and live day-night skies.",
+      "highlight_zh": "19 分钟做出的 HDR 光照体素沙盒，支持自由搭建、破坏与昼夜光影切换。",
+      "narration_en": [
+        "Voxel games are a classic benchmark for coding models, and Blockworld HDR pushes that bar way higher.",
+        "Built in just nineteen minutes with GPT-6.3 Astra, it gives you full block placement, digging, and real-time HDR day-and-night lighting right inside your browser.",
+        "The open-source repository is surprisingly readable too, so it's a great reference if you want to learn chunk meshing."
+      ]
+    },
+    {
+      "game_id": "usaciv-the-united-states-as-a-strategy-game",
+      "title": "USACiv",
+      "chapter_title": "Karpathy's Real-Data US Strategy Map",
+      "short_hook": "Karpathy Turned Real US Census Data Into Civ",
+      "author": "@karpathy",
+      "models": ["Claude Opus 5.5"],
+      "is_open_source": false,
+      "highlight_en": "Andrej Karpathy's Civilization-style US strategy game wired directly to real census, GDP, port, and power-grid datasets.",
+      "highlight_zh": "Andrej Karpathy 用 Opus 5.5 把真实美国人口、GDP、电厂与港口数据做成的《文明》策略地图。",
+      "narration_en": [
+        "Halfway through the list — remember you can grab every single game link from this episode in one click at xiayxi.com.",
+        "Number ten comes from Andrej Karpathy, who had Claude Opus 5.5 pull real US census data, GDP figures, power plants, and shipping ports to turn the entire country into a Civilization-style strategy map.",
+        "It's half interactive geography lesson and half grand strategy sandbox."
+      ]
+    },
+    {
+      "game_id": "the-little-prince-across-the-stars",
+      "title": "The Little Prince: Across the Stars",
+      "chapter_title": "Every Planet From The Little Prince in 3D",
+      "short_hook": "16 Days Turning The Little Prince Into 3D Planets",
+      "author": "@Saccc_c",
+      "models": ["Claude Opus 5.5"],
+      "is_open_source": false,
+      "highlight_en": "16-day narrative 3D adventure recreating every tiny planet from The Little Prince directly in WebGL.",
+      "highlight_zh": "耗时 16 天打磨的 3D 叙事冒险，把《小王子》里的每一颗星球做成可漫步场景。",
+      "narration_en": [
+        "Not every AI-built game has to be rushed in twenty minutes.",
+        "This creator spent sixteen days polishing The Little Prince: Across the Stars with Claude Opus 5.5, turning every tiny planet from the book into a walkable 3D diorama.",
+        "The lighting, camera framing, and gentle narrative pacing show what happens when someone treats AI as a creative partner over weeks instead of a one-shot gimmick."
+      ]
+    },
+    {
+      "game_id": "muterin-jakarta",
+      "title": "Muterin Jakarta",
+      "chapter_title": "Cruising Jakarta's Streets in a Bajaj",
+      "short_hook": "Drive a Three-Wheeler Through Jakarta in Your Browser",
+      "author": "@rsngprad",
+      "models": ["Claude Opus 5.6"],
+      "is_open_source": false,
+      "highlight_en": "Hop on a bajaj or motorbike and weave through Jakarta's lively shopfronts and bus lanes.",
+      "highlight_zh": "坐上三轮车或摩托，穿梭在雅加达充满烟火气的商铺街与公交专用道。",
+      "narration_en": [
+        "One of my favorite trends in AI web games is creators recreating their own hometowns.",
+        "Muterin Jakarta lets you hop into an iconic three-wheeler or motorbike and weave down Jakarta's bustling shopfront streets and dedicated bus lanes.",
+        "Built with Claude Opus 5.6, it's packed with charming local details you'd almost never see in a mainstream studio release."
+      ]
+    },
+    {
+      "game_id": "paintfield",
+      "title": "Paintfield",
+      "chapter_title": "5v5 WebGPU Woodland Paintball",
+      "short_hook": "Open-Source 5v5 Paintball Running on WebGPU",
+      "author": "@LoreAndLag",
+      "models": ["Claude Opus 5.6"],
+      "is_open_source": true,
+      "highlight_en": "Fast-paced 5v5 woodland paintball skirmish with four AI teammates and full WebGPU source code.",
+      "highlight_zh": "林地 5 对 5 彩弹对战，四名电脑队友协作推进，提供完整 WebGPU 开源代码。",
+      "narration_en": [
+        "If you want fast competitive action, Paintfield drops you into a five-on-five woodland paintball match alongside four AI teammates.",
+        "It runs directly on WebGPU, splashes bright paint across cover as rounds fly, and feels super snappy right out of the browser.",
+        "Best of all, the creator released the complete WebGPU source code so other devs can study how the bot squads and paint decals work."
+      ]
+    },
+    {
+      "game_id": "black-rain-requiem",
+      "title": "BLACK RAIN: Requiem",
+      "chapter_title": "50-Minute Rainy Ruins Survival FPS",
+      "short_hook": "50 Minutes for Volumetric Fog & Rain Survival FPS",
+      "author": "@TokenGremlin",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": false,
+      "highlight_en": "Atmospheric European ruins survival shooter built in 50 minutes with burning cars, rain, and thick volumetric fog.",
+      "highlight_zh": "50 分钟打造的暴雨废墟生存射击，拥有燃烧车辆、动态雨幕与浓郁体积雾氛围。",
+      "narration_en": [
+        "Moody lighting usually takes indie teams weeks to dial in, which is why BLACK RAIN: Requiem turned so many heads.",
+        "Put together in around fifty minutes with GPT-6.3 Astra, it drops you into storm-soaked European ruins lit by burning cars, slicing rain streaks, and thick volumetric fog.",
+        "Just open the URL and you're immediately inside a surprisingly tense survival shootout."
+      ]
+    },
+    {
+      "game_id": "shuto-edenfall",
+      "title": "SHUTO / EDENFALL",
+      "chapter_title": "Two Prompts to Cyberpunk Street Racing",
+      "short_hook": "2 Prompts Turned a Highway Racer Into Cyberpunk",
+      "author": "@TokenGremlin",
+      "models": ["GPT-6.3 Astra"],
+      "is_open_source": false,
+      "highlight_en": "Two prompts in ~1 hour: prompt one built an open-world highway racer, prompt two transformed the city into cyberpunk.",
+      "highlight_zh": "两条提示词耗时约 1 小时：第一条做开放世界公路赛车，第二条直接重塑成赛博朋克都市。",
+      "narration_en": [
+        "The same developer also built SHUTO EDENFALL in about an hour using just two major prompts.",
+        "Prompt one generated an open-world highway street racer; prompt two completely overhauled the entire city into a neon-soaked cyberpunk skyline.",
+        "It's a wild demonstration of how fast you can pivot art direction when your scene is driven by code instead of fixed baked assets."
+      ]
+    },
+    {
+      "game_id": "emberwick-a-pixel-metroidvania",
+      "title": "Emberwick",
+      "chapter_title": "Zero-Sprite-Sheet Pixel Metroidvania",
+      "short_hook": "No Sprite Sheets. Every Pixel Drawn Live in WebGL2.",
+      "author": "@xikhar",
+      "models": ["Claude Fable 5.2"],
+      "is_open_source": false,
+      "highlight_en": "Built in a single day with no engine and no sprite sheets — every pixel rendered procedurally in WebGL2.",
+      "highlight_zh": "一天做完的像素风银河恶魔城，无引擎无精灵图，每一帧全由 WebGL2 程序化实时渲染。",
+      "narration_en": [
+        "Emberwick looks like a handcrafted indie pixel Metroidvania, complete with moody lantern light and smooth platforming.",
+        "The twist is that there's no game engine and not a single sprite sheet anywhere — every frame of pixel art is generated live inside WebGL2 shaders.",
+        "The developer put the entire playable prototype together in a single day using Claude Fable 5.2."
+      ]
+    },
+    {
+      "game_id": "crosstown-open-world-new-york-early-preview",
+      "title": "CROSSTOWN",
+      "chapter_title": "Open-World New York in 7 Days (CROSSTOWN)",
+      "short_hook": "Can AI Build Open-World New York in 7 Days?",
+      "author": "@mattshumer_",
+      "models": ["Claude Fable 5.2"],
+      "is_open_source": false,
+      "highlight_en": "Ambitious open-world New York street driving & exploration preview built live in the browser.",
+      "highlight_zh": "「Rockstar 花 8 年，Fable 5.2 挑战 7 天」的开放世界纽约街头探索试玩版。",
+      "narration_en": [
+        "For number seventeen, the creator pitched a cheeky challenge: Rockstar took eight years, can Claude Fable 5.2 build an open-world New York in seven days?",
+        "CROSSTOWN is still an early playable slice of the city, letting you roam Manhattan-inspired streets right inside a browser tab.",
+        "Obviously it's not GTA 6, yet seeing playable urban scale spun up this fast makes you wonder where web games will be a year from now."
+      ]
+    },
+    {
+      "game_id": "komorebi",
+      "title": "Komorebi",
+      "chapter_title": "Single-HTML Japanese Forest Drive (Komorebi)",
+      "short_hook": "This Entire Japanese Forest Drive Is 1 HTML File",
+      "author": "@LexnLin",
+      "models": ["Claude Opus 5.6"],
+      "is_open_source": true,
+      "highlight_en": "Peaceful sunlit Japanese forest driving experience packaged in a single offline HTML file with open-source code.",
+      "highlight_zh": "阳光透过树叶洒下的日本森林驾驶体验，单 HTML 离线流畅运行且开源。",
+      "narration_en": [
+        "Let's end on something calm and gorgeous called Komorebi.",
+        "You simply cruise down a sunlit Japanese forest road while dappled light filters through the trees, and the entire open-source experience fits inside one offline HTML file.",
+        "Every single game and GitHub repo from today's list is waiting on one page at xiayxi.com — link is in the description and pinned comment. Tell me your favorite number below, and I'll see you in the next one."
+      ]
+    }
+  ]
+}
