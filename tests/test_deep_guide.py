@@ -155,10 +155,14 @@ class TestDeepGuidePipeline(unittest.TestCase):
             self.assertIn("《DungeonSlash》深度源码拆解", zh_html)
             self.assertIn("src/main.js", zh_html)
             self.assertIn("深度源码精读", zh_hub)
+            self.assertIn('<div class="guide-thumb">', zh_hub)
+            self.assertIn('src="../assets/media/dungeonslash.webp"', zh_hub)
 
             self.assertIn("DungeonSlash Source Breakdown: Zero-Asset Gothic Roguelike Architecture", en_html)
             self.assertIn("src/main.js", en_html)
             self.assertIn("Deep-Dive Breakdown", en_hub)
+            self.assertIn('<div class="guide-thumb">', en_hub)
+            self.assertIn('src="../../assets/media/dungeonslash.webp"', en_hub)
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_html.replace(">中文<", "><")))
 
     def test_structured_step_by_step_tutorial_validation_and_rendering(self):

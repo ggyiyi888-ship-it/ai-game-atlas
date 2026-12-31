@@ -168,10 +168,15 @@ def _page_shell(
     .doc-media video, .doc-media img {{ width: 100%; max-height: 460px; object-fit: cover; display: block; }}
     .doc-actions {{ display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }}
     .guide-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }}
-    .guide-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; transition: 0.15s; }}
-    .guide-card:hover {{ border-color: var(--accent); transform: translateY(-2px); }}
-    .guide-card h3 {{ margin: 0; font-size: 17px; line-height: 1.4; }}
-    .guide-card p {{ margin: 0; font-size: 13.5px; color: var(--muted); }}
+    .guide-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }}
+    .guide-card:hover {{ border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }}
+    .guide-thumb {{ position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }}
+    .guide-thumb img {{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }}
+    .guide-card:hover .guide-thumb img {{ transform: scale(1.04); }}
+    .guide-thumb-badge {{ position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }}
+    .guide-card-body {{ padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }}
+    .guide-card h3 {{ margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }}
+    .guide-card p {{ margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
     .bread {{ font-size: 13px; color: var(--muted); margin-bottom: 14px; }}
     .bread a {{ color: var(--accent); }}
     .guide-quickstart {{ background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }}
@@ -1275,18 +1280,30 @@ def build_seo_and_compliance_pages(
         )
         guide_pairs.append((f"/guides/{gid}.html", f"/en/guides/{gid}.html"))
 
+        cover_rel = str(g.get("preview_poster") or "").strip().lstrip("/")
+        if not cover_rel and (docs_dir / "assets" / "media" / "guides" / f"{gid}_f2.webp").exists():
+            cover_rel = f"assets/media/guides/{gid}_f2.webp"
+        if not cover_rel:
+            cover_rel = str(g.get("gif") or "").strip().lstrip("/") or "assets/no-preview.svg"
+
         flag_zh = deep_zh.get(gid)
         card_title_zh = flag_zh["headline"] if flag_zh else f"{g.get('title_zh') or g.get('title')} · 源码拆解"
         card_desc_zh = (flag_zh["lead"] if flag_zh else str(g.get("summary_zh") or ""))[:110]
         badge_zh = (
-            '<span class="badge badge-os" style="align-self:flex-start;">深度源码精读 · 含手把手教程</span>'
+            '<span class="badge badge-os">深度源码精读 · 含手把手教程</span>'
             if flag_zh
-            else '<span class="tag" style="align-self:flex-start;">开源拆解 · 5 步实战教程</span>'
+            else '<span class="badge" style="background:rgba(12,18,30,0.86);color:#cde0f8;border:1px solid rgba(130,165,215,0.4);">开源拆解 · 5 步实战教程</span>'
         )
         hub_cards_zh.append(
             f'<a class="guide-card" href="./{html.escape(gid)}.html">'
-            f'{badge_zh}<h3>{html.escape(card_title_zh)}</h3><p>{html.escape(card_desc_zh)}</p>'
-            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">进入手把手拆解教程 →</div></a>'
+            f'<div class="guide-thumb">'
+            f'<img loading="lazy" src="../{html.escape(cover_rel)}" alt="{html.escape(card_title_zh)}" onerror="this.onerror=null;this.src=\'../assets/no-preview.svg\';">'
+            f'<div class="guide-thumb-badge">{badge_zh}</div>'
+            f'</div>'
+            f'<div class="guide-card-body">'
+            f'<h3>{html.escape(card_title_zh)}</h3><p>{html.escape(card_desc_zh)}</p>'
+            f'<div style="font-size:12.5px;color:var(--accent);margin-top:auto;padding-top:4px;font-weight:600;">进入手把手拆解教程 →</div>'
+            f'</div></a>'
         )
 
         flag_en = deep_en.get(gid)
@@ -1297,14 +1314,20 @@ def build_seo_and_compliance_pages(
         card_title_en = flag_en["headline"] if flag_en else f"{raw_en_title} · Step-by-Step Build Guide"
         card_desc_en = (flag_en["lead"] if flag_en else summary_en)[:140]
         badge_en = (
-            '<span class="badge badge-os" style="align-self:flex-start;">Deep-Dive Breakdown · Step-by-Step</span>'
+            '<span class="badge badge-os">Deep-Dive Breakdown · Step-by-Step</span>'
             if flag_en
-            else '<span class="tag" style="align-self:flex-start;">Open-Source · 5-Step Tutorial</span>'
+            else '<span class="badge" style="background:rgba(12,18,30,0.86);color:#cde0f8;border:1px solid rgba(130,165,215,0.4);">Open-Source · 5-Step Tutorial</span>'
         )
         hub_cards_en.append(
             f'<a class="guide-card" href="./{html.escape(gid)}.html">'
-            f'{badge_en}<h3>{html.escape(card_title_en)}</h3><p>{html.escape(card_desc_en)}</p>'
-            f'<div style="font-size:12px;color:var(--accent);margin-top:auto;">Open step-by-step guide →</div></a>'
+            f'<div class="guide-thumb">'
+            f'<img loading="lazy" src="../../{html.escape(cover_rel)}" alt="{html.escape(card_title_en)}" onerror="this.onerror=null;this.src=\'../../assets/no-preview.svg\';">'
+            f'<div class="guide-thumb-badge">{badge_en}</div>'
+            f'</div>'
+            f'<div class="guide-card-body">'
+            f'<h3>{html.escape(card_title_en)}</h3><p>{html.escape(card_desc_en)}</p>'
+            f'<div style="font-size:12.5px;color:var(--accent);margin-top:auto;padding-top:4px;font-weight:600;">Open step-by-step guide →</div>'
+            f'</div></a>'
         )
 
     hub_zh = f"""
