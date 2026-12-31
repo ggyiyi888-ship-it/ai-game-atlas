@@ -1,1 +1,229 @@
-[]
+[
+  {
+    "slug": "ep01",
+    "published_at": "2026-12-31",
+    "youtube_url": "",
+    "title_en": "18 Insane Playable Browser Games Built With AI (Play Right Now)",
+    "title_zh": "第 1 期：18 款用 AI 写出的逆天浏览器可玩游戏（点开即玩）",
+    "lead_en": "From an 18-minute realistic shooter and a zero-asset Dune sandworm to a WebGPU satellite flight sim and Karpathy's US strategy map — play all 18 AI-coded browser games and inspect their open-source repos below.",
+    "lead_zh": "从 18 分钟生成的写实 FPS、零贴图沙丘巨虫、WebGPU 实景卫星飞行模拟器，到 Karpathy 的美国文明策略地图——本期视频全部 18 款可玩浏览器游戏与开源源码直达。",
+    "items": [
+      {
+        "num": 1,
+        "timestamp": "00:00",
+        "game_id": "breakwater",
+        "title": "Breakwater",
+        "author": "@RezAIT00",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "Realistic browser FPS generated in 18 minutes — trailer included — with full Three.js open-source code.",
+        "highlight_zh": "仅用 18 分钟生成的写实风第一人称射击游戏，附完整 Three.js 开源代码。"
+      },
+      {
+        "num": 2,
+        "timestamp": "00:29",
+        "game_id": "aftershock",
+        "title": "Aftershock",
+        "author": "@mattshumer_",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "One-shot physics destruction sandbox where you collapse buildings and even a capsizing cruise liner.",
+        "highlight_zh": "一次生成的高赞实时物理破坏沙盒，次日还追加了巨型邮轮倾覆地图。"
+      },
+      {
+        "num": 3,
+        "timestamp": "00:56",
+        "game_id": "worm-rider",
+        "title": "Worm Rider",
+        "author": "@AmirMushich",
+        "models": [
+          "Claude Fable 5.2"
+        ],
+        "highlight_en": "Dune-style 3D desert game written in 16 vanilla JS files — zero external models or textures.",
+        "highlight_zh": "仅 16 个原生 JS、0 模型 0 贴图硬写出的《沙丘》风巨型沙虫 3D 动作游戏。"
+      },
+      {
+        "num": 4,
+        "timestamp": "01:26",
+        "game_id": "tailfin-an-open-source-flight-sim-for-the-browse",
+        "title": "Tailfin",
+        "author": "@gofelixpy",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "Browser flight simulator streaming real satellite terrain with WebGPU volumetric clouds.",
+        "highlight_zh": "使用 Three.js WebGPU 实时流式加载真实地球卫星地形与体积云的开源飞行模拟器。"
+      },
+      {
+        "num": 5,
+        "timestamp": "01:53",
+        "game_id": "a-one-shot-browser-game-with-no-libraries",
+        "title": "Aether Engine",
+        "author": "@oviniciuslana",
+        "models": [
+          "Claude Opus 5.5"
+        ],
+        "highlight_en": "Custom WebGL2 deferred HDR browser engine powering both a realistic voxel game and an RTS.",
+        "highlight_zh": "浏览器自研 11 级延迟 HDR 渲染管线，同一套引擎底座跑通体素与 RTS 两款游戏。"
+      },
+      {
+        "num": 6,
+        "timestamp": "02:23",
+        "game_id": "salmon-run",
+        "title": "Salmon Run",
+        "author": "@petergostev",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "Turns the classic AI 'salmon swimming in a river' sashimi meme into a surprisingly addictive browser game.",
+        "highlight_zh": "把当年 AI 画错的「河里游的三文鱼刺身」经典梗做成了魔性可玩网页游戏。"
+      },
+      {
+        "num": 7,
+        "timestamp": "02:49",
+        "game_id": "starry-nightrider",
+        "title": "Starry Nightrider",
+        "author": "@ebbyamir",
+        "models": [
+          "Claude Fable 5.2"
+        ],
+        "highlight_en": "Pedal as Vincent van Gogh through a living, swirling 3D painterly reimagining of The Starry Night.",
+        "highlight_zh": "化身梵高骑车穿梭于流动笔触构成的 3D《星夜》世界。"
+      },
+      {
+        "num": 8,
+        "timestamp": "03:17",
+        "game_id": "saltline-first-person-shooter",
+        "title": "Saltline FPS",
+        "author": "@felixrieseberg",
+        "models": [
+          "Claude Fable 5.2"
+        ],
+        "highlight_en": "One initial prompt, eight hours of zero-human autonomous iteration — models, textures, and audio all procedural.",
+        "highlight_zh": "一次性提示、零人工干预连续自主迭代 8 小时，模型贴图与音效全部代码合成。"
+      },
+      {
+        "num": 9,
+        "timestamp": "03:40",
+        "game_id": "blockworld-hdr",
+        "title": "Blockworld HDR",
+        "author": "@RezAIT00",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "HDR-lit voxel sandbox built in 19 minutes with block building, destruction, and live day-night skies.",
+        "highlight_zh": "19 分钟做出的 HDR 光照体素沙盒，支持自由搭建、破坏与昼夜光影切换。"
+      },
+      {
+        "num": 10,
+        "timestamp": "04:07",
+        "game_id": "usaciv-the-united-states-as-a-strategy-game",
+        "title": "USACiv",
+        "author": "@karpathy",
+        "models": [
+          "Claude Opus 5.5"
+        ],
+        "highlight_en": "Andrej Karpathy's Civilization-style US strategy game wired directly to real census, GDP, port, and power-grid datasets.",
+        "highlight_zh": "Andrej Karpathy 用 Opus 5.5 把真实美国人口、GDP、电厂与港口数据做成的《文明》策略地图。"
+      },
+      {
+        "num": 11,
+        "timestamp": "04:36",
+        "game_id": "the-little-prince-across-the-stars",
+        "title": "The Little Prince: Across the Stars",
+        "author": "@Saccc_c",
+        "models": [
+          "Claude Opus 5.5"
+        ],
+        "highlight_en": "16-day narrative 3D adventure recreating every tiny planet from The Little Prince directly in WebGL.",
+        "highlight_zh": "耗时 16 天打磨的 3D 叙事冒险，把《小王子》里的每一颗星球做成可漫步场景。"
+      },
+      {
+        "num": 12,
+        "timestamp": "05:03",
+        "game_id": "muterin-jakarta",
+        "title": "Muterin Jakarta",
+        "author": "@rsngprad",
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "highlight_en": "Hop on a bajaj or motorbike and weave through Jakarta's lively shopfronts and bus lanes.",
+        "highlight_zh": "坐上三轮车或摩托，穿梭在雅加达充满烟火气的商铺街与公交专用道。"
+      },
+      {
+        "num": 13,
+        "timestamp": "05:24",
+        "game_id": "paintfield",
+        "title": "Paintfield",
+        "author": "@LoreAndLag",
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "highlight_en": "Fast-paced 5v5 woodland paintball skirmish with four AI teammates and full WebGPU source code.",
+        "highlight_zh": "林地 5 对 5 彩弹对战，四名电脑队友协作推进，提供完整 WebGPU 开源代码。"
+      },
+      {
+        "num": 14,
+        "timestamp": "05:50",
+        "game_id": "black-rain-requiem",
+        "title": "BLACK RAIN: Requiem",
+        "author": "@TokenGremlin",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "Atmospheric European ruins survival shooter built in 50 minutes with burning cars, rain, and thick volumetric fog.",
+        "highlight_zh": "50 分钟打造的暴雨废墟生存射击，拥有燃烧车辆、动态雨幕与浓郁体积雾氛围。"
+      },
+      {
+        "num": 15,
+        "timestamp": "06:16",
+        "game_id": "shuto-edenfall",
+        "title": "SHUTO / EDENFALL",
+        "author": "@TokenGremlin",
+        "models": [
+          "GPT-6.3 Astra"
+        ],
+        "highlight_en": "Two prompts in ~1 hour: prompt one built an open-world highway racer, prompt two transformed the city into cyberpunk.",
+        "highlight_zh": "两条提示词耗时约 1 小时：第一条做开放世界公路赛车，第二条直接重塑成赛博朋克都市。"
+      },
+      {
+        "num": 16,
+        "timestamp": "06:40",
+        "game_id": "emberwick-a-pixel-metroidvania",
+        "title": "Emberwick",
+        "author": "@xikhar",
+        "models": [
+          "Claude Fable 5.2"
+        ],
+        "highlight_en": "Built in a single day with no engine and no sprite sheets — every pixel rendered procedurally in WebGL2.",
+        "highlight_zh": "一天做完的像素风银河恶魔城，无引擎无精灵图，每一帧全由 WebGL2 程序化实时渲染。"
+      },
+      {
+        "num": 17,
+        "timestamp": "07:05",
+        "game_id": "crosstown-open-world-new-york-early-preview",
+        "title": "CROSSTOWN",
+        "author": "@mattshumer_",
+        "models": [
+          "Claude Fable 5.2"
+        ],
+        "highlight_en": "Ambitious open-world New York street driving & exploration preview built live in the browser.",
+        "highlight_zh": "「Rockstar 花 8 年，Fable 5.2 挑战 7 天」的开放世界纽约街头探索试玩版。"
+      },
+      {
+        "num": 18,
+        "timestamp": "07:32",
+        "game_id": "komorebi",
+        "title": "Komorebi",
+        "author": "@LexnLin",
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "highlight_en": "Peaceful sunlit Japanese forest driving experience packaged in a single offline HTML file with open-source code.",
+        "highlight_zh": "阳光透过树叶洒下的日本森林驾驶体验，单 HTML 离线流畅运行且开源。"
+      }
+    ]
+  }
+]

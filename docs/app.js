@@ -11,7 +11,8 @@
     '策略/模拟': { icon: '♟️', order: 5, en: 'Strategy & Sim' },
     '益智/解谜': { icon: '🧩', order: 6, en: 'Puzzle & Logic' },
     '沙盒/3D 探索': { icon: '🌍', order: 7, en: 'Sandbox & 3D World' },
-    '其他': { icon: '✨', order: 8, en: 'Experimental' },
+    'AI 创意实验': { icon: '🧪', order: 8, en: 'AI Demos & Experiments' },
+    '其他': { icon: '✨', order: 9, en: 'Experimental' },
   };
 
   const TAG_EN_MAP = {
@@ -63,6 +64,8 @@
     badgeMethod: 'Build Notes',
     btnPlay: '▶ Play',
     btnPlayFull: '▶ Play in Browser',
+    btnWatch: '↗ Watch Demo',
+    btnWatchFull: '↗ Watch Demo / Workflow',
     btnSource: '</> Code',
     btnSourceFull: '</> View GitHub Source',
     btnDetails: 'Details',
@@ -96,6 +99,8 @@
     badgeMethod: '含制作方法',
     btnPlay: '▶ 试玩',
     btnPlayFull: '▶ 在线试玩',
+    btnWatch: '↗ 查看作品',
+    btnWatchFull: '↗ 查看演示与制作思路',
     btnSource: '</> 源码',
     btnSourceFull: '</> 查看 GitHub 源码',
     btnDetails: '拆解',
@@ -442,7 +447,8 @@
     }
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlayFull, g.play_url));
+    const isDemo = String(g.kind || 'game') === 'demo';
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatchFull : UI.btnPlayFull, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSourceFull, g.repo_url));
     if (g.post_url && g.post_url !== g.play_url) actions.appendChild(makeLink('btn', postButtonLabel(g.post_url), g.post_url));
     els.modalBody.appendChild(actions);
@@ -533,7 +539,8 @@
     body.appendChild(meta);
 
     const actions = el('div', 'card-actions');
-    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', UI.btnPlay, g.play_url));
+    const isDemo = String(g.kind || 'game') === 'demo';
+    if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatch : UI.btnPlay, g.play_url));
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSource, g.repo_url));
     const detailBtn = el('button', 'btn', UI.btnDetails);
     detailBtn.onclick = () => openModal(g);

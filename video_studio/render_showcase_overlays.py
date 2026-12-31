@@ -3,8 +3,17 @@ from __future__ import annotations
 
 import base64
 import html
+import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
+
+STUDIO_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = STUDIO_DIR.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from video_studio.showcase_core import should_show_cta
 
@@ -243,7 +252,36 @@ def render_all_overlays(
     export_shorts_count: int = 0,
 ) -> dict[str, Any]:
     """Render 1920x1080 transparent HUD overlays, 16:9 YouTube cover, and optional 9:16 TikTok overlays."""
-    from playwright.sync_api import sync_playwright
+    try:
+        from playwright.sync_api import sync_playwright
+    except ModuleNotFoundError:
+        # Delegate to system Python (where Playwright + Chromium are installed) when running inside TTS .venv
+        sys_py = shutil.which("python") or shutil.which("python3")
+        if not sys_py or Path(sys_py).resolve() == Path(sys.executable).resolve():
+            raise
+        out_dir.mkdir(parents=True, exist_ok=True)
+        req_file = out_dir / "_render_req.json"
+        req_file.write_text(
+            json.dumps(
+                {
+                    "ep": ep,
+                    "games_by_id": games_by_id,
+                    "docs_dir": str(docs_dir),
+                    "out_dir": str(out_dir),
+                    "cover_path": str(cover_path),
+                    "export_shorts_count": export_shorts_count,
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        subprocess.run([sys_py, str(Path(__file__).resolve()), str(req_file)], check=True)
+        items_len = len(ep.get("items") or [])
+        return {
+            "hud_paths": {i: out_dir / f"hud_{i + 1:02d}.png" for i in range(items_len)},
+            "short_paths": {i: out_dir / f"short_hud_{i + 1:02d}.png" for i in range(min(export_shorts_count, items_len))},
+            "cover_path": cover_path,
+        }
 
     out_dir.mkdir(parents=True, exist_ok=True)
     items = list(ep.get("items") or [])
@@ -316,3 +354,15 @@ def render_all_overlays(
         browser.close()
 
     return {"hud_paths": hud_paths, "short_paths": short_paths, "cover_path": cover_path}
+
+
+if __name__ == "__main__":
+    req = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    render_all_overlays(
+        req["ep"],
+        games_by_id=req["games_by_id"],
+        docs_dir=Path(req["docs_dir"]),
+        out_dir=Path(req["out_dir"]),
+        cover_path=Path(req["cover_path"]),
+        export_shorts_count=int(req.get("export_shorts_count", 0)),
+    )

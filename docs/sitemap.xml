@@ -16,6 +16,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/"/>
   </url>
   <url>
+    <loc>https://xiayxi.com/collections/index.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/index.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/collections/index.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/index.html"/>
+  </url>
+  <url>
     <loc>https://xiayxi.com/guides/index.html</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/index.html"/>
@@ -70,6 +84,20 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/disclaimer.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/disclaimer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/disclaimer.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/collections/ep01.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/ep01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/ep01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/ep01.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/collections/ep01.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/ep01.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/ep01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/ep01.html"/>
   </url>
   <url>
     <loc>https://xiayxi.com/guides/openfrontio.html</loc>

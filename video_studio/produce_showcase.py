@@ -172,8 +172,8 @@ def synthesize_showcase_audio(
     cursor = 0.0
     for idx, it in enumerate(ep["items"]):
         clauses = list(it.get("narration_en") or [])
-        lead_in = 0.18 if idx == 0 else 0.28
-        tail_pad = 0.32
+        lead_in = 0.25 if idx == 0 else 0.55
+        tail_pad = 0.90 if idx < len(ep["items"]) - 1 else 1.25
         first_wav, sr_ref = sf.read(str(clause_paths[(idx, 0)]), dtype="float32")
         parts: list[np.ndarray] = [np.zeros(int(round(lead_in * sr_ref)), dtype="float32")]
         measured: list[dict[str, Any]] = []
@@ -281,6 +281,10 @@ def produce_showcase(
         hud_png = overlays["hud_paths"][idx]
         vf = build_showcase_video_filter(w, h, duration=dur, has_overlay=True, fade_in=(0.0 if idx == 0 else 0.18))
         out_clip = clip_dir / f"clip_{idx + 1:02d}.mp4"
+        if out_clip.exists() and out_clip.stat().st_size > 100_000 and abs(ffprobe_duration(out_clip) - dur) < 0.25:
+            clip_paths.append(out_clip)
+            print(f"CLIP #{idx + 1:02d} cached ({dur:.2f}s)", flush=True)
+            continue
         run_ffmpeg(
             [
                 "-stream_loop",
@@ -391,8 +395,9 @@ def produce_showcase(
         )
 
     # 5. Soft English SRT (Auto-Dubbing friendly!) + Timeline JSON + YouTube Publish Pack
+    all_subs = [s for tl in timelines for s in (tl.get("subtitles") or [])]
     srt_path = out_dir / f"{slug}_en.srt"
-    srt_path.write_text(studio_core.generate_srt(timelines), encoding="utf-8")
+    srt_path.write_text(studio_core.generate_srt(all_subs), encoding="utf-8")
 
     timeline_path = out_dir / f"{slug}_timeline.json"
     timeline_path.write_text(json.dumps(timelines, ensure_ascii=False, indent=2), encoding="utf-8")
