@@ -358,6 +358,15 @@ def _render_guide_article(
         lbl = "Source files reviewed:" if is_en else "精读源码文件："
         reviewed_html = f'<div class="tags" style="margin:0 0 16px;align-items:center;"><span style="font-size:12.5px;color:var(--muted);">{lbl}</span>{files_chips}</div>'
 
+    prompt_html = ""
+    raw_prompt = str(g.get("prompt_excerpt") or "").strip()
+    if raw_prompt and (not is_en or not has_cjk(raw_prompt)):
+        p_head = "Original Author Prompt" if is_en else "原作者原始提示词"
+        prompt_html = (
+            f'<h2>{p_head}</h2>'
+            f'<pre class="prompt-pre">{html.escape(raw_prompt)}</pre>'
+        )
+
     body = f"""
     <article class="doc-article">
       {bread}
@@ -368,6 +377,7 @@ def _render_guide_article(
       {reviewed_html}
       {media_html}
       <div class="doc-actions">{''.join(actions)}</div>
+      {prompt_html}
       {sections_html}
     </article>"""
 

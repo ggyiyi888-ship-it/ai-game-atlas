@@ -137,6 +137,7 @@ button, input, select { font: inherit; color: inherit; }
 .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 600; }
 .pill.active.mint { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
 .pill.active.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.pill.active.violet { background: rgba(168, 127, 255, 0.16); border-color: #a87fff; color: #c7abff; }
 
 .result-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
 .result-right { display: flex; align-items: center; gap: 10px; }
@@ -195,6 +196,7 @@ button, input, select { font: inherit; color: inherit; }
   backdrop-filter: blur(8px); letter-spacing: 0.01em;
 }
 .badge-os { background: rgba(12, 34, 28, 0.86); color: var(--mint); border: 1px solid rgba(46, 230, 166, 0.45); }
+.badge-prompt { background: rgba(34, 20, 56, 0.88); color: #d3b8ff; border: 1px solid rgba(168, 127, 255, 0.55); }
 .badge-method { background: rgba(38, 28, 12, 0.86); color: var(--amber); border: 1px solid rgba(255, 184, 77, 0.45); }
 .badge-genre { position: absolute; bottom: 10px; right: 10px; background: rgba(10, 13, 20, 0.82); color: var(--text); border: 1px solid var(--border); }
 
@@ -261,10 +263,26 @@ button, input, select { font: inherit; color: inherit; }
 .modal-preview { width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; background: #0d111a; }
 .modal-section h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 .modal-section p { margin: 0; font-size: 14px; color: var(--text); white-space: pre-wrap; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.prompt-head h4 { margin: 0; }
+.prompt-meta-right { display: flex; align-items: center; gap: 8px; }
+.prompt-src-tag {
+  font-size: 11px; padding: 2px 7px; border-radius: 6px;
+  background: rgba(168, 127, 255, 0.14); border: 1px solid rgba(168, 127, 255, 0.35); color: #d3b8ff;
+}
+.copy-btn {
+  padding: 3px 9px; border-radius: 7px; border: 1px solid var(--border-hi);
+  background: var(--surface-2); color: var(--text); font-size: 11.5px; cursor: pointer; transition: 0.15s;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 .prompt-pre {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg); border: 1px solid rgba(168, 127, 255, 0.32); border-radius: 10px;
   padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px; white-space: pre-wrap; word-break: break-word; max-height: 200px; overflow-y: auto;
+  font-size: 12.5px; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; margin: 0;
+}
+.creator-quote {
+  background: rgba(255, 255, 255, 0.025); border-left: 3px solid var(--accent); border-radius: 0 9px 9px 0;
+  padding: 10px 12px; font-size: 13px; color: #d7e2f4; white-space: pre-wrap; word-break: break-word; line-height: 1.55; margin: 0;
 }
 
 footer {
@@ -342,11 +360,13 @@ APP_JS = r"""(function () {
     allTech: 'All',
     picksLabel: 'Picks',
     onlyOS: '★ Open Source Only',
+    onlyPrompt: '📝 With Original Prompt',
     onlyMethod: '💡 With Build Notes',
     onlyRecent7d: '🆕 Added Last 7d',
     viewGrouped: '📦 By Genre',
     viewFlat: '▦ Flat Grid',
     badgeOS: 'Open Source',
+    badgePrompt: '📝 Prompt',
     badgeMethod: 'Build Notes',
     btnPlay: '▶ Play',
     btnPlayFull: '▶ Play in Browser',
@@ -357,7 +377,10 @@ APP_JS = r"""(function () {
     btnDetails: 'Details',
     secOverview: 'Overview',
     secHow: 'How It Was Made & Key Takeaways',
-    secPrompt: 'Public Prompt Excerpt',
+    secPrompt: 'Original Author Prompt',
+    secCreatorNote: "Creator's Original Post",
+    copyPrompt: '📋 Copy Prompt',
+    copiedPrompt: '✅ Copied',
     noSummary: 'No summary available yet.',
     noHow: 'Open the source repo or original post to explore implementation details.',
     anonCreator: 'Indie Creator',
@@ -380,11 +403,13 @@ APP_JS = r"""(function () {
     allTech: '全部',
     picksLabel: '精选',
     onlyOS: '★ 仅看开源代码',
+    onlyPrompt: '📝 含原始提示词',
     onlyMethod: '💡 仅看含制作方法',
     onlyRecent7d: '🆕 近 7 天新增',
     viewGrouped: '📦 按分类分组',
     viewFlat: '▦ 平铺网格',
     badgeOS: '开源源码',
+    badgePrompt: '📝 含提示词',
     badgeMethod: '含制作方法',
     btnPlay: '▶ 试玩',
     btnPlayFull: '▶ 在线试玩',
@@ -395,7 +420,10 @@ APP_JS = r"""(function () {
     btnDetails: '拆解',
     secOverview: '作品简介',
     secHow: '制作方法与学习要点',
-    secPrompt: '公开提示词摘录',
+    secPrompt: '原作者原始提示词',
+    secCreatorNote: '原作者发帖自述',
+    copyPrompt: '📋 复制提示词',
+    copiedPrompt: '✅ 已复制',
     noSummary: '暂无简介',
     noHow: '暂无详细拆解，可点击原帖或源码查看。',
     anonCreator: '独立开发者',
@@ -446,6 +474,7 @@ APP_JS = r"""(function () {
     sort: 'newest',
     viewMode: 'grouped', // 'grouped' | 'flat'
     onlyOpenSource: false,
+    onlyPrompt: false,
     onlyMethod: false,
     onlyRecent7d: false,
     genre: 'ALL',
@@ -615,6 +644,7 @@ APP_JS = r"""(function () {
     els.toggles.appendChild(el('span', 'pill-label', UI.picksLabel));
     const specs = [
       { key: 'onlyOpenSource', label: UI.onlyOS, cls: 'mint' },
+      { key: 'onlyPrompt', label: UI.onlyPrompt, cls: 'violet' },
       { key: 'onlyMethod', label: UI.onlyMethod, cls: 'amber' },
       { key: 'onlyRecent7d', label: UI.onlyRecent7d, cls: '' },
     ];
@@ -640,6 +670,7 @@ APP_JS = r"""(function () {
     const q = state.query.trim().toLowerCase();
     const list = state.games.filter(g => {
       if (state.onlyOpenSource && !g.is_open_source) return false;
+      if (state.onlyPrompt && !String(g.prompt_excerpt || '').trim()) return false;
       if (state.onlyMethod && !g.has_prompt_or_method) return false;
       if (state.onlyRecent7d && !isWithinDays(g.added_at, 7)) return false;
       if (state.genre !== 'ALL' && (g.genre || '其他') !== state.genre) return false;
@@ -654,6 +685,7 @@ APP_JS = r"""(function () {
         const hay = [
           g.title, g.title_zh, g.author, g.genre, displayGenre(g.genre),
           g.summary_zh, g.summary_en, g.how_it_was_made, g.how_it_was_made_en,
+          g.prompt_excerpt, g.creator_note,
           sourceBucket(g), displaySource(sourceBucket(g)),
           ...(g.models || []), ...(g.tech_stack || []),
           ...(g.models || []).map(displayTag), ...(g.tech_stack || []).map(displayTag),
@@ -745,9 +777,46 @@ APP_JS = r"""(function () {
 
     if (g.prompt_excerpt) {
       const secP = el('div', 'modal-section');
-      secP.appendChild(el('h4', '', UI.secPrompt));
+      const head = el('div', 'prompt-head');
+      head.appendChild(el('h4', '', UI.secPrompt));
+      const right = el('div', 'prompt-meta-right');
+      const srcLabels = IS_EN
+        ? { x_prompt: 'X Post', github_prompt: 'GitHub Prompt', github_claude_md: 'GitHub CLAUDE.md', websim_v1: 'Websim v1' }
+        : { x_prompt: 'X 原帖', github_prompt: 'GitHub 提示词', github_claude_md: 'GitHub CLAUDE.md', websim_v1: 'Websim 初始版' };
+      if (g.prompt_source && srcLabels[g.prompt_source]) {
+        right.appendChild(el('span', 'prompt-src-tag', srcLabels[g.prompt_source]));
+      }
+      const copyBtn = el('button', 'copy-btn', UI.copyPrompt);
+      copyBtn.type = 'button';
+      copyBtn.onclick = () => {
+        const txt = String(g.prompt_excerpt || '');
+        const done = () => {
+          copyBtn.textContent = UI.copiedPrompt;
+          setTimeout(() => { copyBtn.textContent = UI.copyPrompt; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      };
+      right.appendChild(copyBtn);
+      head.appendChild(right);
+      secP.appendChild(head);
       secP.appendChild(el('pre', 'prompt-pre', g.prompt_excerpt));
       els.modalBody.appendChild(secP);
+    }
+
+    if (g.creator_note && g.creator_note.trim() !== String(g.prompt_excerpt || '').trim()) {
+      const secN = el('div', 'modal-section');
+      secN.appendChild(el('h4', '', UI.secCreatorNote));
+      secN.appendChild(el('blockquote', 'creator-quote', g.creator_note));
+      els.modalBody.appendChild(secN);
     }
 
     const actions = el('div', 'card-actions');
@@ -807,6 +876,7 @@ APP_JS = r"""(function () {
 
     const overlay = el('div', 'badges-overlay');
     if (g.is_open_source) overlay.appendChild(el('span', 'badge badge-os', UI.badgeOS));
+    if (g.prompt_excerpt) overlay.appendChild(el('span', 'badge badge-prompt', UI.badgePrompt));
     if (g.has_prompt_or_method) overlay.appendChild(el('span', 'badge badge-method', UI.badgeMethod));
     thumb.appendChild(overlay);
     if (g.genre) thumb.appendChild(el('span', 'badge badge-genre', displayGenre(g.genre)));
@@ -940,7 +1010,7 @@ APP_JS = r"""(function () {
       ? UI.countGrouped(list.length)
       : UI.countFlat(Math.min(list.length, state.pageLimit), list.length, state.games.length);
 
-    const hasFilter = Boolean(state.query || state.onlyOpenSource || state.onlyMethod || state.onlyRecent7d || state.genre !== 'ALL' || state.source !== 'ALL' || state.tech !== 'ALL');
+    const hasFilter = Boolean(state.query || state.onlyOpenSource || state.onlyPrompt || state.onlyMethod || state.onlyRecent7d || state.genre !== 'ALL' || state.source !== 'ALL' || state.tech !== 'ALL');
     els.clearBtn.style.display = hasFilter ? '' : 'none';
 
     els.gridWrap.innerHTML = '';
@@ -981,6 +1051,7 @@ APP_JS = r"""(function () {
   els.clearBtn.addEventListener('click', () => {
     state.query = '';
     state.onlyOpenSource = false;
+    state.onlyPrompt = false;
     state.onlyMethod = false;
     state.onlyRecent7d = false;
     state.genre = 'ALL';
@@ -1317,6 +1388,8 @@ def build_site(
         "how_it_was_made",
         "has_prompt_or_method",
         "prompt_excerpt",
+        "prompt_source",
+        "creator_note",
         "extra_links",
         "gif",
         "preview_video",

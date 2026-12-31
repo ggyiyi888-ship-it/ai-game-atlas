@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/a-one-shot-browser-game-with-no-libraries.html">
   <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/a-one-shot-browser-game-with-no-libraries.html">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="../styles.css?v=66153d87">
+  <link rel="stylesheet" href="../styles.css?v=5cf411cd">
   <style>
     .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
     .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
@@ -61,6 +61,7 @@
       
       <div class="doc-media"><video src="../assets/media/a-one-shot-browser-game-with-no-libraries.mp4" poster="../assets/media/a-one-shot-browser-game-with-no-libraries.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/vinilana/browser-game-engine" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/vinilana/browser-game-engine" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/oviniciuslana/status/2103086714772463953" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      
       <h2>一、536 行 RenderPipeline.js：在浏览器里搭建 3A 级 11 步渲染图</h2><p>项目仅借用 Three.js 封装 WebGL2 缓冲与着色器，自己手写了完整的延迟 HDR 渲染管线：ShadowCascades 级联阴影 → 大气散射天空 → 3 路多目标输出 G-Buffer（3 MRT）→ 屏幕空间环境光遮蔽 SSAO → 延迟主光照 → 前向透明通道（专门处理水体折射、玻璃与特效）→ 体积光散射 → 时间性抗锯齿 TAA → 多级泛光 Bloom → 自动曝光 → 色调映射 Tonemap。</p><h2>二、图形学老手细节：16 采样 Halton 序列与 overlayScene 防武器残影</h2><p>在 RenderPipeline.js 顶部可以看到标准的 16 采样 Halton(2, 3) 低差异抖动序列，用于逐帧亚像素微移投影矩阵来消除体素边缘锯齿。更关键的是作者单独声明了 overlayScene 与 overlayCamera 用来渲染第一人称手部和火把/工具，并明确安排在 TAA 之后、Tonemap 之前合成——因为第一人称手持道具如果进入 TAA 时域历史混合，快速转动视角时会拉出非常明显的残影。</p><h2>三、零贴图程序化 PBR（TextureSynth.js）与 Web Worker 异步云层</h2><p>214 行的 TextureSynth.js 按确定性字符串种子（seedFromString）和无缝平铺噪声（TileNoise）在 Float32Array 中生成每个方块的色彩与高度场，自动求导出切线空间法线与缝隙遮蔽（Cavity AO），最终打包成 Albedo、Normal+Height、Roughness/Metalness/AO/Emission 三张标准 RGBA8 PBR 贴图。重计算量的三维云层噪声则剥离到 cloudNoise.worker.js 后台线程运行，保证主渲染帧率稳定。</p><h2>可复用的开发启发</h2><ul><li>与其让 AI 零散堆叠单局玩法，不如先搭好清晰的渲染管线与通用资产底座，再复用出多款游戏。</li><li>第一人称武器/手部模型务必在 TAA 后单独叠加（overlayScene），彻底避免挥动拖影。</li><li>用代码高度场自动推导法线与 AO，零外部贴图也能做出逼近 3A 的 PBR 立体质感。</li></ul>
     </article>
   </main>

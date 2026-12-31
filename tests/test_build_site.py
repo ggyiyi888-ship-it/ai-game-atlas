@@ -233,6 +233,47 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("最新收录", js)
             self.assertIn("Just Added", js)
 
+    def test_prompt_filter_copy_button_and_zero_cjk_leak_on_en_guide(self):
+        sample_games = [
+            {
+                "id": "prompt-game",
+                "title": "Prompt Racer",
+                "title_zh": "提示词赛车",
+                "play_url": "https://racer.example.com",
+                "repo_url": "https://github.com/u/prompt-racer",
+                "is_open_source": True,
+                "genre": "竞速/物理",
+                "models": ["GPT-6.3 Astra"],
+                "tech_stack": ["Three.js"],
+                "summary_zh": "测试带中文原始提示词的游戏。",
+                "how_it_was_made": "两轮对话完成。",
+                "has_prompt_or_method": True,
+                "prompt_excerpt": "用 Three.js 写一个霓虹雨夜赛车游戏",
+                "prompt_source": "x_prompt",
+                "creator_note": "两轮对话手搓完成",
+                "added_at": "2027-01-01",
+                "status": "active",
+            }
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            docs_dir = Path(td) / "docs"
+            readme = Path(td) / "README.md"
+            build_site(sample_games, docs_dir, readme, repo_slug="ggyiyi888-ship-it/ai-game-atlas")
+            js = (docs_dir / "app.js").read_text(encoding="utf-8")
+            self.assertIn("onlyPrompt", js)
+            self.assertIn("badge-prompt", js)
+            self.assertIn("copy-btn", js)
+            self.assertIn("creator-quote", js)
+            pub = json.loads((docs_dir / "data/games.json").read_text(encoding="utf-8"))
+            self.assertEqual(pub[0]["prompt_source"], "x_prompt")
+            self.assertEqual(pub[0]["creator_note"], "两轮对话手搓完成")
+            zh_guide = (docs_dir / "guides/prompt-game.html").read_text(encoding="utf-8")
+            en_guide = (docs_dir / "en/guides/prompt-game.html").read_text(encoding="utf-8")
+            self.assertIn("原作者原始提示词", zh_guide)
+            self.assertIn("用 Three.js 写一个霓虹雨夜赛车游戏", zh_guide)
+            en_no_switch = en_guide.replace("中文", "")
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_no_switch), "Chinese prompt leaked into EN guide!")
+
 
 if __name__ == "__main__":
     unittest.main()

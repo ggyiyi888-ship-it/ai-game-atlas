@@ -61,11 +61,13 @@
     allTech: 'All',
     picksLabel: 'Picks',
     onlyOS: '★ Open Source Only',
+    onlyPrompt: '📝 With Original Prompt',
     onlyMethod: '💡 With Build Notes',
     onlyRecent7d: '🆕 Added Last 7d',
     viewGrouped: '📦 By Genre',
     viewFlat: '▦ Flat Grid',
     badgeOS: 'Open Source',
+    badgePrompt: '📝 Prompt',
     badgeMethod: 'Build Notes',
     btnPlay: '▶ Play',
     btnPlayFull: '▶ Play in Browser',
@@ -76,7 +78,10 @@
     btnDetails: 'Details',
     secOverview: 'Overview',
     secHow: 'How It Was Made & Key Takeaways',
-    secPrompt: 'Public Prompt Excerpt',
+    secPrompt: 'Original Author Prompt',
+    secCreatorNote: "Creator's Original Post",
+    copyPrompt: '📋 Copy Prompt',
+    copiedPrompt: '✅ Copied',
     noSummary: 'No summary available yet.',
     noHow: 'Open the source repo or original post to explore implementation details.',
     anonCreator: 'Indie Creator',
@@ -99,11 +104,13 @@
     allTech: '全部',
     picksLabel: '精选',
     onlyOS: '★ 仅看开源代码',
+    onlyPrompt: '📝 含原始提示词',
     onlyMethod: '💡 仅看含制作方法',
     onlyRecent7d: '🆕 近 7 天新增',
     viewGrouped: '📦 按分类分组',
     viewFlat: '▦ 平铺网格',
     badgeOS: '开源源码',
+    badgePrompt: '📝 含提示词',
     badgeMethod: '含制作方法',
     btnPlay: '▶ 试玩',
     btnPlayFull: '▶ 在线试玩',
@@ -114,7 +121,10 @@
     btnDetails: '拆解',
     secOverview: '作品简介',
     secHow: '制作方法与学习要点',
-    secPrompt: '公开提示词摘录',
+    secPrompt: '原作者原始提示词',
+    secCreatorNote: '原作者发帖自述',
+    copyPrompt: '📋 复制提示词',
+    copiedPrompt: '✅ 已复制',
     noSummary: '暂无简介',
     noHow: '暂无详细拆解，可点击原帖或源码查看。',
     anonCreator: '独立开发者',
@@ -165,6 +175,7 @@
     sort: 'newest',
     viewMode: 'grouped', // 'grouped' | 'flat'
     onlyOpenSource: false,
+    onlyPrompt: false,
     onlyMethod: false,
     onlyRecent7d: false,
     genre: 'ALL',
@@ -334,6 +345,7 @@
     els.toggles.appendChild(el('span', 'pill-label', UI.picksLabel));
     const specs = [
       { key: 'onlyOpenSource', label: UI.onlyOS, cls: 'mint' },
+      { key: 'onlyPrompt', label: UI.onlyPrompt, cls: 'violet' },
       { key: 'onlyMethod', label: UI.onlyMethod, cls: 'amber' },
       { key: 'onlyRecent7d', label: UI.onlyRecent7d, cls: '' },
     ];
@@ -359,6 +371,7 @@
     const q = state.query.trim().toLowerCase();
     const list = state.games.filter(g => {
       if (state.onlyOpenSource && !g.is_open_source) return false;
+      if (state.onlyPrompt && !String(g.prompt_excerpt || '').trim()) return false;
       if (state.onlyMethod && !g.has_prompt_or_method) return false;
       if (state.onlyRecent7d && !isWithinDays(g.added_at, 7)) return false;
       if (state.genre !== 'ALL' && (g.genre || '其他') !== state.genre) return false;
@@ -373,6 +386,7 @@
         const hay = [
           g.title, g.title_zh, g.author, g.genre, displayGenre(g.genre),
           g.summary_zh, g.summary_en, g.how_it_was_made, g.how_it_was_made_en,
+          g.prompt_excerpt, g.creator_note,
           sourceBucket(g), displaySource(sourceBucket(g)),
           ...(g.models || []), ...(g.tech_stack || []),
           ...(g.models || []).map(displayTag), ...(g.tech_stack || []).map(displayTag),
@@ -464,9 +478,46 @@
 
     if (g.prompt_excerpt) {
       const secP = el('div', 'modal-section');
-      secP.appendChild(el('h4', '', UI.secPrompt));
+      const head = el('div', 'prompt-head');
+      head.appendChild(el('h4', '', UI.secPrompt));
+      const right = el('div', 'prompt-meta-right');
+      const srcLabels = IS_EN
+        ? { x_prompt: 'X Post', github_prompt: 'GitHub Prompt', github_claude_md: 'GitHub CLAUDE.md', websim_v1: 'Websim v1' }
+        : { x_prompt: 'X 原帖', github_prompt: 'GitHub 提示词', github_claude_md: 'GitHub CLAUDE.md', websim_v1: 'Websim 初始版' };
+      if (g.prompt_source && srcLabels[g.prompt_source]) {
+        right.appendChild(el('span', 'prompt-src-tag', srcLabels[g.prompt_source]));
+      }
+      const copyBtn = el('button', 'copy-btn', UI.copyPrompt);
+      copyBtn.type = 'button';
+      copyBtn.onclick = () => {
+        const txt = String(g.prompt_excerpt || '');
+        const done = () => {
+          copyBtn.textContent = UI.copiedPrompt;
+          setTimeout(() => { copyBtn.textContent = UI.copyPrompt; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      };
+      right.appendChild(copyBtn);
+      head.appendChild(right);
+      secP.appendChild(head);
       secP.appendChild(el('pre', 'prompt-pre', g.prompt_excerpt));
       els.modalBody.appendChild(secP);
+    }
+
+    if (g.creator_note && g.creator_note.trim() !== String(g.prompt_excerpt || '').trim()) {
+      const secN = el('div', 'modal-section');
+      secN.appendChild(el('h4', '', UI.secCreatorNote));
+      secN.appendChild(el('blockquote', 'creator-quote', g.creator_note));
+      els.modalBody.appendChild(secN);
     }
 
     const actions = el('div', 'card-actions');
@@ -526,6 +577,7 @@
 
     const overlay = el('div', 'badges-overlay');
     if (g.is_open_source) overlay.appendChild(el('span', 'badge badge-os', UI.badgeOS));
+    if (g.prompt_excerpt) overlay.appendChild(el('span', 'badge badge-prompt', UI.badgePrompt));
     if (g.has_prompt_or_method) overlay.appendChild(el('span', 'badge badge-method', UI.badgeMethod));
     thumb.appendChild(overlay);
     if (g.genre) thumb.appendChild(el('span', 'badge badge-genre', displayGenre(g.genre)));
@@ -659,7 +711,7 @@
       ? UI.countGrouped(list.length)
       : UI.countFlat(Math.min(list.length, state.pageLimit), list.length, state.games.length);
 
-    const hasFilter = Boolean(state.query || state.onlyOpenSource || state.onlyMethod || state.onlyRecent7d || state.genre !== 'ALL' || state.source !== 'ALL' || state.tech !== 'ALL');
+    const hasFilter = Boolean(state.query || state.onlyOpenSource || state.onlyPrompt || state.onlyMethod || state.onlyRecent7d || state.genre !== 'ALL' || state.source !== 'ALL' || state.tech !== 'ALL');
     els.clearBtn.style.display = hasFilter ? '' : 'none';
 
     els.gridWrap.innerHTML = '';
@@ -700,6 +752,7 @@
   els.clearBtn.addEventListener('click', () => {
     state.query = '';
     state.onlyOpenSource = false;
+    state.onlyPrompt = false;
     state.onlyMethod = false;
     state.onlyRecent7d = false;
     state.genre = 'ALL';

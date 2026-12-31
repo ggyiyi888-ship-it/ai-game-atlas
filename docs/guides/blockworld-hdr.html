@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/blockworld-hdr.html">
   <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/blockworld-hdr.html">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="../styles.css?v=66153d87">
+  <link rel="stylesheet" href="../styles.css?v=5cf411cd">
   <style>
     .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
     .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
@@ -61,6 +61,13 @@
       
       <div class="doc-media"><video src="../assets/media/blockworld-hdr.mp4" poster="../assets/media/blockworld-hdr.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/RezAIT00/agent-demos/tree/main/prompts/blockworld-hdr" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/rezait00/agent-demos" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/RezAIT00/status/2131483644208496761" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      <h2>原作者原始提示词</h2><pre class="prompt-pre">| Prompt | What it builds | Generations |
+|---|---|---|
+| The Last Second of the Year | A looping 60-second Blender flight through a single second on New Year&#x27;s Eve, from a champagne cork to the final tick of a clock tower | 1 |
+| FREEFALL | A 30-second Blender film in one continuous shot through a falling chandelier in an empty opera house | 1 |
+| The City That Blinks | A rescue craft sends a distress signal and a city of 20,000 towers answers. A 60-second Blender trailer with 64 agent briefs | 1 |
+| New York | A voxel diorama of New York City on a floating island at blue hour: one three.js HTML file and a 12-second looping video | 2 |
+| Cre</pre>
       <h2>一、项目定位与核心玩法</h2><p><strong>Blockworld HDR</strong> 属于 <strong>沙盒/3D 探索</strong> 品类，由 <strong>@RezAIT00</strong> 借助 <strong>GPT-6.3 Astra</strong> 开发并在浏览器端直接运行。19 分钟做出的 HDR 光照版 Minecraft 风格体素世界，支持自由搭建、破坏与昼夜光影切换。</p><h2>二、技术栈与实现方法拆解</h2><p>核心技术栈采用 <strong>Three.js、WebGL2、体素引擎</strong>。开启高推理档位一次构建区块网格剔除（Chunk Meshing）与 HDR 后处理管线，代码结构清晰易于二次扩展。</p><h2>三、开源学习建议</h2><ul><li>先点击上方试玩链接体验核心交互手感、镜头反馈与帧率表现，再带着问题去读源码。</li><li>克隆仓库后优先阅读入口 HTML 与主循环文件，重点观察状态更新、输入响应与渲染解耦方式。</li><li>如需用 AI 复刻同类原型，建议先让 AI 搭建最小可运行主循环与单个核心场景，再迭代视觉特效与音效。</li></ul>
     </article>
   </main>

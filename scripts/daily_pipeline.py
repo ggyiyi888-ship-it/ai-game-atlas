@@ -36,6 +36,7 @@ from scripts.enrich_and_verify import (
     patrol_existing_games,
     prepare_candidates,
 )
+from scripts.harvest_prompts import harvest_prompt_for_game
 
 SAFE_GIT_STAGE_PATHS: tuple[str, ...] = (
     "data/games.json",
@@ -248,6 +249,8 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
         "how_it_was_made": str(item.get("how_it_was_made") or "").strip(),
         "has_prompt_or_method": bool(item.get("has_prompt_or_method") or item.get("how_it_was_made") or item.get("prompt_excerpt")),
         "prompt_excerpt": str(item.get("prompt_excerpt") or "").strip(),
+        "prompt_source": str(item.get("prompt_source") or "").strip(),
+        "creator_note": str(item.get("creator_note") or "").strip(),
         "extra_links": list(item.get("extra_links") or []),
         "video_url": str(item.get("video_url") or "").strip(),
         "image_url": str(item.get("image_url") or "").strip(),
@@ -425,6 +428,18 @@ def run_commit_batch(
                     skipped_no_video += 1
                     print(f"[media] skip {norm['id']}: no valid preview video", file=sys.stderr, flush=True)
                     continue
+                if not norm.get("prompt_excerpt") or not norm.get("creator_note"):
+                    try:
+                        h_res = harvest_prompt_for_game(norm)
+                        if h_res.get("prompt_excerpt") and not norm.get("prompt_excerpt"):
+                            norm["prompt_excerpt"] = h_res["prompt_excerpt"]
+                            norm["prompt_source"] = h_res.get("prompt_source") or ""
+                            norm["has_prompt_or_method"] = True
+                        if h_res.get("creator_note") and not norm.get("creator_note"):
+                            norm["creator_note"] = h_res["creator_note"]
+                            norm["has_prompt_or_method"] = True
+                    except Exception:
+                        pass
                 _accept_entry(norm)
                 if published_added >= max_new:
                     break

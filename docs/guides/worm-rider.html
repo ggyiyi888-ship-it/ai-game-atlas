@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/worm-rider.html">
   <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/worm-rider.html">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="../styles.css?v=66153d87">
+  <link rel="stylesheet" href="../styles.css?v=5cf411cd">
   <style>
     .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
     .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
@@ -61,6 +61,7 @@
       
       <div class="doc-media"><video src="../assets/media/worm-rider.mp4" poster="../assets/media/worm-rider.webp" autoplay loop muted playsinline controls></video></div>
       <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/amirmushichge/worm-rider" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/amirmushichge/worm-rider" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/AmirMushich/status/2119937977426338283" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      
       <h2>一、为什么单次会话没写崩？先搭「资产实验室」再拼游戏</h2><p>作者在 README 中公开了完整开发顺序：没有一上来生成整套开放世界，而是先做了一张静态基准帧 look-frame-01.html 定死沙漠阳光、雾效与光比；随后建立独立的资产实验室 lab.html（支持 ?a=truck|rock|worm 参数），把卡车、岩石和巨型沙虫分别放进真实光照下逐个调到电影级质感，达标后才拼进 world.js 与 game.js，甚至顺手写了 src/capture.js 来做锁 60fps 录屏与离线音频渲染。</p><h2>二、核心源码（src/wormrig.js）：直模型 + GPU 顶点着色器实时折弯</h2><p>全文件仅 111 行。沙虫网格在 worm.js 里其实是笔直建出来的；运动时程序并不在 CPU 里改写数万个顶点，而是每帧把一条轨迹脊柱上的位置 P、切线 T、法线 N 写入一张 N × 3 大小的浮点 DataTexture（tSpine）传给显卡。随后通过 mat.onBeforeCompile 注入不到 10 行 GLSL 的 spineFrame(position.z)，在顶点着色器里用 texelFetch 插值局部标架、外积求出副法线，并叠加正弦呼吸脉冲 1 + uPulse * sin(position.z * 0.21 + uWTime * 2.4)。最老道的细节在于连阴影深度材质 customDepthMaterial 也套了同一份 bendable() 折弯逻辑——否则沙虫钻沙弯了，地上的影子仍是直的一眼穿帮。</p><h2>三、68 行纯代码沙丘声场（src/audio.js）与务实工程减法</h2><p>在没有任何外部录音文件的降级模式下，src/audio.js 靠 Web Audio 的 DynamicsCompressor 接三路噪声滤波（85Hz 低通地底轰鸣 rumble、2600Hz 带通沙砾摩擦 hiss、140Hz 低通潜沙闷响 under）以及 37Hz 正弦超低频和 4 路微失谐锯齿波铺底，由 (speed, surface, depth) 三个物理量实时驱动。同时作者果断做减法：不搞昂贵的地形网格实时形变，改用拖痕丝带（furrow ribbon）和扬尘粒子模拟破沙；动态阴影只覆盖玩家周围 150 米，远处直接预烘焙。</p><h2>可复用的开发启发</h2><ul><li>做 AI 3D 游戏前先建静态基准帧和独立资产预览页（lab.html），隔离调光调材质。</li><li>长条形柔性生物优先用浮点纹理 + GPU 顶点着色器变形，记得同步处理 customDepthMaterial 阴影。</li><li>用视觉欺骗（拖痕丝带、150 米近景动态阴影、动态降分辨率）换取浏览器端稳定 60fps。</li></ul>
     </article>
   </main>
