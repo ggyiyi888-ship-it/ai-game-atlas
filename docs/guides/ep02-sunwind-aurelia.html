@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sunwind · Aurelia · 骑车看风景时，谁来替你握车把？ | AI Game Atlas</title>
-  <meta name="description" content="山谷里的风景刚好，想转头多看一眼。可一分神，自行车就容易冲出小路。这款游戏把这个小麻烦做成了一个随时能按下的按钮。">
+  <title>Sunwind · Aurelia · 三轮提示词，一条小路管两件事 | AI Game Atlas</title>
+  <meta name="description" content="按下空格，把车把交给游戏，转动视角看路两旁的向日葵。自行车怎么知道前面有弯？花又怎么知道哪里该留出路来？这两个问题可以用同一条路线解决。">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/ep02-sunwind-aurelia.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/ep02-sunwind-aurelia.html">
@@ -104,15 +104,19 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 01:46</div>
-      <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
-      <h1>Sunwind · Aurelia · 骑车看风景时，谁来替你握车把？</h1>
-      <div class="doc-lead">山谷里的风景刚好，想转头多看一眼。可一分神，自行车就容易冲出小路。这款游戏把这个小麻烦做成了一个随时能按下的按钮。</div>
-      <div class="doc-actions"><a href="#practice" class="btn btn-os">跟做提示词与可运行示例 ↓</a><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · 本期合集</a></div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 00:54</div>
+      <div class="doc-meta"><span class="tag model">源码实读</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
+      <h1>Sunwind · Aurelia · 三轮提示词，一条小路管两件事</h1>
+      <div class="doc-lead">按下空格，把车把交给游戏，转动视角看路两旁的向日葵。自行车怎么知道前面有弯？花又怎么知道哪里该留出路来？这两个问题可以用同一条路线解决。</div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">本站编辑练习与可运行示例 ↓</a><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/sunwind-aurelia.webp" src="../assets/media/sunwind-aurelia.mp4"></video></div>
+      <section id="original" class="guide-quickstart"><h3>原作要点</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="prompt"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">作者第 1 轮提示词 · 节选中译</strong><a class="btn" href="https://x.com/TokenGremlin/status/2131657235101045177" target="_blank" rel="noopener noreferrer">原文 ↗</a></div><div style="margin-top:7px;line-height:1.6">用 Three.js 做一款精美的<br>第三人称 3D 骑行游戏，<br>场景中有一望无际的向日葵花田、<br>起伏的绿丘和蜿蜒的土路……</div></div><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">作者第 2、3 轮做法 · 概述</strong><a class="btn" href="https://x.com/TokenGremlin/status/2131657587464478921" target="_blank" rel="noopener noreferrer">原文 ↗</a></div><div style="margin-top:7px;line-height:1.6">用 Blender 细化素材<br>加入动物、水和龙</div></div></div></section><h2>01 · 第一轮就写清玩家往哪儿看</h2><p>TokenGremlin 公布的第一条提示词先定下 Three.js 和第三人称骑行视角。近处是一条蜿蜒的土路，两边铺开向日葵花田和绿色丘陵，天上还要放一座漂浮的城堡。在同一幅画面里，近处有路可循，抬头也有东西值得看。</p><h2>02 · 再用两轮补充沿途景物</h2><p>作者在另一条回复里概述了后续两轮，让 AI 用 Blender 细化素材，再加上动物、水和龙。公开说明没有把这几项逐条分配到某一轮。据作者自述，整个项目用 GPT-6.3 Astra 做了 1 小时 11 分钟。此前核对的单个 HTML 文件为 14,845,796 字节，不到 15 MB。</p><h2>03 · 让车和花都看同一条路</h2><p>自动骑行会在前方道路上选一个点，把车头转向它。车速越快，看的位置越远。布置花田时，程序先把地面切成小格，每格选一个候选位置，离路太近就跳过。改动一次道路走向，车的方向和花田边界都会跟着变。</p>
+      <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画一条弯路，给路边留一格空白。对着同一个弯，分别把前方一格和三格的位置当作骑行目标，画出两个箭头。再把弯道移到右侧。若车沿着新路走，花却还给旧路留空，就检查两处用的路线是否一致。</p></section>
+      <h2>参考资料</h2>
+      <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131553197080576035" target="_blank" rel="noopener noreferrer">TokenGremlin · X ↗</a><a class="btn" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Sunwind · Aurelia ↗</a><a class="btn" href="https://x.com/TokenGremlin/status/2131657235101045177" target="_blank" rel="noopener noreferrer">TokenGremlin · 1 ↗</a><a class="btn" href="https://x.com/TokenGremlin/status/2131657587464478921" target="_blank" rel="noopener noreferrer">TokenGremlin · 2–3 ↗</a></div>
       <section id="practice" style="scroll-margin-top:94px">
-      <h2>跟着视频做一遍 · 顺风骑行</h2>
-      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存、刷新并对照示例。这里的提示词与练习为本站教学原创，作者原作与资料见下文。</p>
+      <h2>本站编辑练习 · 顺风骑行</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存并刷新，逐步核对结果。以下提示词由本站编辑编写，用来制作独立的小游戏。</p>
       <div class="doc-actions">
         <a class="btn btn-os" href="./labs/ep02-sunwind-aurelia.html#3" target="_blank" rel="noopener">运行完成版 ↗</a>
         <a class="btn" href="./labs/ep02-sunwind-aurelia.html" download="sunwind-aurelia.html">下载单文件源码 ↓</a>
@@ -153,11 +157,7 @@
       <h2>没做对怎么改</h2>
       <div class="doc-lead">如果加速不停，碰花时立刻标记已收集，只在此刻记录一次结束时间。后续画面不要重设倒计时。</div>
       <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
-      <h2>再看原作怎么做</h2>
-    </section><h2>01 · 先核对作者的体积承诺</h2><p>TokenGremlin 说，他用 GPT-6.3 Astra 花了 1 小时 11 分钟，把世界放进单个 HTML 文件，没有使用外部素材。此次读取公开页面，HTML 正文占 14,845,796 字节，确实不到 15 MB。制作时长来自作者自述。</p><h2>02 · 让骑行和看风景分开</h2><p>页面操作说明里，W 踩踏，A 和 D 转向，空格让车沿路巡航。按 C 能在四种视角间切换。想仔细看风景，可以把循路交给巡航，自己拖动画面四处看。</p><h2>03 · 看电影结束后，记得把车还给玩家</h2><p>公开页面的内嵌脚本里有个 director 函数。按 V 进入电影模式时，它先记下巡航是否开启、界面是否隐藏，再按需打开巡航并藏起界面。退出时它会恢复先前的选择，原本就在巡航的玩家不用再按一次空格。</p>
-      <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画两列，分别记录巡航开关和界面显隐。先从手动骑行、显示界面开始，按两次 V。再从自动巡航、隐藏界面开始，重复操作。每次退出都应回到该行的初始状态。若两次退出后都变成手动，检查是否忘了保存原状态。</p></section>
-      <h2>参考资料</h2>
-      <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131553197080576035" target="_blank" rel="noopener noreferrer">TokenGremlin · X ↗</a><a class="btn" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Sunwind · Aurelia ↗</a></div>
+    </section>
       <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-el-grito-sagrado.html">← El Grito Sagrado</a><a class="btn" href="./ep02-duskward-cinder-warden-2.html">Duskward · Cinder Warden →</a></nav>
     </article>
   </main>

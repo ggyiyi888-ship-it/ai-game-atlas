@@ -3,14 +3,13 @@
     "slug": "ep02",
     "published_at": "2027-01-01",
     "youtube_url": "",
-    "title_en": "EP02 · Build 8 Game Mechanics with AI",
-    "title_zh": "第 2 期 · 用 AI 跟做 8 个游戏机制",
-    "lead_en": "Start with a blank HTML file. Follow 24 prompts, run each step, and compare the results with eight working examples. Select “Read breakdown” for the tutorial and downloadable code.",
-    "lead_zh": "从一个空的 HTML 文件开始，跟着 24 条提示词做出 8 个可运行的游戏机制。点「查看拆解」逐步复制、运行和检查，也能直接下载单文件源码。",
+    "title_en": "EP02 · How 13 AI Games Were Made",
+    "title_zh": "第 2 期 · 13 款 AI 游戏是怎么做出来的？",
+    "lead_en": "From the first prompt for a countryside bike ride to a cape with 35 bones, see how creators turned ideas into playable games. Each breakdown links to the original material and includes a step-by-step exercise by our editors. Eight also have working examples and downloadable code.",
+    "lead_zh": "从一句骑行提示词到一件用了 35 根骨骼的披风，看看创作者怎样把想法变成能玩的游戏。每篇拆解都附原始资料和本站编写的分步练习，其中 8 篇还可直接运行示例、下载源码。",
     "items": [
       {
         "num": 1,
-        "timestamp": "00:00",
         "game_id": "el-grito-sagrado",
         "title": "El Grito Sagrado",
         "title_zh": "El Grito Sagrado",
@@ -20,12 +19,11 @@
         ],
         "play_url": "https://elgritosagrado.com",
         "preview_poster": "assets/media/el-grito-sagrado.webp",
-        "highlight_en": "Courier crossing · 4 prompts",
-        "highlight_zh": "海岛送信 · 4 条跟做提示词"
+        "highlight_en": "How a family suggestion became mission 15",
+        "highlight_zh": "父亲的一个建议，怎样变成了第 15 关？"
       },
       {
         "num": 2,
-        "timestamp": "01:46",
         "game_id": "sunwind-aurelia",
         "title": "Sunwind · Aurelia",
         "title_zh": "Sunwind · Aurelia",
@@ -35,12 +33,11 @@
         ],
         "play_url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site",
         "preview_poster": "assets/media/sunwind-aurelia.webp",
-        "highlight_en": "Borrow the wind · 3 prompts",
-        "highlight_zh": "顺风骑行 · 3 条跟做提示词"
+        "highlight_en": "Three prompts, one cycling game under 15 MB",
+        "highlight_zh": "三轮提示词，做出不到 15 MB 的骑行世界"
       },
       {
         "num": 3,
-        "timestamp": "02:34",
         "game_id": "duskward-cinder-warden-2",
         "title": "Duskward · Cinder Warden",
         "title_zh": "Duskward · Cinder Warden",
@@ -50,12 +47,11 @@
         ],
         "play_url": "https://playduskward.com",
         "preview_poster": "assets/media/duskward-cinder-warden-2.webp",
-        "highlight_en": "One safe roll · 3 prompts",
-        "highlight_zh": "滚出攻击圈 · 3 条跟做提示词"
+        "highlight_en": "The same two fighters, a new rhythm for the fight",
+        "highlight_zh": "保留两个角色，重做出招节奏与特效"
       },
       {
         "num": 4,
-        "timestamp": "03:27",
         "game_id": "slopwater-2",
         "title": "Slopwater",
         "title_zh": "Slopwater",
@@ -66,12 +62,11 @@
         ],
         "play_url": "https://games.tslop.org/slopwater",
         "preview_poster": "assets/media/slopwater-2.webp",
-        "highlight_en": "Echo hunt · 3 prompts",
-        "highlight_zh": "声呐寻宝 · 3 条跟做提示词"
+        "highlight_en": "Two submarine games and one very strange reply",
+        "highlight_zh": "两款潜艇游戏，一栋会回应声呐的房子"
       },
       {
         "num": 5,
-        "timestamp": "04:24",
         "game_id": "uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac",
         "title": "Uno com Escada",
         "title_zh": "Uno com Escada",
@@ -82,12 +77,11 @@
         ],
         "play_url": "https://viktorkav.com.br/apoio/uno-com-escada/fable",
         "preview_poster": "assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.webp",
-        "highlight_en": "Roof rack · 2 prompts",
-        "highlight_zh": "会爬坡的货车 · 2 条跟做提示词"
+        "highlight_en": "How do you judge a racing game? Count the rungs.",
+        "highlight_zh": "要给赛车画质打分，先数数车顶的梯子横档"
       },
       {
         "num": 6,
-        "timestamp": "05:08",
         "game_id": "no-flat-ground",
         "title": "No Flat Ground",
         "title_zh": "No Flat Ground",
@@ -97,12 +91,11 @@
         ],
         "play_url": "https://split82.itch.io/no-flat-ground",
         "preview_poster": "assets/media/no-flat-ground.webp",
-        "highlight_en": "Bridge jump · 3 prompts",
-        "highlight_zh": "断桥飞跃 · 3 条跟做提示词"
+        "highlight_en": "The gap is easy to see. What about the turn after it?",
+        "highlight_zh": "飞过断层以后，还来得及转弯吗？"
       },
       {
         "num": 7,
-        "timestamp": "06:19",
         "game_id": "les-glaneuses-2",
         "title": "Les Glaneuses 2",
         "title_zh": "Les Glaneuses 2",
@@ -112,12 +105,11 @@
         ],
         "play_url": "https://game.nishiibe.com/ochibo2",
         "preview_poster": "assets/media/les-glaneuses-2.webp",
-        "highlight_en": "Harvest on landing · 3 prompts",
-        "highlight_zh": "落地收麦 · 3 条跟做提示词"
+        "highlight_en": "A painting, one button and a perfectly timed landing",
+        "highlight_zh": "让画里的农妇跳起来，落地那一下才是关键"
       },
       {
         "num": 8,
-        "timestamp": "07:14",
         "game_id": "oil-paint-hand-painted-game",
         "title": "Oil Paint",
         "title_zh": "Oil Paint",
@@ -127,11 +119,9 @@
         ],
         "play_url": "https://patch.gg/blendi/oil-paint",
         "preview_poster": "assets/media/oil-paint-hand-painted-game.webp",
-        "highlight_en": "Paint that sticks · 3 prompts",
-        "highlight_zh": "让颜料贴住树皮 · 3 条跟做提示词"
-      }
-    ],
-    "further_reading": [
+        "highlight_en": "Why the brushstrokes stay put as you walk",
+        "highlight_zh": "走进油画，树上的笔触为什么不会滑走？"
+      },
       {
         "num": 9,
         "game_id": "vespers-of-the-drowned",
@@ -143,8 +133,8 @@
         ],
         "play_url": "https://vespers-requiem.tokengremlin.chatgpt.site",
         "preview_poster": "assets/media/vespers-of-the-drowned.webp",
-        "highlight_en": "Why give one cape 35 bones?",
-        "highlight_zh": "一件披风为什么要用 35 根骨骼？"
+        "highlight_en": "How a cape with 35 bones follows a knight",
+        "highlight_zh": "一件披风为什么需要 35 根骨骼？"
       },
       {
         "num": 10,
@@ -157,8 +147,8 @@
         ],
         "play_url": "https://patch.gg/play/blendi/small-magic",
         "preview_poster": "assets/media/small-magic-wizard-sandbox.webp",
-        "highlight_en": "Blow up a house, then walk among the flying stones",
-        "highlight_zh": "炸掉一座房子，再走进停在空中的碎石"
+        "highlight_en": "Why the spell needs six rings before it fires",
+        "highlight_zh": "一招法术，为什么要先升起六道光圈？"
       },
       {
         "num": 11,
@@ -171,8 +161,8 @@
         ],
         "play_url": "https://wildbrush.vercel.app",
         "preview_poster": "assets/media/wildbrush.webp",
-        "highlight_en": "The kids wanted a paintbrush they could ride",
-        "highlight_zh": "孩子们选的大画笔，能打怪，也能骑着飞"
+        "highlight_en": "Four colors, four powers and a flying paintbrush",
+        "highlight_zh": "孩子们想骑着一支有四种魔力的画笔去冒险"
       },
       {
         "num": 12,
@@ -185,11 +175,27 @@
         ],
         "play_url": "https://ruhrside.com/play",
         "preview_poster": "assets/media/ruhrside-open-world-sandbox.webp",
-        "highlight_en": "Hundreds of hours spent turning a hometown into a playground",
-        "highlight_zh": "花几百小时，把记忆中的家乡做成游乐场"
+        "highlight_en": "Turning a hometown into a playable map",
+        "highlight_zh": "把熟悉的家乡变成一张能玩的地图"
       },
       {
         "num": 13,
+        "game_id": "ashline",
+        "title": "ASHLINE",
+        "title_zh": "ASHLINE",
+        "author": "@woodxbt",
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "play_url": "https://woodxbt.xyz/volcano",
+        "preview_poster": "assets/media/ashline.webp",
+        "highlight_en": "From a volcano to a ship’s deck on a single board",
+        "highlight_zh": "踩着单板从火山口一路滑到海上甲板"
+      }
+    ],
+    "further_reading": [
+      {
+        "num": 14,
         "game_id": "fold-here",
         "title": "Fold Here",
         "title_zh": "Fold Here",
@@ -203,7 +209,7 @@
         "highlight_zh": "跳过两米六，怎么就到了河对岸？"
       },
       {
-        "num": 14,
+        "num": 15,
         "game_id": "little-city-a-hand-drawn-city-builder",
         "title": "Little City",
         "title_zh": "Little City",
@@ -217,7 +223,7 @@
         "highlight_zh": "同样四块积木，搬到海边就多了一盏灯"
       },
       {
-        "num": 15,
+        "num": 16,
         "game_id": "monaco-grand-prix",
         "title": "Monaco Grand Prix",
         "title_zh": "Monaco Grand Prix",

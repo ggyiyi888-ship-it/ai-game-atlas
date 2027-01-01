@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Small Magic · 炸掉一座房子，再走进停在空中的碎石 | AI Game Atlas</title>
-  <meta name="description" content="一块石头从墙上飞出来，停在半空。你可以绕到它背后，再让它沿原路回到墙上。这个巫师沙盒里最值得拆开的地方，是同一块石头怎么接连参与两种法术。">
+  <title>Small Magic · 让龙卷风卷走一团火 | AI Game Atlas</title>
+  <meta name="description" content="按住鼠标，天空中依次升起六道光圈。炸开一间房子后，还可以换一种法术，卷起刚刚散落的石块。接下来更有意思的是，风吹到燃烧的草地上会怎样？">
   <meta name="google-adsense-account" content="ca-pub-1175815813540648">
   <link rel="canonical" href="https://xiayxi.com/guides/ep02-small-magic-wizard-sandbox.html">
   <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/ep02-small-magic-wizard-sandbox.html">
@@ -104,16 +104,51 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #10 · 06:20</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@BlendiByl · Claude Fable 5.2</span></div>
-      <h1>Small Magic · 炸掉一座房子，再走进停在空中的碎石</h1>
-      <div class="doc-lead">一块石头从墙上飞出来，停在半空。你可以绕到它背后，再让它沿原路回到墙上。这个巫师沙盒里最值得拆开的地方，是同一块石头怎么接连参与两种法术。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://patch.gg/play/blendi/small-magic" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
+      <h1>Small Magic · 让龙卷风卷走一团火</h1>
+      <div class="doc-lead">按住鼠标，天空中依次升起六道光圈。炸开一间房子后，还可以换一种法术，卷起刚刚散落的石块。接下来更有意思的是，风吹到燃烧的草地上会怎样？</div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">本站编辑练习 ↓</a><a class="btn btn-primary" href="https://patch.gg/play/blendi/small-magic" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-10" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/small-magic-wizard-sandbox.webp" src="../assets/media/small-magic-wizard-sandbox.mp4"></video></div>
-      <h2>01 · 先让房子有东西可拆</h2><p>Blendi 最初发帖时说，自己用 Claude Fable 5.2 做了一天，已有七种法术和约 1800 个可破坏的物理部件。那一版的画面靠代码生成。如今的项目说明把村庄搭建指向 src/structures.js，石块、木梁和瓦片分开摆，砸中哪一块就从哪里开始散架。</p><h2>02 · 把爆炸前的等待做成提示</h2><p>按当前法术书，按下鼠标那一刻便定好爆炸位置。接近三秒的蓄力里，六道圆环由低到高依次出现，地上的圈也越张越大。提前松手就取消。想让人知道还要按多久，看看天上还差几圈就够了。</p><h2>03 · 让世界倒退，玩家照样能走</h2><p>项目说明把记录和还原世界交给 src/time.js。沙盒里落石、火星和草叶都能停下，施法者仍可换角度观察。源码可读，项目注明 2.2.1 及以前版本按 MIT 发布，现行版本在 Patch 上署名改编，带离平台须另获许可。</p>
-      <section class="guide-quickstart"><h3>动手验证</h3><p>进沙盒，按 Tab 选 Explosion，瞄准屋角按住左键直到引爆。换 Time，短按左键停住碎石，走到侧面再长按回溯。墙应在眼前复原，你仍留在侧面。若圆环消失却没爆炸，先查是不是提前松了手。</p></section>
+      <section id="original" class="guide-quickstart"><h3>原作要点</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">玩法观察</strong></div><div style="margin-top:7px;line-height:1.6">按住左键，升起六道光圈<br>提前松开会取消法术</div></div><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">创作做法 · 概述</strong></div><div style="margin-top:7px;line-height:1.6">早期版本用代码绘制<br>七种法术，约一千八百块</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">玩法观察</strong></div><div style="margin-top:7px;line-height:1.6">龙卷风经过燃烧的草地<br>约一秒半后卷起火焰</div></div></div></section><h2>01 · 先让房子有东西可拆</h2><p>Blendi 最初发帖时说，自己用 Claude Fable 5.2 做了一天，已有七种法术和约 1800 个可破坏的物理部件。那一版的画面靠代码生成。如今的项目说明把村庄搭建指向 src/structures.js，石块、木梁和瓦片分开摆，砸中哪一块就从哪里开始散架。</p><h2>02 · 把爆炸前的等待做成提示</h2><p>按当前法术书，按下鼠标那一刻便定好爆炸位置。接近三秒的蓄力里，六道圆环由低到高依次出现，地上的圈也越张越大。提前松手就取消。想让人知道还要按多久，看看天上还差几圈就够了。</p><h2>03 · 让法术接着改变同一块草地</h2><p>按官方法术书的描述，龙卷风在燃烧的草地上停留约一秒半，就会卷起火焰，沿途继续点火。换成冰霜扫过这片草地，蔓延的火又会熄灭。想给自己的小游戏加第二个动作，可以先问一句，第一个动作留下了什么值得改变的东西？</p>
+      <section class="guide-quickstart"><h3>动手验证</h3><p>先把龙卷风引到没着火的草地上，观察它卷起什么。再让它经过着火的草地，停留约两秒。第二次应该能看到火跟着风移动。若看不出区别，把路径缩短，检查风眼有没有真正经过火场。</p></section>
       <h2>参考资料</h2>
-      <div class="doc-actions"><a class="btn" href="https://x.com/BlendiByl/status/2121594536153718972" target="_blank" rel="noopener noreferrer">Blendi · X ↗</a><a class="btn" href="https://patch.gg/games/blendi/small-magic/source" target="_blank" rel="noopener noreferrer">Patch · Source &amp; credits ↗</a><a class="btn" href="https://smallmagic.gg/spells/explosion/" target="_blank" rel="noopener noreferrer">Explosion · Spellbook ↗</a><a class="btn" href="https://smallmagic.gg/spells/time/" target="_blank" rel="noopener noreferrer">Time · Spellbook ↗</a></div>
+      <div class="doc-actions"><a class="btn" href="https://x.com/BlendiByl/status/2121594536153718972" target="_blank" rel="noopener noreferrer">Blendi · X ↗</a><a class="btn" href="https://patch.gg/games/blendi/small-magic/source" target="_blank" rel="noopener noreferrer">Patch · Source &amp; credits ↗</a><a class="btn" href="https://smallmagic.gg/spells/explosion/" target="_blank" rel="noopener noreferrer">Explosion · Spellbook ↗</a><a class="btn" href="https://smallmagic.gg/spells/tornado/" target="_blank" rel="noopener noreferrer">Tornado · Spellbook ↗</a><a class="btn" href="https://smallmagic.gg/spells/frost/" target="_blank" rel="noopener noreferrer">Frost · Spellbook ↗</a></div>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>本站编辑练习 · 会带走火星的风</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存并刷新，逐步核对结果。以下提示词由本站编辑编写，用来制作独立的小游戏。</p>
+
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 看清蓄力进度</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画九盏排成一行的陶灯和一个铜风箱。按住风箱，每 0.4 秒亮一格，依次点亮六格。提前松开就清空。满格后向右吹一次风，松开才能重新蓄力。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>按一秒松开，风不会吹出。持续按三秒，只吹一次。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 让风带上火星</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。开局点亮第三盏。风每经过一盏灯花半秒，遇到第一盏亮灯时带走一粒火星并变成琥珀色。只有带着火星的风能点亮后面的陶灯。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>前两盏保持熄灭，风吹过第三盏后，后面六盏才逐个点亮。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · 截断传递</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。加一个蓝色水雾按钮。点一次熄灭所有灯，也清除风里的火星。失去火星的风继续吹到桌边。显示亮灯总数。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>第五盏亮起后喷水，亮灯数保持为零。重置后只有第三盏亮。</p>
+
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">喷水后又亮起来，就分别查看灯和风的状态，两者都可能保存着火星。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+    </section>
       <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-vespers-of-the-drowned.html">← Vespers of the Drowned</a><a class="btn" href="./ep02-wildbrush.html">Wildbrush →</a></nav>
     </article>
   </main>

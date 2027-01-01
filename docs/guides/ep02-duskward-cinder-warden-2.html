@@ -104,15 +104,19 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #03 · 02:34</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #03 · 01:42</div>
       <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@MohammedAshraf · GPT-6.3 Astra</span></div>
       <h1>Duskward · Cinder Warden · 同一个对手，换一套出招节奏</h1>
       <div class="doc-lead">同一位首领，同一个玩家模型，换掉战斗、特效、镜头和音乐，打起来会有多大区别？Mohamed Ashraf 的两次分享，给了一条观察动作游戏的线索。</div>
-      <div class="doc-actions"><a href="#practice" class="btn btn-os">跟做提示词与可运行示例 ↓</a><a class="btn btn-primary" href="https://playduskward.com" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-03" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">本站编辑练习与可运行示例 ↓</a><a class="btn btn-primary" href="https://playduskward.com" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-03" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/duskward-cinder-warden-2.webp" src="../assets/media/duskward-cinder-warden-2.mp4"></video></div>
+      <section id="original" class="guide-quickstart"><h3>原作要点</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">创作做法 · 概述</strong></div><div style="margin-top:7px;line-height:1.6">沿用首领和玩家模型<br>重做战斗、镜头和特效</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">玩法观察</strong></div><div style="margin-top:7px;line-height:1.6">出招，看弧线的方向<br>命中，看火花的位置</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">玩法观察</strong></div><div style="margin-top:7px;line-height:1.6">逐招检查<br>余光别遮住下一次抬手</div></div></div></section><h2>01 · 先把两个角色留下来</h2><p>Ashraf 在第一条帖子里说，他把之前的 Three.js 首领战交给 GPT-6.3 Astra，沿用首领和玩家模型，重做两人交手时的表现。第二条帖子则特别提到，他想看浏览器里的特效能做到什么程度。两次分享都没有给出完整的制作指令。</p><h2>02 · 从菜单里拆出一招</h2><p>公开试玩页提供地面和空中技能，也有编辑连段和预览连段的入口。看演示时，先挑一招，记下最早能判断攻击方向的时刻，再找出命中那一刻。这样就能分清哪些光是在提醒你闪避，哪些是在告诉你打中了。</p><h2>03 · 留出看清下一招的时间</h2><p>把注意力移到命中以后。火花还在飘时，下一次抬手能不能看清？这是检查连段是否易读的办法。公开菜单能确认有连段预览，具体怎样控制光效的持续时间，仍需作者提供实现细节。</p>
+      <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画 12 格，用箭头表示来招，第 5 格画一次命中闪光，第 9 格换方向。先让余晖遮住箭头到第 10 格，再缩短到第 7 格。请朋友指出第二招往哪边打。如果两版都猜不出，先加大箭头和背景的明暗差。</p></section>
+      <h2>参考资料</h2>
+      <div class="doc-actions"><a class="btn" href="https://x.com/MohammedAshraf/status/2131510340601233874" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 1 ↗</a><a class="btn" href="https://x.com/MohammedAshraf/status/2132580143944319407" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 2 ↗</a><a class="btn" href="https://playduskward.com/" target="_blank" rel="noopener noreferrer">Duskward · Preview combo ↗</a></div>
       <section id="practice" style="scroll-margin-top:94px">
-      <h2>跟着视频做一遍 · 滚出攻击圈</h2>
-      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存、刷新并对照示例。这里的提示词与练习为本站教学原创，作者原作与资料见下文。</p>
+      <h2>本站编辑练习 · 滚出攻击圈</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存并刷新，逐步核对结果。以下提示词由本站编辑编写，用来制作独立的小游戏。</p>
       <div class="doc-actions">
         <a class="btn btn-os" href="./labs/ep02-duskward-cinder-warden-2.html#3" target="_blank" rel="noopener">运行完成版 ↗</a>
         <a class="btn" href="./labs/ep02-duskward-cinder-warden-2.html" download="duskward-cinder-warden-2.html">下载单文件源码 ↓</a>
@@ -153,11 +157,7 @@
       <h2>没做对怎么改</h2>
       <div class="doc-lead">一次攻击扣光三颗心时，判定后立即标记这次攻击已结算。只在重开时清除标记。</div>
       <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
-      <h2>再看原作怎么做</h2>
-    </section><h2>01 · 先把两个角色留下来</h2><p>Ashraf 在第一条帖子里说，他把之前的 Three.js 首领战交给 GPT-6.3 Astra，沿用首领和玩家模型，重做两人交手时的表现。第二条帖子则特别提到，他想看浏览器里的特效能做到什么程度。两次分享都没有给出完整的制作指令。</p><h2>02 · 从菜单里拆出一招</h2><p>公开试玩页提供地面和空中技能，也有编辑连段和预览连段的入口。看演示时，先挑一招，记下最早能判断攻击方向的时刻，再找出命中那一刻。这样就能分清哪些光是在提醒你闪避，哪些是在告诉你打中了。</p><h2>03 · 留出看清下一招的时间</h2><p>把注意力移到命中以后。火花还在飘时，下一次抬手能不能看清？这是检查连段是否易读的办法。公开菜单能确认有连段预览，具体怎样控制光效的持续时间，仍需作者提供实现细节。</p>
-      <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画 12 格，用箭头表示来招，第 5 格画一次命中闪光，第 9 格换方向。先让余晖遮住箭头到第 10 格，再缩短到第 7 格。请朋友指出第二招往哪边打。如果两版都猜不出，先加大箭头和背景的明暗差。</p></section>
-      <h2>参考资料</h2>
-      <div class="doc-actions"><a class="btn" href="https://x.com/MohammedAshraf/status/2131510340601233874" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 1 ↗</a><a class="btn" href="https://x.com/MohammedAshraf/status/2132580143944319407" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 2 ↗</a><a class="btn" href="https://playduskward.com/" target="_blank" rel="noopener noreferrer">Duskward · Preview combo ↗</a></div>
+    </section>
       <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-sunwind-aurelia.html">← Sunwind · Aurelia</a><a class="btn" href="./ep02-slopwater-2.html">Slopwater →</a></nav>
     </article>
   </main>

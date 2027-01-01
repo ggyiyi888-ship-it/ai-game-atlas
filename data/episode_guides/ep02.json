@@ -144,7 +144,7 @@
     }
   },
   "sunwind-aurelia": {
-    "kind": "demo",
+    "kind": "source",
     "links": [
       [
         "TokenGremlin · X",
@@ -153,45 +153,53 @@
       [
         "Sunwind · Aurelia",
         "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/"
+      ],
+      [
+        "TokenGremlin · 1",
+        "https://x.com/TokenGremlin/status/2131657235101045177"
+      ],
+      [
+        "TokenGremlin · 2–3",
+        "https://x.com/TokenGremlin/status/2131657587464478921"
       ]
     ],
     "zh": {
-      "title": "骑车看风景时，谁来替你握车把？",
-      "lead": "山谷里的风景刚好，想转头多看一眼。可一分神，自行车就容易冲出小路。这款游戏把这个小麻烦做成了一个随时能按下的按钮。",
+      "title": "三轮提示词，一条小路管两件事",
+      "lead": "按下空格，把车把交给游戏，转动视角看路两旁的向日葵。自行车怎么知道前面有弯？花又怎么知道哪里该留出路来？这两个问题可以用同一条路线解决。",
       "steps": [
         [
-          "先核对作者的体积承诺",
-          "TokenGremlin 说，他用 GPT-6.3 Astra 花了 1 小时 11 分钟，把世界放进单个 HTML 文件，没有使用外部素材。此次读取公开页面，HTML 正文占 14,845,796 字节，确实不到 15 MB。制作时长来自作者自述。"
+          "第一轮就写清玩家往哪儿看",
+          "TokenGremlin 公布的第一条提示词先定下 Three.js 和第三人称骑行视角。近处是一条蜿蜒的土路，两边铺开向日葵花田和绿色丘陵，天上还要放一座漂浮的城堡。在同一幅画面里，近处有路可循，抬头也有东西值得看。"
         ],
         [
-          "让骑行和看风景分开",
-          "页面操作说明里，W 踩踏，A 和 D 转向，空格让车沿路巡航。按 C 能在四种视角间切换。想仔细看风景，可以把循路交给巡航，自己拖动画面四处看。"
+          "再用两轮补充沿途景物",
+          "作者在另一条回复里概述了后续两轮，让 AI 用 Blender 细化素材，再加上动物、水和龙。公开说明没有把这几项逐条分配到某一轮。据作者自述，整个项目用 GPT-6.3 Astra 做了 1 小时 11 分钟。此前核对的单个 HTML 文件为 14,845,796 字节，不到 15 MB。"
         ],
         [
-          "看电影结束后，记得把车还给玩家",
-          "公开页面的内嵌脚本里有个 director 函数。按 V 进入电影模式时，它先记下巡航是否开启、界面是否隐藏，再按需打开巡航并藏起界面。退出时它会恢复先前的选择，原本就在巡航的玩家不用再按一次空格。"
+          "让车和花都看同一条路",
+          "自动骑行会在前方道路上选一个点，把车头转向它。车速越快，看的位置越远。布置花田时，程序先把地面切成小格，每格选一个候选位置，离路太近就跳过。改动一次道路走向，车的方向和花田边界都会跟着变。"
         ]
       ],
-      "try": "在纸上画两列，分别记录巡航开关和界面显隐。先从手动骑行、显示界面开始，按两次 V。再从自动巡航、隐藏界面开始，重复操作。每次退出都应回到该行的初始状态。若两次退出后都变成手动，检查是否忘了保存原状态。"
+      "try": "在纸上画一条弯路，给路边留一格空白。对着同一个弯，分别把前方一格和三格的位置当作骑行目标，画出两个箭头。再把弯道移到右侧。若车沿着新路走，花却还给旧路留空，就检查两处用的路线是否一致。"
     },
     "en": {
-      "title": "Who steers while you look at the scenery?",
-      "lead": "A valley opens up beside the trail. Turn to take in the view and you risk riding off the path. This cycling game gives that small dilemma its own button.",
+      "title": "Three prompts and one trail doing two jobs",
+      "lead": "Press Space to let the bike steer itself, then look around at the sunflowers. How does the bike know a turn is coming? How do the flowers know where to leave a gap? One trail can answer both questions.",
       "steps": [
         [
-          "Check the claim about file size",
-          "TokenGremlin says GPT-6.3 Astra helped build the world in one hour and eleven minutes, in a single HTML file with no outside assets. The public page returned 14,845,796 bytes of HTML when we checked, just under 15 MB. The development time is the creator’s own account."
+          "Set the view in the first prompt",
+          "TokenGremlin’s published first prompt calls for a third-person ride built in Three.js. A dirt trail winds between sunflower fields and rolling green hills. There’s even a floating castle overhead. The rider has a line to follow up close and something to look up at in the distance."
         ],
         [
-          "Separate riding from sightseeing",
-          "The controls assign pedaling to W, steering to A and D, and trail following to Space. C switches between four views. Let cruise mode follow the route and drag the view around to take in the landscape."
+          "Spend two more rounds on the scenery",
+          "In a separate reply the creator sums up the next two prompts. The work included refining assets in Blender and adding animals, water and dragons. The reply groups these changes together. TokenGremlin reports a total of one hour and eleven minutes with GPT-6.3 Astra. The single HTML file measured 14,845,796 bytes when checked, just under 15 MB."
         ],
         [
-          "Give the rider their controls back",
-          "Look for director in the script embedded in the public page. Pressing V for a cinematic ride records whether cruise was already on and whether the display was hidden. It then enables cruise if necessary and hides the display. On exit it restores the earlier choices, so riders who were already cruising can keep going."
+          "Let the bike and the flowers share a trail",
+          "Cruise control picks a point on the road ahead and steers toward it. At higher speeds it looks farther ahead. To plant flowers, the game divides the ground into cells and picks a candidate spot in each. It skips spots too close to the trail. Redrawing a bend changes both the steering path and the edge of the field."
         ]
       ],
-      "try": "Track two settings on paper, cruise and display visibility. Start in manual mode with the display visible and press V twice. Repeat with cruise on and the display hidden. Each run should return to its own starting state. If both end in manual mode, check whether the old cruise setting was saved."
+      "try": "Draw a winding road on squared paper. Leave one square clear on either side. Draw two steering arrows from the same bend, one aimed a square ahead and one aimed three squares ahead. Shift the bend to the right. If the bike follows the new road but flowers still avoid the old one, check which path each system reads."
     },
     "lab": {
       "name": [
@@ -262,6 +270,18 @@
       "hint": [
         "Watch the speed gauge.",
         "观察速度表。"
+      ]
+    },
+    "brief": {
+      "prompt": [
+        "Creator’s first prompt · excerpt",
+        "作者第 1 轮提示词 · 节选中译",
+        "https://x.com/TokenGremlin/status/2131657235101045177"
+      ],
+      "method": [
+        "Rounds 2 and 3 · summary",
+        "作者第 2、3 轮做法 · 概述",
+        "https://x.com/TokenGremlin/status/2131657587464478921"
       ]
     }
   },
@@ -409,6 +429,10 @@
       [
         "Slopwater · Opus 5.6",
         "https://games.tslop.org/slopwater-opus/"
+      ],
+      [
+        "Theo · Opus 5.6",
+        "https://x.com/theo/status/2135100311656366451"
       ]
     ],
     "zh": {
@@ -534,11 +558,19 @@
       ],
       [
         "fable/index.html · carLadder",
-        "https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654"
+        "https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654-L4676"
       ],
       [
         "GPT-6.3 Astra · Serra do Sol",
         "https://viktorkav.com.br/apoio/uno-com-escada/astra-6-3"
+      ],
+      [
+        "ViktorKav · X",
+        "https://x.com/ViktorKav/status/2122647483281015155"
+      ],
+      [
+        "Fiat Uno · Fable 5.2",
+        "https://viktorkav.com.br/apoio/uno-com-escada/fable"
       ]
     ],
     "zh": {
@@ -630,6 +662,13 @@
       "hint": [
         "Tap to drive.",
         "点画面启动车子。"
+      ]
+    },
+    "brief": {
+      "prompt": [
+        "Creator’s original brief · translation",
+        "作者提示词 · 摘译",
+        "https://github.com/viktorkav/uno-com-escada/blob/main/pedidos/01-circuito.txt"
       ]
     }
   },
@@ -769,6 +808,10 @@
       [
         "play.js · About & Controls",
         "https://game.nishiibe.com/ochibo2/play.js?v=1230c"
+      ],
+      [
+        "nishiibe · X",
+        "https://x.com/nishiibe/status/2136394997557776848"
       ]
     ],
     "zh": {
@@ -1056,6 +1099,67 @@
         ]
       ],
       "try": "Record a short run, a sharp turn and a roll with Space. In slow motion, track the shoulder and the lower edge separately. The shoulder should turn first, the hem should follow, then sweep aside on contact. Look for a rigid turn or a hem that suddenly disappears through the floor."
+    },
+    "workshop": {
+      "name": [
+        "A pennant that trails the mast",
+        "一面会慢半拍的旗子"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Move the mast",
+            "移动旗杆"
+          ],
+          "full": [
+            "Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw a little boat on a canal. Drag its short mast left or right, staying within the middle half of the screen. Hang a strip of yellow fabric from the top, made of seven connected sections, each 24 pixels long. For now move them all together. Return the complete index.html.",
+            "写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画一艘河上的小船。左右拖动船上的短旗杆，活动范围限定在画面中间一半。旗杆顶端挂一条黄色长旗，由七段相连的布条组成，每段长 24 像素。先让整条旗一起移动。返回完整的 index.html。"
+          ],
+          "test": [
+            "Count seven sections. The top stays attached even when the drag reverses.",
+            "能数出七段。突然反向拖动，旗子顶端也不脱离旗杆。"
+          ]
+        },
+        {
+          "title": [
+            "Delay the tip",
+            "让末端慢半拍"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Pin the top to the mast. Give each joint a horizontal speed. Apply a gentle pull toward the joint above it and a little friction. Keep adjacent points 24 pixels apart, with gravity pulling down. Return the complete index.html.",
+            "继续改上一版，保留已有功能。把顶端固定在旗杆上，给每个接点一个横向速度。让上一节轻轻拉动下一节，加一点阻力，让重力向下拉，保持相邻接点之间长 24 像素。返回完整的 index.html。"
+          ],
+          "test": [
+            "After a sharp turn the top reverses first. When you stop, the tip swings and settles.",
+            "急转时顶端先掉头。松手后末端轻摆几次才停住。"
+          ]
+        },
+        {
+          "title": [
+            "Lower the flag",
+            "降低旗杆"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Add a button to lower the top until it is 96 pixels above the deck. If the next joint would go below the deck, bend that section sideways along it. Keep all seven sections connected. Return the complete index.html.",
+            "继续改上一版，保留已有功能。加一个按钮，把悬挂点降低到甲板上方 96 像素。下一节会穿入甲板时，让它沿甲板向旁边弯。七段布条始终连在一起。返回完整的 index.html。"
+          ],
+          "test": [
+            "Lower the flag at rest, then drag. The tail lies along the deck without shrinking or vanishing.",
+            "静止时降旗，再拖动。末端贴着甲板，不缩短也不消失。"
+          ]
+        }
+      ],
+      "fix": [
+        "If the cloth disappears below the deck, test the next joint against the floor before drawing the section.",
+        "如果布条钻到甲板下，先检查下一节的位置，再画这一段。"
+      ]
+    },
+    "brief": {
+      "description": [
+        "Creator’s description · excerpt",
+        "作者自述 · 需求摘译",
+        "https://x.com/TokenGremlin/status/2131539183445446770"
+      ]
     }
   },
   "small-magic-wizard-sandbox": {
@@ -1074,13 +1178,17 @@
         "https://smallmagic.gg/spells/explosion/"
       ],
       [
-        "Time · Spellbook",
-        "https://smallmagic.gg/spells/time/"
+        "Tornado · Spellbook",
+        "https://smallmagic.gg/spells/tornado/"
+      ],
+      [
+        "Frost · Spellbook",
+        "https://smallmagic.gg/spells/frost/"
       ]
     ],
     "zh": {
-      "title": "炸掉一座房子，再走进停在空中的碎石",
-      "lead": "一块石头从墙上飞出来，停在半空。你可以绕到它背后，再让它沿原路回到墙上。这个巫师沙盒里最值得拆开的地方，是同一块石头怎么接连参与两种法术。",
+      "title": "让龙卷风卷走一团火",
+      "lead": "按住鼠标，天空中依次升起六道光圈。炸开一间房子后，还可以换一种法术，卷起刚刚散落的石块。接下来更有意思的是，风吹到燃烧的草地上会怎样？",
       "steps": [
         [
           "先让房子有东西可拆",
@@ -1091,15 +1199,15 @@
           "按当前法术书，按下鼠标那一刻便定好爆炸位置。接近三秒的蓄力里，六道圆环由低到高依次出现，地上的圈也越张越大。提前松手就取消。想让人知道还要按多久，看看天上还差几圈就够了。"
         ],
         [
-          "让世界倒退，玩家照样能走",
-          "项目说明把记录和还原世界交给 src/time.js。沙盒里落石、火星和草叶都能停下，施法者仍可换角度观察。源码可读，项目注明 2.2.1 及以前版本按 MIT 发布，现行版本在 Patch 上署名改编，带离平台须另获许可。"
+          "让法术接着改变同一块草地",
+          "按官方法术书的描述，龙卷风在燃烧的草地上停留约一秒半，就会卷起火焰，沿途继续点火。换成冰霜扫过这片草地，蔓延的火又会熄灭。想给自己的小游戏加第二个动作，可以先问一句，第一个动作留下了什么值得改变的东西？"
         ]
       ],
-      "try": "进沙盒，按 Tab 选 Explosion，瞄准屋角按住左键直到引爆。换 Time，短按左键停住碎石，走到侧面再长按回溯。墙应在眼前复原，你仍留在侧面。若圆环消失却没爆炸，先查是不是提前松了手。"
+      "try": "先把龙卷风引到没着火的草地上，观察它卷起什么。再让它经过着火的草地，停留约两秒。第二次应该能看到火跟着风移动。若看不出区别，把路径缩短，检查风眼有没有真正经过火场。"
     },
     "en": {
-      "title": "Blow up a house, then walk among the flying stones",
-      "lead": "A stone flies out of a wall and hangs in midair. Walk around it, then send it back into the gap it left behind. The interesting part of this wizard sandbox is how the same stone gets to take part in two spells.",
+      "title": "What happens when a tornado crosses a fire?",
+      "lead": "Hold down the mouse button and six rings rise into the air. Blow apart a house and another spell can pick up the debris. What happens if you steer that same whirlwind across a patch of burning grass?",
       "steps": [
         [
           "Build a house that can come apart",
@@ -1110,11 +1218,65 @@
           "The current spellbook says Explosion locks onto a spot the moment you press. Over just under three seconds, six circles appear from the bottom up as a ring widens on the ground. Let go early and the spell fizzles. Count the missing circles and you know how much longer to hold."
         ],
         [
-          "Rewind the world while you walk",
-          "The guide points to src/time.js for recording and restoring the world. Falling stones, sparks and blades of grass can all stop while you move around them. Versions through 2.2.1 were released under MIT. The current Patch license allows credited remixes on the platform and requires permission to take them elsewhere."
+          "Let two spells act on the same patch of grass",
+          "The spellbook describes how a tornado passing over burning grass for about a second and a half picks up fire. It can light more grass along its path. Sweep frost over those patches to put out the flames. When adding a second action to your own game, ask what the first one leaves behind for it to change."
         ]
       ],
-      "try": "In the sandbox, open the book with Tab. Pick Explosion and hold the left mouse button over a corner of a house until the blast. Switch to Time, tap to freeze the pieces, walk sideways and hold to rewind. The wall should rebuild while you stay put. If the circles fade without a blast, try holding longer."
+      "try": "Steer a tornado across unlit grass and watch what it carries. Repeat over a burning patch, staying there for about two seconds. The second time, look for fire travelling with the funnel. If both runs look alike, shorten the route and check whether the funnel actually touches the fire."
+    },
+    "workshop": {
+      "name": [
+        "A gust that carries sparks",
+        "会带走火星的风"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Show a charge",
+            "看清蓄力进度"
+          ],
+          "full": [
+            "Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw a row of nine clay lamps on a table. While the player holds a copper bellows, light six marks in order, one every 0.4 seconds. Releasing early clears the marks. At six, send one gust from left to right and require release before another charge. Return the complete index.html.",
+            "写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画九盏排成一行的陶灯和一个铜风箱。按住风箱，每 0.4 秒亮一格，依次点亮六格。提前松开就清空。满格后向右吹一次风，松开才能重新蓄力。返回完整的 index.html。"
+          ],
+          "test": [
+            "Release after one second to cancel. Hold three seconds for exactly one gust.",
+            "按一秒松开，风不会吹出。持续按三秒，只吹一次。"
+          ]
+        },
+        {
+          "title": [
+            "Give the gust a memory",
+            "让风带上火星"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Light the third lamp at the start. Let a gust spend half a second over each lamp. At the first lit lamp it picks up a spark and turns amber. Only a gust carrying a spark can light the next lamps. Return the complete index.html.",
+            "继续改上一版，保留已有功能。开局点亮第三盏。风每经过一盏灯花半秒，遇到第一盏亮灯时带走一粒火星并变成琥珀色。只有带着火星的风能点亮后面的陶灯。返回完整的 index.html。"
+          ],
+          "test": [
+            "The first two stay dark. The last six light in order after the gust reaches lamp three.",
+            "前两盏保持熄灭，风吹过第三盏后，后面六盏才逐个点亮。"
+          ]
+        },
+        {
+          "title": [
+            "Interrupt the chain",
+            "截断传递"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Add a blue mist button. One tap puts out all the lamps and removes the spark from any moving gust. A spent gust continues to the edge. Show the number of lit lamps. Return the complete index.html.",
+            "继续改上一版，保留已有功能。加一个蓝色水雾按钮。点一次熄灭所有灯，也清除风里的火星。失去火星的风继续吹到桌边。显示亮灯总数。返回完整的 index.html。"
+          ],
+          "test": [
+            "After lamp five lights, use mist. No lamp relights. Reset leaves only lamp three on.",
+            "第五盏亮起后喷水，亮灯数保持为零。重置后只有第三盏亮。"
+          ]
+        }
+      ],
+      "fix": [
+        "If lamps relight after mist, check the moving gust as well as the lamps. Both can carry fire.",
+        "喷水后又亮起来，就分别查看灯和风的状态，两者都可能保存着火星。"
+      ]
     }
   },
   "wildbrush": {
@@ -1174,6 +1336,60 @@
         ]
       ],
       "try": "Draw three panels with a high wall, a charging enemy and a flight path. Give a friend only the colour rules. Ask them to solve the first two panels and draw the trail in the third. Can they explain two uses for green? If you can't tell where the rider came from, try drawing a clearer bend in the trail."
+    },
+    "workshop": {
+      "name": [
+        "One seed, two uses",
+        "一粒种子的两种用法"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Pick a target",
+            "选定目标"
+          ],
+          "full": [
+            "Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw a sunny garden with a bare wall and a small cart rolling back and forth. Tapping a target sends a golden seed to it. Show the name of the object that received the seed. Return the complete index.html.",
+            "写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画一个阳光明亮的花园，一侧是空墙，另一侧是一辆来回移动的小推车。点目标就送去一粒金色种子，显示收到种子的物件名称。返回完整的 index.html。"
+          ],
+          "test": [
+            "Tap the cart as it moves. A tap in empty space should leave neither target selected.",
+            "能点中移动的车。点空白时两个目标都不选中。"
+          ]
+        },
+        {
+          "title": [
+            "Respond to the surface",
+            "让落点决定作用"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Make the same seed grow a flowering arch on the wall or wrap roots around the cart and stop it for two seconds. Keep the arch visible. Show a small timer by the stopped cart. Return the complete index.html.",
+            "继续改上一版，保留已有功能。同一种子落在墙上就长出花拱门，落在车上则伸出树根，让小车停两秒。拱门一直保留，在停车处显示倒计时。返回完整的 index.html。"
+          ],
+          "test": [
+            "The cart moves again after two seconds. The arch stays in place when the cart restarts.",
+            "两秒后车继续动。车启动时拱门仍在原处。"
+          ]
+        },
+        {
+          "title": [
+            "Make the route readable",
+            "把来路画出来"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Add a paper bird. Tapping empty space sends it there, leaving a dotted trail that fades over two seconds. End the challenge when the bird passes through the arch while the cart is stopped. Show which condition is missing on an unsuccessful pass. Return the complete index.html.",
+            "继续改上一版，保留已有功能。加一只纸鸟，点空地就飞过去，留下一道两秒后淡出的点线。小车停住期间纸鸟穿过花拱门就成功。经过时若未成功，提示还缺什么条件。返回完整的 index.html。"
+          ],
+          "test": [
+            "Flying through the wall alone cannot win. Grow the arch, stop the cart and cross it before the timer ends.",
+            "只穿过空墙不会成功。先种出拱门，再停车，倒计时内飞过拱门才能过关。"
+          ]
+        }
+      ],
+      "fix": [
+        "If the arch vanishes when the cart starts, store the wall and the cart states separately.",
+        "如果车一动拱门就消失，把墙和车的状态分开记录。"
+      ]
     }
   },
   "ruhrside-open-world-sandbox": {
@@ -1229,6 +1445,60 @@
         ]
       ],
       "try": "Sketch a familiar neighbourhood with three landmarks. Write one two-minute activity per location on a separate card. Ask a friend to match cards to landmarks. Two good guesses mean the setting is giving useful clues. If all three cards are interchangeable, trade a generic collection task for an action tied to the place."
+    },
+    "workshop": {
+      "name": [
+        "One street, three jobs",
+        "小街上的三件事"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Map one street",
+            "画出一条街"
+          ],
+          "full": [
+            "Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw an original riverside street from above. Put a footbridge, a bakery and a dock in different spots. Drop a pin when the player taps a landmark. Leave the names hidden until the first tap. Return the complete index.html.",
+            "写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。俯视画一条原创河畔街道，分别摆一座步桥、一间面包房和一个小码头。点地标时插上一面小旗，第一次点中前隐藏地名。返回完整的 index.html。"
+          ],
+          "test": [
+            "The pin follows the most recent tap. Have a friend identify the dock before revealing its name.",
+            "小旗只留在最后点中的地点。请朋友在地名出现前认出码头。"
+          ]
+        },
+        {
+          "title": [
+            "Give each place a job",
+            "让地点提示动作"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. On selection, offer three actions with icons. Deliver bread at the bakery, light the bridge lamps or tie up a boat at the dock. Mark the place complete only for the matching action. Return the complete index.html.",
+            "继续改上一版，保留已有功能。点地标后提供三个带图标的动作。面包房送面包，步桥点灯，码头系缆绳。只在动作与地点相符时标记完成。返回完整的 index.html。"
+          ],
+          "test": [
+            "Lighting a lamp at the bakery changes nothing. At the bridge, the same choice lights the path.",
+            "在面包房点灯不计分。换到桥上，同一选择能照亮桥面。"
+          ]
+        },
+        {
+          "title": [
+            "Make one short trip",
+            "完成一次短途旅行"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Let a messenger walk along the street to the chosen place. Actions become available on arrival. Count distinct jobs, award one postcard at three and show a fresh street on reset. Return the complete index.html.",
+            "继续改上一版，保留已有功能。让信使走到选中的地点，到达后才开放操作。按不同任务计数，完成三件就发一张明信片。重置后街道恢复原样。返回完整的 index.html。"
+          ],
+          "test": [
+            "Repeating one job leaves the count at one. Completing all three earns just one postcard.",
+            "反复完成同一件事，计数仍为一。三件都做完只收到一张明信片。"
+          ]
+        }
+      ],
+      "fix": [
+        "Use the three landmark IDs to count completed jobs. Counting every tap lets the same job finish the game.",
+        "按三个地标各自的编号记录完成情况。若按点击次数计分，同一动作就能直接过关。"
+      ]
     }
   },
   "fold-here": {
@@ -1398,6 +1668,126 @@
         ]
       ],
       "try": "Draw three frames of a car moving two centimeters to the right each time. First, point your camera at the seat’s location in frame one. Then move the target with the seat in every frame. The second pass should stay on the driver. If the camera still points at empty road, check whether the target moved with the car."
+    }
+  },
+  "ashline": {
+    "kind": "process",
+    "links": [
+      [
+        "woodxbt · X",
+        "https://x.com/woodxbt/status/2137225763908616247"
+      ],
+      [
+        "ASHLINE · Build journal",
+        "https://www.woodxbt.xyz/#volcano-game"
+      ],
+      [
+        "ASHLINE · Prompt PDF",
+        "https://www.woodxbt.xyz/p/volcano-game/prompt.pdf?v=30e345d3"
+      ],
+      [
+        "ASHLINE · Play",
+        "https://www.woodxbt.xyz/volcano"
+      ]
+    ],
+    "zh": {
+      "title": "山坡还没有熔岩时，能让人玩十分钟吗？",
+      "lead": "背后是滚下山的火山灰，前面是海，滑手脚下只有一块单板。看完飞上救援船的最后一跳，再翻回作者公开的提示词，会发现第一项任务简单得多。只做一面山坡。",
+      "steps": [
+        [
+          "把最早能试玩的部分写在最前面",
+          "woodxbt 在发布帖中说，自己用 Claude Opus 5.6 做了 15 小时，游戏在浏览器里运行，没用游戏引擎。制作手记给出一条主提示词和八条细节提示。第一道要求是让人在一面黑色山坡上就能玩十分钟。这是作者设定的目标，没有提供玩家平均游玩时长。"
+        ],
+        [
+          "先看转弯，再看喷发",
+          "按主提示词的顺序，山坡之后才轮到滑手和动作，再往后是火山灰、熔岩和沿途景物。回看演示，滑手经过岩壁、冰洞和村庄。把目光固定在板头，看它在拐弯时指向哪里，再看脚下的路面往哪边移，就能单独观察滑行的手感。"
+        ],
+        [
+          "落点要在离地前出现",
+          "最后一跳前，镜头向下转，船的甲板从两股蒸汽之间露出来。作者记录了不同速度下的 82 次试跳，其中 46 次到船上，36 次没跳够远。两组都要检查镜头能否跟住滑手。这个数字记录的是测试样本，不能用来估计新手的过关率。"
+        ]
+      ],
+      "try": "做一条盐滩风帆车路线。让停靠台先在抵达前两秒出现，再改到最后半秒才出现。两次都从中道驶来，对准右道停靠。若玩家直到错过才知道该去哪儿，就把落点提示提前，暂时别把停靠台加宽。"
+    },
+    "en": {
+      "title": "Would you ride a bare slope for ten minutes?",
+      "lead": "A wall of ash is racing downhill. The sea lies ahead. There’s only a board under the rider’s feet. After watching that last leap onto the rescue ship, go back to the creator’s first task. It calls for one slope.",
+      "steps": [
+        [
+          "Start with the earliest playable piece",
+          "In the launch post, woodxbt says the project took 15 hours with Claude Opus 5.6 and runs in the browser without a game engine. The build journal gives one main prompt and eight follow-ups. The first aim was to make a black slope fun to ride for ten minutes. That was a design target. The post reports no average play time."
+        ],
+        [
+          "Watch the turn before the eruption",
+          "In the main prompt, the rider and her movements follow the slope. Ash, lava and scenery come later. In the footage she passes cliffs, an ice tunnel and a village. Follow the nose of the board through a turn and watch which way the ground slides beneath it. That gives you a way to judge the ride even as the scenery changes."
+        ],
+        [
+          "Show the landing before takeoff",
+          "Before the last jump, the camera tilts down to show the deck between two plumes of steam. The creator reports testing 82 launches at different speeds. Of those, 46 reached the ship and 36 fell short. Both outcomes needed a camera check to keep the rider in view. Those test counts tell us little about a beginner’s chance of success."
+        ]
+      ],
+      "try": "Make a sail cart cross a salt flat toward a landing pad. Reveal the pad two seconds before arrival, then try half a second. Start each run in the middle and aim right. If players discover the target only after missing it, try showing it earlier before widening it."
+    },
+    "workshop": {
+      "name": [
+        "A sail across the salt flats",
+        "盐滩风帆冲线"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Find the horizon",
+            "找准地平线"
+          ],
+          "full": [
+            "Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw a sail cart from behind, crossing a white salt flat in three lanes at sunset. Use a fixed horizon. Move road markers down and apart as they approach. Tap the left or right half to move one lane. Show elapsed seconds and a start button. Return the complete index.html.",
+            "写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。从后方看一辆风帆车穿越日落下的白色盐滩，画三条赛道和固定地平线。让路标靠近时向下、向两侧散开。点左半屏或右半屏切换一条车道。加开始键和秒表。返回完整的 index.html。"
+          ],
+          "test": [
+            "Start in the middle. Two left taps keep the cart in the left lane, with the horizon level.",
+            "从中道出发。连点两次左侧，车留在左道，地平线不歪。"
+          ]
+        },
+        {
+          "title": [
+            "Read a hazard early",
+            "提前读出障碍"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Send a steam vent down the middle lane at second 3 and the left lane at second 6. Show a striped warning two seconds before each crossing. Check the lane only at the crossing and stop on a hit. Return the complete index.html.",
+            "继续改上一版，保留已有功能。让喷气口分别在第 3 秒到达中道、第 6 秒到达左道。每次提前两秒显示条纹警告。只在喷气口与车齐平时判定，撞上就停。返回完整的 index.html。"
+          ],
+          "test": [
+            "No input loses at three seconds. Go left at second 2 and back to the middle at second 5 to pass both.",
+            "不操作会在第 3 秒失败。第 2 秒向左，第 5 秒回中道，两处都能通过。"
+          ]
+        },
+        {
+          "title": [
+            "Aim for a landing",
+            "对准落点"
+          ],
+          "full": [
+            "Use the previous file and keep all working features. Reveal a striped landing pad in the right lane at second 7. At second 9, stop and check alignment. If lined up, show a short landing animation with a flag. Otherwise mark the missed lane. Restart clears all warnings and resets time. Return the complete index.html.",
+            "继续改上一版，保留已有功能。第 7 秒在右道亮出带条纹的停靠台。第 9 秒停下检查对齐情况。对准就画一小段靠台动画并升旗，偏离就标出错过的位置。重开清掉警告并归零。返回完整的 index.html。"
+          ],
+          "test": [
+            "After dodging both vents, move right at 8 seconds to win. Stay in the middle to see the miss.",
+            "躲过两处障碍后，第 8 秒向右即可成功。留在中道会错过停靠台。"
+          ]
+        }
+      ],
+      "fix": [
+        "If a warning causes an instant loss, separate the time when it appears from the time the vent reaches the cart.",
+        "若刚看到警告就判输，把警告开始时间和障碍抵达时间分开。"
+      ]
+    },
+    "brief": {
+      "prompt": [
+        "Creator’s main prompt · excerpt",
+        "作者主提示词 · 节选中译",
+        "https://www.woodxbt.xyz/p/volcano-game/prompt.pdf?v=30e345d3"
+      ]
     }
   }
 }

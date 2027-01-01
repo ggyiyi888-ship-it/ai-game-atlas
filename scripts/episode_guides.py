@@ -26,6 +26,8 @@ def load_episodes(collections, path):
         if not src.is_file():
             continue
         guides = json.loads(src.read_text(encoding="utf-8"))
+        story_path = src.with_suffix(".story.json")
+        story = json.loads(story_path.read_text("utf-8")) if story_path.is_file() else {}
         items = col["items"] + col.get("further_reading", [])
         if not items or len(items) != len(guides) or {it["game_id"] for it in items} != set(guides):
             raise ValueError(f"{slug} game list and companion guides disagree")
@@ -33,6 +35,10 @@ def load_episodes(collections, path):
             gid = it["game_id"]
             it["guide_file"] = filename(slug, gid)
             it["guide"] = guides[gid]
+            if gid in story:
+                it["story"] = story[gid]
+                if story[gid].get("timestamp"):
+                    it["timestamp"] = story[gid]["timestamp"]
         col["_lab_sources"] = src.parent / slug
         yield col
 
@@ -50,9 +56,10 @@ def hub(episodes, en):
         slug = col["slug"]
         chips = []
         for it in col["items"]:
+            chapter = it.get("timestamp") or f'#{it["num"]:02d}'
             chips.append(
                 f'<a href="./{it["guide_file"]}" class="qs-item" style="display:flex;align-items:center;gap:11px;color:#eef3fb">'
-                f'<span style="color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums">{esc(it["timestamp"])}</span>'
+                f'<span style="color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums">{esc(chapter)}</span>'
                 f'<span style="font-size:14px;font-weight:600">{esc(it["title"])}</span></a>'
             )
         link = 'All games and breakdowns →' if en else '本期游戏与拆解 →'
@@ -75,6 +82,40 @@ def hub(episodes, en):
     if blocks:
         blocks.append("<h2>" + ("Open-source projects" if en else "开源项目深度拆解") + "</h2>")
     return "".join(blocks).strip()
+
+
+def story_cards(it, en):
+    cards = it.get("story", {}).get("cards", [])
+    if not cards:
+        return ""
+    lang = 0 if en else 1
+    heading = "Inside the game" if en else "原作要点"
+    labels = {
+        "play": ("Gameplay", "玩法观察"),
+        "method": ("Design and process", "创作做法 · 概述"),
+        "description": ("Creator’s description", "作者自述"),
+        "code": ("Implementation", "代码要点"),
+        "prompt": ("Creator’s brief · summary", "作者公开需求 · 概述"),
+    }
+    blocks = []
+    for tag, zh, english in sorted(cards, key=lambda row: row[0] not in ("prompt", "description")):
+        brief = it["guide"].get("brief", {}).get(tag)
+        if brief:
+            label = brief[lang]
+            source = chip_link(brief[2], "Source" if en else "原文")
+        else:
+            label = labels[tag][lang]
+            source = ""
+        text = "<br>".join(esc(line.strip()) for line in (english if en else zh).split("|"))
+        blocks.append(
+            f'<div class="qs-item" data-origin="{esc(tag)}">'
+            f'<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">'
+            f'<strong style="color:var(--mint);font-size:14px">{esc(label)}</strong>{source}</div>'
+            f'<div style="margin-top:7px;line-height:1.6">{text}</div></div>'
+        )
+    return (f'<section id="original" class="guide-quickstart"><h3>{heading}</h3>'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px">'
+            f'{"".join(blocks)}</div></section>')
 
 
 def article(shell, col, idx, game, repo_url, en, related=False):
@@ -101,17 +142,25 @@ def article(shell, col, idx, game, repo_url, en, related=False):
         attr = f' poster="{prefix}{esc(poster)}"' if poster else ''
         img = f'<video controls muted playsinline preload="none"{attr} src="{prefix}{esc(video)}"></video>'
     steps = "".join(f'<h2>{i:02d} · {esc(t)}</h2><p>{esc(p)}</p>' for i, (t,p) in enumerate(tr["steps"],1))
-    refs = "".join(chip_link(url,label) for label,url in guide["links"])
+    links = {url: label for label, url in guide["links"]}
+    for url in it.get("story", {}).get("sources", []):
+        links.setdefault(url, urlsplit(url).hostname or "Source")
+    refs = "".join(chip_link(url, label) for url, label in links.items())
     heading = "Try it yourself" if en else "动手验证"
     back = f'<a href="../collections/{slug}.html#game-{it["num"]:02d}" class="btn">{slug.upper()} · {cols_label}</a>'
-    meta = ("Further reading" if en else "延伸阅读") if related else f'#{it["num"]:02d} · {esc(it["timestamp"])}'
+    meta = ("Further reading" if en else "延伸阅读") if related else f'#{it["num"]:02d}'
+    if it.get("timestamp"):
+        meta += " · " + esc(it["timestamp"])
     if related:
         back = f'<a href="./index.html#{slug}" class="btn">{index_label}</a>'
     tutorial = lesson(it,en)
     jump = ""
     if tutorial:
-        lab_label = "Prompts & working example ↓" if en else "跟做提示词与可运行示例 ↓"
+        lab_label = "Editor’s exercise ↓" if en else "本站编辑练习 ↓"
+        if guide.get("lab"):
+            lab_label = "Editor’s exercise & demo ↓" if en else "本站编辑练习与可运行示例 ↓"
         jump = f'<a href="#practice" class="btn btn-os">{lab_label}</a>'
+        tutorial = "\n".join(line.rstrip() for line in tutorial.splitlines()) + "\n      "
     nav = []
     for j in (idx - 1, idx + 1):
         if 0 <= j < len(sequence):
@@ -127,11 +176,11 @@ def article(shell, col, idx, game, repo_url, en, related=False):
       <div class="doc-lead">{esc(tr['lead'])}</div>
       <div class="doc-actions">{jump}{chip_link(play, play_label, True)}{back}</div>
       <div class="doc-media">{img}</div>
-      {tutorial}{steps}
+      {story_cards(it, en)}{steps}
       <section class="guide-quickstart"><h3>{heading}</h3><p>{esc(tr['try'])}</p></section>
       <h2>{ref_label}</h2>
       <div class="doc-actions">{refs}</div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px">{''.join(nav)}</nav>
+      {tutorial}<nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px">{''.join(nav)}</nav>
     </article>"""
     return shell(
         it["title"] + " · " + tr["title"] + " | AI Game Atlas", tr["lead"], body.strip(),

@@ -104,16 +104,51 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #11 · 07:00</div>
       <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@DannyLimanseta · Claude Opus 5.5</span></div>
       <h1>Wildbrush · 孩子们选的大画笔，能打怪，也能骑着飞</h1>
       <div class="doc-lead">Danny Limanseta 和儿子们一起做游戏，分工很简单。孩子们把想玩的东西讲给爸爸，爸爸再把要求写给 Claude Opus 5.5。他们想探索大世界、解开地牢谜题、挑战头目。最具体的点子是给主角一支大画笔。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://wildbrush.vercel.app" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">本站编辑练习 ↓</a><a class="btn btn-primary" href="https://wildbrush.vercel.app" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-11" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/wildbrush.webp" src="../assets/media/wildbrush.mp4"></video></div>
-      <h2>01 · 先给每种颜色配一个动作</h2><p>按 Danny 的回忆，孩子们给画笔定了四条规则。红色点火，蓝色结冰，黄色弹跳，绿色长藤蔓。光听这几个词，就能拿一张纸画出四种局面，讨论碰到水、墙或敌人时要选哪一色。</p><h2>02 · 给同一笔找两种用处</h2><p>游戏发布版的 elements-Dqrzpsbu.js 监听 paint:splat，蓝色溅到水里能让水冻结。再搜主文件里的 Vine Lash，绿色招式还有两种用途。打中敌人，藤蔓把它缠住。对着墙用，又能长出一架可以爬的梯子。</p><h2>03 · 再把武器变成交通工具</h2><p>儿子们还想骑上画笔飞。演示中，人物越过峡谷冲向浮岛，黄色笔迹从身后一直拖到近景。站在空中很难看出飞了多远，这条色带把刚刚经过的路线留了下来。这是画面观察，未见作者公开完整的提示词或项目复用许可。</p>
+      <section id="original" class="guide-quickstart"><h3>原作要点</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">创作做法 · 概述</strong></div><div style="margin-top:7px;line-height:1.6">孩子们提想法<br>爸爸写成提示词</div></div><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">创作做法 · 概述</strong></div><div style="margin-top:7px;line-height:1.6">红色点火，蓝色结冰<br>黄色弹跳，绿色长藤</div></div><div class="qs-item" data-origin="code"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">代码要点</strong></div><div style="margin-top:7px;line-height:1.6">Vine Lash<br>击中敌人，缠住它<br>击中墙面，长出藤梯</div></div></div></section><h2>01 · 先给每种颜色配一个动作</h2><p>按 Danny 的回忆，孩子们给画笔定了四条规则。红色点火，蓝色结冰，黄色弹跳，绿色长藤蔓。光听这几个词，就能拿一张纸画出四种局面，讨论碰到水、墙或敌人时要选哪一色。</p><h2>02 · 给同一笔找两种用处</h2><p>游戏发布版的 elements-Dqrzpsbu.js 监听 paint:splat，蓝色溅到水里能让水冻结。再搜主文件里的 Vine Lash，绿色招式还有两种用途。打中敌人，藤蔓把它缠住。对着墙用，又能长出一架可以爬的梯子。</p><h2>03 · 再把武器变成交通工具</h2><p>儿子们还想骑上画笔飞。演示中，人物越过峡谷冲向浮岛，黄色笔迹从身后一直拖到近景。站在空中很难看出飞了多远，这条色带把刚刚经过的路线留了下来。这是画面观察，未见作者公开完整的提示词或项目复用许可。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>画三个小场景，一堵高墙、一个冲来的敌人和一段空中航线。只给朋友看四种颜色的规则，请他为前两关选招，再给最后一格补上飞行笔迹。两次选绿都能说出不同后果，就说明规则够清楚。若从笔迹看不出从哪儿飞来，试着多画一个转弯。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/DannyLimanseta/status/2104215873120764032" target="_blank" rel="noopener noreferrer">Danny Limanseta · X ↗</a><a class="btn" href="https://wildbrush.vercel.app/" target="_blank" rel="noopener noreferrer">Wildbrush · Play ↗</a><a class="btn" href="https://wildbrush.vercel.app/assets/index-D9AhHOn0.js" target="_blank" rel="noopener noreferrer">Brush Arts · index-D9AhHOn0.js ↗</a><a class="btn" href="https://wildbrush.vercel.app/assets/elements-Dqrzpsbu.js" target="_blank" rel="noopener noreferrer">paint:splat · elements-Dqrzpsbu.js ↗</a></div>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>本站编辑练习 · 一粒种子的两种用法</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存并刷新，逐步核对结果。以下提示词由本站编辑编写，用来制作独立的小游戏。</p>
+
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 选定目标</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画一个阳光明亮的花园，一侧是空墙，另一侧是一辆来回移动的小推车。点目标就送去一粒金色种子，显示收到种子的物件名称。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>能点中移动的车。点空白时两个目标都不选中。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 让落点决定作用</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。同一种子落在墙上就长出花拱门，落在车上则伸出树根，让小车停两秒。拱门一直保留，在停车处显示倒计时。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>两秒后车继续动。车启动时拱门仍在原处。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · 把来路画出来</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。加一只纸鸟，点空地就飞过去，留下一道两秒后淡出的点线。小车停住期间纸鸟穿过花拱门就成功。经过时若未成功，提示还缺什么条件。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>只穿过空墙不会成功。先种出拱门，再停车，倒计时内飞过拱门才能过关。</p>
+
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">如果车一动拱门就消失，把墙和车的状态分开记录。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+    </section>
       <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">← Small Magic</a><a class="btn" href="./ep02-ruhrside-open-world-sandbox.html">Ruhrside →</a></nav>
     </article>
   </main>

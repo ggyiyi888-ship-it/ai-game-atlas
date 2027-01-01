@@ -1,0 +1,357 @@
+{
+  "el-grito-sagrado": {
+    "cards": [
+      [
+        "method",
+        "从历史事件里挑任务|先列出 14 个关卡",
+        "Find playable events|Outline 14 missions"
+      ],
+      [
+        "play",
+        "守住城市|兵力有限，先守哪里？",
+        "Defend the city|Where do troops go first?"
+      ],
+      [
+        "method",
+        "查找历史图片|对照修改军服",
+        "Find period references|Correct the uniforms"
+      ]
+    ],
+    "sources": [
+      "https://tn.com.ar/tecno/novedades/2026/12/30/sin-escribir-una-linea-de-codigo-creo-con-ia-su-propia-version-argentina-de-age-of-empires/",
+      "https://elgritosagrado.com/historia/bibliografia/"
+    ],
+    "timestamp": "00:00"
+  },
+  "sunwind-aurelia": {
+    "cards": [
+      [
+        "prompt",
+        "用 Three.js 做一款精美的|第三人称 3D 骑行游戏，|场景中有一望无际的向日葵花田、|起伏的绿丘和蜿蜒的土路……",
+        "Build a beautiful third-person|3D cycling game in Three.js,|featuring endless sunflower|fields, lush rolling green hills…"
+      ],
+      [
+        "method",
+        "用 Blender 细化素材|加入动物、水和龙",
+        "Refine assets in Blender|Add animals, water, dragons"
+      ]
+    ],
+    "sources": [
+      "https://x.com/TokenGremlin/status/2131657235101045177",
+      "https://x.com/TokenGremlin/status/2131657587464478921",
+      "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/"
+    ],
+    "timestamp": "00:54"
+  },
+  "duskward-cinder-warden-2": {
+    "cards": [
+      [
+        "method",
+        "沿用首领和玩家模型|重做战斗、镜头和特效",
+        "Keep both character models|Rework combat and effects|Change the camera"
+      ],
+      [
+        "play",
+        "出招，看弧线的方向|命中，看火花的位置",
+        "Follow the arc of the swing|Watch for the hit flash"
+      ],
+      [
+        "play",
+        "逐招检查|余光别遮住下一次抬手",
+        "Test the transition|Keep the next swing visible"
+      ]
+    ],
+    "sources": [
+      "https://x.com/MohammedAshraf/status/2131510340601233874",
+      "https://x.com/MohammedAshraf/status/2132580143944319407",
+      "https://playduskward.com/"
+    ],
+    "timestamp": "01:42"
+  },
+  "slopwater-2": {
+    "cards": [
+      [
+        "method",
+        "Astra 版|开着潜艇结交怪鱼",
+        "Built with Astra|Befriend the fish"
+      ],
+      [
+        "play",
+        "穿过发光的钟群|看清潜艇有多小",
+        "Past the glowing bells|An eye bigger than the sub"
+      ],
+      [
+        "method",
+        "Opus 5.6 版|声呐从哪里传回来？",
+        "Built with Opus 5.6|Who answers the ping?"
+      ],
+      [
+        "play",
+        "先亮一扇窗|再点亮整栋楼",
+        "One glowing window|Then every floor lights up"
+      ]
+    ],
+    "sources": [
+      "https://x.com/theo/status/2131472985521607127",
+      "https://x.com/theo/status/2135100311656366451",
+      "https://games.tslop.org/",
+      "https://games.tslop.org/slopwater/",
+      "https://games.tslop.org/slopwater-opus/"
+    ],
+    "timestamp": "02:24"
+  },
+  "uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac": {
+    "cards": [
+      [
+        "method",
+        "作者的赛车测试|Fable 5.2",
+        "ViktorKav’s racing test|Claude Fable 5.2"
+      ],
+      [
+        "prompt",
+        "两根边梁和中间的横档|全都要看得见",
+        "Two rails and the rungs|between them, all visible"
+      ],
+      [
+        "code",
+        "两根边梁，十一根横档|两头加上橡胶帽",
+        "Two rails and eleven rungs|Rubber caps at both ends"
+      ],
+      [
+        "method",
+        "每轮换一位评审|只看参考图和游戏画面",
+        "A fresh reviewer each round|Reference and game images"
+      ],
+      [
+        "method",
+        "六个固定机位|三组连拍，每组八帧",
+        "Six fixed camera angles|Three sets of eight frames"
+      ],
+      [
+        "method",
+        "八轮评审后结束测试|含声音和菜单共 603 KB",
+        "Stopped after eight rounds|603 KB with audio and menu"
+      ]
+    ],
+    "sources": [
+      "https://x.com/ViktorKav/status/2122647483281015155",
+      "https://viktorkav.com.br/apoio/uno-com-escada/",
+      "https://github.com/viktorkav/uno-com-escada/blob/main/pedidos/01-circuito.txt",
+      "https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654-L4676",
+      "https://viktorkav.com.br/apoio/uno-com-escada/fable"
+    ],
+    "timestamp": "03:08"
+  },
+  "no-flat-ground": {
+    "cards": [
+      [
+        "method",
+        "从城市速降录像出发|开发用时约两天",
+        "Urban downhill videos|About two days to build"
+      ],
+      [
+        "method",
+        "作者定玩法和画面风格|Astra 负责大部分开发",
+        "Creator led design and art|Astra did most development"
+      ],
+      [
+        "play",
+        "全程 427 米|飞越两处缺口",
+        "427 meters downhill|Two gaps to clear"
+      ],
+      [
+        "play",
+        "辅助模式帮你入弯前减速|手动模式自己控制刹车",
+        "Brake assist before turns|Manual puts you in control"
+      ]
+    ],
+    "sources": [
+      "https://x.com/Split82/status/2133258388536701074",
+      "https://split82.itch.io/no-flat-ground"
+    ],
+    "timestamp": "03:55"
+  },
+  "les-glaneuses-2": {
+    "cards": [
+      [
+        "method",
+        "同一幅画，两次尝试|前作 Astra 6.3|续作 Opus 5.6",
+        "One painting, two games|First game with Astra 6.3|Sequel with Opus 5.6"
+      ],
+      [
+        "method",
+        "原画中的农妇和麦田|改编成三维场景",
+        "From the original painting|Figures and fields in 3D"
+      ],
+      [
+        "play",
+        "滑行时点一下起跳|快落地时再点一下",
+        "Tap to jump|Tap again before landing"
+      ]
+    ],
+    "sources": [
+      "https://x.com/nishiibe/status/2136394997557776848",
+      "https://note.com/nishiibe_k/n/n5ef2f1cfa8a0",
+      "https://game.nishiibe.com/ochibo2/",
+      "https://game.nishiibe.com/ochibo2/play.js?v=1230c"
+    ],
+    "timestamp": "04:29"
+  },
+  "oil-paint-hand-painted-game": {
+    "cards": [
+      [
+        "code",
+        "先把笔触放在模型表面|再沿木纹调整方向",
+        "Anchor strokes to the model|Align them with the grain"
+      ],
+      [
+        "code",
+        "远处，四笔合成一笔|走近，逐渐补回另外三笔",
+        "Far away, show one big dab|Up close, restore the rest"
+      ]
+    ],
+    "sources": [
+      "https://patch.gg/blendi/oil-paint/files",
+      "https://x.com/BlendiByl/status/2120341251178594532"
+    ],
+    "timestamp": "05:09"
+  },
+  "vespers-of-the-drowned": {
+    "cards": [
+      [
+        "play",
+        "骑士背后的红披风|用了三十五根骨骼",
+        "One red cape|Thirty-five bones"
+      ],
+      [
+        "description",
+        "一位穿着活动盔甲|披着飘动斗篷的骑士",
+        "a knight with articulated|armor and a dynamic cape"
+      ],
+      [
+        "code",
+        "从肩背垂下五列|每列七节",
+        "5 chains from the shoulders|7 links per chain"
+      ],
+      [
+        "code",
+        "下摆快碰到地面时|让下一节向侧面弯",
+        "As the hem nears the floor|bend the next link sideways"
+      ]
+    ],
+    "sources": [
+      "https://x.com/TokenGremlin/status/2131539183445446770",
+      "https://vespers-requiem.tokengremlin.chatgpt.site/"
+    ],
+    "timestamp": "05:34"
+  },
+  "small-magic-wizard-sandbox": {
+    "cards": [
+      [
+        "play",
+        "按住左键，升起六道光圈|提前松开会取消法术",
+        "Hold for six rings|Release early to cancel"
+      ],
+      [
+        "method",
+        "早期版本用代码绘制|七种法术，约一千八百块",
+        "Early build drawn in code|7 spells, about 1,800 pieces"
+      ],
+      [
+        "play",
+        "龙卷风经过燃烧的草地|约一秒半后卷起火焰",
+        "Over burning grass|the funnel picks up fire|in about 1.5 seconds"
+      ]
+    ],
+    "sources": [
+      "https://x.com/BlendiByl/status/2121594536153718972",
+      "https://patch.gg/games/blendi/small-magic/source",
+      "https://smallmagic.gg/spells/explosion/",
+      "https://smallmagic.gg/spells/tornado/",
+      "https://smallmagic.gg/spells/frost/"
+    ],
+    "timestamp": "06:20"
+  },
+  "wildbrush": {
+    "cards": [
+      [
+        "method",
+        "孩子们提想法|爸爸写成提示词",
+        "His sons described the game|Dad wrote the prompts"
+      ],
+      [
+        "method",
+        "红色点火，蓝色结冰|黄色弹跳，绿色长藤",
+        "Red for fire, blue for ice|Yellow for bounce|Green for vines"
+      ],
+      [
+        "code",
+        "Vine Lash|击中敌人，缠住它|击中墙面，长出藤梯",
+        "Vine Lash|Enemies get tangled|Walls grow ladders"
+      ]
+    ],
+    "sources": [
+      "https://x.com/DannyLimanseta/status/2104215873120764032",
+      "https://wildbrush.vercel.app/",
+      "https://wildbrush.vercel.app/assets/index-D9AhHOn0.js",
+      "https://wildbrush.vercel.app/assets/elements-Dqrzpsbu.js"
+    ],
+    "timestamp": "07:00"
+  },
+  "ruhrside-open-world-sandbox": {
+    "cards": [
+      [
+        "method",
+        "地图与地理资料|开放街图和州政府开放数据",
+        "OpenStreetMap|North Rhine-Westphalia|open data"
+      ],
+      [
+        "method",
+        "用克劳德写游戏|分别打磨车、船和飞机",
+        "Built with Claude Code|Tuning cars, boats, planes"
+      ],
+      [
+        "play",
+        "港口吊车可以操作|用它把集装箱叠起来",
+        "Take the harbor crane|Stack shipping containers"
+      ]
+    ],
+    "sources": [
+      "https://ruhrside.com/",
+      "https://x.com/felixrieseberg/status/2135104418165211159",
+      "https://ruhrside.com/play/"
+    ],
+    "timestamp": "07:39"
+  },
+  "ashline": {
+    "cards": [
+      [
+        "method",
+        "作者公开的制作手记|主提示词和八条细节提示",
+        "Published build journal|One main prompt|Eight detail prompts"
+      ],
+      [
+        "prompt",
+        "先做一面漂亮的黑色山坡|光在上面滑就能玩十分钟",
+        "First build one beautiful|black slope that is fun|for ten minutes."
+      ],
+      [
+        "play",
+        "最后一跳之前|镜头先让甲板进入画面",
+        "Before the final jump|bring the deck into view"
+      ],
+      [
+        "method",
+        "作者记录的八十二次试跳|四十六次到达救援船|三十六次没跳够远",
+        "82 test launches|46 reached the ship|36 fell short"
+      ]
+    ],
+    "sources": [
+      "https://x.com/woodxbt/status/2137225763908616247",
+      "https://www.woodxbt.xyz/#volcano-game",
+      "https://www.woodxbt.xyz/p/volcano-game/prompt.pdf?v=30e345d3",
+      "https://www.woodxbt.xyz/volcano"
+    ],
+    "timestamp": "08:26"
+  }
+}

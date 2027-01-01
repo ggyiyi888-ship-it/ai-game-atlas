@@ -104,17 +104,52 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / Further reading</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #09 · 05:34</div>
       <div class="doc-meta"><span class="tag model">Code walkthrough</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Vespers of the Drowned · Why give one cape 35 bones?</h1>
       <div class="doc-lead">Two huge statues and a glowing cathedral window greet the knight across a flooded courtyard. Once you start running, the red cape fills the middle of the view. Watch what happens when the knight turns sharply. The cloth needs a moment to catch up.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="./index.html#ep02" class="btn">Source Guides</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Editor’s exercise ↓</a><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-09" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/vespers-of-the-drowned.webp" src="../../assets/media/vespers-of-the-drowned.mp4"></video></div>
-      <h2>01 · Tell the model what has to move</h2><p>Token Gremlin asked GPT-6.3 Astra to build a dark fantasy game in Three.js. The brief called for a Gothic cathedral, flooded courtyards and colossal statues, plus articulated armour and a moving cape. The creator reports spending under an hour. The roughly 9.3 MB HTML file exposes the implementation. We found no license granting reuse.</p><h2>02 · Hang five chains from the shoulders</h2><p>View the page source and search for makeMantle(). Five chains hang down the back, each seven joints long. That&#x27;s 35 bones. Four nearby bones share control of each point on the cloth. Each section responds separately to wind and body motion, so the hem follows a turn a little late.</p><h2>03 · Give the hem somewhere to go</h2><p>A roll or a fall brings the shoulders much closer to the floor. The function checks how far down the next segment would reach. If it&#x27;s about to go underground, the code steers it sideways so the hem can spread along the floor. A few lines deal specifically with those moments when the knight gets low.</p>
+      <section id="original" class="guide-quickstart"><h3>Inside the game</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="description"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Creator’s description · excerpt</strong><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">Source ↗</a></div><div style="margin-top:7px;line-height:1.6">a knight with articulated<br>armor and a dynamic cape</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Gameplay</strong></div><div style="margin-top:7px;line-height:1.6">One red cape<br>Thirty-five bones</div></div><div class="qs-item" data-origin="code"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Implementation</strong></div><div style="margin-top:7px;line-height:1.6">5 chains from the shoulders<br>7 links per chain</div></div><div class="qs-item" data-origin="code"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Implementation</strong></div><div style="margin-top:7px;line-height:1.6">As the hem nears the floor<br>bend the next link sideways</div></div></div></section><h2>01 · Tell the model what has to move</h2><p>Token Gremlin asked GPT-6.3 Astra to build a dark fantasy game in Three.js. The brief called for a Gothic cathedral, flooded courtyards and colossal statues, plus articulated armour and a moving cape. The creator reports spending under an hour. The roughly 9.3 MB HTML file exposes the implementation. We found no license granting reuse.</p><h2>02 · Hang five chains from the shoulders</h2><p>View the page source and search for makeMantle(). Five chains hang down the back, each seven joints long. That&#x27;s 35 bones. Four nearby bones share control of each point on the cloth. Each section responds separately to wind and body motion, so the hem follows a turn a little late.</p><h2>03 · Give the hem somewhere to go</h2><p>A roll or a fall brings the shoulders much closer to the floor. The function checks how far down the next segment would reach. If it&#x27;s about to go underground, the code steers it sideways so the hem can spread along the floor. A few lines deal specifically with those moments when the knight gets low.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Record a short run, a sharp turn and a roll with Space. In slow motion, track the shoulder and the lower edge separately. The shoulder should turn first, the hem should follow, then sweep aside on contact. Look for a rigid turn or a hem that suddenly disappears through the floor.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">Token Gremlin · X ↗</a><a class="btn" href="https://vespers-requiem.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Vespers · HTML / makeMantle() ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Editor’s exercise · A pennant that trails the mast</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Run the check after each step. Our editors wrote these prompts for a separate, smaller game.</p>
+
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Move the mast</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw a little boat on a canal. Drag its short mast left or right, staying within the middle half of the screen. Hang a strip of yellow fabric from the top, made of seven connected sections, each 24 pixels long. For now move them all together. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Count seven sections. The top stays attached even when the drag reverses.</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Delay the tip</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Use the previous file and keep all working features. Pin the top to the mast. Give each joint a horizontal speed. Apply a gentle pull toward the joint above it and a little friction. Keep adjacent points 24 pixels apart, with gravity pulling down. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>After a sharp turn the top reverses first. When you stop, the tip swings and settles.</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Lower the flag</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Use the previous file and keep all working features. Add a button to lower the top until it is 96 pixels above the deck. If the next joint would go below the deck, bend that section sideways along it. Keep all seven sections connected. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Lower the flag at rest, then drag. The tail lies along the deck without shrinking or vanishing.</p>
+
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">If the cloth disappears below the deck, test the next joint against the floor before drawing the section.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+    </section>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-oil-paint-hand-painted-game.html">← Oil Paint</a><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
     </article>
   </main>
   <footer>

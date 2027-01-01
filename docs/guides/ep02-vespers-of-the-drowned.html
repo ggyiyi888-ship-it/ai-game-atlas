@@ -104,17 +104,52 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #09 · 05:34</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Vespers of the Drowned · 一件披风为什么要用 35 根骨骼？</h1>
       <div class="doc-lead">骑士站在积水里，前面是两座巨像和一整面发亮的教堂花窗。可在背后跟着他跑的时候，占据视野中央的恰好是那件红披风。尤其是突然转身时，布料得比肩膀慢上一拍。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">本站编辑练习 ↓</a><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-09" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/vespers-of-the-drowned.webp" src="../assets/media/vespers-of-the-drowned.mp4"></video></div>
-      <h2>01 · 把需要活动的地方说清楚</h2><p>Token Gremlin 请 GPT-6.3 Astra 用 Three.js 做一款黑暗奇幻游戏。除了哥特式教堂、积水庭院和巨像，他还点名要能活动的盔甲和动态披风。作者称用了不到一小时。发布的单个 HTML 文件约 9.3 MB，浏览器能读到实现，未查到项目复用许可。</p><h2>02 · 从肩膀垂下五条链</h2><p>查看网页源代码，搜索 makeMantle()。它从肩背排出五列，每列向下连七节，合起来就是 35 根骨骼。布面上的点会受附近四节骨骼共同牵动，跑步和转身时，各段根据风和身体动作分别调整，下摆会晚一点跟上。</p><h2>03 · 翻滚时单独照看下摆</h2><p>骑士翻滚或摔倒，肩膀离地面突然近了许多。函数会检查布料末端往下伸有多远。如果下一节可能钻进地里，就把它往旁边带，让下摆顺着地面铺开。这个处理专门照顾角色压低身子的那一瞬间。</p>
+      <section id="original" class="guide-quickstart"><h3>原作要点</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="description"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">作者自述 · 需求摘译</strong><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">原文 ↗</a></div><div style="margin-top:7px;line-height:1.6">一位穿着活动盔甲<br>披着飘动斗篷的骑士</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">玩法观察</strong></div><div style="margin-top:7px;line-height:1.6">骑士背后的红披风<br>用了三十五根骨骼</div></div><div class="qs-item" data-origin="code"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">代码要点</strong></div><div style="margin-top:7px;line-height:1.6">从肩背垂下五列<br>每列七节</div></div><div class="qs-item" data-origin="code"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">代码要点</strong></div><div style="margin-top:7px;line-height:1.6">下摆快碰到地面时<br>让下一节向侧面弯</div></div></div></section><h2>01 · 把需要活动的地方说清楚</h2><p>Token Gremlin 请 GPT-6.3 Astra 用 Three.js 做一款黑暗奇幻游戏。除了哥特式教堂、积水庭院和巨像，他还点名要能活动的盔甲和动态披风。作者称用了不到一小时。发布的单个 HTML 文件约 9.3 MB，浏览器能读到实现，未查到项目复用许可。</p><h2>02 · 从肩膀垂下五条链</h2><p>查看网页源代码，搜索 makeMantle()。它从肩背排出五列，每列向下连七节，合起来就是 35 根骨骼。布面上的点会受附近四节骨骼共同牵动，跑步和转身时，各段根据风和身体动作分别调整，下摆会晚一点跟上。</p><h2>03 · 翻滚时单独照看下摆</h2><p>骑士翻滚或摔倒，肩膀离地面突然近了许多。函数会检查布料末端往下伸有多远。如果下一节可能钻进地里，就把它往旁边带，让下摆顺着地面铺开。这个处理专门照顾角色压低身子的那一瞬间。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>用手机从侧面录一段短跑、急转和空格翻滚，慢放时分别盯肩扣和下摆。预期肩膀先转，布尾随后甩过来，落地时向旁边收。如果整片布像硬板一样同时转动，或布尾突然消失在地面下，就找到了值得逐帧细看的地方。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">Token Gremlin · X ↗</a><a class="btn" href="https://vespers-requiem.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Vespers · HTML / makeMantle() ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>本站编辑练习 · 一面会慢半拍的旗子</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存并刷新，逐步核对结果。以下提示词由本站编辑编写，用来制作独立的小游戏。</p>
+
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 移动旗杆</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">写一个能离线玩的原创小游戏。用自适应 Canvas 画原创图形，CSS、JavaScript 都放在同一文件中，不加载外部资源。鼠标和触屏都能操作，加重置按钮。画一艘河上的小船。左右拖动船上的短旗杆，活动范围限定在画面中间一半。旗杆顶端挂一条黄色长旗，由七段相连的布条组成，每段长 24 像素。先让整条旗一起移动。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>能数出七段。突然反向拖动，旗子顶端也不脱离旗杆。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 让末端慢半拍</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。把顶端固定在旗杆上，给每个接点一个横向速度。让上一节轻轻拉动下一节，加一点阻力，让重力向下拉，保持相邻接点之间长 24 像素。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>急转时顶端先掉头。松手后末端轻摆几次才停住。</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · 降低旗杆</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">继续改上一版，保留已有功能。加一个按钮，把悬挂点降低到甲板上方 96 像素。下一节会穿入甲板时，让它沿甲板向旁边弯。七段布条始终连在一起。返回完整的 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>静止时降旗，再拖动。末端贴着甲板，不缩短也不消失。</p>
+
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">如果布条钻到甲板下，先检查下一节的位置，再画这一段。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+    </section>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-oil-paint-hand-painted-game.html">← Oil Paint</a><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
     </article>
   </main>
   <footer>

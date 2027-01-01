@@ -104,17 +104,52 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / Further reading</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #12 · 07:39</div>
       <div class="doc-meta"><span class="tag model">Build breakdown</span><span>@felixrieseberg · Claude Opus 5.6</span></div>
       <h1>Ruhrside · Hundreds of hours spent turning a hometown into a playground</h1>
       <div class="doc-lead">From a bridge you can watch a boat go by and spot an airship overhead. At the harbour you can stack containers with a crane. Felix Rieseberg made a postcard of Mülheim an der Ruhr, Germany, that you can spend an afternoon playing in.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://ruhrside.com/play" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="./index.html#ep02" class="btn">Source Guides</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Editor’s exercise ↓</a><a class="btn btn-primary" href="https://ruhrside.com/play" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-12" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/ruhrside-open-world-sandbox.webp" src="../../assets/media/ruhrside-open-world-sandbox.mp4"></video></div>
-      <h2>01 · Put a memory beside a map</h2><p>Felix lived in Mülheim before moving to San Francisco. He credits two geographic sources on the game&#x27;s site, open data from North Rhine-Westphalia and OpenStreetMap. A map can tell you where a bridge is. To keep someone there for a few seconds, think about the view from it.</p><h2>02 · Give each vehicle its own feel</h2><p>Felix says he spent hundreds of hours working with Claude in a Claude Code project using Opus 5.6. That included a short campaign and time spent on how the cars, boats and planes should handle. He describes the goal but leaves the vehicle physics unpublished.</p><h2>03 · Find a game that belongs here</h2><p>The official activity list includes operating a harbour crane, running on the roofs of a moving train and running a currywurst stand. Picture moving any of those activities to a blank field. Much of the explanation disappears along with the location.</p>
+      <section id="original" class="guide-quickstart"><h3>Inside the game</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:10px"><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Design and process</strong></div><div style="margin-top:7px;line-height:1.6">OpenStreetMap<br>North Rhine-Westphalia<br>open data</div></div><div class="qs-item" data-origin="method"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Design and process</strong></div><div style="margin-top:7px;line-height:1.6">Built with Claude Code<br>Tuning cars, boats, planes</div></div><div class="qs-item" data-origin="play"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><strong style="color:var(--mint);font-size:14px">Gameplay</strong></div><div style="margin-top:7px;line-height:1.6">Take the harbor crane<br>Stack shipping containers</div></div></div></section><h2>01 · Put a memory beside a map</h2><p>Felix lived in Mülheim before moving to San Francisco. He credits two geographic sources on the game&#x27;s site, open data from North Rhine-Westphalia and OpenStreetMap. A map can tell you where a bridge is. To keep someone there for a few seconds, think about the view from it.</p><h2>02 · Give each vehicle its own feel</h2><p>Felix says he spent hundreds of hours working with Claude in a Claude Code project using Opus 5.6. That included a short campaign and time spent on how the cars, boats and planes should handle. He describes the goal but leaves the vehicle physics unpublished.</p><h2>03 · Find a game that belongs here</h2><p>The official activity list includes operating a harbour crane, running on the roofs of a moving train and running a currywurst stand. Picture moving any of those activities to a blank field. Much of the explanation disappears along with the location.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Sketch a familiar neighbourhood with three landmarks. Write one two-minute activity per location on a separate card. Ask a friend to match cards to landmarks. Two good guesses mean the setting is giving useful clues. If all three cards are interchangeable, trade a generic collection task for an action tied to the place.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://ruhrside.com/" target="_blank" rel="noopener noreferrer">Felix Rieseberg · How it was made ↗</a><a class="btn" href="https://x.com/felixrieseberg/status/2135104418165211159" target="_blank" rel="noopener noreferrer">Felix Rieseberg · X ↗</a><a class="btn" href="https://ruhrside.com/play/" target="_blank" rel="noopener noreferrer">Mülheim · Play ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-wildbrush.html">← Wildbrush</a><a class="btn" href="./ep02-fold-here.html">Fold Here →</a></nav>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Editor’s exercise · One street, three jobs</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Run the check after each step. Our editors wrote these prompts for a separate, smaller game.</p>
+
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Map one street</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Make a new offline game with original shapes on a responsive HTML canvas. Put CSS and JavaScript in the same file. Support mouse and touch. Add a Reset button. Use no external assets. Draw an original riverside street from above. Put a footbridge, a bakery and a dock in different spots. Drop a pin when the player taps a landmark. Leave the names hidden until the first tap. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The pin follows the most recent tap. Have a friend identify the dock before revealing its name.</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Give each place a job</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Use the previous file and keep all working features. On selection, offer three actions with icons. Deliver bread at the bakery, light the bridge lamps or tie up a boat at the dock. Mark the place complete only for the matching action. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Lighting a lamp at the bakery changes nothing. At the bridge, the same choice lights the path.</p>
+
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Make one short trip</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Use the previous file and keep all working features. Let a messenger walk along the street to the chosen place. Actions become available on arrival. Count distinct jobs, award one postcard at three and show a fresh street on reset. Return the complete index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Repeating one job leaves the count at one. Completing all three earns just one postcard.</p>
+
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">Use the three landmark IDs to count completed jobs. Counting every tap lets the same job finish the game.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+    </section>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-wildbrush.html">← Wildbrush</a><a class="btn" href="./ep02-ashline.html">ASHLINE →</a></nav>
     </article>
   </main>
   <footer>
