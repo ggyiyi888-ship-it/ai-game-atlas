@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from scripts.creator_library import verified_mower
+
 REFERENCE = "https://www.youtube.com/watch?v=x6FGEYNgBDY"
 PATHS = ("/collections/grok5.html", "/en/collections/grok5.html")
 
@@ -173,8 +175,14 @@ def _body(rows: list[dict], en: bool, copy_pre) -> str:
     <script>{_SCRIPT}</script>"""
 
 
-def publish(path: Path, zh_dir: Path, en_dir: Path, repo_url: str, shell, copy_pre) -> None:
+def publish(path: Path, zh_dir: Path, en_dir: Path, repo_url: str, shell, copy_pre, active_games=()) -> None:
     rows = _read(path)
+    mower = next((g for g in active_games if verified_mower(g)), None)
+    if mower:
+        project = next(r for r in rows if r["n"] == 2)
+        project["play"] = mower["play_url"]
+        project["zh"]["idea"] = "在《The Duke’s Grounds》的南草坪上展开刀盘割草，接近树丛时收起两侧刀盘穿过窄路。下方可直接试玩 Max Blade 的 Grok 5 版本。"
+        project["en"]["idea"] = "Start on The South Lawn in Max Blade’s Grok 5 game The Duke’s Grounds. Lower the decks to cut a wide path and fold them back up to slip between the trees."
     for en, directory in ((False, zh_dir), (True, en_dir)):
         lead = (
             "20 Grok 5 projects with short previews, links to the creators, and practice prompts."

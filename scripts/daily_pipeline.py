@@ -20,6 +20,7 @@ from scripts.build_site import build_site
 from scripts.capture_gifs import ensure_game_hd_media, ensure_game_preview, is_valid_mp4
 from scripts.collect_public import collect_from_cc0_lists, collect_public_candidates
 from scripts.collect_x import collect_x_candidates
+from scripts.creator_library import already_handled, approval_fields, collect_maxblade
 from scripts.common import (
     PROJECT_ROOT,
     extract_github_repo,
@@ -285,21 +286,38 @@ def run_collect_stage(
     x_items: list[dict[str, Any]] = []
     x_report: dict[str, Any] = {"status": "skipped", "message": "已通过 --skip-x 跳过 X 通道", "found": 0}
     if not skip_x:
+        author_slots = 6 if bootstrap else 10
+        if load_json(root / "config/showcase_channels.json", {}).get("maxblade"):
+            # The X collector only visits a prefix. Keep all regular slots.
+            creators = ["_MaxBlade"] + [c for c in creators if c.lstrip("@").casefold() != "_maxblade"]
+            author_slots += 1
         print("[stage1] connecting Brave CDP for X collection...", file=sys.stderr, flush=True)
         x_items, x_report = collect_x_candidates(
             sources_cfg,
             queries_cfg,
             creators,
             max_queries=6 if not bootstrap else 4,
-            max_creators=10 if not bootstrap else 6,
+            max_creators=author_slots,
         )
         print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
     print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn + Patch.gg + Websim + Devin Arcade + HF Spaces + Reddit)...", file=sys.stderr, flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        creator = pool.submit(collect_maxblade, root)
         showcase = pool.submit(_showcase_review, root)
         pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
         showcase_report, showcase_review = showcase.result()
+        creator_report = creator.result()
+    creator_review = creator_report.pop("review")
+    creator_watch = creator_report.pop("watch")
+    creator_watch["x_leads"] = [
+        {k: item.get(k) for k in ("title", "post_url", "play_url", "extra_links")}
+        for item in x_items if str(item.get("author") or "").lstrip("@").casefold() == "_maxblade"
+        and not is_duplicate(item, existing_games, seen)
+    ] if creator_report["status"] != "disabled" else []
+    creator_report["mower_status"] = creator_watch["state"]
+    print(f"[stage1] Max Blade {creator_report['status']}，待实测 {len(creator_review)} 款，"
+          f"Grok 5 割草机 {creator_watch['state']}。{creator_report['instruction']}", file=sys.stderr)
     follow_up = showcase_report.pop("follow_up", [])
     showcase_report["follow_up_count"] = len(follow_up)
     if showcase_report["status"] != "ok":
@@ -331,6 +349,9 @@ def run_collect_stage(
     payload = {
         "generated_at": _now_iso(),
         "bootstrap": bootstrap,
+        "maxblade_watch": creator_watch,
+        "maxblade_report": creator_report,
+        "maxblade_review": creator_review,
         "x_report": x_report,
         "public_report": pub_report,
         "showcase_report": showcase_report,
@@ -343,6 +364,8 @@ def run_collect_stage(
     save_json(root / "data/candidates.json", payload)
     return {
         "candidates_count": len(kept),
+        "maxblade_report": creator_report,
+        "maxblade_watch": creator_watch,
         "rejected_count": len(rejected),
         "x_report": x_report,
         "public_report": pub_report,
@@ -396,6 +419,7 @@ def _normalize_approved_entry(item: dict[str, Any], used_ids: set[str], today: s
         "http_status": int(item.get("http_status") or 200),
         "fail_count": int(item.get("fail_count") or 0),
         "status": str(item.get("status") or "active"),
+        **approval_fields(item),
     }
 
 
@@ -452,7 +476,7 @@ def run_commit_batch(
         for item in entries:
             if pending_added >= max_new:
                 break
-            if is_duplicate(item, games + pending, seen):
+            if already_handled(item, games + pending, seen):
                 continue
             norm = _normalize_approved_entry(item, used_ids, today)
             if not norm["play_url"]:
@@ -467,9 +491,15 @@ def run_commit_batch(
     skipped_no_video = 0
     assets_dir = root / "docs" / "assets"
     eligible: list[dict[str, Any]] = []
+    creator_pending = {p["id"]: p for p in pending if p.get("id") and p.get("source_channel") == "maxblade"}
     for item in entries:
-        if is_duplicate(item, games + eligible, seen):
+        if already_handled(item, games + eligible, seen):
             continue
+        previous = creator_pending.get(item.get("id"))
+        if previous and item.get("source_channel") == "maxblade":
+            if normalize_url(previous.get("play_url")) != normalize_url(item.get("play_url")):
+                continue
+            used_ids.discard(previous["id"])
         norm = _normalize_approved_entry(item, used_ids, today)
         if not norm["play_url"]:
             continue
@@ -533,7 +563,12 @@ def run_commit_batch(
                 n["preview_poster"] = ""
 
     if skip_gifs:
-        for norm in eligible[:max_new]:
+        for norm in eligible:
+            if published_added >= max_new:
+                break
+            if norm["source_channel"] == "maxblade" and not _has_valid_preview_video(root, norm):
+                skipped_no_video += 1
+                continue
             _accept_entry(norm)
     else:
         cursor = 0
@@ -558,7 +593,7 @@ def run_commit_batch(
                     skipped_no_video += 1
                     print(f"[media] skip {norm['id']}: no valid preview video", file=sys.stderr, flush=True)
                     continue
-                if not norm.get("prompt_excerpt") or not norm.get("creator_note"):
+                if norm["source_channel"] != "maxblade" and (not norm.get("prompt_excerpt") or not norm.get("creator_note")):
                     try:
                         h_res = harvest_prompt_for_game(norm)
                         if h_res.get("prompt_excerpt") and not norm.get("prompt_excerpt"):
@@ -579,6 +614,11 @@ def run_commit_batch(
         patrol_stats = patrol_existing_games(games, today=today, batch_size=patrol_batch)
 
     save_json(root / "data/games.json", games)
+    promoted = {g["id"] for g in games if g.get("source_channel") == "maxblade"
+                and g.get("id") in creator_pending and g.get("status") == "active"
+                and normalize_url(g["play_url"]) == normalize_url(creator_pending[g["id"]].get("play_url"))}
+    if promoted:
+        save_json(root / "data/pending.json", [p for p in pending if p.get("id") not in promoted])
     save_json(root / "data/seen.json", seen)
     save_json(root / "config/creators.json", creators)
 

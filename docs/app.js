@@ -234,6 +234,7 @@
 
   function sourceBucket(g) {
     const sc = String(g.source_channel || '').toLowerCase();
+    if (sc === 'maxblade' || g.id === 'the-dukes-lawn') return 'Max Blade';
     if (sc.startsWith('x_') || sc.startsWith('cc0:')) return 'X / AI 榜单';
     if (sc.startsWith('github')) return 'GitHub 开源';
     if (sc === 'show_hn') return 'Show HN';

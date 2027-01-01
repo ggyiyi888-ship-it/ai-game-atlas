@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Max Blade games · AI Game Atlas</title>
+  <meta name="description" content="Try 66 Max Blade games with gameplay clips and controls.">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <link rel="canonical" href="https://xiayxi.com/en/collections/max-blade.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/max-blade.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/max-blade.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/max-blade.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="./index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="../guides/index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../collections/max-blade.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <style>
+.mb{padding:24px 0 52px;overflow-wrap:anywhere}
+.mb [hidden]{display:none!important}
+.mb-head{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid #355453;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#163737,#101b2b)}
+.mb-head>div{padding:clamp(24px,4vw,50px);align-self:center}
+.mb small{color:var(--mint);font-weight:650;letter-spacing:.05em}
+.mb h1{font-size:clamp(28px,4vw,48px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.035em}
+.mb p{font-size:15px;line-height:1.65;color:#c2cfdb}
+.mb-origin{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px}
+.mb a{color:var(--mint);text-decoration:none}
+.mb a:hover{text-decoration:underline}
+.mb-feature{position:relative;display:block;min-height:200px}
+.mb-feature img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.mb-feature strong,.mb-preview span{position:absolute;right:14px;bottom:14px;border-radius:20px;background:#08101eda;color:white;padding:7px 14px;font-size:14px}
+.mb aside{margin:12px 0 24px;font-size:14px}
+.mb aside a{color:#f6d19a}
+.mb-filter,.mb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mb-filter{margin-bottom:18px}
+.mb button,.mb input{font:inherit;cursor:pointer;color:inherit}
+.mb-filter>*{background:#121e2e;border:1px solid #35455b;border-radius:20px;padding:9px 14px;font-size:14px!important}
+.mb .mb-filter button[aria-pressed=true],.mb a.mb-play{background:var(--mint);color:#09201b;font-weight:700}
+.mb-filter b{opacity:.8;margin-left:4px}
+.mb input{cursor:text;max-width:100%;margin-left:auto;min-width:0}
+.mb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mb-tile{display:flex;flex-direction:column;overflow:hidden;border-radius:15px;background:var(--surface);border:1px solid var(--border);scroll-margin:100px}
+.mb-tile:target,.mb-tile:hover{border-color:var(--mint)}
+.mb-preview{display:block;padding:0;position:relative;border:0;background:#070e16;aspect-ratio:16/9;width:100%}
+.mb-preview img,.mb-preview video{display:block;width:100%;height:100%;object-fit:cover}
+.mb-preview video{position:absolute;inset:0}
+.mb-preview[aria-pressed=true] span{display:none}
+.mb-preview:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+.mb-info{padding:18px;flex:1;display:flex;flex-direction:column}
+.mb h2{font-size:21px;line-height:1.32;margin:8px 0}
+.mb-info p{margin:0 0 18px;font-size:14px}
+.mb-row{margin-top:auto;justify-content:space-between;font-size:14px}
+.mb-play{padding:9px 16px;border-radius:9px}
+@media(max-width:940px){.mb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mb input{margin-left:0}}
+@media(max-width:650px){.mb-head,.mb-grid{grid-template-columns:minmax(0,1fr)}.mb input{width:100%}.mb-filter button{padding:8px 12px}.mb-feature{min-height:165px}}
+</style>
+    <div class="mb">
+      <section class="mb-head">
+        <div><small>CREATOR　/　@_MAXBLADE　·　66 GAMES</small>
+          <h1>Max Blade games</h1>
+          <p>Compare different takes on the same game. Click a still to watch our gameplay clip, or play on the creator’s site.</p>
+          <div class="mb-origin"><a href="https://slopmaxing.com/games/" target="_blank" rel="noopener">Slopmaxing ↗</a>
+          <a href="https://opengame.io/@maxblade?sort=new" target="_blank" rel="noopener">OpenGame ↗</a></div>
+        </div>
+        <a class="mb-feature" href="#mb-sol62-mower">
+          <img src="../../assets/media/mb-sol62-mower.webp" width="640" height="360" alt="" fetchpriority="high">
+          <strong>Iron &amp; Ivy　↓</strong>
+        </a>
+      </section>
+      <aside><a class="mb-status" href="./grok5.html#project-02">Grok 5 mower · The Duke’s Grounds has no verified play link yet. ↗</a></aside>
+      <div class="mb-filter" hidden><button data-filter="all" aria-pressed="true">All <b>66</b></button><button data-filter="mower" aria-pressed="false">Mowing <b>21</b></button><button data-filter="subway" aria-pressed="false">Runners <b>24</b></button><button data-filter="onlyup" aria-pressed="false">Climbing <b>16</b></button><button data-filter="other" aria-pressed="false">More games <b>5</b></button><input type="search" aria-label="Search game or model" placeholder="Search game or model"></div>
+      <p role="status" hidden>No matches. Try another game or model.</p>
+      <section class="mb-grid" aria-label="Games">
+        <article class="mb-tile" id="mb-og-waffle-peak" data-kind="other">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-og-waffle-peak.mp4"
+        aria-pressed="false" aria-label="Preview · Waffle Peak">
+        <img width="640" height="360" src="../../assets/media/mb-og-waffle-peak.webp" loading="eager" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>More games　/　Claude Code</small>
+        <h2>Waffle Peak</h2>
+        <p>Press Enter to start. Steer with A and D, dodge trees and signs, and use Space to catch air off the next ridge.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/waffle-peak">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/waffle-peak">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-helium-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-helium-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Skyward">
+        <img width="640" height="360" src="../../assets/media/mb-helium-onlyup.webp" loading="eager" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Gemini Helium</small>
+        <h2>Skyward</h2>
+        <p>Select Climb Now, then follow the yellow line out of the starting circle with W. Tap Space to climb the crates toward the red container.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/helium-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/helium-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-neon-subway-blender" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-neon-subway-blender.mp4"
+        aria-pressed="false" aria-label="Preview · Neon Surfers (Blender upgrade)">
+        <img width="640" height="360" src="../../assets/media/mb-neon-subway-blender.webp" loading="eager" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Gemini 4 Neon</small>
+        <h2>Neon Surfers (Blender upgrade)</h2>
+        <p>Click Run Now to enter Solar Transit Yard. Press Up to jump and switch lanes early with Left or Right as trains close in.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/neon-subway-blender">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/neon-subway-blender/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sol62-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sol62-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Iron &amp; Ivy">
+        <img width="640" height="360" src="../../assets/media/mb-sol62-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　GPT-6.2 Sol</small>
+        <h2>Iron &amp; Ivy</h2>
+        <p>Click Start Engine to take the South Lawn contract. Hold W and steer right with D to turn from north toward northeast as the mown area increases.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sol62-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sol62-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-chef-clash" data-kind="other">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-chef-clash.mp4"
+        aria-pressed="false" aria-label="Preview · Chef Clash">
+        <img width="640" height="360" src="../../assets/media/mb-chef-clash.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>More games　/　Claude Sonnet 5.5</small>
+        <h2>Chef Clash</h2>
+        <p>Roll the dice for a temporary name and choose Practice vs Bot. Use WASD to move, Space to pick up ingredients and hold E to chop.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/_MaxBlade/status/2104704696967368758">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://dontdie.wtf/cooked/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-og-mayday" data-kind="other">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-og-mayday.mp4"
+        aria-pressed="false" aria-label="Preview · MAYDAY">
+        <img width="640" height="360" src="../../assets/media/mb-og-mayday.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>More games　/　Grok 5</small>
+        <h2>MAYDAY</h2>
+        <p>Choose Play now, then Practice for a 5v5 match against bots aboard a cruise ship. Use WASD to reach the stage door and click to fire.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/mayday">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/mayday">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="the-dukes-lawn" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/the-dukes-lawn.mp4"
+        aria-pressed="false" aria-label="Preview · The Duke’s Lawn">
+        <img width="640" height="360" src="../../assets/media/the-dukes-lawn.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Claude Opus 5.5</small>
+        <h2>The Duke’s Lawn</h2>
+        <p>Max Blade’s earlier mower game. Choose Take the seat to play solo. Drive with W/S, steer with A/D and toggle the blades with Space. Cut around the fountain and watch the restoration percentage rise. Allow time for loading.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://x.com/_MaxBlade/status/2102513817855094922">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/opus-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-og-double-wide" data-kind="other">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-og-double-wide.mp4"
+        aria-pressed="false" aria-label="Preview · Double Wide">
+        <img width="640" height="360" src="../../assets/media/mb-og-double-wide.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>More games　/　Claude · GPT · Gemini · Muse</small>
+        <h2>Double Wide</h2>
+        <p>Make rent in Lucky Pines. Press Enter, explore the trailer park with WASD, jump with Space and look for interaction prompts near the trailers.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/double-wide">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://opengame.io/@maxblade/double-wide">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-argon-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-argon-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Argon Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-argon-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Gemini 4 Argon</small>
+        <h2>Argon Surfers</h2>
+        <p>Click Launch Run and leave the AI bot off. Move right to dodge the first train, then cut back toward the coins with Left.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/argon-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/argon-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-dreadnaught" data-kind="other">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-dreadnaught.mp4"
+        aria-pressed="false" aria-label="Preview · Dreadnaught">
+        <img width="640" height="360" src="../../assets/media/mb-dreadnaught.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>More games　/　Claude Code</small>
+        <h2>Dreadnaught</h2>
+        <p>Click Play Dreadnaught and skip the intro. Move with WASD, jump with Space, fire with the left mouse button and reload with R. Watch the radar.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://vibejam.com">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://dontdie.wtf/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-helium-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-helium-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ashford Manor">
+        <img width="640" height="360" src="../../assets/media/mb-helium-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini Helium</small>
+        <h2>Ashford Manor</h2>
+        <p>Click Start Mowing and hold W to drive through the meadow. Tap D to turn right and check the area restored in square meters.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/helium-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/helium-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-helium-subway-followup" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-helium-subway-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Solstice Line (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-helium-subway-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Gemini Helium</small>
+        <h2>Solstice Line (after one follow-up)</h2>
+        <p>Click Play and watch for gaps between the trains in Golden Harbor. Switch tracks with Left and Right, then press Up to jump.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/helium-subway-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/helium-subway-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra63-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra63-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Updraft">
+        <img width="640" height="360" src="../../assets/media/mb-astra63-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　GPT-6.3 Astra</small>
+        <h2>Updraft</h2>
+        <p>Pick Jet Quack and click Start Climb. Run with W and press Space to hop from the starting line toward the pallet and red container.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra63-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra63-onlyup/Updraft.html">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra63-mower-followup" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra63-mower-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Blackthorn Hall (after three follow-ups)">
+        <img width="640" height="360" src="../../assets/media/mb-astra63-mower-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　GPT-6.3 Astra</small>
+        <h2>Blackthorn Hall (after three follow-ups)</h2>
+        <p>Once the South Lawn loads, hold W to cut through the wildflowers. Steer right with D and check the percentage mown in the upper right.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra63-mower-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra63-mower-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra63-subway-followup" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra63-subway-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Tailwind Rush 3.0">
+        <img width="640" height="360" src="../../assets/media/mb-astra63-subway-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GPT-6.3 Astra</small>
+        <h2>Tailwind Rush 3.0</h2>
+        <p>Click Play to race along Azure Bay. Steer between trains with Left and Right, then time an Up arrow jump to earn a Perfect.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra63-subway-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra63-subway-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-minimaxm4-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-minimaxm4-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Almost There">
+        <img width="640" height="360" src="../../assets/media/mb-minimaxm4-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　MiniMax M4</small>
+        <h2>Almost There</h2>
+        <p>Enter a nickname of at least two characters and choose Start Climbing. Hold W to follow the arrows through the Heap and jump with Space.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/minimaxm4-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/minimaxm4-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-minimaxm4-mower-followup" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-minimaxm4-mower-followup.mp4"
+        aria-pressed="false" aria-label="Preview · The Duke&#x27;s Estate (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-minimaxm4-mower-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　MiniMax M4</small>
+        <h2>The Duke&#x27;s Estate (after one follow-up)</h2>
+        <p>Choose Start Mowing and hold W along the gravel drive. Tap D to leave the path beside the lamps and head into the tall grass.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/minimaxm4-mower-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/minimaxm4-mower-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-minimaxm4-subway-followup" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-minimaxm4-subway-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Lumen Line (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-minimaxm4-subway-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　MiniMax M4</small>
+        <h2>Lumen Line (after one follow-up)</h2>
+        <p>Click Run to race through the pink trees of Blossom Dawn. Use Left and Right to follow the coins and press Up to jump.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/minimaxm4-subway-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/minimaxm4-subway-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-swe21-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-swe21-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Ascension Protocol">
+        <img width="640" height="360" src="../../assets/media/mb-swe21-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　SWE-2.1</small>
+        <h2>Ascension Protocol</h2>
+        <p>Pick a climber and select Enter the Sky. Press W to approach the yellow edges in Rustroot Sprawl, then use Space to jump between platforms.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/swe21-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/swe21-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-swe21-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-swe21-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Halsey Hall">
+        <img width="640" height="360" src="../../assets/media/mb-swe21-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　SWE-2.1</small>
+        <h2>Halsey Hall</h2>
+        <p>Click Start the Engine and hold W to mow toward Halsey Hall. Steer right with D and watch the Grounds Reclaimed meter rise.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/swe21-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/swe21-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-swe21-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-swe21-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Lumen Rail">
+        <img width="640" height="360" src="../../assets/media/mb-swe21-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　SWE-2.1</small>
+        <h2>Lumen Rail</h2>
+        <p>Click Start Run to enter the Neon Dawn district. Jump with Up, slide with Down and steer back toward the coin trails with Left or Right.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/swe21-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/swe21-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-glm54-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-glm54-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · UPP">
+        <img width="640" height="360" src="../../assets/media/mb-glm54-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　GLM 5.4</small>
+        <h2>UPP</h2>
+        <p>Enter a nickname, pick the duck in the top hat and choose Climb. Click the scene, then use W and Space to jump across Rustbottom.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/glm54-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/glm54-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-glm54-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-glm54-mower.mp4"
+        aria-pressed="false" aria-label="Preview · The Duke&#x27;s Lawn">
+        <img width="640" height="360" src="../../assets/media/mb-glm54-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　GLM 5.4</small>
+        <h2>The Duke&#x27;s Lawn</h2>
+        <p>Wait for Ready, then click Start the Engine. Hold W to shift out of neutral and tap D to turn along the edge of the tall grass.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/glm54-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/glm54-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-glm54-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-glm54-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Hyperline">
+        <img width="640" height="360" src="../../assets/media/mb-glm54-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GLM 5.4</small>
+        <h2>Hyperline</h2>
+        <p>Tap to run through First Light. Press Left or Right to change tracks, Up to jump and Down to slide beneath low obstacles.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/glm54-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/glm54-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-ergo-onlyup-followup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-ergo-onlyup-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Ascent//Forged (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-ergo-onlyup-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Amazon Ergo 1.0</small>
+        <h2>Ascent//Forged (after one follow-up)</h2>
+        <p>Choose the Unpaid Intern and click Enter the Ascent. Hold W toward the next ledge, then press Space twice for a double jump.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/ergo-onlyup-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/ergo-onlyup-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-ergo-mower-followup" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-ergo-mower-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Ashbourne (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-ergo-mower-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Amazon Ergo 1.0</small>
+        <h2>Ashbourne (after one follow-up)</h2>
+        <p>Click Enter the Grounds and hold W to accelerate across the estate. Steer right with D and check your speed and restoration percentage at the top.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/ergo-mower-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/ergo-mower-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-ergo-subway-followup" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-ergo-subway-followup.mp4"
+        aria-pressed="false" aria-label="Preview · Neon Rails (after one follow-up)">
+        <img width="640" height="360" src="../../assets/media/mb-ergo-subway-followup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Amazon Ergo 1.0</small>
+        <h2>Neon Rails (after one follow-up)</h2>
+        <p>Click Run and wait for the countdown above the rooftops. Use the side arrows to change tracks, Up to jump and Down to slide.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/ergo-subway-followup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/ergo-subway-followup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-neon-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-neon-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Apex: Only Up">
+        <img width="640" height="360" src="../../assets/media/mb-neon-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Gemini 4 Neon</small>
+        <h2>Apex: Only Up</h2>
+        <p>Select Enter the Climb and follow the yellow road markings with W. Tap Space to jump and watch your personal best update as you land.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/neon-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/neon-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-neon-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-neon-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ashworth Hall">
+        <img width="640" height="360" src="../../assets/media/mb-neon-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini 4 Neon</small>
+        <h2>Ashworth Hall</h2>
+        <p>Press W on the title screen to start mowing. Steer right with D through the sunlit grass and follow your restored area in square meters.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/neon-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/neon-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra62-mower-rebuild" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra62-mower-rebuild.mp4"
+        aria-pressed="false" aria-label="Preview · Briarwick Estate (no-images rebuild)">
+        <img width="640" height="360" src="../../assets/media/mb-astra62-mower-rebuild.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　GPT-6.2 Astra</small>
+        <h2>Briarwick Estate (no-images rebuild)</h2>
+        <p>Hold W to start your first commission on the South Lawn. Tap D to turn right and watch the compass move above the manor.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra62-mower-rebuild">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra62-mower-rebuild/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra62-subway-rebuild" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra62-subway-rebuild.mp4"
+        aria-pressed="false" aria-label="Preview · Sunset Rush (no-images rebuild)">
+        <img width="640" height="360" src="../../assets/media/mb-astra62-subway-rebuild.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GPT-6.2 Astra</small>
+        <h2>Sunset Rush (no-images rebuild)</h2>
+        <p>Click Start Run to follow the coastal tracks. Use the side arrows to dodge oncoming trains, Up to jump and Down to slide.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra62-subway-rebuild">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra62-subway-rebuild/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sol62-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sol62-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Afterline">
+        <img width="640" height="360" src="../../assets/media/mb-sol62-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GPT-6.2 Sol</small>
+        <h2>Afterline</h2>
+        <p>Click Start Run to enter Sunset Interchange. Shift lanes with Left and Right, jump over striped barriers with Up and slide under glowing gates with Down.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sol62-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sol62-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra62-onlyup-rebuild" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra62-onlyup-rebuild.mp4"
+        aria-pressed="false" aria-label="Preview · Skyhaul (no-images rebuild)">
+        <img width="640" height="360" src="../../assets/media/mb-astra62-onlyup-rebuild.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　GPT-6.2 Astra</small>
+        <h2>Skyhaul (no-images rebuild)</h2>
+        <p>Captain Quack starts on the dock in this 3D rebuild. Hold W and tap Space to cross the metal platforms above the water.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra62-onlyup-rebuild">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra62-onlyup-rebuild/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra62-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra62-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Skyhaul">
+        <img width="640" height="360" src="../../assets/media/mb-astra62-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　GPT-6.2 Astra</small>
+        <h2>Skyhaul</h2>
+        <p>Click Start Climbing and hold W to approach the dock edge. Press Space to land on the green container, then jump to the yellow one.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra62-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra62-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sol62-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sol62-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Skyjunk">
+        <img width="640" height="360" src="../../assets/media/mb-sol62-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　GPT-6.2 Sol</small>
+        <h2>Skyjunk</h2>
+        <p>Pick Major Malfunction and click Start Ascent. Hold W and jump with Space toward the orange container, then ease off W before you overshoot.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sol62-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sol62-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-hydrogen-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-hydrogen-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Only Up: Katana Ascent">
+        <img width="640" height="360" src="../../assets/media/mb-hydrogen-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Gemini 4 Hydrogen</small>
+        <h2>Only Up: Katana Ascent</h2>
+        <p>Select Ascend the Tower and run toward the stacked crates with W. Press Space to jump, then aim for the shipping containers beyond them.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/hydrogen-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/hydrogen-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-hydrogen-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-hydrogen-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ravenscroft Hall">
+        <img width="640" height="360" src="../../assets/media/mb-hydrogen-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini 4 Hydrogen</small>
+        <h2>Ravenscroft Hall</h2>
+        <p>The blades are already spinning on the Grand South Lawn. Hold W to accelerate and tap D to curve right, leaving a strip of short grass.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/hydrogen-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/hydrogen-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-hydrogen-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-hydrogen-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Metro Drift">
+        <img width="640" height="360" src="../../assets/media/mb-hydrogen-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Gemini 4 Hydrogen</small>
+        <h2>Metro Drift</h2>
+        <p>Click Run Now and press Space to activate your Aero-Deck shield. Switch tracks with the side arrows and jump with Up while the shield recharges.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/hydrogen-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/hydrogen-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-qwen4-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-qwen4-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Ascent">
+        <img width="640" height="360" src="../../assets/media/mb-qwen4-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Qwen 4 Max</small>
+        <h2>Ascent</h2>
+        <p>Take Sir Quacksworth into Junkyard Dawn. Hold W to line up with the glowing platform edges, then press Space just before the gap.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/qwen4-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/qwen4-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-qwen4-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-qwen4-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Blackthorn Hall">
+        <img width="640" height="360" src="../../assets/media/mb-qwen4-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Qwen 4 Max</small>
+        <h2>Blackthorn Hall</h2>
+        <p>Click Start Mowing, then hold W to cross the field. Steer right with D and check how much of the 2.83 acres you’ve cut.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/qwen4-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/qwen4-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-qwen4-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-qwen4-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Subway Surge">
+        <img width="640" height="360" src="../../assets/media/mb-qwen4-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Qwen 4 Max</small>
+        <h2>Subway Surge</h2>
+        <p>Click Run to set off at sunset. Use the side arrows to line up with coins and press Down when a blue slide sign approaches.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/qwen4-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/qwen4-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-carbon-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-carbon-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Only Up: Apex">
+        <img width="640" height="360" src="../../assets/media/mb-carbon-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Gemini 4 Carbon</small>
+        <h2>Only Up: Apex</h2>
+        <p>Choose Begin the Ascent and hold W to run toward the first roadblock in the Rustbelt Favela. Press Space to jump and steer past the barrier.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/carbon-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://cnvs.dev/carbon-up/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-carbon-mower-goal" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-carbon-mower-goal.mp4"
+        aria-pressed="false" aria-label="Preview · Ashford Hall (/goal rebuild)">
+        <img width="640" height="360" src="../../assets/media/mb-carbon-mower-goal.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini 4 Carbon</small>
+        <h2>Ashford Hall (/goal rebuild)</h2>
+        <p>Drive forward with W and steer right with D. In this rebuilt version of Ashford Hall, a long stone wall borders the field.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/carbon-mower-goal">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/carbon-mower-goal/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-carbon-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-carbon-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ashford Hall">
+        <img width="640" height="360" src="../../assets/media/mb-carbon-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini 4 Carbon</small>
+        <h2>Ashford Hall</h2>
+        <p>Hold W to cut a strip through the tall grass at Ashford Hall. Tap D to turn right and watch the square footage climb in the upper left.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/carbon-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/carbon-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-carbon-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-carbon-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Chroma Surfer">
+        <img width="640" height="360" src="../../assets/media/mb-carbon-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Gemini 4 Carbon</small>
+        <h2>Chroma Surfer</h2>
+        <p>Start a run and press Space to activate a hoverboard. Steer onto the glowing ramp with Left and jump between trains with Up.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/carbon-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/carbon-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-fable52-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-fable52-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · Straight Up">
+        <img width="640" height="360" src="../../assets/media/mb-fable52-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Claude Fable 5.2</small>
+        <h2>Straight Up</h2>
+        <p>Enter a callsign of 3 to 16 characters and choose Climb. Hold W toward the double arrows in the Scrapyard and press Space to jump.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/fable52-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://cnvs.dev/fable-up/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-fable52-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-fable52-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ashworth Hall">
+        <img width="640" height="360" src="../../assets/media/mb-fable52-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Claude Fable 5.2</small>
+        <h2>Ashworth Hall</h2>
+        <p>Wait for Ashworth Hall to load and choose “or mow alone.” Hold W to drive the red mower and tap D to curve toward the greenhouse.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/fable52-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://cnvs.dev/fablemo/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-fable52-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-fable52-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Aurora Line">
+        <img width="640" height="360" src="../../assets/media/mb-fable52-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Claude Fable 5.2</small>
+        <h2>Aurora Line</h2>
+        <p>Press Space to leave the station at Harbor Yards. Change tracks with Left and Right, then press Up to flip over a barricade.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/fable52-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/fable52-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-hy4-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-hy4-mower.mp4"
+        aria-pressed="false" aria-label="Preview · The Duke&#x27;s Demesne">
+        <img width="640" height="360" src="../../assets/media/mb-hy4-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Tencent HY4</small>
+        <h2>The Duke&#x27;s Demesne</h2>
+        <p>Click Take the Wheel below the controls. Hold W through the wildflowers and tap D to turn right as the estate meter tracks acres cut.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/hy4-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/hy4-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-hy4-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-hy4-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Prism">
+        <img width="640" height="360" src="../../assets/media/mb-hy4-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Tencent HY4</small>
+        <h2>Prism</h2>
+        <p>Click Play to ride the glowing rails of Aurora City. Use Left and Right to collect prisms and Up to clear pink barriers.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/hy4-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/hy4-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-muse-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-muse-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · CNVS Climb">
+        <img width="640" height="360" src="../../assets/media/mb-muse-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Muse Wonder</small>
+        <h2>CNVS Climb</h2>
+        <p>Choose Jackie and hit Start Climbing. Hold W to run through the Junkyard, then tap Space to hop onto the first floating platform.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/muse-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/muse-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sonnet-onlyup" data-kind="onlyup">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sonnet-onlyup.mp4"
+        aria-pressed="false" aria-label="Preview · The Long Way Up">
+        <img width="640" height="360" src="../../assets/media/mb-sonnet-onlyup.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Climbing　/　Claude Sonnet 5.5</small>
+        <h2>The Long Way Up</h2>
+        <p>Click Play and wait for the Yard to load. Hold W to leave the starting circle, then press Space near the wooden stairs.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sonnet-onlyup">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sonnet-onlyup/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-haiku-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-haiku-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ashcombe Hall">
+        <img width="640" height="360" src="../../assets/media/mb-haiku-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Claude Haiku 5.5</small>
+        <h2>Ashcombe Hall</h2>
+        <p>Click to start, then hold W along the driveway. Steer right with D to reach the grass and look for green clippings behind the mower.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/haiku-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/haiku-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-muse-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-muse-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Estate of Ruin">
+        <img width="640" height="360" src="../../assets/media/mb-muse-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Muse Wonder</small>
+        <h2>Estate of Ruin</h2>
+        <p>Click Start the Engine and press W to cut through the meadow. Tap D to turn toward fresh grass and watch the blade counter climb.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/muse-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/muse-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-argon-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-argon-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Ducal Mower">
+        <img width="640" height="360" src="../../assets/media/mb-argon-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Gemini 4 Argon</small>
+        <h2>Ducal Mower</h2>
+        <p>Select Fire Up the V-Twin and hold W to mow the grounds. Steer right with D and watch your path appear on the survey map.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/argon-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/argon-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Astra Mower">
+        <img width="640" height="360" src="../../assets/media/mb-astra-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　GPT-6 Astra</small>
+        <h2>Astra Mower</h2>
+        <p>Choose Cedar Creek and click Start Your Afternoon. Hold W to mow the tall grass, then tap D to curve right and check your progress on the minimap.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sonnet-mower" data-kind="mower">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sonnet-mower.mp4"
+        aria-pressed="false" aria-label="Preview · Mulgore Mower">
+        <img width="640" height="360" src="../../assets/media/mb-sonnet-mower.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Mowing　/　Claude Sonnet 5.5</small>
+        <h2>Mulgore Mower</h2>
+        <p>Once the plains load, click Take the Wheel. Hold W and tap D to cut a rightward arc through the wildflowers as the square meter counter climbs.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sonnet-mower">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sonnet-mower/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-glm-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-glm-subway.mp4"
+        aria-pressed="false" aria-label="Preview · GLM Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-glm-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GLM 5.2</small>
+        <h2>GLM Surfers</h2>
+        <p>Click Start and steer between the colored blocks with Left and Right. Press Up to leap or Down to roll beneath a raised obstacle.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/glm-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/glm-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-grok-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-grok-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Lumen Run">
+        <img width="640" height="360" src="../../assets/media/mb-grok-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Grok 4.7</small>
+        <h2>Lumen Run</h2>
+        <p>Tap to start your night delivery. Follow the glowing jump prompts with Up and use Left or Right to line up with the next gate.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/grok-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/grok-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-haiku-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-haiku-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Haiku Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-haiku-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Claude Haiku 5.5</small>
+        <h2>Haiku Surfers</h2>
+        <p>Follow a row of coins through Golden Hour Metro to trigger a Melody streak. Switch tracks with Left and Right, then jump with Up.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/haiku-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/haiku-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-muse-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-muse-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Prism Rush">
+        <img width="640" height="360" src="../../assets/media/mb-muse-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Muse Wonder</small>
+        <h2>Prism Rush</h2>
+        <p>Start a run in Golden Marina. Use Left and Right to weave between lanes, Up to jump and Down to slide along the road.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/muse-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/muse-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-astra-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-astra-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Astra Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-astra-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GPT-6 Astra</small>
+        <h2>Astra Surfers</h2>
+        <p>Click Let’s Run and wait for the countdown. Use Left and Right to follow the gold, then press Up to clear the striped barricades.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/astra-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/astra-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sol-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sol-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Afterlight Run">
+        <img width="640" height="360" src="../../assets/media/mb-sol-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　GPT-6 Sol</small>
+        <h2>Afterlight Run</h2>
+        <p>Click Start Running and watch for striped barriers on the dark track. Switch lanes with Left or Right and press Up just before a hurdle.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sol-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sol-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-fable-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-fable-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Railburn">
+        <img width="640" height="360" src="../../assets/media/mb-fable-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Claude Fable 5.1</small>
+        <h2>Railburn</h2>
+        <p>Tap to run through the rail yard after dark. Use the arrow keys to change tracks, jump over barriers or slide under signs.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/fable-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/fable-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-sonnet-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-sonnet-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Sonnet Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-sonnet-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Claude Sonnet 5.5</small>
+        <h2>Sonnet Surfers</h2>
+        <p>Press Enter to start in Golden Harbor. Use Left and Right to switch tracks, Up to jump over low barriers, and Down to slide.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/sonnet-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/sonnet-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article><article class="mb-tile" id="mb-opus-subway" data-kind="subway">
+      <button type="button" class="mb-preview" data-src="../../assets/media/mb-opus-subway.mp4"
+        aria-pressed="false" aria-label="Preview · Opus Surfers">
+        <img width="640" height="360" src="../../assets/media/mb-opus-subway.webp" loading="lazy" alt="">
+        <span>▶ Preview</span>
+      </button>
+      <div class="mb-info">
+        <small>Runners　/　Claude Opus 5.5</small>
+        <h2>Opus Surfers</h2>
+        <p>Tap to run through Metro Yard. Follow the coins with the left and right arrows, then press Up to jump onto a ramp.</p>
+        <div class="mb-row">
+          <a target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/play/opus-subway">Source</a>
+          <a class="mb-play" target="_blank" rel="noopener noreferrer" href="https://slopmaxing.com/g/opus-subway/">Play ↗</a>
+        </div>
+      </div>
+    </article>
+      </section>
+    </div>
+    <script>
+(() => {
+  const root = document.querySelector('.mb');
+  const cards = [...root.querySelectorAll('.mb-tile')];
+  const filters = [...root.querySelectorAll('[data-filter]')];
+  const search = root.querySelector('input');
+  let kind = 'all', active;
+  function stop() {
+    if (!active) return;
+    active.setAttribute('aria-pressed', 'false');
+    const v = active.querySelector('video');
+    v.pause(); v.removeAttribute('src'); v.load(); v.remove(); active = null;
+  }
+  function update() {
+    stop();
+    const text = search.value.trim().toLowerCase();
+    cards.forEach(c => c.hidden = (kind !== 'all' && c.dataset.kind !== kind) ||
+      !c.textContent.toLowerCase().includes(text));
+    filters.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === kind));
+    root.querySelector('[role=status]').hidden = cards.some(c => !c.hidden);
+  }
+  root.querySelector('.mb-filter').hidden = false;
+  search.addEventListener('input', update);
+  filters.forEach(b => b.onclick = () => { kind = b.dataset.filter; update(); });
+  root.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = () => {
+    kind = 'all'; search.value = ''; update();
+  });
+  root.querySelectorAll('.mb-preview').forEach(b => b.onclick = () => {
+    const same = active === b;
+    stop();
+    if (same) return;
+    const v = document.createElement('video');
+    v.muted = true; v.loop = true; v.playsInline = true; v.src = b.dataset.src;
+    b.appendChild(v); b.setAttribute('aria-pressed', 'true'); active = b;
+    v.play().catch(() => { if (v.isConnected) stop(); });
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+})();
+</script>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">📺 Video Picks</a>
+        <a href="../guides/index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

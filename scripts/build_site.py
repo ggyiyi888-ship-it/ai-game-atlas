@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from scripts import build_grok5_field
+from scripts import build_grok5_field, build_maxblade
 from scripts.build_seo_pages import (
     ADSENSE_CLIENT,
     CUSTOM_DOMAIN,
@@ -579,6 +579,7 @@ APP_JS = r"""(function () {
 
   function sourceBucket(g) {
     const sc = String(g.source_channel || '').toLowerCase();
+    if (sc === 'maxblade' || g.id === 'the-dukes-lawn') return 'Max Blade';
     if (sc.startsWith('x_') || sc.startsWith('cc0:')) return 'X / AI 榜单';
     if (sc.startsWith('github')) return 'GitHub 开源';
     if (sc === 'show_hn') return 'Show HN';
@@ -1326,6 +1327,7 @@ def _render_index_html(
       <h1>{html.escape(hero_h1)}</h1>
       <p>{hero_p}</p>
       {episode_link}{' ' + build_grok5_field.entry(is_en) if has_grok5_field else ''}
+      {build_maxblade.entry(is_en) if build_maxblade.members(games) else ''}
       <div class="stats-grid">
         <div class="stat-pill"><span class="stat-val accent" id="statTotal">{len(games)}</span><span class="stat-lbl">{html.escape(lbl_total)}</span></div>
         <div class="stat-pill"><span class="stat-val mint" id="statOS">{sum(1 for g in games if g.get('is_open_source'))}</span><span class="stat-lbl">{html.escape(lbl_os)}</span></div>
@@ -1511,6 +1513,9 @@ def build_site(
     pub_games: list[dict[str, Any]] = []
     for seq, g in active_pairs:
         row = {k: g.get(k) for k in public_fields}
+        for key in ("series", "verified_grok5_mower"):
+            if g.get(key) and g.get("source_channel") == "maxblade":
+                row[key] = g[key]
         row["kind"] = str(row.get("kind") or "game")
         row["added_seq"] = seq
         summary_en, how_en = derive_english_fields(g)

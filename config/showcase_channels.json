@@ -1,4 +1,5 @@
 {
+  "maxblade": true,
   "channels": [
     {
       "name": "JavaScript King",
@@ -9,6 +10,11 @@
       "name": "ErtanLabs",
       "id": "UC5g0X0IgxUswPRHhnVmA1-Q",
       "keywords": ["playable", "game", "simulation", "same prompt"]
+    },
+    {
+      "name": "Max Blade",
+      "id": "UChcJv_JCjQHXcgjlHpxDIcA",
+      "keywords": ["grok", "mow", "grounds", "lawn", "game", "playable", "simulation"]
     }
   ],
   "reference_videos": [

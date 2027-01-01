@@ -1358,7 +1358,8 @@ def build_seo_and_compliance_pages(
             f'</div></a>'
         )
 
-    from scripts import build_grok5_field, episode_guides
+    from scripts import build_grok5_field, build_maxblade, episode_guides
+    creator_games = build_maxblade.members(active_games)
 
     field_data = build_grok5_field.data_path(collections_path or docs_dir.parent / "data" / "collections.json")
     has_field = field_data.is_file()
@@ -1433,7 +1434,9 @@ def build_seo_and_compliance_pages(
     cols_zh_dir.mkdir(parents=True, exist_ok=True)
     cols_en_dir.mkdir(parents=True, exist_ok=True)
     if has_field:
-        build_grok5_field.publish(field_data, cols_zh_dir, cols_en_dir, repo_url, _page_shell, _render_copy_pre)
+        build_grok5_field.publish(field_data, cols_zh_dir, cols_en_dir, repo_url, _page_shell, _render_copy_pre, active_games)
+    if creator_games:
+        build_maxblade.publish(creator_games, cols_zh_dir, cols_en_dir, repo_url, _page_shell, has_field)
 
     games_by_id = {str(g.get("id") or ""): g for g in active_games if g.get("id")}
     col_pairs: list[tuple[str, str]] = []
@@ -1479,6 +1482,7 @@ def build_seo_and_compliance_pages(
       <p>每期视频中展示的所有浏览器可玩游戏、开源源码与创意演示全部按章节编号整理于此，看完视频一键直达开玩。</p>
     </section>
     {build_grok5_field.entry(False, ".") if has_field else ""}
+    {build_maxblade.entry(False, ".") if creator_games else ""}
     {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_zh) + '</div>' if col_cards_zh else empty_zh}"""
     (cols_zh_dir / "index.html").write_text(
         _page_shell(
@@ -1509,6 +1513,7 @@ def build_seo_and_compliance_pages(
       <p>Every playable browser game, open-source repo, and AI simulation featured in our YouTube &amp; TikTok showcases — numbered by chapter for instant play.</p>
     </section>
     {build_grok5_field.entry(True, ".") if has_field else ""}
+    {build_maxblade.entry(True, ".") if creator_games else ""}
     {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_en) + '</div>' if col_cards_en else empty_en}"""
     (cols_en_dir / "index.html").write_text(
         _page_shell(
@@ -1549,6 +1554,8 @@ def build_seo_and_compliance_pages(
     ]
     if has_field:
         url_pairs.append(build_grok5_field.PATHS)
+    if creator_games:
+        url_pairs.append(build_maxblade.PATHS)
     url_nodes: list[str] = []
     for zh_p, en_p in url_pairs:
         zh_u = html.escape(BASE_URL + zh_p)
