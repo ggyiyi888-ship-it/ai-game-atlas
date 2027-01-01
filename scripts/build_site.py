@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from scripts import build_grok5_field
 from scripts.build_seo_pages import (
     ADSENSE_CLIENT,
     CUSTOM_DOMAIN,
@@ -1186,6 +1187,7 @@ def _render_index_html(
     js_ver: str = "",
     data_ver: str = "",
     featured_episode: dict[str, Any] | None = None,
+    has_grok5_field: bool = False,
 ) -> str:
     is_en = lang.lower().startswith("en")
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com"
@@ -1322,7 +1324,7 @@ def _render_index_html(
     <section class="hero">
       <h1>{html.escape(hero_h1)}</h1>
       <p>{hero_p}</p>
-      {episode_link}
+      {episode_link}{' ' + build_grok5_field.entry(is_en) if has_grok5_field else ''}
       <div class="stats-grid">
         <div class="stat-pill"><span class="stat-val accent" id="statTotal">{len(games)}</span><span class="stat-lbl">{html.escape(lbl_total)}</span></div>
         <div class="stat-pill"><span class="stat-val mint" id="statOS">{sum(1 for g in games if g.get('is_open_source'))}</span><span class="stat-lbl">{html.escape(lbl_os)}</span></div>
@@ -1526,12 +1528,13 @@ def build_site(
 
     resolved_cols = collections_path if collections_path is not None else (docs_dir.parent / "data" / "collections.json")
     latest = next(load_episodes(load_collections(resolved_cols), resolved_cols), None)
+    has_field = build_grok5_field.data_path(resolved_cols).is_file()
     (docs_dir / "index.html").write_text(
-        _render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest),
+        _render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest, has_grok5_field=has_field),
         encoding="utf-8",
     )
     (docs_dir / "en" / "index.html").write_text(
-        _render_index_html(pub_games, repo_slug, updated_date, lang="en", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest),
+        _render_index_html(pub_games, repo_slug, updated_date, lang="en", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest, has_grok5_field=has_field),
         encoding="utf-8",
     )
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")

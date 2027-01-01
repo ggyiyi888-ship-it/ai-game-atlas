@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grok 5 创意观察 · AI Game Atlas</title>
+  <meta name="description" content="按原片时间找到 20 个 Grok 5 作品、作者原帖、游戏试玩入口和练习提示词。">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <link rel="canonical" href="https://xiayxi.com/collections/grok5.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/grok5.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/grok5.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/grok5.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 提示词库</a>
+        <a class="nav-btn" href="./index.html">📺 视频合集</a>
+        <a class="nav-btn" href="../guides/index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="../en/collections/grok5.html" hreflang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <style>
+.fn{padding:24px 0 60px;overflow-wrap:anywhere}
+.fn [hidden]{display:none!important}
+.fn :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fn-intro{display:grid;grid-template-columns:1fr .89fr;gap:32px;align-items:center;
+  background:linear-gradient(115deg,#102738,#0c1420 65%);border-radius:20px;overflow:hidden;border:1px solid #29425b}
+.fn-intro>div{padding:26px 0 26px clamp(20px,3.2vw,46px)}
+.fn-edition{color:var(--mint);font-size:13px;letter-spacing:.07em}
+.fn-edition:before{content:'';display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:10px}
+.fn-intro h1{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.04em;margin:10px 0 14px}
+.fn-intro h1 span{color:#87d7ff}
+.fn-intro p{font-size:16px;line-height:1.75;color:#c7d6e5;margin:0 0 16px;max-width:33em}
+.fn-intro div a{color:var(--accent);font-size:14px;font-weight:600}
+.fn-cover{position:relative;display:block;align-self:stretch;min-height:236px;isolation:isolate;overflow:hidden}
+.fn-cover img,.fn-cover:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.fn-cover:after{background:linear-gradient(0deg,#020b16ed,transparent 56%),linear-gradient(90deg,#0c1420,transparent 24%);z-index:-1;content:''}
+.fn-cover>span{position:absolute;left:9%;right:5%;bottom:8%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px;font-weight:700;color:#fff}
+.fn-cover i{display:grid;place-items:center;background:var(--mint);color:#081b20;flex:none;height:34px;width:34px;border-radius:50%;font-style:normal}
+.fn-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px}
+.fn-filters,.fn-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fn-filters button,.fn-controls input{border-radius:10px;border:1px solid var(--border-hi);background:#101925;color:#c9d7ed;font-size:14px;padding:8px 14px}
+.fn-filters button{white-space:nowrap;cursor:pointer;font-weight:600}
+.fn-filters button span{font-size:12px;opacity:.84;font-weight:500;margin-left:4px}
+.fn-filters button[aria-pressed=true]{background:#8cdcff;border-color:#8cdcff;color:#0c1e2c}
+.fn-filters button:hover,.fn-controls input:focus{border-color:var(--accent)}
+.fn-controls input{min-width:0;width:min(270px,100%)}
+.fn-controls input::placeholder{color:var(--muted)}
+.fn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;margin-top:20px}
+.fn-grid:has(details[open]){align-items:start}
+.fn-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);scroll-margin-top:112px}
+.fn-card:hover,.fn-card:focus-within{border-color:var(--border-hi)}
+.fn-card:target{border-color:var(--mint)}
+.fn-media{aspect-ratio:16/9;position:relative;background:#090e16}
+.fn-media video{object-fit:cover;position:absolute;inset:0;width:100%;height:100%;display:block}
+.fn-preview{position:absolute;inset:0;cursor:pointer;background:none;border:none}
+.fn .fn-preview:focus-visible{outline-offset:-4px}
+.fn-preview span{display:grid;place-items:center;position:absolute;bottom:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff90;background:#060b14bd;color:#fff}
+.fn-preview span:after{content:'';border:6px solid transparent;border-right:0;border-left:10px solid;margin-left:3px}
+.fn-preview[aria-pressed=true] span:after{margin:0;border:solid;border-width:0 3px;width:4px;height:12px}
+.fn-status{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 9px;color:#f2f7ff;background:#07121fdb;border-radius:6px;pointer-events:none}
+.fn-card[data-playable="1"] .fn-status{background:var(--mint);color:#08252a}
+.fn-body{display:flex;flex:1;flex-direction:column;padding:16px 18px 0}
+.fn-meta{display:flex;gap:9px;align-items:baseline;color:#adc1d7;font-size:13px;line-height:1.4}
+.fn-meta b{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
+.fn-stamp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fn-body h2{font-size:21px;line-height:1.28;margin:9px 0}
+.fn-body p{margin:0 0 16px;color:#c5d1e3;line-height:1.72;font-size:14.5px}
+.fn-links{margin-top:auto;padding-bottom:14px;gap:6px 16px;min-height:47px}
+.fn-links a,.fn-body summary{font-size:14px;font-weight:600;color:var(--accent)}
+.fn-links .fn-play{background:var(--mint-soft);color:var(--mint);border-radius:8px;padding:5px 14px}
+.fn-links a:hover,.fn-stamp:hover,.fn-intro div a:hover{text-decoration:underline}
+.fn-body details{border-top:1px solid var(--border)}
+.fn-body summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;color:#eef3fb}
+.fn-body summary::-webkit-details-marker{display:none}
+.fn-body summary:after{content:'+';font:20px/1 monospace;color:var(--accent)}
+.fn-body details[open] summary:after{content:'−'}
+.fn-prompt{color:#d6bdff;font-size:13px;font-weight:600}
+.fn .code-copy-wrap pre{padding:44px 14px 14px;font-family:inherit;font-size:14px;line-height:1.7;word-break:normal;overflow-wrap:anywhere;margin-bottom:18px}
+@media(max-width:1040px){.fn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+  .fn-controls input{width:100%}.fn-intro{gap:12px}.fn-intro p{font-size:14px}
+}
+@media(max-width:680px){
+  .fn{padding:16px 0 32px}.fn-intro,.fn-grid{grid-template-columns:minmax(0,1fr)}
+  .fn-intro{gap:0}.fn-intro>div{padding:20px 18px 12px}
+  .fn-cover{min-height:0;aspect-ratio:2.35/1}
+  .fn-cover:after{background:linear-gradient(0deg,#020b16f0,transparent 63%),linear-gradient(180deg,#0f1f2e,transparent 25%)}
+  .fn-cover>span{left:6%;font-size:16px}.fn-controls{gap:10px;margin-top:18px}
+  .fn-filters{gap:6px}.fn-filters button{padding:8px 10px;font-size:13px}
+  .fn-grid{gap:16px;margin-top:14px}
+}
+@media(max-width:450px){
+  .fn-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .fn-filters button{padding:8px;white-space:normal}
+}
+</style>
+    <div class="fn">
+      <div class="bread"><a href="./index.html">视频合集</a> / Grok 5 创意观察</div>
+      <header class="fn-intro">
+        <div>
+          <strong class="fn-edition">20 个创意项目</strong>
+          <h1><span>Grok 5</span> 创意观察</h1>
+          <p>割草机能向两侧展开，高尔夫球手背上了喷气背包。看看创作者改了哪条规则，再用练习提示词试做一个小原型。</p>
+          <a class="" href="https://www.youtube.com/watch?v=x6FGEYNgBDY" target="_blank" rel="noopener noreferrer">观看 JavaScript King 原片 <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="fn-cover" href="#project-14">
+          <img width="640" height="360" src="../assets/media/ghost-driver.webp" alt="" fetchpriority="high">
+          <span>Ghost Driver · 幽灵车手 <i aria-hidden="true">↓</i></span>
+        </a>
+      </header>
+      <div class="fn-controls" hidden>
+        <div class="fn-filters" role="group" aria-label="筛选"><button type="button" data-view="all" aria-pressed="true">全部 <span>20</span></button><button type="button" data-view="game" aria-pressed="false">游戏 <span>12</span></button><button type="button" data-view="play" aria-pressed="false">可试玩 <span>3</span></button><button type="button" data-view="demo" aria-pressed="false">互动与视觉 <span>8</span></button></div>
+        <input type="search" placeholder="搜索作品、作者或时间" aria-label="搜索作品、作者或时间">
+      </div>
+      <p class="fn-empty" hidden role="status">没有匹配的作品，换个关键词或分类试试。</p>
+      <section class="fn-grid" aria-label="20 个创意项目">
+
+    <article class="fn-card" id="project-02" data-kind="game"
+             data-playable="0" data-search="Folding Mower">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/02.webp"
+               src="../assets/media/field-grok5/02.mp4" aria-label="预览 · 伸缩割草机"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 伸缩割草机" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>02</b><span>@VectorCactus07</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">原片 00:24 <span aria-hidden="true">↗</span></a></div>
+        <h2>伸缩割草机</h2>
+        <p>开阔地上，刀盘越宽越省事。到了花坛边上，原本占优势的宽度反而成了麻烦。</p>
+        <div class="fn-links"><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>这是 @VectorCactus07 发布的主播片段。画面里两侧刀盘可以翻起、放平，原帖未提供开发者、完整做法或试玩地址。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用俯视视角画一辆小车、两片草地和一条窄通道。按空格让两侧刀盘绕铰链收放，只有贴地部分能割草。展开时进不了通道，折叠后可以穿过，走过的草地要留下痕迹。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-03" data-kind="game"
+             data-playable="0" data-search="Jetpack Golf Race">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/03.webp"
+               src="../assets/media/field-grok5/03.mp4" aria-label="预览 · 轮滑竞速高尔夫"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 轮滑竞速高尔夫" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>03</b><span>@nonnag</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=56s" target="_blank" rel="noopener noreferrer">原片 00:56 <span aria-hidden="true">↗</span></a></div>
+        <h2>轮滑竞速高尔夫</h2>
+        <p>大家同时开球。球落地之前，球手已经穿着轮滑鞋追过去了。</p>
+        <div class="fn-links"><a class="" href="https://x.com/nonnag/status/2138740880085582235" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者公开的要求包括实时竞速、轮滑鞋、喷气背包和近身对抗奖励。改动一条回合规则，球道就成了赛道。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一个双人俯视练习场。按住蓄力，松开击球，玩家必须追到自己的球旁才能再打。两人同时起跑，率先进洞者获胜。一位玩家挥杆时，另一位依然能自由移动。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-10" data-kind="game"
+             data-playable="0" data-search="Fishing from the Pier">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/10.webp"
+               src="../assets/media/field-grok5/10.mp4" aria-label="预览 · 湖畔垂钓"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 湖畔垂钓" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>10</b><span>@akokoi1</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=210s" target="_blank" rel="noopener noreferrer">原片 03:30 <span aria-hidden="true">↗</span></a></div>
+        <h2>湖畔垂钓</h2>
+        <p>走上栈桥时，整片湖都在动。抛竿以后，玩家盯着的只剩水面上的一个小点。</p>
+        <div class="fn-links"><a class="" href="https://x.com/akokoi1/status/2138501505481421224/video/1" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说这次沿用了之前测试 Astra 的模拟钓鱼提示词。原帖没有附上全文。观察演示时可以分别看抛线、候鱼和收竿。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一个第一人称钓鱼练习。点击水面抛竿，浮漂缓慢起伏，等候两到六秒后突然下沉。下沉后半秒内收竿才算成功。太早、太迟和钓到鱼要有不同反馈。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-11" data-kind="game"
+             data-playable="0" data-search="Rally in the Rain">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/11.webp"
+               src="../assets/media/field-grok5/11.mp4" aria-label="预览 · 雨中拉力赛"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 雨中拉力赛" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>11</b><span>@erikqu_</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=241s" target="_blank" rel="noopener noreferrer">原片 04:01 <span aria-hidden="true">↗</span></a></div>
+        <h2>雨中拉力赛</h2>
+        <p>雨刷扫过的一瞬间，前面的弯道最清楚。雨水同时改变视野和判断入弯的时机。</p>
+        <div class="fn-links"><a class="" href="https://x.com/erikqu_/status/2138817708179558556/video/2" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>Abundant 团队称给了模型五小时，依据公开演示从头做对比实验。这里选用原帖的第二段，即标注 Grok 5 的画面。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一段固定驾驶舱视角的弯道。玻璃层单独绘制雨滴，雨刷只清除扫过的扇形区域。让雨滴在擦干之后逐渐累积。暂停雨刷时，路面应慢慢变得难看清。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-12" data-kind="game"
+             data-playable="0" data-search="Bite Size Town">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/12.webp"
+               src="../assets/media/field-grok5/12.mp4" aria-label="预览 · 口袋小镇"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 口袋小镇" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>12</b><span>@erikqu_</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=260s" target="_blank" rel="noopener noreferrer">原片 04:20 <span aria-hidden="true">↗</span></a></div>
+        <h2>口袋小镇</h2>
+        <p>一颗巨大的纽扣和一只长着牙的小箱子摆在一起，桌面一下变成了冒险场。</p>
+        <div class="fn-links"><a class="" href="https://x.com/erikqu_/status/2138817998395748517/video/2" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者把这段作品标为 Three.js 场景复现实验。镜头从桌面小物件转向港口和摩天轮，公开的是画面对比。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用简单几何体搭一张桌子、一颗纽扣和一个小机器人。把相机降到机器人的眼睛高度。让机器人从纽扣旁走过，爬上一本书，再从高处看回原路。全程保持物件尺寸不变。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-13" data-kind="game"
+             data-playable="1" data-search="Chomp Kart">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/13.webp"
+               src="../assets/media/field-grok5/13.mp4" aria-label="预览 · Chomp Kart · 吞噬卡丁车"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · Chomp Kart · 吞噬卡丁车" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">可试玩</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>13</b><span>@xQc · @konemuted</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=291s" target="_blank" rel="noopener noreferrer">原片 04:51 <span aria-hidden="true">↗</span></a></div>
+        <h2>Chomp Kart · 吞噬卡丁车</h2>
+        <p>沿路收集彩色小球，车就会变大。绕一圈回到原地时，原本追你的对手可能已经比你小了。</p>
+        <div class="fn-links"><a class="fn-play" href="https://chomp-kart.apps.grok.bot/" target="_blank" rel="noopener noreferrer">试玩 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/konemuted/status/2138810850987389094" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a><a class="" href="https://xqc.app/" target="_blank" rel="noopener noreferrer">项目链接 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>游戏由 xQc 展示，片段来自 @konemuted。单人模式可点 Play solo。分裂会分走一部分质量，扑空后要小心反被吞掉。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>画一条环形车道，摆两辆车和二十个彩色点。吃点增加质量，半径随质量的平方根增长。只有大车明显超过小车时才吞并。加一个平分质量的分裂键，验证分裂后优势会消失。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-14" data-kind="game"
+             data-playable="1" data-search="Ghost Driver">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/ghost-driver.webp"
+               src="../assets/media/ghost-driver.mp4" aria-label="预览 · Ghost Driver · 幽灵车手"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · Ghost Driver · 幽灵车手" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">可试玩</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>14</b><span>@GeoffreyHuntley</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=318s" target="_blank" rel="noopener noreferrer">原片 05:18 <span aria-hidden="true">↗</span></a></div>
+        <h2>Ghost Driver · 幽灵车手</h2>
+        <p>追逐战里，你可以突然提速、放出假影，还能让警车短暂失去目标。</p>
+        <div class="fn-links"><a class="fn-play" href="https://labs.ghuntley.com/games/ghost-driver/" target="_blank" rel="noopener noreferrer">试玩 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/GeoffreyHuntley/status/2138850781558415855" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/ghuntley/labs/tree/trunk/games/ghost-driver" target="_blank" rel="noopener noreferrer">代码仓库 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>Geoffrey Huntley 说他把 @radmadvlad 的留言原样交给了 Grok 5。留言的意思是让一名能超速疾驰的幽灵车手驾驶红色跑车，在太平洋海岸公路上甩掉警察。选 Escape，按空格可暂时隐身。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一段三车道追逐练习。追车每帧记录玩家最后可见的位置。按空格隐身两秒，追车继续驶向旧坐标。把坐标画成小点，检查隐身换道后小点会不会错误地跟过来。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-15" data-kind="game"
+             data-playable="0" data-search="The Game the Model Chose">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/15.webp"
+               src="../assets/media/field-grok5/15.mp4" aria-label="预览 · 让模型自己选游戏"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 让模型自己选游戏" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>15</b><span>@Baconbrix</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=345s" target="_blank" rel="noopener noreferrer">原片 05:45 <span aria-hidden="true">↗</span></a></div>
+        <h2>让模型自己选游戏</h2>
+        <p>玩家扮演一个正在接受训练的对象。通过一道谜题，奖励是获得下一次更有意思的测试。</p>
+        <div class="fn-links"><a class="" href="https://x.com/Baconbrix/status/2138854148850290987" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>据 @Baconbrix 的介绍，模型自己提出了解谜、评估和开放更多挑战的循环。演示展示多个环境，具体谜题规则没有公开。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做两个原创解谜房间。第一间推石块压开关，第二间把开关藏在镜子里。记录尝试次数。连续失败三次只高亮可移动的石块，不直接给答案。验证过关后新房间会解锁。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-16" data-kind="game"
+             data-playable="0" data-search="A Portal into Character Creation">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/16.webp"
+               src="../assets/media/field-grok5/16.mp4" aria-label="预览 · 穿过裂隙创建角色"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 穿过裂隙创建角色" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>16</b><span>@LuxVeritasAeter</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=380s" target="_blank" rel="noopener noreferrer">原片 06:20 <span aria-hidden="true">↗</span></a></div>
+        <h2>穿过裂隙创建角色</h2>
+        <p>角色刚在街上，下一秒就被卷入裂隙。等她重新站稳，身边的符号已经变成了创建角色的菜单。</p>
+        <div class="fn-links"><a class="" href="https://x.com/LuxVeritasAeter/status/2138847356040696168" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说初始角色美术来自 Astra，裂隙、演出顺序和创建界面的衔接由 Grok 5 完成。片段只展示了开场和角色创建。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一个原创角色从车站进入星图的开场。人物固定在中央，背景打开一道光门。门完全打开后，再让两侧的星点变成可点的职业选项。测试快速连点不会跳过角色选择。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-18" data-kind="game"
+             data-playable="0" data-search="City Training Course">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/18.webp"
+               src="../assets/media/field-grok5/18.mp4" aria-label="预览 · 街区射击训练场"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 街区射击训练场" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>18</b><span>@parkersmith</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=439s" target="_blank" rel="noopener noreferrer">原片 07:19 <span aria-hidden="true">↗</span></a></div>
+        <h2>街区射击训练场</h2>
+        <p>低矮横杆前就写着滑铲，武器旁边放着操作说明。路障和墙面承担了教学。</p>
+        <div class="fn-links"><a class="" href="https://x.com/parkersmith/status/2138738992590041482" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>原帖展示一段城市射击游戏。画面可以看到街角的路牌、武器展示和集装箱通道，作者没有公开具体实现。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一条无战斗的训练路线。在矮杆前放一个滑行提示，第二根矮杆不再提示。玩家通过第一道后记下成功次数。用第一次尝试就能通过第二道来检验教学是否有效。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-19" data-kind="game"
+             data-playable="1" data-search="DON’T MOVE">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/horror-dino-game.webp"
+               src="../assets/media/horror-dino-game.mp4" aria-label="预览 · 别动 · 恐龙生存"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 别动 · 恐龙生存" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">可试玩</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>19</b><span>@bebuu_ai</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=463s" target="_blank" rel="noopener noreferrer">原片 07:43 <span aria-hidden="true">↗</span></a></div>
+        <h2>别动 · 恐龙生存</h2>
+        <p>找齐五枚蛋，穿过大厅的破窗逃走。你也可以主动发出叫声，把捕食者引到自己刚离开的位置。</p>
+        <div class="fn-links"><a class="fn-play" href="https://bebuu-998.github.io/horror-dino-game/" target="_blank" rel="noopener noreferrer">试玩 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/bebuu_ai/status/2138743262886396014" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/bebuu-998/horror-dino-game" target="_blank" rel="noopener noreferrer">代码仓库 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者把 Three.js 场景、声音和预告片放在一个 HTML 文件里。按 Q 叫一声，程序会记录声音位置，按 C 可蹲下。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>先用俯视图搭一间库房。按键发声时在地上留一个标记，让巡逻者前往标记处，玩家可以蹲下躲到货架底下。测试玩家离开后，巡逻者仍去检查旧位置。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-20" data-kind="game"
+             data-playable="0" data-search="A Western for Two Generations">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/20.webp"
+               src="../assets/media/field-grok5/20.mp4" aria-label="预览 · 父子同屏的西部冒险"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 父子同屏的西部冒险" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">仅演示</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>20</b><span>@nettofarah</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=475s" target="_blank" rel="noopener noreferrer">原片 07:55 <span aria-hidden="true">↗</span></a></div>
+        <h2>父子同屏的西部冒险</h2>
+        <p>小时候和爸爸及兄弟一起玩的西部街机，如今成了作者和自己孩子一起玩的作品。</p>
+        <div class="fn-links"><a class="" href="https://x.com/nettofarah/status/2138769232301064691" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>Netto Farah 把这次创作称为对童年游戏 Sunset Riders 的致敬。演示里多个玩家共用一个镜头，能分头在建筑的不同楼层移动。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>设计原创的双人邮差游戏。两位玩家分别走楼上和楼下，合作收集三封信。相机跟着两人的中点移动，相距太远时减慢领先者。两人都抵达邮局才结算。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-01" data-kind="demo"
+             data-playable="0" data-search="Brick New York">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/01.webp"
+               src="../assets/media/field-grok5/01.mp4" aria-label="预览 · 积木纽约"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 积木纽约" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">原片 00:00 <span aria-hidden="true">↗</span></a></div>
+        <h2>积木纽约</h2>
+        <p>远看是整片曼哈顿，走到街口，连人行道上都能看见一排排积木凸点。两种尺度靠同一种细节连了起来。</p>
+        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">体验 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说，他把同一条提示词交给 100 个智能体，花了 6 小时探索把三维模型转换为积木的通用方法，并要求它们互相挑错。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Three.js 做一条虚构的积木街，先用长方体定义三栋楼，再写一个通用函数，按长宽高把楼拼成错缝的小砖。给顶层加凸点，允许拖动和缩放。验收时改一栋楼的高度，砖层应自动增减，另外两栋保持原样。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-04" data-kind="demo"
+             data-playable="0" data-search="AI Usage in Falling Sand">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/04.webp"
+               src="../assets/media/field-grok5/04.mp4" aria-label="预览 · 用沙堆看 AI 用量"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 用沙堆看 AI 用量" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>04</b><span>@rauchg</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=76s" target="_blank" rel="noopener noreferrer">原片 01:16 <span aria-hidden="true">↗</span></a></div>
+        <h2>用沙堆看 AI 用量</h2>
+        <p>每种颜色代表一家模型提供商。新沙盖住旧沙，哪一家的用量在什么时候开始增加，看色带就能找到线索。</p>
+        <div class="fn-links"><a class="" href="https://x.com/rauchg/status/2138758428969615707" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者用原生 WebGL 绘制沙粒。着色器同时记录颜色和隐藏的类别编号，鼠标悬停时能读出归属。落沙的数量还控制着沙沙声。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用单页 HTML 和 Canvas 做一张会落沙的图。准备两天的模拟数据，第一天蓝色 80 粒、橙色 20 粒，第二天比例反过来。每粒沙落下后堆在低处。悬停显示类别和日期。第二天结束时应有 200 粒沙，仍能查到第一天的颗粒。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-05" data-kind="demo"
+             data-playable="0" data-search="One Brief, Three Openings">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/05.webp"
+               src="../assets/media/field-grok5/05.mp4" aria-label="预览 · 同题三款开场"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 同题三款开场" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>05</b><span>@jaimintf</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=110s" target="_blank" rel="noopener noreferrer">原片 01:50 <span aria-hidden="true">↗</span></a></div>
+        <h2>同题三款开场</h2>
+        <p>三个手机界面同时播放，能直接看出主图、文字和按钮谁先吸引视线。</p>
+        <div class="fn-links"><a class="" href="https://x.com/jaimintf/status/2138759166739243346" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说三版用的是同一条提示词。画面中，三组小图形分别围绕中心聚拢或散开，底部的光球也有不同的质感。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 HTML 和 CSS 并排做三款虚构观星应用的欢迎页。三个版本都用同一句标题和同一个开始按钮，分别让星点聚合、光晕升起和轮廓线展开。加一个同步重播键。点击后应同时起播，两秒内按钮都能点击，文字全程无遮挡。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-06" data-kind="demo"
+             data-playable="0" data-search="The Pelican Grabs the Brush">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/06.webp"
+               src="../assets/media/field-grok5/06.mp4" aria-label="预览 · 鹈鹕抢画笔"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 鹈鹕抢画笔" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>06</b><span>@EthanAI_Lab</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=123s" target="_blank" rel="noopener noreferrer">原片 02:03 <span aria-hidden="true">↗</span></a></div>
+        <h2>鹈鹕抢画笔</h2>
+        <p>画里那只骑车的鹈鹕突然咬住了画笔。绘画工具成了故事里的道具，接下来轮到谁画谁就有了悬念。</p>
+        <div class="fn-links"><a class="" href="https://x.com/EthanAI_Lab/status/2138593867134095460" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说这段争抢画笔的动画完全由代码生成。画面多次更换画风，鹈鹕、自行车和画笔始终让人认得出这段追逐。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Canvas 画一个会滚动的墨水瓶和一支铅笔。铅笔先画出瓶子，瓶子跳起抢走铅笔，再给自己画上一双鞋。用三个连续动作演完，最后停一秒再循环。检查铅笔交接时不跳位，鞋子只在笔尖经过后出现。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-07" data-kind="demo"
+             data-playable="0" data-search="An Orbit Around the Station">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/07.webp"
+               src="../assets/media/field-grok5/07.mp4" aria-label="预览 · 绕空间站一圈"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 绕空间站一圈" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>07</b><span>@naoufal_elh</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=158s" target="_blank" rel="noopener noreferrer">原片 02:38 <span aria-hidden="true">↗</span></a></div>
+        <h2>绕空间站一圈</h2>
+        <p>先从远处看清空间站的轮廓，再贴近舱体，太阳能板有多大就有了参照。</p>
+        <div class="fn-links"><a class="" href="https://x.com/naoufal_elh/status/2138750781759324466" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>画面中，镜头从地球上空的全景推向舱体连接处，掠过成排的太阳能板，最后又拉回全景。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Three.js 搭一座虚构的轨道观测站，用圆柱做主舱，左右各接两片太阳能板。让相机从全景靠近一处接头，绕到侧面后退回起点。加一个暂停键。验收时在最近处暂停，接头应完整可见，镜头不能穿过舱壁。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-08" data-kind="demo"
+             data-playable="0" data-search="A Slider Across the Plume">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/08.webp"
+               src="../assets/media/field-grok5/08.mp4" aria-label="预览 · 一条滑杆看尾焰"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 一条滑杆看尾焰" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>08</b><span>@cb_doge</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=177s" target="_blank" rel="noopener noreferrer">原片 02:57 <span aria-hidden="true">↗</span></a></div>
+        <h2>一条滑杆看尾焰</h2>
+        <p>把照片和渲染图对齐，左右拖动分界线，就能逐处比较火焰的边缘、颜色和亮度。</p>
+        <div class="fn-links"><a class="" href="https://x.com/cb_doge/status/2138742011629015239" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>左边标着照片，右边标着代码。发帖者说，右图用 Python 表现了 33 台发动机的尾流汇成一道火柱的效果。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 HTML 和 Canvas 画一盏虚构的彩灯。左层画三个单色光点，右层在同样的位置给光点加柔和光晕。用一条可拖动的竖线分隔两层。把线从左拉到右，检查三个灯芯的位置始终重合，两个端点各能看到一张完整的图。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-09" data-kind="demo"
+             data-playable="0" data-search="A Blind Test for 3D Scenes">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/09.webp"
+               src="../assets/media/field-grok5/09.mp4" aria-label="预览 · 三维场景盲选"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 三维场景盲选" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>09</b><span>@NicolaManzini</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=177s" target="_blank" rel="noopener noreferrer">原片 02:57 <span aria-hidden="true">↗</span></a></div>
+        <h2>三维场景盲选</h2>
+        <p>帆船看水面和船帆，海岛看远处的地形和近处的树冠。换个场景，同一个模型的长处和短处就可能对调。</p>
+        <div class="fn-links"><a class="fn-play" href="https://threejseval.com/vote" target="_blank" rel="noopener noreferrer">体验 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/NicolaManzini/status/2138819583696142631" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a><a class="" href="https://threejseval.com/models/grok-5-max" target="_blank" rel="noopener noreferrer">项目链接 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者介绍，Three.js 评测站会收集盲选投票，并同时比较画面质量和生成成本。演示里能看到帆船、火箭和海岛等场景。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Three.js 做一个小型盲选页。画两座布局相同的虚构小岛，一座用平面色块画树冠，另一座用立体几何体。两边共用相机角度和光照，随机交换左右位置。投票后再揭示做法。重开三次，检查无论位置怎么换，选票都记在选中的版本上。</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-17" data-kind="demo"
+             data-playable="0" data-search="Fireworks Across Time Zones">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/17.webp"
+               src="../assets/media/field-grok5/17.mp4" aria-label="预览 · 跨时区烟花接力"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 跨时区烟花接力" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">互动与视觉</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>17</b><span>@beffjezos</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=407s" target="_blank" rel="noopener noreferrer">原片 06:47 <span aria-hidden="true">↗</span></a></div>
+        <h2>跨时区烟花接力</h2>
+        <p>悉尼的倒数结束，庆祝接力传向下一个时区。镜头从天际线切到人群，观众也像是从远处看烟花走进了跨年现场。</p>
+        <div class="fn-links"><a class="" href="https://x.com/beffjezos/status/2138862591514476933" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>画面给出城市名和时区，悉尼、东京、巴黎和纽约的夜景依次出现。烟花与灯光图案围绕各地的地标展开。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Canvas 做一段三座虚构城市的跨年接力。分别画一座拱桥、一座灯塔和一排风车。每座城市倒数三秒，归零后从地标后方升起烟花，绽放后再切到下一座。检查三次倒数都从 3 开始，切换时上一座城市的火星不会残留。</pre></div>
+        </details>
+      </div>
+    </article>
+      </section>
+    </div>
+    <script>
+(() => {
+  const root = document.querySelector('.fn');
+  const cards = [...root.querySelectorAll('.fn-card')];
+  const filters = [...root.querySelectorAll('[data-view]')];
+  const search = root.querySelector('input[type=search]');
+  let active = 'all';
+  const matches = card => active === 'all' || active === card.dataset.kind ||
+                          (active === 'play' && card.dataset.playable === '1');
+  function show(view) {
+    active = view;
+    const term = search.value.trim().toLowerCase();
+    let count = 0;
+    filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.view === view));
+    cards.forEach(card => {
+      const terms = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      card.hidden = !(matches(card) && terms.includes(term));
+      if (card.hidden) card.querySelector('video').pause();
+      else count++;
+    });
+    root.querySelector('.fn-empty').hidden = count !== 0;
+  }
+  filters.forEach(btn => btn.addEventListener('click', () => show(btn.dataset.view)));
+  search.addEventListener('input', () => show(active));
+  root.querySelector('.fn-controls').hidden = false;
+  root.querySelector('.fn-cover').addEventListener('click', () => {
+    search.value = '';
+    show('all');
+  });
+  function syncLink() {
+    const current = cards.find(card => '#' + card.id === location.hash);
+    const alternate = document.querySelector('.lang-switch');
+    if (alternate) alternate.hash = current ? location.hash : '';
+    if (current && current.hidden) {
+      search.value = '';
+      show('all');
+      current.scrollIntoView();
+    }
+  }
+  syncLink();
+  window.addEventListener('hashchange', syncLink);
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  }) : null;
+  let playing;
+  cards.forEach(card => {
+    const video = card.querySelector('video'), button = card.querySelector('.fn-preview');
+    video.controls = false;
+    button.hidden = false;
+    if (observer) observer.observe(video);
+    button.addEventListener('click', () => {
+      if (!video.paused) return video.pause();
+      if (playing && playing !== video) playing.pause();
+      playing = video;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') {
+          button.hidden = true;
+          video.controls = true;
+        }
+      });
+    });
+    video.addEventListener('play', () => button.setAttribute('aria-pressed', 'true'));
+    video.addEventListener('pause', () => button.setAttribute('aria-pressed', 'false'));
+  });
+})();
+</script>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="./index.html">📺 视频合集</a>
+        <a href="../guides/index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

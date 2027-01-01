@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grok 5 Field Notes · AI Game Atlas</title>
+  <meta name="description" content="20 Grok 5 projects with short previews, links to the creators, and practice prompts.">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <link rel="canonical" href="https://xiayxi.com/en/collections/grok5.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/collections/grok5.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/collections/grok5.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/collections/grok5.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="./index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="../guides/index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../collections/grok5.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+
+    <style>
+.fn{padding:24px 0 60px;overflow-wrap:anywhere}
+.fn [hidden]{display:none!important}
+.fn :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fn-intro{display:grid;grid-template-columns:1fr .89fr;gap:32px;align-items:center;
+  background:linear-gradient(115deg,#102738,#0c1420 65%);border-radius:20px;overflow:hidden;border:1px solid #29425b}
+.fn-intro>div{padding:26px 0 26px clamp(20px,3.2vw,46px)}
+.fn-edition{color:var(--mint);font-size:13px;letter-spacing:.07em}
+.fn-edition:before{content:'';display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:10px}
+.fn-intro h1{font-size:clamp(32px,4vw,52px);line-height:1.15;letter-spacing:-.04em;margin:10px 0 14px}
+.fn-intro h1 span{color:#87d7ff}
+.fn-intro p{font-size:16px;line-height:1.75;color:#c7d6e5;margin:0 0 16px;max-width:33em}
+.fn-intro div a{color:var(--accent);font-size:14px;font-weight:600}
+.fn-cover{position:relative;display:block;align-self:stretch;min-height:236px;isolation:isolate;overflow:hidden}
+.fn-cover img,.fn-cover:after{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.fn-cover:after{background:linear-gradient(0deg,#020b16ed,transparent 56%),linear-gradient(90deg,#0c1420,transparent 24%);z-index:-1;content:''}
+.fn-cover>span{position:absolute;left:9%;right:5%;bottom:8%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px;font-weight:700;color:#fff}
+.fn-cover i{display:grid;place-items:center;background:var(--mint);color:#081b20;flex:none;height:34px;width:34px;border-radius:50%;font-style:normal}
+.fn-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:28px}
+.fn-filters,.fn-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fn-filters button,.fn-controls input{border-radius:10px;border:1px solid var(--border-hi);background:#101925;color:#c9d7ed;font-size:14px;padding:8px 14px}
+.fn-filters button{white-space:nowrap;cursor:pointer;font-weight:600}
+.fn-filters button span{font-size:12px;opacity:.84;font-weight:500;margin-left:4px}
+.fn-filters button[aria-pressed=true]{background:#8cdcff;border-color:#8cdcff;color:#0c1e2c}
+.fn-filters button:hover,.fn-controls input:focus{border-color:var(--accent)}
+.fn-controls input{min-width:0;width:min(270px,100%)}
+.fn-controls input::placeholder{color:var(--muted)}
+.fn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;margin-top:20px}
+.fn-grid:has(details[open]){align-items:start}
+.fn-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);scroll-margin-top:112px}
+.fn-card:hover,.fn-card:focus-within{border-color:var(--border-hi)}
+.fn-card:target{border-color:var(--mint)}
+.fn-media{aspect-ratio:16/9;position:relative;background:#090e16}
+.fn-media video{object-fit:cover;position:absolute;inset:0;width:100%;height:100%;display:block}
+.fn-preview{position:absolute;inset:0;cursor:pointer;background:none;border:none}
+.fn .fn-preview:focus-visible{outline-offset:-4px}
+.fn-preview span{display:grid;place-items:center;position:absolute;bottom:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff90;background:#060b14bd;color:#fff}
+.fn-preview span:after{content:'';border:6px solid transparent;border-right:0;border-left:10px solid;margin-left:3px}
+.fn-preview[aria-pressed=true] span:after{margin:0;border:solid;border-width:0 3px;width:4px;height:12px}
+.fn-status{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:4px 9px;color:#f2f7ff;background:#07121fdb;border-radius:6px;pointer-events:none}
+.fn-card[data-playable="1"] .fn-status{background:var(--mint);color:#08252a}
+.fn-body{display:flex;flex:1;flex-direction:column;padding:16px 18px 0}
+.fn-meta{display:flex;gap:9px;align-items:baseline;color:#adc1d7;font-size:13px;line-height:1.4}
+.fn-meta b{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
+.fn-stamp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fn-body h2{font-size:21px;line-height:1.28;margin:9px 0}
+.fn-body p{margin:0 0 16px;color:#c5d1e3;line-height:1.72;font-size:14.5px}
+.fn-links{margin-top:auto;padding-bottom:14px;gap:6px 16px;min-height:47px}
+.fn-links a,.fn-body summary{font-size:14px;font-weight:600;color:var(--accent)}
+.fn-links .fn-play{background:var(--mint-soft);color:var(--mint);border-radius:8px;padding:5px 14px}
+.fn-links a:hover,.fn-stamp:hover,.fn-intro div a:hover{text-decoration:underline}
+.fn-body details{border-top:1px solid var(--border)}
+.fn-body summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;color:#eef3fb}
+.fn-body summary::-webkit-details-marker{display:none}
+.fn-body summary:after{content:'+';font:20px/1 monospace;color:var(--accent)}
+.fn-body details[open] summary:after{content:'−'}
+.fn-prompt{color:#d6bdff;font-size:13px;font-weight:600}
+.fn .code-copy-wrap pre{padding:44px 14px 14px;font-family:inherit;font-size:14px;line-height:1.7;word-break:normal;overflow-wrap:anywhere;margin-bottom:18px}
+@media(max-width:1040px){.fn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+  .fn-controls input{width:100%}.fn-intro{gap:12px}.fn-intro p{font-size:14px}
+}
+@media(max-width:680px){
+  .fn{padding:16px 0 32px}.fn-intro,.fn-grid{grid-template-columns:minmax(0,1fr)}
+  .fn-intro{gap:0}.fn-intro>div{padding:20px 18px 12px}
+  .fn-cover{min-height:0;aspect-ratio:2.35/1}
+  .fn-cover:after{background:linear-gradient(0deg,#020b16f0,transparent 63%),linear-gradient(180deg,#0f1f2e,transparent 25%)}
+  .fn-cover>span{left:6%;font-size:16px}.fn-controls{gap:10px;margin-top:18px}
+  .fn-filters{gap:6px}.fn-filters button{padding:8px 10px;font-size:13px}
+  .fn-grid{gap:16px;margin-top:14px}
+}
+@media(max-width:450px){
+  .fn-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .fn-filters button{padding:8px;white-space:normal}
+}
+</style>
+    <div class="fn">
+      <div class="bread"><a href="./index.html">Video Picks</a> / Grok 5 Field Notes</div>
+      <header class="fn-intro">
+        <div>
+          <strong class="fn-edition">20 creator projects</strong>
+          <h1><span>Grok 5</span> Field Notes</h1>
+          <p>What changes when a lawn mower grows wider or golfers get jetpacks? Explore the ideas behind 20 projects and try a small build of your own.</p>
+          <a class="" href="https://www.youtube.com/watch?v=x6FGEYNgBDY" target="_blank" rel="noopener noreferrer">Watch JavaScript King’s video <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="fn-cover" href="#project-14">
+          <img width="640" height="360" src="../../assets/media/ghost-driver.webp" alt="" fetchpriority="high">
+          <span>Ghost Driver <i aria-hidden="true">↓</i></span>
+        </a>
+      </header>
+      <div class="fn-controls" hidden>
+        <div class="fn-filters" role="group" aria-label="Filter"><button type="button" data-view="all" aria-pressed="true">All <span>20</span></button><button type="button" data-view="game" aria-pressed="false">Games <span>12</span></button><button type="button" data-view="play" aria-pressed="false">Playable <span>3</span></button><button type="button" data-view="demo" aria-pressed="false">UI &amp; visuals <span>8</span></button></div>
+        <input type="search" placeholder="Find a title, creator or time" aria-label="Find a title, creator or time">
+      </div>
+      <p class="fn-empty" hidden role="status">No matches. Try a different title or filter.</p>
+      <section class="fn-grid" aria-label="20 creator projects">
+
+    <article class="fn-card" id="project-02" data-kind="game"
+             data-playable="0" data-search="伸缩割草机">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/02.webp"
+               src="../../assets/media/field-grok5/02.mp4" aria-label="Preview Folding Mower"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Folding Mower" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>02</b><span>@VectorCactus07</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">Video 00:24 <span aria-hidden="true">↗</span></a></div>
+        <h2>Folding Mower</h2>
+        <p>A wide deck clears open grass faster. The same width becomes a problem between the flower beds.</p>
+        <div class="fn-links"><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The clip shared by @VectorCactus07 shows a streamer raising and lowering the side decks. The post does not identify the developer or provide a build or play link.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a top-down cart with two hinged cutters and two lawns connected by a narrow path. Toggle the wings with Space. Only the lowered parts should cut. The cart must fit through the gap when folded and leave a visible path in the grass.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-03" data-kind="game"
+             data-playable="0" data-search="轮滑竞速高尔夫">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/03.webp"
+               src="../../assets/media/field-grok5/03.mp4" aria-label="Preview Jetpack Golf Race"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Jetpack Golf Race" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>03</b><span>@nonnag</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=56s" target="_blank" rel="noopener noreferrer">Video 00:56 <span aria-hidden="true">↗</span></a></div>
+        <h2>Jetpack Golf Race</h2>
+        <p>Everyone tees off together. The chase starts before the ball even lands.</p>
+        <div class="fn-links"><a class="" href="https://x.com/nonnag/status/2138740880085582235" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The posted brief calls for a real-time race with skates, jetpacks and rewards for winning scuffles. Removing turns changes the purpose of the fairway.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build a top-down two-player course. Hold to charge and release to swing. Run to your own ball before your next shot. Start both players together and let the first to sink a shot win. One player must be able to move during the other player’s swing.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-10" data-kind="game"
+             data-playable="0" data-search="湖畔垂钓">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/10.webp"
+               src="../../assets/media/field-grok5/10.mp4" aria-label="Preview Fishing from the Pier"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Fishing from the Pier" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>10</b><span>@akokoi1</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=210s" target="_blank" rel="noopener noreferrer">Video 03:30 <span aria-hidden="true">↗</span></a></div>
+        <h2>Fishing from the Pier</h2>
+        <p>Walking to the pier gives you a whole lake to look at. Casting narrows your attention to a single moving dot.</p>
+        <div class="fn-links"><a class="" href="https://x.com/akokoi1/status/2138501505481421224/video/1" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator reused a fishing prompt previously tried with Astra. Its full wording is absent from the post. Watch the cast, the wait and the catch separately.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a first-person fishing exercise. Click to cast. Let the float bob for two to six seconds before it dips sharply. Allow half a second to reel in. Show distinct feedback for early, late and successful attempts.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-11" data-kind="game"
+             data-playable="0" data-search="雨中拉力赛">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/11.webp"
+               src="../../assets/media/field-grok5/11.mp4" aria-label="Preview Rally in the Rain"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Rally in the Rain" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>11</b><span>@erikqu_</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=241s" target="_blank" rel="noopener noreferrer">Video 04:01 <span aria-hidden="true">↗</span></a></div>
+        <h2>Rally in the Rain</h2>
+        <p>For a moment after each sweep, the bend ahead comes into focus. Rain changes how early you can read a turn.</p>
+        <div class="fn-links"><a class="" href="https://x.com/erikqu_/status/2138817708179558556/video/2" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The team at Abundant says it gave the model five hours with a public reference clip. The second video in the post is the run labelled Grok 5.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build one bend from a cockpit view. Draw droplets on a separate windshield layer. Clear only the arc swept by the blade, then let drops return gradually. Switching the wipers off should make the road harder to read over time.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-12" data-kind="game"
+             data-playable="0" data-search="口袋小镇">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/12.webp"
+               src="../../assets/media/field-grok5/12.mp4" aria-label="Preview Bite Size Town"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Bite Size Town" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>12</b><span>@erikqu_</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=260s" target="_blank" rel="noopener noreferrer">Video 04:20 <span aria-hidden="true">↗</span></a></div>
+        <h2>Bite Size Town</h2>
+        <p>An enormous button beside a toothy little chest turns a tabletop into an adventure.</p>
+        <div class="fn-links"><a class="" href="https://x.com/erikqu_/status/2138817998395748517/video/2" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator labels this a Three.js scene study. The clip moves from tabletop objects to a harbor and a Ferris wheel. It is a visual comparison.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build a desk, a button and a tiny robot with simple geometry. Put the camera at the robot’s eye level. Walk past the button, climb a book and look back. Keep all object sizes fixed to test the illusion of scale.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-13" data-kind="game"
+             data-playable="1" data-search="Chomp Kart · 吞噬卡丁车">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/13.webp"
+               src="../../assets/media/field-grok5/13.mp4" aria-label="Preview Chomp Kart"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Chomp Kart" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Playable</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>13</b><span>@xQc · @konemuted</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=291s" target="_blank" rel="noopener noreferrer">Video 04:51 <span aria-hidden="true">↗</span></a></div>
+        <h2>Chomp Kart</h2>
+        <p>Collect dots to grow your kart. Return to the same stretch of road and the rival who chased you may now be smaller.</p>
+        <div class="fn-links"><a class="fn-play" href="https://chomp-kart.apps.grok.bot/" target="_blank" rel="noopener noreferrer">Play <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/konemuted/status/2138810850987389094" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a><a class="" href="https://xqc.app/" target="_blank" rel="noopener noreferrer">Project <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>Shown by xQc in footage shared by @konemuted. Choose Play solo to start alone. Splitting divides your mass, so a missed lunge can turn you into a target.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Draw a loop road, two cars and twenty dots. Increase mass on pickup and scale radius with its square root. Only allow a substantially larger car to absorb the smaller one. Add a split key that halves mass and test whether it can reverse the advantage.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-14" data-kind="game"
+             data-playable="1" data-search="Ghost Driver · 幽灵车手">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/ghost-driver.webp"
+               src="../../assets/media/ghost-driver.mp4" aria-label="Preview Ghost Driver"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Ghost Driver" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Playable</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>14</b><span>@GeoffreyHuntley</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=318s" target="_blank" rel="noopener noreferrer">Video 05:18 <span aria-hidden="true">↗</span></a></div>
+        <h2>Ghost Driver</h2>
+        <p>A burst of speed opens a gap. A decoy or a brief disappearance can make the pursuer lose the target entirely.</p>
+        <div class="fn-links"><a class="fn-play" href="https://labs.ghuntley.com/games/ghost-driver/" target="_blank" rel="noopener noreferrer">Play <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/GeoffreyHuntley/status/2138850781558415855" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/ghuntley/labs/tree/trunk/games/ghost-driver" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>Geoffrey Huntley says he passed a suggestion by @radmadvlad straight to Grok 5. It called for a ghost driver evading police on the Pacific Coast Highway in a supernaturally fast red car. Choose Escape and use Space to vanish.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build a three-lane chase. Have the pursuer remember the last visible position of the player. Press Space to disappear for two seconds. Mark the remembered spot with a dot. Change lanes and verify that the dot stays put until visibility returns.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-15" data-kind="game"
+             data-playable="0" data-search="让模型自己选游戏">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/15.webp"
+               src="../../assets/media/field-grok5/15.mp4" aria-label="Preview The Game the Model Chose"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview The Game the Model Chose" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>15</b><span>@Baconbrix</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=345s" target="_blank" rel="noopener noreferrer">Video 05:45 <span aria-hidden="true">↗</span></a></div>
+        <h2>The Game the Model Chose</h2>
+        <p>The player takes the role of a model in training. Solving one puzzle earns access to a more interesting test.</p>
+        <div class="fn-links"><a class="" href="https://x.com/Baconbrix/status/2138854148850290987" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>According to @Baconbrix, the model proposed the loop of solving, evaluation and unlocking new challenges. The public clip shows environments without detailing the individual puzzles.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build two puzzle rooms. In the first, push a stone onto a switch. In the second, make the switch visible only in a mirror. Count attempts. After three failures highlight the stone without revealing the solution. Verify that a solved room opens the next one.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-16" data-kind="game"
+             data-playable="0" data-search="穿过裂隙创建角色">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/16.webp"
+               src="../../assets/media/field-grok5/16.mp4" aria-label="Preview A Portal into Character Creation"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview A Portal into Character Creation" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>16</b><span>@LuxVeritasAeter</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=380s" target="_blank" rel="noopener noreferrer">Video 06:20 <span aria-hidden="true">↗</span></a></div>
+        <h2>A Portal into Character Creation</h2>
+        <p>A courier leaves a city street through a glowing rift. When she settles into place, the space around her becomes the character menu.</p>
+        <div class="fn-links"><a class="" href="https://x.com/LuxVeritasAeter/status/2138847356040696168" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator credits Astra for the initial character artwork and Grok 5 for the rift, sequencing and transition into character creation. The clip covers that opening sequence.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Keep an original character in the center while a station opens onto a star map. After the transition, turn two stars into selectable roles. Ignore early clicks and verify that tapping rapidly cannot skip the choice.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-18" data-kind="game"
+             data-playable="0" data-search="街区射击训练场">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/18.webp"
+               src="../../assets/media/field-grok5/18.mp4" aria-label="Preview City Training Course"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview City Training Course" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>18</b><span>@parkersmith</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=439s" target="_blank" rel="noopener noreferrer">Video 07:19 <span aria-hidden="true">↗</span></a></div>
+        <h2>City Training Course</h2>
+        <p>A slide sign hangs right on the barrier. Weapon instructions sit beside the equipment. The street does the teaching.</p>
+        <div class="fn-links"><a class="" href="https://x.com/parkersmith/status/2138738992590041482" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The public shooter clip shows street signs, a weapon display and container lanes. The creator did not publish implementation details in this post.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a noncombat training route. Place a slide instruction on the first low bar and leave the second unmarked. Count attempts. If players clear the second obstacle on the first try, the first sign did its job.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-19" data-kind="game"
+             data-playable="1" data-search="别动 · 恐龙生存">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/horror-dino-game.webp"
+               src="../../assets/media/horror-dino-game.mp4" aria-label="Preview DON’T MOVE"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview DON’T MOVE" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Playable</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>19</b><span>@bebuu_ai</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=463s" target="_blank" rel="noopener noreferrer">Video 07:43 <span aria-hidden="true">↗</span></a></div>
+        <h2>DON’T MOVE</h2>
+        <p>Recover five eggs and escape through the broken lobby window. Calling out can draw a predator to the spot you just left.</p>
+        <div class="fn-links"><a class="fn-play" href="https://bebuu-998.github.io/horror-dino-game/" target="_blank" rel="noopener noreferrer">Play <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/bebuu_ai/status/2138743262886396014" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/bebuu-998/horror-dino-game" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator packed the Three.js scene, sounds and trailer into a single HTML file. Q makes a call and records its location. C lets you crouch.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Block out a warehouse from above. Leave a sound marker when the player calls out. Send a patrolling creature to the marker and let the player crouch under a shelf. Check that it investigates the old spot after the player moves.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-20" data-kind="game"
+             data-playable="0" data-search="父子同屏的西部冒险">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/20.webp"
+               src="../../assets/media/field-grok5/20.mp4" aria-label="Preview A Western for Two Generations"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview A Western for Two Generations" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Demo only</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>20</b><span>@nettofarah</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=475s" target="_blank" rel="noopener noreferrer">Video 07:55 <span aria-hidden="true">↗</span></a></div>
+        <h2>A Western for Two Generations</h2>
+        <p>Netto Farah grew up playing a western arcade game with his dad and brother. Now he can share that experience with his own children.</p>
+        <div class="fn-links"><a class="" href="https://x.com/nettofarah/status/2138769232301064691" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>Farah describes the project as a tribute to Sunset Riders. In the clip, several players share a camera while moving on different floors of the same building.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create an original co-op game about two messengers collecting three letters on separate floors. Track the midpoint of the players and slow the leader when they get too far apart. Finish only when both reach the post office.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-01" data-kind="demo"
+             data-playable="0" data-search="积木纽约">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/01.webp"
+               src="../../assets/media/field-grok5/01.mp4" aria-label="Preview Brick New York"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Brick New York" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">Video 00:00 <span aria-hidden="true">↗</span></a></div>
+        <h2>Brick New York</h2>
+        <p>Pull back and you see the Manhattan skyline. At street level, rows of studs on the sidewalk carry the same building-block idea down to your feet.</p>
+        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">Explore <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator reports giving 100 agents one prompt over six hours. Their task was to devise a general way to turn 3D models into bricks and challenge each design.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build an imaginary street in Three.js. Define three buildings as boxes, then write one function that turns their dimensions into staggered courses of bricks. Add studs on top and enable orbit and zoom. Change one building’s height to test it. Only that building should gain or lose rows.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-04" data-kind="demo"
+             data-playable="0" data-search="用沙堆看 AI 用量">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/04.webp"
+               src="../../assets/media/field-grok5/04.mp4" aria-label="Preview AI Usage in Falling Sand"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview AI Usage in Falling Sand" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>04</b><span>@rauchg</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=76s" target="_blank" rel="noopener noreferrer">Video 01:16 <span aria-hidden="true">↗</span></a></div>
+        <h2>AI Usage in Falling Sand</h2>
+        <p>Each color represents a model provider. As new grains settle over old ones, bands of color show when a provider started gaining ground.</p>
+        <div class="fn-links"><a class="" href="https://x.com/rauchg/status/2138758428969615707" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator used WebGL without a framework. A shader records a hidden provider ID alongside the visible color for hover detection. The number of grains landing drives the sound.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a falling-sand chart in a single HTML file using Canvas. Drop 80 blue and 20 orange grains on day one, then reverse the ratio on day two. Let grains settle into low spots. Show the category and date on hover. After day two, count 200 grains and check that you can still inspect grains from day one.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-05" data-kind="demo"
+             data-playable="0" data-search="同题三款开场">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/05.webp"
+               src="../../assets/media/field-grok5/05.mp4" aria-label="Preview One Brief, Three Openings"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview One Brief, Three Openings" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>05</b><span>@jaimintf</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=110s" target="_blank" rel="noopener noreferrer">Video 01:50 <span aria-hidden="true">↗</span></a></div>
+        <h2>One Brief, Three Openings</h2>
+        <p>Watching three phone screens side by side makes it easy to spot what draws your eye first in each design, from the main illustration to the button.</p>
+        <div class="fn-links"><a class="" href="https://x.com/jaimintf/status/2138759166739243346" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator says all three versions used the same prompt. The screens show small shapes gathering or scattering around the center, with different textures on the glowing spheres below.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Use HTML and CSS to make three welcome screens for an imaginary stargazing app. Keep the headline and Start button identical. Animate gathering stars, a rising glow and an unfolding outline, one per screen. Add one Replay button. Check that all three start together, the text stays clear and every Start button works within two seconds.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-06" data-kind="demo"
+             data-playable="0" data-search="鹈鹕抢画笔">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/06.webp"
+               src="../../assets/media/field-grok5/06.mp4" aria-label="Preview The Pelican Grabs the Brush"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview The Pelican Grabs the Brush" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>06</b><span>@EthanAI_Lab</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=123s" target="_blank" rel="noopener noreferrer">Video 02:03 <span aria-hidden="true">↗</span></a></div>
+        <h2>The Pelican Grabs the Brush</h2>
+        <p>A cycling pelican reaches out of the drawing and grabs the brush. Once the tool becomes a prop, the question is who gets to draw whom.</p>
+        <div class="fn-links"><a class="" href="https://x.com/EthanAI_Lab/status/2138593867134095460" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator says the tussle was animated entirely in code. The pelican, bicycle and brush keep the action recognizable through a series of changes in drawing style.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Animate a rolling ink bottle and a pencil in Canvas. Have the pencil draw the bottle, the bottle jump up and snatch the pencil, then the bottle draw itself a pair of shoes. Hold the last pose for one second before looping. Check that the pencil never jumps during the handoff and that each shoe appears only as the tip passes over it.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-07" data-kind="demo"
+             data-playable="0" data-search="绕空间站一圈">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/07.webp"
+               src="../../assets/media/field-grok5/07.mp4" aria-label="Preview An Orbit Around the Station"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview An Orbit Around the Station" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>07</b><span>@naoufal_elh</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=158s" target="_blank" rel="noopener noreferrer">Video 02:38 <span aria-hidden="true">↗</span></a></div>
+        <h2>An Orbit Around the Station</h2>
+        <p>A wide view establishes the station’s outline. Moving in close to a module gives you a sense of just how large the solar panels are.</p>
+        <div class="fn-links"><a class="" href="https://x.com/naoufal_elh/status/2138750781759324466" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The camera moves from a wide view above Earth toward a joint between modules, passes rows of solar panels and pulls back to reveal the whole station again.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build an imaginary orbital observatory in Three.js. Use a cylinder for the main module and two solar panels on each side. Move the camera from a wide shot toward one joint, swing to the side and return to the starting point. Add a Pause button. At the closest point, the whole joint should be visible and the camera should stay outside the hull.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-08" data-kind="demo"
+             data-playable="0" data-search="一条滑杆看尾焰">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/08.webp"
+               src="../../assets/media/field-grok5/08.mp4" aria-label="Preview A Slider Across the Plume"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview A Slider Across the Plume" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>08</b><span>@cb_doge</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=177s" target="_blank" rel="noopener noreferrer">Video 02:57 <span aria-hidden="true">↗</span></a></div>
+        <h2>A Slider Across the Plume</h2>
+        <p>With the photo and render lined up, moving the divider lets you compare the flame’s edges, color and brightness one small area at a time.</p>
+        <div class="fn-links"><a class="" href="https://x.com/cb_doge/status/2138742011629015239" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The left side is labeled Photo and the right side Code. The post credits Python for the render showing the exhaust from 33 engines merging into one plume.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Draw a decorative lamp in HTML Canvas. On one layer place three solid points of light. On a second layer add a soft glow around those same points. Separate the layers with a draggable vertical divider. Drag it from edge to edge. The three centers should stay aligned, and each endpoint should reveal one complete version.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-09" data-kind="demo"
+             data-playable="0" data-search="三维场景盲选">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/09.webp"
+               src="../../assets/media/field-grok5/09.mp4" aria-label="Preview A Blind Test for 3D Scenes"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview A Blind Test for 3D Scenes" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>09</b><span>@NicolaManzini</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=177s" target="_blank" rel="noopener noreferrer">Video 02:57 <span aria-hidden="true">↗</span></a></div>
+        <h2>A Blind Test for 3D Scenes</h2>
+        <p>A sailboat puts water and sail detail in the spotlight. An island tests distant terrain and close-up tree canopies. Changing the scene can change which result you prefer.</p>
+        <div class="fn-links"><a class="fn-play" href="https://threejseval.com/vote" target="_blank" rel="noopener noreferrer">Explore <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/NicolaManzini/status/2138819583696142631" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a><a class="" href="https://threejseval.com/models/grok-5-max" target="_blank" rel="noopener noreferrer">Project <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator says the Three.js benchmark collects blind votes and compares visual quality and generation cost. The demo cycles through a sailboat, a rocket and an island, among other scenes.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a blind comparison page in Three.js. Render the same fictional island twice, once with flat shapes for treetops and once with solid forms. Match the camera and lighting, randomize left and right, and reveal the methods only after a vote. Restart three times and verify that votes follow the chosen version even when the sides swap.</pre></div>
+        </details>
+      </div>
+    </article>
+    <article class="fn-card" id="project-17" data-kind="demo"
+             data-playable="0" data-search="跨时区烟花接力">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/17.webp"
+               src="../../assets/media/field-grok5/17.mp4" aria-label="Preview Fireworks Across Time Zones"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Fireworks Across Time Zones" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Visual study</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>17</b><span>@beffjezos</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=407s" target="_blank" rel="noopener noreferrer">Video 06:47 <span aria-hidden="true">↗</span></a></div>
+        <h2>Fireworks Across Time Zones</h2>
+        <p>Sydney’s countdown sets off a relay across time zones. Cutting from the skyline to the crowd brings the viewer down into the celebration.</p>
+        <div class="fn-links"><a class="" href="https://x.com/beffjezos/status/2138862591514476933" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>City names and time zones accompany night views of Sydney, Tokyo, Paris and New York. Fireworks and light patterns frame each city’s landmarks.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a New Year relay in Canvas with three fictional skylines. Draw an arch bridge, a lighthouse and a row of windmills. In each city, count down three seconds. At zero, launch fireworks from behind the landmark and wait for the burst before switching cities. Check that every countdown starts at 3 and no sparks carry over from the previous city.</pre></div>
+        </details>
+      </div>
+    </article>
+      </section>
+    </div>
+    <script>
+(() => {
+  const root = document.querySelector('.fn');
+  const cards = [...root.querySelectorAll('.fn-card')];
+  const filters = [...root.querySelectorAll('[data-view]')];
+  const search = root.querySelector('input[type=search]');
+  let active = 'all';
+  const matches = card => active === 'all' || active === card.dataset.kind ||
+                          (active === 'play' && card.dataset.playable === '1');
+  function show(view) {
+    active = view;
+    const term = search.value.trim().toLowerCase();
+    let count = 0;
+    filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.view === view));
+    cards.forEach(card => {
+      const terms = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      card.hidden = !(matches(card) && terms.includes(term));
+      if (card.hidden) card.querySelector('video').pause();
+      else count++;
+    });
+    root.querySelector('.fn-empty').hidden = count !== 0;
+  }
+  filters.forEach(btn => btn.addEventListener('click', () => show(btn.dataset.view)));
+  search.addEventListener('input', () => show(active));
+  root.querySelector('.fn-controls').hidden = false;
+  root.querySelector('.fn-cover').addEventListener('click', () => {
+    search.value = '';
+    show('all');
+  });
+  function syncLink() {
+    const current = cards.find(card => '#' + card.id === location.hash);
+    const alternate = document.querySelector('.lang-switch');
+    if (alternate) alternate.hash = current ? location.hash : '';
+    if (current && current.hidden) {
+      search.value = '';
+      show('all');
+      current.scrollIntoView();
+    }
+  }
+  syncLink();
+  window.addEventListener('hashchange', syncLink);
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  }) : null;
+  let playing;
+  cards.forEach(card => {
+    const video = card.querySelector('video'), button = card.querySelector('.fn-preview');
+    video.controls = false;
+    button.hidden = false;
+    if (observer) observer.observe(video);
+    button.addEventListener('click', () => {
+      if (!video.paused) return video.pause();
+      if (playing && playing !== video) playing.pause();
+      playing = video;
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') {
+          button.hidden = true;
+          video.controls = true;
+        }
+      });
+    });
+    video.addEventListener('play', () => button.setAttribute('aria-pressed', 'true'));
+    video.addEventListener('pause', () => button.setAttribute('aria-pressed', 'false'));
+  });
+})();
+</script>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="./index.html">📺 Video Picks</a>
+        <a href="../guides/index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

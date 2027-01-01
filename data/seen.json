@@ -880,7 +880,10 @@
     "https://devinarcade.com/g/sudokube3-sudoku-on-six-faces": "accepted",
     "https://devinarcade.com/g/codegrid": "accepted",
     "https://devinarcade.com/g/michael-the-magic-marble-man": "accepted",
-    "https://devinarcade.com/g/hadal-the-last-stand": "accepted"
+    "https://devinarcade.com/g/hadal-the-last-stand": "accepted",
+    "https://chomp-kart.apps.grok.bot": "accepted",
+    "https://labs.ghuntley.com/games/ghost-driver": "accepted",
+    "https://bebuu-998.github.io/horror-dino-game": "accepted"
   },
   "repos": {
     "https://github.com/rezait00/breakwater": "accepted",
@@ -956,7 +959,9 @@
     "https://github.com/danprince/norman-the-necromancer": "no_video",
     "https://github.com/smiguus/apex-rush": "no_video",
     "https://github.com/theam/monkey-aisland": "accepted",
-    "https://github.com/theorcdev/slipstream": "accepted"
+    "https://github.com/theorcdev/slipstream": "accepted",
+    "https://github.com/ghuntley/labs": "accepted",
+    "https://github.com/bebuu-998/horror-dino-game": "accepted"
   },
   "tweets": {
     "2131490871396663501": "accepted",
@@ -1698,6 +1703,9 @@
     "2131776728871887106": "no_video",
     "2120378493729222700": "accepted",
     "2135249064426078284": "accepted",
-    "2120383046239285264": "no_video"
+    "2120383046239285264": "no_video",
+    "2138810850987389094": "accepted",
+    "2138850781558415855": "accepted",
+    "2138743262886396014": "accepted"
   }
 }

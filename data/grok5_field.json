@@ -1,0 +1,462 @@
+[
+  {
+    "n": 1,
+    "zh": {
+      "title": "积木纽约",
+      "idea": "远看是整片曼哈顿，走到街口，连人行道上都能看见一排排积木凸点。两种尺度靠同一种细节连了起来。",
+      "method": "作者说，他把同一条提示词交给 100 个智能体，花了 6 小时探索把三维模型转换为积木的通用方法，并要求它们互相挑错。",
+      "prompt": "用 Three.js 做一条虚构的积木街，先用长方体定义三栋楼，再写一个通用函数，按长宽高把楼拼成错缝的小砖。给顶层加凸点，允许拖动和缩放。验收时改一栋楼的高度，砖层应自动增减，另外两栋保持原样。"
+    },
+    "en": {
+      "title": "Brick New York",
+      "idea": "Pull back and you see the Manhattan skyline. At street level, rows of studs on the sidewalk carry the same building-block idea down to your feet.",
+      "method": "The creator reports giving 100 agents one prompt over six hours. Their task was to devise a general way to turn 3D models into bricks and challenge each design.",
+      "prompt": "Build an imaginary street in Three.js. Define three buildings as boxes, then write one function that turns their dimensions into staggered courses of bricks. Add studs on top and enable orbit and zoom. Change one building’s height to test it. Only that building should gain or lose rows."
+    },
+    "creator": "@BrandonBark",
+    "stamp": "00:00",
+    "source": "https://x.com/BrandonBark/status/2138844046181453841",
+    "kind": "demo",
+    "play": "https://brandonbarker.me/brick-nyc/",
+    "more": "",
+    "clip": "assets/media/field-grok5/01.mp4",
+    "thumb": "assets/media/field-grok5/01.webp"
+  },
+  {
+    "n": 2,
+    "zh": {
+      "title": "伸缩割草机",
+      "idea": "开阔地上，刀盘越宽越省事。到了花坛边上，原本占优势的宽度反而成了麻烦。",
+      "method": "这是 @VectorCactus07 发布的主播片段。画面里两侧刀盘可以翻起、放平，原帖未提供开发者、完整做法或试玩地址。",
+      "prompt": "用俯视视角画一辆小车、两片草地和一条窄通道。按空格让两侧刀盘绕铰链收放，只有贴地部分能割草。展开时进不了通道，折叠后可以穿过，走过的草地要留下痕迹。"
+    },
+    "en": {
+      "title": "Folding Mower",
+      "idea": "A wide deck clears open grass faster. The same width becomes a problem between the flower beds.",
+      "method": "The clip shared by @VectorCactus07 shows a streamer raising and lowering the side decks. The post does not identify the developer or provide a build or play link.",
+      "prompt": "Make a top-down cart with two hinged cutters and two lawns connected by a narrow path. Toggle the wings with Space. Only the lowered parts should cut. The cart must fit through the gap when folded and leave a visible path in the grass."
+    },
+    "creator": "@VectorCactus07",
+    "stamp": "00:24",
+    "source": "https://x.com/VectorCactus07/status/2138864407962660935",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/02.mp4",
+    "thumb": "assets/media/field-grok5/02.webp"
+  },
+  {
+    "n": 3,
+    "zh": {
+      "title": "轮滑竞速高尔夫",
+      "idea": "大家同时开球。球落地之前，球手已经穿着轮滑鞋追过去了。",
+      "method": "作者公开的要求包括实时竞速、轮滑鞋、喷气背包和近身对抗奖励。改动一条回合规则，球道就成了赛道。",
+      "prompt": "做一个双人俯视练习场。按住蓄力，松开击球，玩家必须追到自己的球旁才能再打。两人同时起跑，率先进洞者获胜。一位玩家挥杆时，另一位依然能自由移动。"
+    },
+    "en": {
+      "title": "Jetpack Golf Race",
+      "idea": "Everyone tees off together. The chase starts before the ball even lands.",
+      "method": "The posted brief calls for a real-time race with skates, jetpacks and rewards for winning scuffles. Removing turns changes the purpose of the fairway.",
+      "prompt": "Build a top-down two-player course. Hold to charge and release to swing. Run to your own ball before your next shot. Start both players together and let the first to sink a shot win. One player must be able to move during the other player’s swing."
+    },
+    "creator": "@nonnag",
+    "stamp": "00:56",
+    "source": "https://x.com/nonnag/status/2138740880085582235",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/03.mp4",
+    "thumb": "assets/media/field-grok5/03.webp"
+  },
+  {
+    "n": 4,
+    "zh": {
+      "title": "用沙堆看 AI 用量",
+      "idea": "每种颜色代表一家模型提供商。新沙盖住旧沙，哪一家的用量在什么时候开始增加，看色带就能找到线索。",
+      "method": "作者用原生 WebGL 绘制沙粒。着色器同时记录颜色和隐藏的类别编号，鼠标悬停时能读出归属。落沙的数量还控制着沙沙声。",
+      "prompt": "用单页 HTML 和 Canvas 做一张会落沙的图。准备两天的模拟数据，第一天蓝色 80 粒、橙色 20 粒，第二天比例反过来。每粒沙落下后堆在低处。悬停显示类别和日期。第二天结束时应有 200 粒沙，仍能查到第一天的颗粒。"
+    },
+    "en": {
+      "title": "AI Usage in Falling Sand",
+      "idea": "Each color represents a model provider. As new grains settle over old ones, bands of color show when a provider started gaining ground.",
+      "method": "The creator used WebGL without a framework. A shader records a hidden provider ID alongside the visible color for hover detection. The number of grains landing drives the sound.",
+      "prompt": "Make a falling-sand chart in a single HTML file using Canvas. Drop 80 blue and 20 orange grains on day one, then reverse the ratio on day two. Let grains settle into low spots. Show the category and date on hover. After day two, count 200 grains and check that you can still inspect grains from day one."
+    },
+    "creator": "@rauchg",
+    "stamp": "01:16",
+    "source": "https://x.com/rauchg/status/2138758428969615707",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/04.mp4",
+    "thumb": "assets/media/field-grok5/04.webp"
+  },
+  {
+    "n": 5,
+    "zh": {
+      "title": "同题三款开场",
+      "idea": "三个手机界面同时播放，能直接看出主图、文字和按钮谁先吸引视线。",
+      "method": "作者说三版用的是同一条提示词。画面中，三组小图形分别围绕中心聚拢或散开，底部的光球也有不同的质感。",
+      "prompt": "用 HTML 和 CSS 并排做三款虚构观星应用的欢迎页。三个版本都用同一句标题和同一个开始按钮，分别让星点聚合、光晕升起和轮廓线展开。加一个同步重播键。点击后应同时起播，两秒内按钮都能点击，文字全程无遮挡。"
+    },
+    "en": {
+      "title": "One Brief, Three Openings",
+      "idea": "Watching three phone screens side by side makes it easy to spot what draws your eye first in each design, from the main illustration to the button.",
+      "method": "The creator says all three versions used the same prompt. The screens show small shapes gathering or scattering around the center, with different textures on the glowing spheres below.",
+      "prompt": "Use HTML and CSS to make three welcome screens for an imaginary stargazing app. Keep the headline and Start button identical. Animate gathering stars, a rising glow and an unfolding outline, one per screen. Add one Replay button. Check that all three start together, the text stays clear and every Start button works within two seconds."
+    },
+    "creator": "@jaimintf",
+    "stamp": "01:50",
+    "source": "https://x.com/jaimintf/status/2138759166739243346",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/05.mp4",
+    "thumb": "assets/media/field-grok5/05.webp"
+  },
+  {
+    "n": 6,
+    "zh": {
+      "title": "鹈鹕抢画笔",
+      "idea": "画里那只骑车的鹈鹕突然咬住了画笔。绘画工具成了故事里的道具，接下来轮到谁画谁就有了悬念。",
+      "method": "作者说这段争抢画笔的动画完全由代码生成。画面多次更换画风，鹈鹕、自行车和画笔始终让人认得出这段追逐。",
+      "prompt": "用 Canvas 画一个会滚动的墨水瓶和一支铅笔。铅笔先画出瓶子，瓶子跳起抢走铅笔，再给自己画上一双鞋。用三个连续动作演完，最后停一秒再循环。检查铅笔交接时不跳位，鞋子只在笔尖经过后出现。"
+    },
+    "en": {
+      "title": "The Pelican Grabs the Brush",
+      "idea": "A cycling pelican reaches out of the drawing and grabs the brush. Once the tool becomes a prop, the question is who gets to draw whom.",
+      "method": "The creator says the tussle was animated entirely in code. The pelican, bicycle and brush keep the action recognizable through a series of changes in drawing style.",
+      "prompt": "Animate a rolling ink bottle and a pencil in Canvas. Have the pencil draw the bottle, the bottle jump up and snatch the pencil, then the bottle draw itself a pair of shoes. Hold the last pose for one second before looping. Check that the pencil never jumps during the handoff and that each shoe appears only as the tip passes over it."
+    },
+    "creator": "@EthanAI_Lab",
+    "stamp": "02:03",
+    "source": "https://x.com/EthanAI_Lab/status/2138593867134095460",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/06.mp4",
+    "thumb": "assets/media/field-grok5/06.webp"
+  },
+  {
+    "n": 7,
+    "zh": {
+      "title": "绕空间站一圈",
+      "idea": "先从远处看清空间站的轮廓，再贴近舱体，太阳能板有多大就有了参照。",
+      "method": "画面中，镜头从地球上空的全景推向舱体连接处，掠过成排的太阳能板，最后又拉回全景。",
+      "prompt": "用 Three.js 搭一座虚构的轨道观测站，用圆柱做主舱，左右各接两片太阳能板。让相机从全景靠近一处接头，绕到侧面后退回起点。加一个暂停键。验收时在最近处暂停，接头应完整可见，镜头不能穿过舱壁。"
+    },
+    "en": {
+      "title": "An Orbit Around the Station",
+      "idea": "A wide view establishes the station’s outline. Moving in close to a module gives you a sense of just how large the solar panels are.",
+      "method": "The camera moves from a wide view above Earth toward a joint between modules, passes rows of solar panels and pulls back to reveal the whole station again.",
+      "prompt": "Build an imaginary orbital observatory in Three.js. Use a cylinder for the main module and two solar panels on each side. Move the camera from a wide shot toward one joint, swing to the side and return to the starting point. Add a Pause button. At the closest point, the whole joint should be visible and the camera should stay outside the hull."
+    },
+    "creator": "@naoufal_elh",
+    "stamp": "02:38",
+    "source": "https://x.com/naoufal_elh/status/2138750781759324466",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/07.mp4",
+    "thumb": "assets/media/field-grok5/07.webp"
+  },
+  {
+    "n": 8,
+    "zh": {
+      "title": "一条滑杆看尾焰",
+      "idea": "把照片和渲染图对齐，左右拖动分界线，就能逐处比较火焰的边缘、颜色和亮度。",
+      "method": "左边标着照片，右边标着代码。发帖者说，右图用 Python 表现了 33 台发动机的尾流汇成一道火柱的效果。",
+      "prompt": "用 HTML 和 Canvas 画一盏虚构的彩灯。左层画三个单色光点，右层在同样的位置给光点加柔和光晕。用一条可拖动的竖线分隔两层。把线从左拉到右，检查三个灯芯的位置始终重合，两个端点各能看到一张完整的图。"
+    },
+    "en": {
+      "title": "A Slider Across the Plume",
+      "idea": "With the photo and render lined up, moving the divider lets you compare the flame’s edges, color and brightness one small area at a time.",
+      "method": "The left side is labeled Photo and the right side Code. The post credits Python for the render showing the exhaust from 33 engines merging into one plume.",
+      "prompt": "Draw a decorative lamp in HTML Canvas. On one layer place three solid points of light. On a second layer add a soft glow around those same points. Separate the layers with a draggable vertical divider. Drag it from edge to edge. The three centers should stay aligned, and each endpoint should reveal one complete version."
+    },
+    "creator": "@cb_doge",
+    "stamp": "02:57",
+    "source": "https://x.com/cb_doge/status/2138742011629015239",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/08.mp4",
+    "thumb": "assets/media/field-grok5/08.webp"
+  },
+  {
+    "n": 9,
+    "zh": {
+      "title": "三维场景盲选",
+      "idea": "帆船看水面和船帆，海岛看远处的地形和近处的树冠。换个场景，同一个模型的长处和短处就可能对调。",
+      "method": "作者介绍，Three.js 评测站会收集盲选投票，并同时比较画面质量和生成成本。演示里能看到帆船、火箭和海岛等场景。",
+      "prompt": "用 Three.js 做一个小型盲选页。画两座布局相同的虚构小岛，一座用平面色块画树冠，另一座用立体几何体。两边共用相机角度和光照，随机交换左右位置。投票后再揭示做法。重开三次，检查无论位置怎么换，选票都记在选中的版本上。"
+    },
+    "en": {
+      "title": "A Blind Test for 3D Scenes",
+      "idea": "A sailboat puts water and sail detail in the spotlight. An island tests distant terrain and close-up tree canopies. Changing the scene can change which result you prefer.",
+      "method": "The creator says the Three.js benchmark collects blind votes and compares visual quality and generation cost. The demo cycles through a sailboat, a rocket and an island, among other scenes.",
+      "prompt": "Make a blind comparison page in Three.js. Render the same fictional island twice, once with flat shapes for treetops and once with solid forms. Match the camera and lighting, randomize left and right, and reveal the methods only after a vote. Restart three times and verify that votes follow the chosen version even when the sides swap."
+    },
+    "creator": "@NicolaManzini",
+    "stamp": "02:57",
+    "source": "https://x.com/NicolaManzini/status/2138819583696142631",
+    "kind": "demo",
+    "play": "https://threejseval.com/vote",
+    "more": "https://threejseval.com/models/grok-5-max",
+    "clip": "assets/media/field-grok5/09.mp4",
+    "thumb": "assets/media/field-grok5/09.webp"
+  },
+  {
+    "n": 10,
+    "zh": {
+      "title": "湖畔垂钓",
+      "idea": "走上栈桥时，整片湖都在动。抛竿以后，玩家盯着的只剩水面上的一个小点。",
+      "method": "作者说这次沿用了之前测试 Astra 的模拟钓鱼提示词。原帖没有附上全文。观察演示时可以分别看抛线、候鱼和收竿。",
+      "prompt": "做一个第一人称钓鱼练习。点击水面抛竿，浮漂缓慢起伏，等候两到六秒后突然下沉。下沉后半秒内收竿才算成功。太早、太迟和钓到鱼要有不同反馈。"
+    },
+    "en": {
+      "title": "Fishing from the Pier",
+      "idea": "Walking to the pier gives you a whole lake to look at. Casting narrows your attention to a single moving dot.",
+      "method": "The creator reused a fishing prompt previously tried with Astra. Its full wording is absent from the post. Watch the cast, the wait and the catch separately.",
+      "prompt": "Make a first-person fishing exercise. Click to cast. Let the float bob for two to six seconds before it dips sharply. Allow half a second to reel in. Show distinct feedback for early, late and successful attempts."
+    },
+    "creator": "@akokoi1",
+    "stamp": "03:30",
+    "source": "https://x.com/akokoi1/status/2138501505481421224/video/1",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/10.mp4",
+    "thumb": "assets/media/field-grok5/10.webp"
+  },
+  {
+    "n": 11,
+    "zh": {
+      "title": "雨中拉力赛",
+      "idea": "雨刷扫过的一瞬间，前面的弯道最清楚。雨水同时改变视野和判断入弯的时机。",
+      "method": "Abundant 团队称给了模型五小时，依据公开演示从头做对比实验。这里选用原帖的第二段，即标注 Grok 5 的画面。",
+      "prompt": "做一段固定驾驶舱视角的弯道。玻璃层单独绘制雨滴，雨刷只清除扫过的扇形区域。让雨滴在擦干之后逐渐累积。暂停雨刷时，路面应慢慢变得难看清。"
+    },
+    "en": {
+      "title": "Rally in the Rain",
+      "idea": "For a moment after each sweep, the bend ahead comes into focus. Rain changes how early you can read a turn.",
+      "method": "The team at Abundant says it gave the model five hours with a public reference clip. The second video in the post is the run labelled Grok 5.",
+      "prompt": "Build one bend from a cockpit view. Draw droplets on a separate windshield layer. Clear only the arc swept by the blade, then let drops return gradually. Switching the wipers off should make the road harder to read over time."
+    },
+    "creator": "@erikqu_",
+    "stamp": "04:01",
+    "source": "https://x.com/erikqu_/status/2138817708179558556/video/2",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/11.mp4",
+    "thumb": "assets/media/field-grok5/11.webp"
+  },
+  {
+    "n": 12,
+    "zh": {
+      "title": "口袋小镇",
+      "idea": "一颗巨大的纽扣和一只长着牙的小箱子摆在一起，桌面一下变成了冒险场。",
+      "method": "作者把这段作品标为 Three.js 场景复现实验。镜头从桌面小物件转向港口和摩天轮，公开的是画面对比。",
+      "prompt": "用简单几何体搭一张桌子、一颗纽扣和一个小机器人。把相机降到机器人的眼睛高度。让机器人从纽扣旁走过，爬上一本书，再从高处看回原路。全程保持物件尺寸不变。"
+    },
+    "en": {
+      "title": "Bite Size Town",
+      "idea": "An enormous button beside a toothy little chest turns a tabletop into an adventure.",
+      "method": "The creator labels this a Three.js scene study. The clip moves from tabletop objects to a harbor and a Ferris wheel. It is a visual comparison.",
+      "prompt": "Build a desk, a button and a tiny robot with simple geometry. Put the camera at the robot’s eye level. Walk past the button, climb a book and look back. Keep all object sizes fixed to test the illusion of scale."
+    },
+    "creator": "@erikqu_",
+    "stamp": "04:20",
+    "source": "https://x.com/erikqu_/status/2138817998395748517/video/2",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/12.mp4",
+    "thumb": "assets/media/field-grok5/12.webp"
+  },
+  {
+    "n": 13,
+    "zh": {
+      "title": "Chomp Kart · 吞噬卡丁车",
+      "idea": "沿路收集彩色小球，车就会变大。绕一圈回到原地时，原本追你的对手可能已经比你小了。",
+      "method": "游戏由 xQc 展示，片段来自 @konemuted。单人模式可点 Play solo。分裂会分走一部分质量，扑空后要小心反被吞掉。",
+      "prompt": "画一条环形车道，摆两辆车和二十个彩色点。吃点增加质量，半径随质量的平方根增长。只有大车明显超过小车时才吞并。加一个平分质量的分裂键，验证分裂后优势会消失。"
+    },
+    "en": {
+      "title": "Chomp Kart",
+      "idea": "Collect dots to grow your kart. Return to the same stretch of road and the rival who chased you may now be smaller.",
+      "method": "Shown by xQc in footage shared by @konemuted. Choose Play solo to start alone. Splitting divides your mass, so a missed lunge can turn you into a target.",
+      "prompt": "Draw a loop road, two cars and twenty dots. Increase mass on pickup and scale radius with its square root. Only allow a substantially larger car to absorb the smaller one. Add a split key that halves mass and test whether it can reverse the advantage."
+    },
+    "creator": "@xQc · @konemuted",
+    "stamp": "04:51",
+    "source": "https://x.com/konemuted/status/2138810850987389094",
+    "kind": "game",
+    "play": "https://chomp-kart.apps.grok.bot/",
+    "more": "https://xqc.app/",
+    "clip": "assets/media/field-grok5/13.mp4",
+    "thumb": "assets/media/field-grok5/13.webp"
+  },
+  {
+    "n": 14,
+    "zh": {
+      "title": "Ghost Driver · 幽灵车手",
+      "idea": "追逐战里，你可以突然提速、放出假影，还能让警车短暂失去目标。",
+      "method": "Geoffrey Huntley 说他把 @radmadvlad 的留言原样交给了 Grok 5。留言的意思是让一名能超速疾驰的幽灵车手驾驶红色跑车，在太平洋海岸公路上甩掉警察。选 Escape，按空格可暂时隐身。",
+      "prompt": "做一段三车道追逐练习。追车每帧记录玩家最后可见的位置。按空格隐身两秒，追车继续驶向旧坐标。把坐标画成小点，检查隐身换道后小点会不会错误地跟过来。"
+    },
+    "en": {
+      "title": "Ghost Driver",
+      "idea": "A burst of speed opens a gap. A decoy or a brief disappearance can make the pursuer lose the target entirely.",
+      "method": "Geoffrey Huntley says he passed a suggestion by @radmadvlad straight to Grok 5. It called for a ghost driver evading police on the Pacific Coast Highway in a supernaturally fast red car. Choose Escape and use Space to vanish.",
+      "prompt": "Build a three-lane chase. Have the pursuer remember the last visible position of the player. Press Space to disappear for two seconds. Mark the remembered spot with a dot. Change lanes and verify that the dot stays put until visibility returns."
+    },
+    "creator": "@GeoffreyHuntley",
+    "stamp": "05:18",
+    "source": "https://x.com/GeoffreyHuntley/status/2138850781558415855",
+    "kind": "game",
+    "play": "https://labs.ghuntley.com/games/ghost-driver/",
+    "more": "https://github.com/ghuntley/labs/tree/trunk/games/ghost-driver",
+    "clip": "assets/media/ghost-driver.mp4",
+    "thumb": "assets/media/ghost-driver.webp"
+  },
+  {
+    "n": 15,
+    "zh": {
+      "title": "让模型自己选游戏",
+      "idea": "玩家扮演一个正在接受训练的对象。通过一道谜题，奖励是获得下一次更有意思的测试。",
+      "method": "据 @Baconbrix 的介绍，模型自己提出了解谜、评估和开放更多挑战的循环。演示展示多个环境，具体谜题规则没有公开。",
+      "prompt": "做两个原创解谜房间。第一间推石块压开关，第二间把开关藏在镜子里。记录尝试次数。连续失败三次只高亮可移动的石块，不直接给答案。验证过关后新房间会解锁。"
+    },
+    "en": {
+      "title": "The Game the Model Chose",
+      "idea": "The player takes the role of a model in training. Solving one puzzle earns access to a more interesting test.",
+      "method": "According to @Baconbrix, the model proposed the loop of solving, evaluation and unlocking new challenges. The public clip shows environments without detailing the individual puzzles.",
+      "prompt": "Build two puzzle rooms. In the first, push a stone onto a switch. In the second, make the switch visible only in a mirror. Count attempts. After three failures highlight the stone without revealing the solution. Verify that a solved room opens the next one."
+    },
+    "creator": "@Baconbrix",
+    "stamp": "05:45",
+    "source": "https://x.com/Baconbrix/status/2138854148850290987",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/15.mp4",
+    "thumb": "assets/media/field-grok5/15.webp"
+  },
+  {
+    "n": 16,
+    "zh": {
+      "title": "穿过裂隙创建角色",
+      "idea": "角色刚在街上，下一秒就被卷入裂隙。等她重新站稳，身边的符号已经变成了创建角色的菜单。",
+      "method": "作者说初始角色美术来自 Astra，裂隙、演出顺序和创建界面的衔接由 Grok 5 完成。片段只展示了开场和角色创建。",
+      "prompt": "做一个原创角色从车站进入星图的开场。人物固定在中央，背景打开一道光门。门完全打开后，再让两侧的星点变成可点的职业选项。测试快速连点不会跳过角色选择。"
+    },
+    "en": {
+      "title": "A Portal into Character Creation",
+      "idea": "A courier leaves a city street through a glowing rift. When she settles into place, the space around her becomes the character menu.",
+      "method": "The creator credits Astra for the initial character artwork and Grok 5 for the rift, sequencing and transition into character creation. The clip covers that opening sequence.",
+      "prompt": "Keep an original character in the center while a station opens onto a star map. After the transition, turn two stars into selectable roles. Ignore early clicks and verify that tapping rapidly cannot skip the choice."
+    },
+    "creator": "@LuxVeritasAeter",
+    "stamp": "06:20",
+    "source": "https://x.com/LuxVeritasAeter/status/2138847356040696168",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/16.mp4",
+    "thumb": "assets/media/field-grok5/16.webp"
+  },
+  {
+    "n": 17,
+    "zh": {
+      "title": "跨时区烟花接力",
+      "idea": "悉尼的倒数结束，庆祝接力传向下一个时区。镜头从天际线切到人群，观众也像是从远处看烟花走进了跨年现场。",
+      "method": "画面给出城市名和时区，悉尼、东京、巴黎和纽约的夜景依次出现。烟花与灯光图案围绕各地的地标展开。",
+      "prompt": "用 Canvas 做一段三座虚构城市的跨年接力。分别画一座拱桥、一座灯塔和一排风车。每座城市倒数三秒，归零后从地标后方升起烟花，绽放后再切到下一座。检查三次倒数都从 3 开始，切换时上一座城市的火星不会残留。"
+    },
+    "en": {
+      "title": "Fireworks Across Time Zones",
+      "idea": "Sydney’s countdown sets off a relay across time zones. Cutting from the skyline to the crowd brings the viewer down into the celebration.",
+      "method": "City names and time zones accompany night views of Sydney, Tokyo, Paris and New York. Fireworks and light patterns frame each city’s landmarks.",
+      "prompt": "Make a New Year relay in Canvas with three fictional skylines. Draw an arch bridge, a lighthouse and a row of windmills. In each city, count down three seconds. At zero, launch fireworks from behind the landmark and wait for the burst before switching cities. Check that every countdown starts at 3 and no sparks carry over from the previous city."
+    },
+    "creator": "@beffjezos",
+    "stamp": "06:47",
+    "source": "https://x.com/beffjezos/status/2138862591514476933",
+    "kind": "demo",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/17.mp4",
+    "thumb": "assets/media/field-grok5/17.webp"
+  },
+  {
+    "n": 18,
+    "zh": {
+      "title": "街区射击训练场",
+      "idea": "低矮横杆前就写着滑铲，武器旁边放着操作说明。路障和墙面承担了教学。",
+      "method": "原帖展示一段城市射击游戏。画面可以看到街角的路牌、武器展示和集装箱通道，作者没有公开具体实现。",
+      "prompt": "做一条无战斗的训练路线。在矮杆前放一个滑行提示，第二根矮杆不再提示。玩家通过第一道后记下成功次数。用第一次尝试就能通过第二道来检验教学是否有效。"
+    },
+    "en": {
+      "title": "City Training Course",
+      "idea": "A slide sign hangs right on the barrier. Weapon instructions sit beside the equipment. The street does the teaching.",
+      "method": "The public shooter clip shows street signs, a weapon display and container lanes. The creator did not publish implementation details in this post.",
+      "prompt": "Make a noncombat training route. Place a slide instruction on the first low bar and leave the second unmarked. Count attempts. If players clear the second obstacle on the first try, the first sign did its job."
+    },
+    "creator": "@parkersmith",
+    "stamp": "07:19",
+    "source": "https://x.com/parkersmith/status/2138738992590041482",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/18.mp4",
+    "thumb": "assets/media/field-grok5/18.webp"
+  },
+  {
+    "n": 19,
+    "zh": {
+      "title": "别动 · 恐龙生存",
+      "idea": "找齐五枚蛋，穿过大厅的破窗逃走。你也可以主动发出叫声，把捕食者引到自己刚离开的位置。",
+      "method": "作者把 Three.js 场景、声音和预告片放在一个 HTML 文件里。按 Q 叫一声，程序会记录声音位置，按 C 可蹲下。",
+      "prompt": "先用俯视图搭一间库房。按键发声时在地上留一个标记，让巡逻者前往标记处，玩家可以蹲下躲到货架底下。测试玩家离开后，巡逻者仍去检查旧位置。"
+    },
+    "en": {
+      "title": "DON’T MOVE",
+      "idea": "Recover five eggs and escape through the broken lobby window. Calling out can draw a predator to the spot you just left.",
+      "method": "The creator packed the Three.js scene, sounds and trailer into a single HTML file. Q makes a call and records its location. C lets you crouch.",
+      "prompt": "Block out a warehouse from above. Leave a sound marker when the player calls out. Send a patrolling creature to the marker and let the player crouch under a shelf. Check that it investigates the old spot after the player moves."
+    },
+    "creator": "@bebuu_ai",
+    "stamp": "07:43",
+    "source": "https://x.com/bebuu_ai/status/2138743262886396014",
+    "kind": "game",
+    "play": "https://bebuu-998.github.io/horror-dino-game/",
+    "more": "https://github.com/bebuu-998/horror-dino-game",
+    "clip": "assets/media/horror-dino-game.mp4",
+    "thumb": "assets/media/horror-dino-game.webp"
+  },
+  {
+    "n": 20,
+    "zh": {
+      "title": "父子同屏的西部冒险",
+      "idea": "小时候和爸爸及兄弟一起玩的西部街机，如今成了作者和自己孩子一起玩的作品。",
+      "method": "Netto Farah 把这次创作称为对童年游戏 Sunset Riders 的致敬。演示里多个玩家共用一个镜头，能分头在建筑的不同楼层移动。",
+      "prompt": "设计原创的双人邮差游戏。两位玩家分别走楼上和楼下，合作收集三封信。相机跟着两人的中点移动，相距太远时减慢领先者。两人都抵达邮局才结算。"
+    },
+    "en": {
+      "title": "A Western for Two Generations",
+      "idea": "Netto Farah grew up playing a western arcade game with his dad and brother. Now he can share that experience with his own children.",
+      "method": "Farah describes the project as a tribute to Sunset Riders. In the clip, several players share a camera while moving on different floors of the same building.",
+      "prompt": "Create an original co-op game about two messengers collecting three letters on separate floors. Track the midpoint of the players and slow the leader when they get too far apart. Finish only when both reach the post office."
+    },
+    "creator": "@nettofarah",
+    "stamp": "07:55",
+    "source": "https://x.com/nettofarah/status/2138769232301064691",
+    "kind": "game",
+    "play": "",
+    "more": "",
+    "clip": "assets/media/field-grok5/20.mp4",
+    "thumb": "assets/media/field-grok5/20.webp"
+  }
+]

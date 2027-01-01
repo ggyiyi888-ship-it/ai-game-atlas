@@ -1,5 +1,130 @@
 [
   {
+    "id": "horror-dino-game",
+    "title": "DON'T MOVE",
+    "title_zh": "DON'T MOVE · 恐龙生存",
+    "play_url": "https://bebuu-998.github.io/horror-dino-game/",
+    "repo_url": "https://github.com/bebuu-998/horror-dino-game",
+    "is_open_source": false,
+    "post_url": "https://x.com/bebuu_ai/status/2138743262886396014",
+    "source_channel": "x",
+    "author": "@bebuu_ai",
+    "author_url": "https://x.com/bebuu_ai",
+    "models": [
+      "Grok 5"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2",
+      "单文件"
+    ],
+    "genre": "RPG/冒险",
+    "kind": "game",
+    "summary_zh": "在废弃建筑里找回五枚恐龙蛋，从大堂的破窗逃出去。按 Q 叫一声把捕食者引过来，再按 C 蹲下，趁它去查声音的来源时钻进矮架下面。",
+    "how_it_was_made": "作者把 Three.js 游戏、音效和预告片放进同一个 HTML 文件。按 Q 时，程序记下叫声发出的位置。编辑建议先画一条走廊，让追兵去检查那个位置，看看你能否趁机绕到它背后。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "prompt_source": "",
+    "creator_note": "Built entirely in code with Three.js",
+    "extra_links": [
+      "Source https://github.com/bebuu-998/horror-dino-game/blob/main/index.html"
+    ],
+    "gif": "assets/media/horror-dino-game.webp",
+    "preview_video": "assets/media/horror-dino-game.mp4",
+    "preview_poster": "assets/media/horror-dino-game.webp",
+    "likes": 17,
+    "stars": 0,
+    "posted_at": "2026-12-31",
+    "added_at": "2027-01-02",
+    "last_checked_at": "2027-01-02",
+    "added_seq": 871,
+    "summary_en": "Recover five eggs and escape through the broken lobby window. Press Q to call a predator over, then hold C and slip under a low shelf while it investigates the sound.",
+    "how_it_was_made_en": "The creator packed the Three.js game, sound and trailer into one HTML file. A call records where it was made. For practice, draw one hallway and have a guard investigate the last sound. Can you sneak around behind it?"
+  },
+  {
+    "id": "ghost-driver",
+    "title": "Ghost Driver",
+    "title_zh": "Ghost Driver · 幽灵车手",
+    "play_url": "https://labs.ghuntley.com/games/ghost-driver/",
+    "repo_url": "https://github.com/ghuntley/labs/tree/trunk/games/ghost-driver",
+    "is_open_source": false,
+    "post_url": "https://x.com/GeoffreyHuntley/status/2138850781558415855",
+    "source_channel": "x",
+    "author": "@GeoffreyHuntley",
+    "author_url": "https://x.com/GeoffreyHuntley",
+    "models": [
+      "Grok 5"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "genre": "竞速/物理",
+    "kind": "game",
+    "summary_zh": "驾驶红色跑车冲过五段海岸公路。选 Escape 进入单人追逐，A、D 转向，Shift 加速。眼看要撞上封锁线时，按空格让车短暂隐形。",
+    "how_it_was_made": "Geoffrey Huntley 说，他把 @radmadvlad 的点子原样交给了 Grok 5。代码里，隐形有持续时间和使用次数。编辑建议先摆一道路障，只在倒计时内允许穿过，再加上次数恢复。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "Ghost driver in a red ferrari testarosa evading the police on the pacific coast highway that can travel at supernatural speeds.",
+    "prompt_source": "x_prompt",
+    "creator_note": "",
+    "extra_links": [
+      "Prompt by @radmadvlad https://x.com/radmadvlad/status/2138807720820224354",
+      "Simulation https://github.com/ghuntley/labs/blob/trunk/games/ghost-driver/js/sim.js"
+    ],
+    "gif": "assets/media/ghost-driver.webp",
+    "preview_video": "assets/media/ghost-driver.mp4",
+    "preview_poster": "assets/media/ghost-driver.webp",
+    "likes": 13,
+    "stars": 0,
+    "posted_at": "2027-01-01",
+    "added_at": "2027-01-02",
+    "last_checked_at": "2027-01-02",
+    "added_seq": 870,
+    "summary_en": "Choose Escape for a solo chase across five stretches of coastal highway. Steer with A and D, hold Shift to surge and hit Space to vanish just before a roadblock.",
+    "how_it_was_made_en": "Geoffrey Huntley says he passed @radmadvlad’s prompt to Grok 5 unchanged. The game tracks vanish time and charges separately. For practice, start with one barrier. Allow the car through while a timer runs, then add recharging."
+  },
+  {
+    "id": "chomp-kart",
+    "title": "Chomp Kart",
+    "title_zh": "Chomp Kart · 吞噬卡丁车",
+    "play_url": "https://chomp-kart.apps.grok.bot/",
+    "repo_url": null,
+    "is_open_source": false,
+    "post_url": "https://x.com/konemuted/status/2138810850987389094",
+    "source_channel": "x",
+    "author": "@xQc",
+    "author_url": "https://x.com/xQc",
+    "models": [
+      "Grok 5"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGL2"
+    ],
+    "genre": "竞速/物理",
+    "kind": "game",
+    "summary_zh": "从 Play solo 进入单人赛，沿路吃掉食物，让车越长越大。前面的小车快逃走时，按空格分裂扑过去。碰上大车，就得赶紧漂移躲开。",
+    "how_it_was_made": "片段由 @konemuted 发布。游戏里的车辆各有质量，分裂会分走一部分质量。编辑建议先做两辆车，让大车吞小车，再加分裂。试试分身太小、反被目标吞掉的情况。",
+    "has_prompt_or_method": true,
+    "prompt_excerpt": "",
+    "prompt_source": "",
+    "creator_note": "",
+    "extra_links": [
+      "xQc https://xqc.app/"
+    ],
+    "gif": "assets/media/field-grok5/13.webp",
+    "preview_video": "assets/media/field-grok5/13.mp4",
+    "preview_poster": "assets/media/field-grok5/13.webp",
+    "likes": 131,
+    "stars": 0,
+    "posted_at": "2027-01-01",
+    "added_at": "2027-01-02",
+    "last_checked_at": "2027-01-02",
+    "added_seq": 869,
+    "summary_en": "Choose Play solo and drive through food to grow. Press Space to split and lunge at a smaller kart just out of reach, or hold Shift to drift away from a bigger rival.",
+    "how_it_was_made_en": "The clip was shared by @konemuted. Each kart has its own mass, and splitting divides it. For a starter exercise, let one kart engulf a smaller one. Add a split, then test what happens when the new kart is smaller than its target."
+  },
+  {
     "id": "hadal-the-last-stand",
     "title": "Hadal: The Last Stand",
     "title_zh": "海渊孤城 · 最后十波",

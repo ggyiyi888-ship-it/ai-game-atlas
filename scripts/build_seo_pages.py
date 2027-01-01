@@ -1358,8 +1358,10 @@ def build_seo_and_compliance_pages(
             f'</div></a>'
         )
 
-    from scripts import episode_guides
+    from scripts import build_grok5_field, episode_guides
 
+    field_data = build_grok5_field.data_path(collections_path or docs_dir.parent / "data" / "collections.json")
+    has_field = field_data.is_file()
     collections = load_collections(collections_path)
     episodes = list(episode_guides.load_episodes(collections, collections_path))
     guide_pairs.extend(episode_guides.publish(
@@ -1371,6 +1373,7 @@ def build_seo_and_compliance_pages(
       <h1>AI 游戏源码拆解与小白手把手教程专栏</h1>
       <p>按时间码找到视频里的游戏。标有「源码实读」的文章会带你看具体实现，「创作过程拆解」结合实机和作者资料讲设计。往下还可以找到开源项目的分步教程。</p>
     </section>
+    {build_grok5_field.entry(False, "../collections") if has_field else ""}
     {episode_guides.hub(episodes, False)}
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_zh)}</div>"""
     (guides_zh_dir / "index.html").write_text(
@@ -1400,6 +1403,7 @@ def build_seo_and_compliance_pages(
       <h1>Open-Source AI Game Breakdowns &amp; Step-by-Step Build Guides</h1>
       <p>Find a game by timestamp. Code walkthroughs examine the implementation. Build breakdowns draw on the games and their creators’ notes. Scroll down for step-by-step open-source tutorials.</p>
     </section>
+    {build_grok5_field.entry(True, "../collections") if has_field else ""}
     {episode_guides.hub(episodes, True)}
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_en)}</div>"""
     (guides_en_dir / "index.html").write_text(
@@ -1428,6 +1432,8 @@ def build_seo_and_compliance_pages(
     cols_en_dir = en_dir / "collections"
     cols_zh_dir.mkdir(parents=True, exist_ok=True)
     cols_en_dir.mkdir(parents=True, exist_ok=True)
+    if has_field:
+        build_grok5_field.publish(field_data, cols_zh_dir, cols_en_dir, repo_url, _page_shell, _render_copy_pre)
 
     games_by_id = {str(g.get("id") or ""): g for g in active_games if g.get("id")}
     col_pairs: list[tuple[str, str]] = []
@@ -1472,6 +1478,7 @@ def build_seo_and_compliance_pages(
       <h1>📺 YouTube 节目同款 AI 游戏合集</h1>
       <p>每期视频中展示的所有浏览器可玩游戏、开源源码与创意演示全部按章节编号整理于此，看完视频一键直达开玩。</p>
     </section>
+    {build_grok5_field.entry(False, ".") if has_field else ""}
     {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_zh) + '</div>' if col_cards_zh else empty_zh}"""
     (cols_zh_dir / "index.html").write_text(
         _page_shell(
@@ -1501,6 +1508,7 @@ def build_seo_and_compliance_pages(
       <h1>📺 Playable AI Games Featured in Our Videos</h1>
       <p>Every playable browser game, open-source repo, and AI simulation featured in our YouTube &amp; TikTok showcases — numbered by chapter for instant play.</p>
     </section>
+    {build_grok5_field.entry(True, ".") if has_field else ""}
     {'<div class="guide-grid" style="padding-bottom:56px;">' + ''.join(col_cards_en) + '</div>' if col_cards_en else empty_en}"""
     (cols_en_dir / "index.html").write_text(
         _page_shell(
@@ -1539,6 +1547,8 @@ def build_seo_and_compliance_pages(
         *col_pairs,
         *guide_pairs,
     ]
+    if has_field:
+        url_pairs.append(build_grok5_field.PATHS)
     url_nodes: list[str] = []
     for zh_p, en_p in url_pairs:
         zh_u = html.escape(BASE_URL + zh_p)
