@@ -1,0 +1,69 @@
+{
+  "channels": [
+    {
+      "name": "JavaScript King",
+      "id": "UCCmKG_jTmuEhXqioTXbOXOQ",
+      "keywords": ["things", "people built", "building", "gaming", "game", "simulation", "3D", "playable"]
+    },
+    {
+      "name": "ErtanLabs",
+      "id": "UC5g0X0IgxUswPRHhnVmA1-Q",
+      "keywords": ["playable", "game", "simulation", "same prompt"]
+    }
+  ],
+  "reference_videos": [
+    "x6FGEYNgBDY",
+    "_sIixvt--7w",
+    "xNLUn61AMP8",
+    "yheiFRUFW28"
+  ],
+  "providers": [
+    "api.fxtwitter.com",
+    "api.vxtwitter.com"
+  ],
+  "chapter_positions": {
+    "6hnrHtGJm0o": [1,2,3,4,5,6,7,8,9,10,11,12,12,13,14,15,16,17,18],
+    "x6FGEYNgBDY": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "attribution": {
+    "2138864407962660935": {
+      "role": "relay",
+      "author": "",
+      "note": "主播片段转发，画面有可折叠刀盘的割草机。需核对原作者及原作入口。"
+    },
+    "2138810850987389094": {
+      "role": "relay",
+      "author": "@xQc",
+      "title": "Chomp Kart",
+      "play_url": "https://chomp-kart.apps.grok.bot/",
+      "evidence": [
+        "https://x.com/konemuted/status/2138810850987389094",
+        "https://t.co/yY9FdqincH",
+        "https://xqc.app/",
+        "https://chomp-kart.apps.grok.bot/"
+      ],
+      "note": "人工核对转发者后续链接指向 xQc 主页，主页列有 Chomp Kart 原作入口。服务状态和联机能力需复核。"
+    }
+  }
+}

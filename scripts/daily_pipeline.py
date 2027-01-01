@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,7 @@ from scripts.collect_x import collect_x_candidates
 from scripts.common import (
     PROJECT_ROOT,
     extract_github_repo,
+    extract_tweet_id,
     is_duplicate,
     load_json,
     mark_seen,
@@ -153,6 +155,121 @@ def _safe_git_sync_and_push(root: Path, message: str) -> dict[str, Any]:
     return res
 
 
+def _fetch_showcases(root: Path) -> dict[str, Any]:
+    """Isolate optional dependencies and enforce a wall-clock limit across all requests."""
+    temp_root = root / ".tmp"
+    temp_root.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=temp_root, prefix="showcase-") as staging:
+        path = Path(staging) / "leads.json"
+        # Include the original reference videos only when the archive is first created.
+        seed = ["--references"] if not (root / "data/showcase_candidates.json").exists() else []
+        subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-m", "scripts.collect_showcases",
+             "--recent", "2", "--limit", "80", "--retry-archive", *seed, "-o", str(path.resolve())],
+            cwd=root, capture_output=True, check=True, timeout=120,
+        )
+        return load_json(path, {})
+
+
+def _showcase_key(item: dict[str, Any]) -> tuple:
+    post = str(item.get("post_url") or "")
+    tweet = extract_tweet_id(post)
+    if tweet:
+        part = re.search(r"/video/(\d+)", post)
+        return ("post", tweet, part[1] if part else "1")
+    for field in ("play_url", "repo_url"):
+        link = normalize_url(item.get(field))
+        if link:
+            return (field, link)
+    source = item["sources"][0]
+    return ("chapter", source["video_id"], source["timestamp"])
+
+
+def _showcase_review(root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Keep leads separate from the batch used by --auto-heuristic, even on retries."""
+    path = root / "data/showcase_candidates.json"
+    summary = {
+        "status": "error", "file": str(path), "videos_checked": 0, "errors": 0,
+        "instruction": "先核验 showcase_review 的作者、原作、试玩入口、预览和许可，再将确认项与原候选去重合并审选。"
+                       "对照 showcase_follow_up 中的章节、原帖和作者主页追查无直链作品，未经核验不得发布。",
+    }
+    leads = []
+    try:
+        previous = load_json(path, {"videos": [], "candidates": []})
+        existing = {_showcase_key(row): row for row in previous["candidates"]}
+        videos = {video["videoId"]: video for video in previous["videos"]}
+        # Backlogged items may have been approved or queued after the previous run.
+        catalogs = []
+        for status, filename in (("collected", "games.json"), ("pending", "pending.json")):
+            keys: dict[str, Any] = {}
+            for game in load_json(root / "data" / filename, []):
+                mark_seen(game, keys)
+            catalogs.append((status, keys))
+        catalogs.append(("seen", load_json(root / "data/seen.json", {})))
+
+        def classify(row):
+            for label, keys in catalogs:
+                if is_duplicate(row, [], keys):
+                    return label
+            return row["status"]
+
+        leads = [dict(row, status=classify(row), verified=False) for row in existing.values()]
+        fresh = _fetch_showcases(root)
+        if not fresh.get("videos") and not fresh.get("skipped"):
+            raise ValueError("no videos")
+        now = _now_iso()
+        current = {}
+        for row in fresh["candidates"]:
+            key = _showcase_key(row)
+            old = current.get(key) or existing.get(key, {})
+            # Missing metadata on a retry must not erase an earlier attribution or link.
+            merged = {**row, **{k: v for k, v in old.items() if row.get(k) in ("", None, [])}}
+            for field in ("sources", "evidence", "links", "follow_up"):
+                values = list(row.get(field, []))
+                values.extend(x for x in old.get(field, []) if x not in values)
+                merged[field] = values
+            if merged["status"] == "demo_only" and (merged.get("play_url") or merged.get("repo_url")):
+                merged["status"] = "needs_review"
+            current[key] = dict(merged, status=classify(merged), verified=False,
+                                first_seen=old.get("first_seen") or now, last_seen=now)
+        videos.update((video["videoId"], video) for video in fresh["videos"])
+        leads = list(current.values()) + [x for x in leads if _showcase_key(x) not in current]
+        errors = len(fresh.get("errors", []))
+        save_json(path, {**fresh, "generated_at": now, "videos": list(videos.values()), "candidates": leads})
+        summary.update(status="partial" if errors else "ok", videos_checked=len(fresh["videos"]), errors=errors)
+    except Exception as exc:
+        # Do not include request URLs or a child's stdout/stderr in the public log.
+        summary.update(errors=1, warning=type(exc).__name__)
+    # Keep distinct attributions on disk, but ask for only one review per play URL.
+    by_game = {}
+    # A game can be identifiable only by its chapter title, as with the folding mower.
+    game_topics = re.compile(
+        r"\b(?:games?|gameplay|kart|racing|rally|golf|shooter|playable|multiplayer|"
+        r"fishing|survival|platformer|fps|mower|skateboarding|rpg|roguelike|arcade|puzzles?)\b"
+        r"|游戏|割草机|竞速|赛车|试玩|生存|钓鱼|闯关|シューティング|ゲーム", re.I
+    )
+
+    def game_hint(row):
+        return bool(game_topics.search(" ".join(str(row.get(k) or "") for k in ("title", "text"))))
+
+    for row in leads:
+        if row["status"] != "needs_review":
+            continue
+        key = normalize_url(row.get("play_url")) or _showcase_key(row)
+        if key not in by_game:
+            by_game[key] = {**row, "sources": list(row.get("sources", []))}
+        else:
+            refs = by_game[key]["sources"]
+            refs.extend(x for x in row.get("sources", []) if x not in refs)
+    review = sorted(by_game.values(), key=game_hint, reverse=True)
+    summary.update(needs_review=len(review), demo_only=sum(row.get("status") == "demo_only" for row in leads))
+    summary["follow_up"] = [
+        {field: row.get(field) for field in ("title", "poster", "author", "post_url", "sources", "follow_up", "note")}
+        for row in leads if row["status"] == "demo_only" and game_hint(row)
+    ]
+    return summary, review
+
+
 def run_collect_stage(
     root: Path,
     skip_x: bool = False,
@@ -179,7 +296,16 @@ def run_collect_stage(
         print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
     print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn + Patch.gg + Websim + Devin Arcade + HF Spaces + Reddit)...", file=sys.stderr, flush=True)
-    pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        showcase = pool.submit(_showcase_review, root)
+        pub_items, pub_report = collect_public_candidates(sources_cfg, queries_cfg, bootstrap=bootstrap)
+        showcase_report, showcase_review = showcase.result()
+    follow_up = showcase_report.pop("follow_up", [])
+    showcase_report["follow_up_count"] = len(follow_up)
+    if showcase_report["status"] != "ok":
+        print("[stage1] WARNING: 合集采集未完全成功，保留历史线索，继续常规采集。"
+              f" {showcase_report.get('warning', '')} errors={showcase_report['errors']}", file=sys.stderr)
+    print(f"[stage1] YouTube 合集待核验 {len(showcase_review)} 条，另有 {len(follow_up)} 条游戏线索需要追查原作。{showcase_report['instruction']}", file=sys.stderr)
     print(
         f"[stage1] public done: cc0={pub_report.get('cc0_found')} gh={pub_report.get('github_found')} "
         f"hn={pub_report.get('show_hn_found')} itch={pub_report.get('itch_found')} spawn={pub_report.get('spawn_found')} "
@@ -207,6 +333,9 @@ def run_collect_stage(
         "bootstrap": bootstrap,
         "x_report": x_report,
         "public_report": pub_report,
+        "showcase_report": showcase_report,
+        "showcase_review": showcase_review,
+        "showcase_follow_up": follow_up,
         "candidates": kept,
         "rejected_count": len(rejected),
         "rejected_sample": rejected[:20],
@@ -217,6 +346,7 @@ def run_collect_stage(
         "rejected_count": len(rejected),
         "x_report": x_report,
         "public_report": pub_report,
+        "showcase_report": showcase_report,
         "candidates_file": str(root / "data/candidates.json"),
     }
 
