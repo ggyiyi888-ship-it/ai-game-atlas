@@ -925,8 +925,13 @@ def _render_collection_page(
         post_u = str(merged.get("post_url") or "")
 
         acts = []
+        if entry.get("guide_file"):
+            label = "Read breakdown" if is_en else "查看拆解"
+            acts.append(f'<a class="btn btn-os" href="../guides/{html.escape(entry["guide_file"])}">{label} →</a>')
         if play_url:
-            if kind == "demo":
+            if entry.get("guide_file") and play_url.startswith("https://github.com/"):
+                p_lbl = "Open project" if is_en else "打开项目"
+            elif kind == "demo":
                 p_lbl = "↗ Watch Demo" if is_en else "↗ 查看作品"
             else:
                 p_lbl = "▶ Play Now" if is_en else "▶ 立即试玩"
@@ -936,8 +941,9 @@ def _render_collection_page(
         if post_u and post_u != play_url:
             acts.append(f'<a class="btn" href="{html.escape(post_u)}" target="_blank" rel="noopener noreferrer">{"Post ↗" if is_en else "原帖 ↗"}</a>')
 
+        anchor = f' id="game-{num:02d}" style="scroll-margin-top:98px"' if entry.get("guide_file") else ""
         cards_html.append(
-            f'<article class="card">'
+            f'<article class="card"{anchor}>'
             f'<div class="thumb-wrap">{media_el}<div class="badges-overlay">{"".join(badges)}</div></div>'
             f'<div class="card-body">'
             f'<h3 class="card-title">{html.escape(item_title)}</h3>'
@@ -995,6 +1001,10 @@ def _render_collection_page(
     )
     stat_items = f"{len(cards_html)} Featured Picks" if is_en else f"本期共收录 {len(cards_html)} 款"
     stat_os = f"{open_source_cnt} Open Source" if is_en else f"含 {open_source_cnt} 款开源"
+    guide_count = sum(bool(it.get("guide_file")) for it in col.get("items") or [] if isinstance(it, dict))
+    if guide_count:
+        stat_os = "Breakdowns" if is_en else "同款拆解"
+        stat_items = "Games" if is_en else "游戏"
     body = f"""
     <section class="hero" style="padding-bottom:14px;">
       {bread}
@@ -1002,7 +1012,7 @@ def _render_collection_page(
       <p>{html.escape(lead)}</p>
       <div class="stats-grid">
         <div class="stat-pill"><span class="stat-val accent">{len(cards_html)}</span><span class="stat-lbl">{html.escape(stat_items)}</span></div>
-        <div class="stat-pill"><span class="stat-val mint">{open_source_cnt}</span><span class="stat-lbl">{html.escape(stat_os)}</span></div>
+        <div class="stat-pill"><span class="stat-val mint">{guide_count or open_source_cnt}</span><span class="stat-lbl">{html.escape(stat_os)}</span></div>
         <div class="stat-pill"><span class="stat-val">{html.escape(pub_date)}</span><span class="stat-lbl">{"Published" if is_en else "发布日期"}</span></div>
       </div>
     </section>
@@ -1012,6 +1022,8 @@ def _render_collection_page(
 
     zh_path = f"/collections/{slug}.html"
     en_path = f"/en/collections/{slug}.html"
+    if guide_count:
+        body = "\n".join(line.rstrip() for line in body.strip().splitlines())
     return _page_shell(
         title=f"{title} - AI Game Atlas",
         description=(lead or title)[:155],
@@ -1346,12 +1358,20 @@ def build_seo_and_compliance_pages(
             f'</div></a>'
         )
 
+    from scripts import episode_guides
+
+    collections = load_collections(collections_path)
+    episodes = list(episode_guides.load_episodes(collections, collections_path))
+    guide_pairs.extend(episode_guides.publish(
+        _page_shell, episodes, active_games, repo_url, guides_zh_dir, guides_en_dir,
+    ))
     hub_zh = f"""
     <section class="hero" style="padding-bottom:10px;">
       <div class="bread"><a href="../index.html">首页</a> / 开源源码拆解专栏</div>
       <h1>AI 游戏源码拆解与小白手把手教程专栏</h1>
-      <p>不只是看懂原理——每篇均配备零基础开工清单、核心文件地图、大白话架构解析，以及可直接复制给 AI 的分步实战提示词与验收标准，跟着步骤一步步做出属于你的浏览器游戏。</p>
+      <p>按时间码找到视频里的游戏。标有「源码实读」的文章会带你看具体实现，「创作过程拆解」结合实机和作者资料讲设计。往下还可以找到开源项目的分步教程。</p>
     </section>
+    {episode_guides.hub(episodes, False)}
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_zh)}</div>"""
     (guides_zh_dir / "index.html").write_text(
         _page_shell(
@@ -1378,8 +1398,9 @@ def build_seo_and_compliance_pages(
     <section class="hero" style="padding-bottom:10px;">
       <div class="bread"><a href="../index.html">Home</a> / Open-Source Build Guides</div>
       <h1>Open-Source AI Game Breakdowns &amp; Step-by-Step Build Guides</h1>
-      <p>Go beyond reading code—every guide includes a beginner quick-start checklist, core file map, plain-English breakdowns, and copy-paste step-by-step AI prompts so you can build each game yourself.</p>
+      <p>Find a game by timestamp. Code walkthroughs examine the implementation. Build breakdowns draw on the games and their creators’ notes. Scroll down for step-by-step open-source tutorials.</p>
     </section>
+    {episode_guides.hub(episodes, True)}
     <div class="guide-grid" style="padding-bottom:56px;">{''.join(hub_cards_en)}</div>"""
     (guides_en_dir / "index.html").write_text(
         _page_shell(
@@ -1403,7 +1424,6 @@ def build_seo_and_compliance_pages(
     )
 
     # 3b. Bilingual YouTube Video Collections Hub & Episode Landing Pages
-    collections = load_collections(collections_path)
     cols_zh_dir = docs_dir / "collections"
     cols_en_dir = en_dir / "collections"
     cols_zh_dir.mkdir(parents=True, exist_ok=True)

@@ -14,6 +14,7 @@ from scripts.build_seo_pages import (
     GA4_MEASUREMENT_ID,
     GSC_META_CONTENT,
     build_seo_and_compliance_pages,
+    load_collections,
     render_ga4_head_snippet,
 )
 from scripts.common import PROJECT_ROOT, save_json
@@ -1184,10 +1185,21 @@ def _render_index_html(
     css_ver: str = "",
     js_ver: str = "",
     data_ver: str = "",
+    featured_episode: dict[str, Any] | None = None,
 ) -> str:
     is_en = lang.lower().startswith("en")
     repo_url = f"https://github.com/{repo_slug}" if repo_slug else "https://github.com"
     submit_url = f"{repo_url}/issues/new" if repo_slug else "https://github.com"
+    episode_link = ""
+    if featured_episode:
+        slug = html.escape(featured_episode["slug"])
+        label = "Source Guides" if is_en else "源码拆解"
+        count = len(featured_episode["items"])
+        title = slug.upper() + (f" · {count} games" if is_en else f" · 本期 {count} 款游戏")
+        episode_link = (
+            f'<a class="nav-btn" style="display:inline-block;margin:0 0 14px;color:var(--mint);white-space:normal;line-height:1.5" '
+            f'href="./guides/index.html#{slug}">{label} · {title} →</a>'
+        )
 
     if is_en:
         slim = [
@@ -1310,6 +1322,7 @@ def _render_index_html(
     <section class="hero">
       <h1>{html.escape(hero_h1)}</h1>
       <p>{hero_p}</p>
+      {episode_link}
       <div class="stats-grid">
         <div class="stat-pill"><span class="stat-val accent" id="statTotal">{len(games)}</span><span class="stat-lbl">{html.escape(lbl_total)}</span></div>
         <div class="stat-pill"><span class="stat-val mint" id="statOS">{sum(1 for g in games if g.get('is_open_source'))}</span><span class="stat-lbl">{html.escape(lbl_os)}</span></div>
@@ -1509,17 +1522,20 @@ def build_site(
     css_ver = hashlib.sha1(STYLES_CSS.encode("utf-8")).hexdigest()[:8]
     js_ver = hashlib.sha1(APP_JS.encode("utf-8")).hexdigest()[:8]
     data_ver = hashlib.sha1((docs_dir / "data" / "games.json").read_bytes()).hexdigest()[:8]
+    from scripts.episode_guides import load_episodes
+
+    resolved_cols = collections_path if collections_path is not None else (docs_dir.parent / "data" / "collections.json")
+    latest = next(load_episodes(load_collections(resolved_cols), resolved_cols), None)
     (docs_dir / "index.html").write_text(
-        _render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver),
+        _render_index_html(pub_games, repo_slug, updated_date, lang="zh-CN", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest),
         encoding="utf-8",
     )
     (docs_dir / "en" / "index.html").write_text(
-        _render_index_html(pub_games, repo_slug, updated_date, lang="en", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver),
+        _render_index_html(pub_games, repo_slug, updated_date, lang="en", css_ver=css_ver, js_ver=js_ver, data_ver=data_ver, featured_episode=latest),
         encoding="utf-8",
     )
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8")
     resolved_deep = deep_guides_path if deep_guides_path is not None else (docs_dir.parent / "data" / "deep_guides.json")
-    resolved_cols = collections_path if collections_path is not None else (docs_dir.parent / "data" / "collections.json")
     seo_stats = build_seo_and_compliance_pages(
         pub_games,
         docs_dir,

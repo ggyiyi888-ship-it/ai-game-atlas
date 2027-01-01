@@ -1,0 +1,835 @@
+{
+  "el-grito-sagrado": {
+    "kind": "demo",
+    "links": [
+      [
+        "TN Tecno · Ignacio Becerra",
+        "https://tn.com.ar/tecno/novedades/2026/12/30/sin-escribir-una-linea-de-codigo-creo-con-ia-su-propia-version-argentina-de-age-of-empires/"
+      ],
+      [
+        "El Grito Sagrado",
+        "https://elgritosagrado.com/"
+      ],
+      [
+        "Bibliografía",
+        "https://elgritosagrado.com/historia/bibliografia/"
+      ]
+    ],
+    "zh": {
+      "title": "五岁看妈妈玩策略游戏，长大后做了十五关",
+      "lead": "5 岁时，Ignacio Becerra 看妈妈玩《帝国时代》，跟着学会了这款游戏。26 岁时，他想让别人也有那种一边玩、一边学历史的体验。这一次，故事发生在他的家乡阿根廷。",
+      "steps": [
+        [
+          "先让 AI 提议，再由人挑选",
+          "Becerra 在接受 TN 采访时说，他先请 Claude 梳理近四百年阿根廷史，挑出值得做成任务的时刻。第一次聊完有了 14 个任务的雏形。父亲后来建议加入库鲁派蒂战役，成品共收录 15 个任务。"
+        ],
+        [
+          "把旧手机当成设计条件",
+          "据他回忆，那一周，他连在泳池边都拿着手机和 Claude 来回改。他希望拿到家人淘汰的旧手机的孩子也能玩，所以很早就把运行流畅放在画面精细度前面。官网给新手留了约五分钟的入门教学。"
+        ],
+        [
+          "把历史事件变成要做的决定",
+          "在保卫布宜诺斯艾利斯的任务里，玩家要考虑怎样调配资源、组织防守。Becerra 还提到，他会自己找资料纠正 AI 弄错的细节。官网按任务列出参考书目，读者可以把关卡和史料放在一起看。"
+        ]
+      ],
+      "try": "选一段有出处的地方史，写一张任务卡。正面只写玩家要守住什么、手里有什么、必须放弃什么，背面列史料。让朋友读完正面说出第一步和代价。如果只记得年份，说不出要做的选择，就重写任务目标。"
+    },
+    "en": {
+      "title": "Watching Mom play at five, designing 15 missions at 26",
+      "lead": "At five, Ignacio Becerra learned Age of Empires by watching his mother play. At 26, he wanted other people to discover history through a game the way he had. This time, the setting would be his home country of Argentina.",
+      "steps": [
+        [
+          "Ask for possibilities, then make a selection",
+          "Becerra told TN he asked Claude to comb through nearly four centuries of Argentine history and pick moments that might work as missions. That first conversation produced 14 outlines. His father later suggested the Battle of Curupaytí. The finished game has 15 missions."
+        ],
+        [
+          "Design for a hand-me-down phone",
+          "Becerra recalled spending a week going back and forth with Claude on his phone, even by the pool. He pictured a child playing on a phone a relative no longer needed. Early on, he put smooth performance ahead of visual detail. The official site also offers a roughly five-minute introduction."
+        ],
+        [
+          "Give the player a decision to make",
+          "Defending Buenos Aires turns a historical event into questions about resources and where to organize a defense. Becerra says he supplied his own research to correct mistakes by the AI. The site groups references by mission, so readers can compare a scenario with its sources."
+        ]
+      ],
+      "try": "Choose a documented event from local history. On the front of a card, write what the player must protect, what they have and what they must give up. Put the sources on the back. Ask a friend to name a first move and its cost. If they recall only a date, revise the objective."
+    }
+  },
+  "sunwind-aurelia": {
+    "kind": "demo",
+    "links": [
+      [
+        "TokenGremlin · X",
+        "https://x.com/TokenGremlin/status/2131553197080576035"
+      ],
+      [
+        "Sunwind · Aurelia",
+        "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/"
+      ]
+    ],
+    "zh": {
+      "title": "骑车看风景时，谁来替你握车把？",
+      "lead": "山谷里的风景刚好，想转头多看一眼。可一分神，自行车就容易冲出小路。这款游戏把这个小麻烦做成了一个随时能按下的按钮。",
+      "steps": [
+        [
+          "先核对作者的体积承诺",
+          "TokenGremlin 说，他用 GPT-6.3 Astra 花了 1 小时 11 分钟，把世界放进单个 HTML 文件，没有使用外部素材。此次读取公开页面，HTML 正文占 14,845,796 字节，确实不到 15 MB。制作时长来自作者自述。"
+        ],
+        [
+          "让骑行和看风景分开",
+          "页面操作说明里，W 踩踏，A 和 D 转向，空格让车沿路巡航。按 C 能在四种视角间切换。想仔细看风景，可以把循路交给巡航，自己拖动画面四处看。"
+        ],
+        [
+          "看电影结束后，记得把车还给玩家",
+          "公开页面的内嵌脚本里有个 director 函数。按 V 进入电影模式时，它先记下巡航是否开启、界面是否隐藏，再按需打开巡航并藏起界面。退出时它会恢复先前的选择，原本就在巡航的玩家不用再按一次空格。"
+        ]
+      ],
+      "try": "在纸上画两列，分别记录巡航开关和界面显隐。先从手动骑行、显示界面开始，按两次 V。再从自动巡航、隐藏界面开始，重复操作。每次退出都应回到该行的初始状态。若两次退出后都变成手动，检查是否忘了保存原状态。"
+    },
+    "en": {
+      "title": "Who steers while you look at the scenery?",
+      "lead": "A valley opens up beside the trail. Turn to take in the view and you risk riding off the path. This cycling game gives that small dilemma its own button.",
+      "steps": [
+        [
+          "Check the claim about file size",
+          "TokenGremlin says GPT-6.3 Astra helped build the world in one hour and eleven minutes, in a single HTML file with no outside assets. The public page returned 14,845,796 bytes of HTML when we checked, just under 15 MB. The development time is the creator’s own account."
+        ],
+        [
+          "Separate riding from sightseeing",
+          "The controls assign pedaling to W, steering to A and D, and trail following to Space. C switches between four views. Let cruise mode follow the route and drag the view around to take in the landscape."
+        ],
+        [
+          "Give the rider their controls back",
+          "Look for director in the script embedded in the public page. Pressing V for a cinematic ride records whether cruise was already on and whether the display was hidden. It then enables cruise if necessary and hides the display. On exit it restores the earlier choices, so riders who were already cruising can keep going."
+        ]
+      ],
+      "try": "Track two settings on paper, cruise and display visibility. Start in manual mode with the display visible and press V twice. Repeat with cruise on and the display hidden. Each run should return to its own starting state. If both end in manual mode, check whether the old cruise setting was saved."
+    }
+  },
+  "duskward-cinder-warden-2": {
+    "kind": "demo",
+    "links": [
+      [
+        "Mohamed Ashraf · 1",
+        "https://x.com/MohammedAshraf/status/2131510340601233874"
+      ],
+      [
+        "Mohamed Ashraf · 2",
+        "https://x.com/MohammedAshraf/status/2132580143944319407"
+      ],
+      [
+        "Duskward · Preview combo",
+        "https://playduskward.com/"
+      ]
+    ],
+    "zh": {
+      "title": "同一个对手，换一套出招节奏",
+      "lead": "同一位首领，同一个玩家模型，换掉战斗、特效、镜头和音乐，打起来会有多大区别？Mohamed Ashraf 的两次分享，给了一条观察动作游戏的线索。",
+      "steps": [
+        [
+          "先把两个角色留下来",
+          "Ashraf 在第一条帖子里说，他把之前的 Three.js 首领战交给 GPT-6.3 Astra，沿用首领和玩家模型，重做两人交手时的表现。第二条帖子则特别提到，他想看浏览器里的特效能做到什么程度。两次分享都没有给出完整的制作指令。"
+        ],
+        [
+          "从菜单里拆出一招",
+          "公开试玩页提供地面和空中技能，也有编辑连段和预览连段的入口。看演示时，先挑一招，记下最早能判断攻击方向的时刻，再找出命中那一刻。这样就能分清哪些光是在提醒你闪避，哪些是在告诉你打中了。"
+        ],
+        [
+          "留出看清下一招的时间",
+          "把注意力移到命中以后。火花还在飘时，下一次抬手能不能看清？这是检查连段是否易读的办法。公开菜单能确认有连段预览，具体怎样控制光效的持续时间，仍需作者提供实现细节。"
+        ]
+      ],
+      "try": "在纸上画 12 格，用箭头表示来招，第 5 格画一次命中闪光，第 9 格换方向。先让余晖遮住箭头到第 10 格，再缩短到第 7 格。请朋友指出第二招往哪边打。如果两版都猜不出，先加大箭头和背景的明暗差。"
+    },
+    "en": {
+      "title": "Same opponent, different rhythm",
+      "lead": "Keep the boss and player model, then change the combat, effects, camera and music. How different can the fight feel? Two posts by Mohamed Ashraf suggest a way to look at an action game.",
+      "steps": [
+        [
+          "Keep the two figures in place",
+          "In his first post, Ashraf says he gave GPT-6.3 Astra an existing Three.js boss encounter. He kept the boss and player model while rebuilding what happened between them. In a second post, he singled out the challenge of pushing effects in a browser. Neither post supplies a full production prompt."
+        ],
+        [
+          "Pick one strike from a combo",
+          "The public demo lists ground and aerial skills, with controls for building and previewing combos. Pick a strike and mark the first instant you can tell which way it’s coming. Then find the moment of contact. That separates a flash that warns you to dodge from one that confirms a hit."
+        ],
+        [
+          "Make room for the next attack",
+          "Watch what happens just after contact. Can you still spot the next windup while the last sparks drift away? This is a way to judge readability. The public menu confirms there’s a combo preview, but it doesn’t tell us how the developer times each effect."
+        ]
+      ],
+      "try": "Draw a 12-frame strip. Use an arrow for an attack, flash on frame 5 and reverse the arrow on frame 9. Have the afterglow cover the arrow through frame 10, then try ending it on frame 7. Ask a friend which way the second hit comes from. If both versions are confusing, increase the contrast between arrow and background."
+    }
+  },
+  "slopwater-2": {
+    "kind": "demo",
+    "links": [
+      [
+        "Theo · Fishslop → Slopwater",
+        "https://x.com/theo/status/2131472985521607127"
+      ],
+      [
+        "TSlop Games",
+        "https://games.tslop.org/"
+      ],
+      [
+        "Slopwater · Astra",
+        "https://games.tslop.org/slopwater/"
+      ],
+      [
+        "Slopwater · Opus 5.6",
+        "https://games.tslop.org/slopwater-opus/"
+      ]
+    ],
+    "zh": {
+      "title": "给鲸鱼发声呐，回信的却是一栋房子",
+      "lead": "在两款同名游戏里，你都驾驶一艘小潜艇，面对比自己大得多的生物。作者 Theo 给它们写的两句介绍却把人引向了不同的地方。一边是结交怪鱼，另一边是查明海底的房子为什么会回应你。",
+      "steps": [
+        [
+          "上一款太容易，下一款加什么？",
+          "Theo 在发布帖里说，先前的 Fishslop 对 GPT-6.3 Astra 太容易了，于是他又做了这款潜艇游戏，自己也玩了好几个小时。后来他又发布了 Opus 5.6 版。官网保留着两个入口，可以比较同一题材的两种做法。"
+        ],
+        [
+          "看第一次回声把你引向哪里",
+          "Astra 版的公开介绍让玩家跟着声呐寻找沉没的遗迹。键盘操作表里，E 键发声呐，W 键向前。把这两个动作连起来，就能形成一个小目标。先探出方向，再开过去看看发现了什么。"
+        ],
+        [
+          "让回应出乎意料",
+          "Opus 版的介绍先让你想到鲸鱼，再告诉你回应来自房子。想知道房子里有什么，就有了继续下潜的理由。两版的发布页没有给出相同的起始提示，单凭这个差异无法判断哪个模型更擅长做游戏。"
+        ]
+      ],
+      "try": "画一张有两条岔路的海底图。给第一位读者一张提示卡，写明左侧有遗迹。给第二位读者同一张图，提示改成左边的空屋正在回信。请两人说出下一步和原因。若只有悬念却没人知道往哪走，就给回声加上方向。"
+    },
+    "en": {
+      "title": "Why did a house answer the submarine’s call?",
+      "lead": "Both games put you in a tiny submarine among enormous creatures. Theo’s descriptions point in different directions. One invites you to make friends with strange fish. The other leaves you wondering why a house on the ocean floor has answered you.",
+      "steps": [
+        [
+          "What comes after a game that felt too easy?",
+          "Theo wrote that his earlier Fishslop had been too easy for GPT-6.3 Astra. He pushed further with a submarine game and says he spent hours playing it himself. An Opus 5.6 edition followed. Both are still linked from his site, so you can compare two takes on the same premise."
+        ],
+        [
+          "Follow the first echo",
+          "The Astra edition invites you to follow sonar toward sunken ruins. Its keyboard guide assigns E to sonar and W to forward motion. Put those actions together and you have a small, repeatable goal. Get a bearing, then move closer to find out what’s there."
+        ],
+        [
+          "Give the answer a twist",
+          "The Opus edition sets up an encounter with a whale, then tells you a house has replied. Curiosity about what’s inside gives you a reason to keep diving. The release pages don’t establish that the two models received identical prompts, so the contrast alone can’t rank their game design skills."
+        ]
+      ],
+      "try": "Draw a seabed map with a fork. Tell one reader that ruins lie to the left. Give another reader the same map, but say an empty house on the left is sending a reply. Ask what each person would do next and why. If they’re intrigued but still get lost, give the echo a clearer direction."
+    }
+  },
+  "uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac": {
+    "kind": "source",
+    "links": [
+      [
+        "ViktorKav · 5 builds",
+        "https://viktorkav.com.br/apoio/uno-com-escada/"
+      ],
+      [
+        "01-circuito.txt",
+        "https://github.com/viktorkav/uno-com-escada/blob/main/pedidos/01-circuito.txt"
+      ],
+      [
+        "fable/index.html · carLadder",
+        "https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654"
+      ],
+      [
+        "GPT-6.3 Astra · Serra do Sol",
+        "https://viktorkav.com.br/apoio/uno-com-escada/astra-6-3"
+      ]
+    ],
+    "zh": {
+      "title": "车顶那把梯子，怎么成了 AI 画质考题？",
+      "lead": "为了比较几个模型做的赛车游戏，ViktorKav 把考题缩到一辆车。1996 年的双门 Fiat Uno Mille，车顶绑一把铝梯，整个赛道装进一个离线 HTML 文件。",
+      "steps": [
+        [
+          "把细节写到能数出来",
+          "原始要求把画质排第一，车像不像照片排第二，文件大小排最后。梯子要看得清两根边梁、中间的横档和绑带。翻到 Fable 版 index.html 的 carLadder()，能看到 11 根横档，两端还装了橡胶帽。"
+        ],
+        [
+          "让评审只看车，不看解释",
+          "提示词要求每轮换一个独立的 AI 评审，只给参考图和渲染画面。六个固定机位检查车形，再从一分钟的跑圈录像里挑连续帧。静止时清楚的梯子，转过弯会不会闪？单张截图很难回答。"
+        ],
+        [
+          "对照两次测试的条件",
+          "作者记录的 Fable 5.2 测试用了 7 小时 12 分、8 轮评审，加上声音和菜单后为 603 KB。后来 GPT-6.3 Astra 限时 3 小时，做了 17 轮，桌面版 174 KB。由于准备出了差错，后者到第 99 分钟才拿到参考图。"
+        ]
+      ],
+      "try": "打开 Fable 版，用数字键 1 到 6 找到看得清车顶的角度，再按 F 看自动跑圈。盯住梯子的外沿。转弯时，两根边梁应保持连贯。如果细杆在相邻画面里忽隐忽现，记下弯道位置，回放同一段核对。"
+    },
+    "en": {
+      "title": "A roof ladder makes a surprisingly good graphics test",
+      "lead": "Give several AI models a racing game to build and you might get very different cars. ViktorKav specified the car right down to the roof rack. A two-door 1996 Fiat Uno Mille had to carry an aluminum ladder around a circuit, all inside one offline HTML file.",
+      "steps": [
+        [
+          "Specify something you can count",
+          "The original brief put image quality first, resemblance to the reference car second and file size last. Both ladder rails, the rungs and the straps had to be visible. Open carLadder() in the Fable build’s index.html and you’ll find eleven rungs and rubber caps on the ends of the rails."
+        ],
+        [
+          "Keep the reviewer blind to the code",
+          "The brief called for a fresh AI reviewer each round. It got the reference images and renders, with no explanation from the builder. Six fixed views would reveal problems with the shape. Bursts of consecutive frames from a one-minute lap could show whether those thin rails flickered in a turn."
+        ],
+        [
+          "Read the conditions alongside the sizes",
+          "ViktorKav reports 7 hours and 12 minutes and eight reviews for Fable 5.2. Sound and menus brought it to 603 KB. The later GPT-6.3 Astra run had a three-hour limit and 17 reviews. Its desktop build came to 174 KB. A setup mistake delayed its reference photos until minute 99."
+        ]
+      ],
+      "try": "In the Fable build, use keys 1 through 6 to find a good view of the roof. Then press F to watch a scripted lap. Both ladder rails should stay continuous in a turn. If a thin bar blinks in and out, note the corner and replay the same stretch."
+    }
+  },
+  "no-flat-ground": {
+    "kind": "demo",
+    "links": [
+      [
+        "Split82 · Development",
+        "https://x.com/Split82/status/2133258388536701074"
+      ],
+      [
+        "itch.io · No Flat Ground",
+        "https://split82.itch.io/no-flat-ground"
+      ]
+    ],
+    "zh": {
+      "title": "飞得过断层，还得拐得过下一个弯",
+      "lead": "想象你骑着山地车冲下石阶。前面有一道断层，你拼命加速，飞过去才发现，对面的巷子已经要转弯了。这就是 Split82 在一条 427 米的赛道里出的难题。",
+      "steps": [
+        [
+          "从速降录像里挑出一个决定",
+          "Split82 说，第二次试用 GPT-6.3 Astra 时，他参考了 YouTube 上的城市速降视频，用了约两天做成游戏。赛道设在虚构的意大利热那亚。第一人称视角下，你得隔着车把判断前方还有多远能刹车。"
+        ],
+        [
+          "把设计和制作分开交代",
+          "作者在 itch.io 写明，自己负责游戏设计和美术方向，大部分开发交给 Astra。制作工具包括 Three.js、Blender 和 Vite，部分纹理由 Nano Banana 生成。发布页没有提供项目源码，这里根据发布页和玩法分析赛道，无法确认具体的轮胎物理算法。"
+        ],
+        [
+          "让落点决定下一步",
+          "全程有两处要飞越的缺口。加速太少，车轮够不着对岸。带着太高的速度落地，又会错过入弯位置。辅助模式会帮你在弯前刹车，手动模式把这个决定交还给你，两种模式各有排行榜。"
+        ]
+      ],
+      "try": "在手动模式选一处跳台，记住旁边一扇门或一段护栏。第一次直接冲过去，按 R 重试时在同一标记前轻点空格刹车。比较落地后还剩多少转向空间。飞不过去说明减速过多，落地撞外墙则试着再早一点刹。"
+    },
+    "en": {
+      "title": "Clear the gap. Now make the turn.",
+      "lead": "You’re rattling down stone steps on a mountain bike. There’s a gap ahead, so you pedal hard. Halfway across, you realize the alley on the other side is already turning. That’s the problem Split82 built into a 427-meter course.",
+      "steps": [
+        [
+          "Find a decision in the reference footage",
+          "Split82 says his second experiment with GPT-6.3 Astra took about two days and drew on urban downhill races on YouTube. He set the course in a fictional version of Genoa, Italy. Looking over the handlebars in first person, you have to judge how much road is left to brake."
+        ],
+        [
+          "See who did what",
+          "The itch.io page credits Split82 with game design and art direction and Astra with most of the development. The tools included Three.js, Blender and Vite, with some textures generated using Nano Banana. The release page gives no project repository, so the course design is easier to study here than the tire physics."
+        ],
+        [
+          "Make the landing matter",
+          "There are two gaps on the route. Too little speed and you fall short. Carry too much into the landing and you can run out of room before the next turn. Assisted mode helps brake into corners. Manual leaves that decision to you. Each has its own leaderboards."
+        ]
+      ],
+      "try": "In Manual, pick a doorway or railing before a jump. Ride straight through once. Press R to retry and tap Space to brake just before your marker. Compare how much room you have to turn after landing. Fall short and you’ve slowed too much. Hit the outside wall and try braking a little earlier."
+    }
+  },
+  "les-glaneuses-2": {
+    "kind": "demo",
+    "links": [
+      [
+        "nishiibe · Making The Gleaners 2",
+        "https://note.com/nishiibe_k/n/n5ef2f1cfa8a0"
+      ],
+      [
+        "The Gleaners 2 · Play",
+        "https://game.nishiibe.com/ochibo2/"
+      ],
+      [
+        "play.js · About & Controls",
+        "https://game.nishiibe.com/ochibo2/play.js?v=1230c"
+      ]
+    ],
+    "zh": {
+      "title": "让米勒画里的农妇跳出画框，靠落地时机拾穗",
+      "lead": "画里，农妇弯腰捡起麦穗。到了游戏里，她一路滑行，甚至滑到了海面上。地点越来越离奇，玩家始终只关心一件事，怎样在落地的那一瞬间多捡几穗？",
+      "steps": [
+        [
+          "带着同一幅画再试一个模型",
+          "nishiibe 在制作手记里说，自己刚用 Astra 6.3 做完第一部，听说 Claude Opus 5.6 很厉害，索性用它再做一部。两代游戏都有米勒的《拾穗者》作参照，这次农妇走出了原画里的麦田。"
+        ],
+        [
+          "保留最容易认出的东西",
+          "游戏资料页注明，人物和麦田取材于 Google Art Project 发布的原画图像，经过三维改编。农妇从麦田滑到海面，潜入水下，最后飞进夜空。每次换景，画面上方仍然在数拾到的麦穗。"
+        ],
+        [
+          "让一个按键兼管起跳和落地",
+          "滑行时按空格起跳，人在空中再按一次，越接近着地的时刻，收获越多。手机上点屏幕就能做这两件事。公开发布的 play.js 里可以搜到 jump 和 land 两组提示，作者没在手记中披露具体的计分公式。"
+        ]
+      ],
+      "try": "在麦田选同一段坡，第一趟刚跳起来就按第二次，第二趟等农妇快碰到地面再按。比较落地时跳出的数字，后者应更高。若第二下直接触发下一跳，你可能已经落地，下一趟提前一点。"
+    },
+    "en": {
+      "title": "How a woman in a Millet painting learned to jump",
+      "lead": "In the painting, a woman bends to gather wheat. In the game she slides right out of the field and across the sea. The scenery gets stranger, but the question stays simple. When should you press to gather the most wheat on landing?",
+      "steps": [
+        [
+          "Try a new model with the same painting",
+          "In a development note, nishiibe says they’d just made the first game with Astra 6.3 when they heard about Claude Opus 5.6. They decided to try it on a sequel. Both games take their cue from Jean-François Millet’s The Gleaners. This time the journey goes well beyond the field."
+        ],
+        [
+          "Keep the character recognizable",
+          "The game’s credits say the women and wheat field were adapted into 3D from an image of the painting published by Google Art Project. The gleaner moves from the field to the sea, dives underwater and ends up in the night sky. The counter still measures ears of wheat."
+        ],
+        [
+          "Give the same button two jobs",
+          "Press Space while sliding to launch her. Press again in the air, as close as possible to touchdown, to gather more wheat. A tap does both jobs on a phone. The shipped play.js includes prompts under jump and land. The author’s note doesn’t give an exact scoring formula."
+        ]
+      ],
+      "try": "Pick a slope in the wheat field. Press a second time just after takeoff on one attempt, then just before touchdown on the next. Watch the number that pops up. The later press should pay more. If it starts another jump, you may already have landed. Try a little earlier."
+    }
+  },
+  "oil-paint-hand-painted-game": {
+    "kind": "source",
+    "links": [
+      [
+        "Blendi · Oil Paint",
+        "https://x.com/BlendiByl/status/2120341251178594532"
+      ],
+      [
+        "Patch · Demo & README",
+        "https://patch.gg/blendi/oil-paint"
+      ],
+      [
+        "Patch · Source files",
+        "https://patch.gg/blendi/oil-paint/files"
+      ]
+    ],
+    "zh": {
+      "title": "走进油画，树上的笔触为什么不会滑走？",
+      "lead": "在秋林里挑一棵树，侧着走两步。视角变了，树皮上那一抹亮色还贴在原处。要让人相信自己真的走进了画里，最难藏住的破绽往往出现在镜头开始移动的那一刻。",
+      "steps": [
+        [
+          "给每一笔找个落脚点",
+          "Blendi 说，用 Claude Fable 5.2 做出最初的演示不到一小时，浏览器里每帧约 150 万笔、每秒 200 帧。这是作者在自己环境里报的数字。更值得学的是项目说明里的做法，先给笔触指定三维位置和方向，让树干上的颜色顺着木纹走。"
+        ],
+        [
+          "衣摆动了，颜料也得跟上",
+          "打开 src/oilpaint/brush.js，createBrushSheet() 用代码做出八种笔印。再看 pins.js 的 pinDabs()，它把笔触分布在模型表面。人物动完再调用 paint.update()，衣服上的颜色就能跟着身体一起走。"
+        ],
+        [
+          "远处少画，近处慢慢补回来",
+          "地面的做法在 ground.js 里。远处每四笔挑一笔放大，先盖住附近的空白。玩家走近时，这一笔缩回原尺寸，其余几笔逐渐出现。笔触重叠的先后次序保持固定，转动镜头时就不容易闪。"
+        ]
+      ],
+      "try": "切到秋林，找一片有明显深浅交界的落叶地面。按 W 靠近，再按 S 沿原路后退。预期细笔触逐渐显现、又慢慢合并。如果整片色块突然换位置，或两笔交叠处不停闪跳，放慢脚步检查同一处。"
+    },
+    "en": {
+      "title": "Why the paint stays on the tree when you move",
+      "lead": "Pick a tree in the autumn wood and take two steps sideways. The view changes, yet a bright mark on the bark stays exactly where it was. Moving the camera is a good way to catch an oil painting giving away its secrets.",
+      "steps": [
+        [
+          "Give each mark a place in the world",
+          "Blendi says the first demo took under an hour with Claude Fable 5.2 and reports roughly 1.5 million strokes per frame at 200 fps in a browser. Those numbers describe the creator’s setup. The trick you can reuse is in the project notes. Each stroke gets a 3D position and a direction, so paint can follow the grain of a trunk."
+        ],
+        [
+          "Carry the paint with the coat",
+          "In src/oilpaint/brush.js, createBrushSheet() generates eight brush marks. The pinDabs() function in pins.js distributes marks across a model’s surface. Call paint.update() after moving the character and the strokes on the clothes travel with the body."
+        ],
+        [
+          "Let smaller strokes grow back",
+          "The ground.js system enlarges one mark out of every four in the distance. As you approach, that mark shrinks and its neighbors grow back around it. The overlap order stays fixed, keeping neighboring strokes from flickering as the camera turns."
+        ]
+      ],
+      "try": "In Autumn wood, find a patch of fallen leaves with a clear boundary between light and dark. Walk toward it with W and back away with S. Fine strokes should emerge and merge gradually. If a whole patch jumps sideways or overlapping marks flicker, slow down and watch that same spot again."
+    }
+  },
+  "vespers-of-the-drowned": {
+    "kind": "source",
+    "links": [
+      [
+        "Token Gremlin · X",
+        "https://x.com/TokenGremlin/status/2131539183445446770"
+      ],
+      [
+        "Vespers · HTML / makeMantle()",
+        "https://vespers-requiem.tokengremlin.chatgpt.site/"
+      ]
+    ],
+    "zh": {
+      "title": "一件披风为什么要用 35 根骨骼？",
+      "lead": "骑士站在积水里，前面是两座巨像和一整面发亮的教堂花窗。可在背后跟着他跑的时候，占据视野中央的恰好是那件红披风。尤其是突然转身时，布料得比肩膀慢上一拍。",
+      "steps": [
+        [
+          "把需要活动的地方说清楚",
+          "Token Gremlin 请 GPT-6.3 Astra 用 Three.js 做一款黑暗奇幻游戏。除了哥特式教堂、积水庭院和巨像，他还点名要能活动的盔甲和动态披风。作者称用了不到一小时。发布的单个 HTML 文件约 9.3 MB，浏览器能读到实现，未查到项目复用许可。"
+        ],
+        [
+          "从肩膀垂下五条链",
+          "查看网页源代码，搜索 makeMantle()。它从肩背排出五列，每列向下连七节，合起来就是 35 根骨骼。布面上的点会受附近四节骨骼共同牵动，跑步和转身时，各段根据风和身体动作分别调整，下摆会晚一点跟上。"
+        ],
+        [
+          "翻滚时单独照看下摆",
+          "骑士翻滚或摔倒，肩膀离地面突然近了许多。函数会检查布料末端往下伸有多远。如果下一节可能钻进地里，就把它往旁边带，让下摆顺着地面铺开。这个处理专门照顾角色压低身子的那一瞬间。"
+        ]
+      ],
+      "try": "用手机从侧面录一段短跑、急转和空格翻滚，慢放时分别盯肩扣和下摆。预期肩膀先转，布尾随后甩过来，落地时向旁边收。如果整片布像硬板一样同时转动，或布尾突然消失在地面下，就找到了值得逐帧细看的地方。"
+    },
+    "en": {
+      "title": "Why give one cape 35 bones?",
+      "lead": "Two huge statues and a glowing cathedral window greet the knight across a flooded courtyard. Once you start running, the red cape fills the middle of the view. Watch what happens when the knight turns sharply. The cloth needs a moment to catch up.",
+      "steps": [
+        [
+          "Tell the model what has to move",
+          "Token Gremlin asked GPT-6.3 Astra to build a dark fantasy game in Three.js. The brief called for a Gothic cathedral, flooded courtyards and colossal statues, plus articulated armour and a moving cape. The creator reports spending under an hour. The roughly 9.3 MB HTML file exposes the implementation. We found no license granting reuse."
+        ],
+        [
+          "Hang five chains from the shoulders",
+          "View the page source and search for makeMantle(). Five chains hang down the back, each seven joints long. That's 35 bones. Four nearby bones share control of each point on the cloth. Each section responds separately to wind and body motion, so the hem follows a turn a little late."
+        ],
+        [
+          "Give the hem somewhere to go",
+          "A roll or a fall brings the shoulders much closer to the floor. The function checks how far down the next segment would reach. If it's about to go underground, the code steers it sideways so the hem can spread along the floor. A few lines deal specifically with those moments when the knight gets low."
+        ]
+      ],
+      "try": "Record a short run, a sharp turn and a roll with Space. In slow motion, track the shoulder and the lower edge separately. The shoulder should turn first, the hem should follow, then sweep aside on contact. Look for a rigid turn or a hem that suddenly disappears through the floor."
+    }
+  },
+  "small-magic-wizard-sandbox": {
+    "kind": "source",
+    "links": [
+      [
+        "Blendi · X",
+        "https://x.com/BlendiByl/status/2121594536153718972"
+      ],
+      [
+        "Patch · Source & credits",
+        "https://patch.gg/games/blendi/small-magic/source"
+      ],
+      [
+        "Explosion · Spellbook",
+        "https://smallmagic.gg/spells/explosion/"
+      ],
+      [
+        "Time · Spellbook",
+        "https://smallmagic.gg/spells/time/"
+      ]
+    ],
+    "zh": {
+      "title": "炸掉一座房子，再走进停在空中的碎石",
+      "lead": "一块石头从墙上飞出来，停在半空。你可以绕到它背后，再让它沿原路回到墙上。这个巫师沙盒里最值得拆开的地方，是同一块石头怎么接连参与两种法术。",
+      "steps": [
+        [
+          "先让房子有东西可拆",
+          "Blendi 最初发帖时说，自己用 Claude Fable 5.2 做了一天，已有七种法术和约 1800 个可破坏的物理部件。那一版的画面靠代码生成。如今的项目说明把村庄搭建指向 src/structures.js，石块、木梁和瓦片分开摆，砸中哪一块就从哪里开始散架。"
+        ],
+        [
+          "把爆炸前的等待做成提示",
+          "按当前法术书，按下鼠标那一刻便定好爆炸位置。接近三秒的蓄力里，六道圆环由低到高依次出现，地上的圈也越张越大。提前松手就取消。想让人知道还要按多久，看看天上还差几圈就够了。"
+        ],
+        [
+          "让世界倒退，玩家照样能走",
+          "项目说明把记录和还原世界交给 src/time.js。沙盒里落石、火星和草叶都能停下，施法者仍可换角度观察。源码可读，项目注明 2.2.1 及以前版本按 MIT 发布，现行版本在 Patch 上署名改编，带离平台须另获许可。"
+        ]
+      ],
+      "try": "进沙盒，按 Tab 选 Explosion，瞄准屋角按住左键直到引爆。换 Time，短按左键停住碎石，走到侧面再长按回溯。墙应在眼前复原，你仍留在侧面。若圆环消失却没爆炸，先查是不是提前松了手。"
+    },
+    "en": {
+      "title": "Blow up a house, then walk among the flying stones",
+      "lead": "A stone flies out of a wall and hangs in midair. Walk around it, then send it back into the gap it left behind. The interesting part of this wizard sandbox is how the same stone gets to take part in two spells.",
+      "steps": [
+        [
+          "Build a house that can come apart",
+          "In his first post, Blendi said a day with Claude Fable 5.2 had produced seven spells and roughly 1,800 breakable physics pieces. Code generated the visuals in that version. The current project guide points to src/structures.js for the village. Stones, beams and tiles are separate, so where you hit matters."
+        ],
+        [
+          "Show the wait before the blast",
+          "The current spellbook says Explosion locks onto a spot the moment you press. Over just under three seconds, six circles appear from the bottom up as a ring widens on the ground. Let go early and the spell fizzles. Count the missing circles and you know how much longer to hold."
+        ],
+        [
+          "Rewind the world while you walk",
+          "The guide points to src/time.js for recording and restoring the world. Falling stones, sparks and blades of grass can all stop while you move around them. Versions through 2.2.1 were released under MIT. The current Patch license allows credited remixes on the platform and requires permission to take them elsewhere."
+        ]
+      ],
+      "try": "In the sandbox, open the book with Tab. Pick Explosion and hold the left mouse button over a corner of a house until the blast. Switch to Time, tap to freeze the pieces, walk sideways and hold to rewind. The wall should rebuild while you stay put. If the circles fade without a blast, try holding longer."
+    }
+  },
+  "wildbrush": {
+    "kind": "demo",
+    "links": [
+      [
+        "Danny Limanseta · X",
+        "https://x.com/DannyLimanseta/status/2104215873120764032"
+      ],
+      [
+        "Wildbrush · Play",
+        "https://wildbrush.vercel.app/"
+      ],
+      [
+        "Brush Arts · index-D9AhHOn0.js",
+        "https://wildbrush.vercel.app/assets/index-D9AhHOn0.js"
+      ],
+      [
+        "paint:splat · elements-Dqrzpsbu.js",
+        "https://wildbrush.vercel.app/assets/elements-Dqrzpsbu.js"
+      ]
+    ],
+    "zh": {
+      "title": "孩子们选的大画笔，能打怪，也能骑着飞",
+      "lead": "Danny Limanseta 和儿子们一起做游戏，分工很简单。孩子们把想玩的东西讲给爸爸，爸爸再把要求写给 Claude Opus 5.5。他们想探索大世界、解开地牢谜题、挑战头目。最具体的点子是给主角一支大画笔。",
+      "steps": [
+        [
+          "先给每种颜色配一个动作",
+          "按 Danny 的回忆，孩子们给画笔定了四条规则。红色点火，蓝色结冰，黄色弹跳，绿色长藤蔓。光听这几个词，就能拿一张纸画出四种局面，讨论碰到水、墙或敌人时要选哪一色。"
+        ],
+        [
+          "给同一笔找两种用处",
+          "游戏发布版的 elements-Dqrzpsbu.js 监听 paint:splat，蓝色溅到水里能让水冻结。再搜主文件里的 Vine Lash，绿色招式还有两种用途。打中敌人，藤蔓把它缠住。对着墙用，又能长出一架可以爬的梯子。"
+        ],
+        [
+          "再把武器变成交通工具",
+          "儿子们还想骑上画笔飞。演示中，人物越过峡谷冲向浮岛，黄色笔迹从身后一直拖到近景。站在空中很难看出飞了多远，这条色带把刚刚经过的路线留了下来。这是画面观察，未见作者公开完整的提示词或项目复用许可。"
+        ]
+      ],
+      "try": "画三个小场景，一堵高墙、一个冲来的敌人和一段空中航线。只给朋友看四种颜色的规则，请他为前两关选招，再给最后一格补上飞行笔迹。两次选绿都能说出不同后果，就说明规则够清楚。若从笔迹看不出从哪儿飞来，试着多画一个转弯。"
+    },
+    "en": {
+      "title": "The kids wanted a paintbrush they could ride",
+      "lead": "Danny Limanseta and his sons had a simple arrangement. The boys described the game they wanted, and Dad turned their ideas into prompts for Claude Opus 5.5. They wanted a world to explore, dungeon puzzles and bosses. Their most specific request was a giant paintbrush.",
+      "steps": [
+        [
+          "Give each colour an action",
+          "Danny recalls four rules for the brush. Red burns, blue freezes, yellow bounces and green grows vines. Those four verbs are enough to start sketching little situations together. Which colour would you reach for at a pond, a wall or an approaching enemy?"
+        ],
+        [
+          "Find two uses for a stroke",
+          "In the shipped elements-Dqrzpsbu.js file, the paint:splat handler can freeze water when blue lands on it. Search the main bundle for Vine Lash and you'll find two uses for green. It can root an enemy in place or grow a climbable ladder up a wall."
+        ],
+        [
+          "Turn the weapon into a ride",
+          "The boys also wanted to fly on the brush. In the demo, the rider heads for floating islands with a yellow stroke stretching back into the foreground. That trail makes a route visible in empty air. This reading comes from the footage. The full prompts and a license for reusing the project haven't been verified."
+        ]
+      ],
+      "try": "Draw three panels with a high wall, a charging enemy and a flight path. Give a friend only the colour rules. Ask them to solve the first two panels and draw the trail in the third. Can they explain two uses for green? If you can't tell where the rider came from, try drawing a clearer bend in the trail."
+    }
+  },
+  "ruhrside-open-world-sandbox": {
+    "kind": "demo",
+    "links": [
+      [
+        "Felix Rieseberg · How it was made",
+        "https://ruhrside.com/"
+      ],
+      [
+        "Felix Rieseberg · X",
+        "https://x.com/felixrieseberg/status/2135104418165211159"
+      ],
+      [
+        "Mülheim · Play",
+        "https://ruhrside.com/play/"
+      ]
+    ],
+    "zh": {
+      "title": "花几百小时，把记忆中的家乡做成游乐场",
+      "lead": "在河边的桥上，你能看见船从水面经过，抬头还有飞艇。到了港口，吊车可以拿来叠集装箱。Felix Rieseberg 给德国鲁尔河畔米尔海姆做了一张很特别的明信片。收件人能在里面玩上一下午。",
+      "steps": [
+        [
+          "把自己的记忆和公开地图放在一起",
+          "搬去旧金山以前，Felix 住在这座城市。他在官网列出两份地理资料，北莱茵－威斯特法伦州的开放数据和 OpenStreetMap。地图能告诉你桥在哪里。要让玩家在桥上多停几秒，还得想想从那里能看到什么。"
+        ],
+        [
+          "给车、船和飞机分别花时间",
+          "据 Felix 自述，他在 Claude Code 里用 Opus 5.6 做这个项目，和 Claude 一起花了数百小时，还编排了一段短战役。他特别提到反复打磨三类载具开起来的感觉。官网没有给出各自的物理参数。"
+        ],
+        [
+          "看一个地方适合玩什么",
+          "沿河找一圈，港口能吊货，行进中的火车能让人跑上车顶，街边还能经营咖喱香肠摊。这些是官网列出的活动。把其中一项搬到没有地标的空地上试想一下，才会发现地点本身已经替你解释了玩法。"
+        ]
+      ],
+      "try": "画一张熟悉的街区图，只标三个地点。给每个地点配一个两分钟能完成的动作，把文字和图标分开交给朋友配对。若他能凭场景猜出大半，地点就给出了线索。若随便互换都说得通，把“收集十个物品”改成更贴近现场的动作。"
+    },
+    "en": {
+      "title": "Hundreds of hours spent turning a hometown into a playground",
+      "lead": "From a bridge you can watch a boat go by and spot an airship overhead. At the harbour you can stack containers with a crane. Felix Rieseberg made a postcard of Mülheim an der Ruhr, Germany, that you can spend an afternoon playing in.",
+      "steps": [
+        [
+          "Put a memory beside a map",
+          "Felix lived in Mülheim before moving to San Francisco. He credits two geographic sources on the game's site, open data from North Rhine-Westphalia and OpenStreetMap. A map can tell you where a bridge is. To keep someone there for a few seconds, think about the view from it."
+        ],
+        [
+          "Give each vehicle its own feel",
+          "Felix says he spent hundreds of hours working with Claude in a Claude Code project using Opus 5.6. That included a short campaign and time spent on how the cars, boats and planes should handle. He describes the goal but leaves the vehicle physics unpublished."
+        ],
+        [
+          "Find a game that belongs here",
+          "The official activity list includes operating a harbour crane, running on the roofs of a moving train and running a currywurst stand. Picture moving any of those activities to a blank field. Much of the explanation disappears along with the location."
+        ]
+      ],
+      "try": "Sketch a familiar neighbourhood with three landmarks. Write one two-minute activity per location on a separate card. Ask a friend to match cards to landmarks. Two good guesses mean the setting is giving useful clues. If all three cards are interchangeable, trade a generic collection task for an action tied to the place."
+    }
+  },
+  "fold-here": {
+    "kind": "demo",
+    "links": [
+      [
+        "superalesha · X",
+        "https://x.com/superalesha/status/2132696899031543844"
+      ],
+      [
+        "Porto Lume · Play",
+        "https://bench-portal.pages.dev/games/fold-here-astra63"
+      ]
+    ],
+    "zh": {
+      "title": "跳过两米六，怎么就到了河对岸？",
+      "lead": "送件员站在屋顶，离河对岸还有 45.72 米。他把手里的纸地图折了一下，脚下的城市跟着合拢，两座屋顶之间只剩 2.6 米。真正有意思的时刻，发生在他跳过去以后。",
+      "steps": [
+        [
+          "给地图定一条规矩",
+          "据 superalesha 自述，他请 GPT-6.3 Astra 做一款游戏，手里的纸地图怎么折，真实的城市就跟着怎么折。这个要求给了玩家一个很具体的判断标准。盯住远处的屋顶，看它会不会随着手里的折痕靠近。作者公开了这个想法，没交代用了几轮提示。"
+        ],
+        [
+          "盯住那辆电车",
+          "演示里，连电车都跟着街区挪了位置。它原本只是街景，这时却成了一把好用的尺子。对照车、轨道和屋顶的距离，玩家能看清到底是哪一片街区在移动，也能判断什么时候起跳。"
+        ],
+        [
+          "把过河留给展开的那一刻",
+          "落在对面屋顶之后再摊平地图，楼房回到河对岸，站在上面的人也被带过去了。送一个包裹就足够让人试完整套规则。作者把这个小城装进了一个约 8.47 MB 的 HTML 文件。这里按演示拆解动作，未核实内部坐标算法。"
+        ]
+      ],
+      "try": "在纸条两端各画一座屋顶，中间捏一道手风琴褶。让硬币只跳一个币宽，落到另一座屋顶，再缓慢摊平纸条。硬币应随新屋顶过河。若还得用手把它推到终点，就检查展开时有没有让落脚点跟着屋顶走。"
+    },
+    "en": {
+      "title": "How a 2.6-metre jump gets you across a river",
+      "lead": "A courier needs to cross 45.72 metres of open air. One fold in a paper map brings the rooftops within 2.6 metres of each other. The clever part comes after the jump.",
+      "steps": [
+        [
+          "Give the map one rule",
+          "Superalesha says the request to GPT-6.3 Astra was to make the city fold along with the paper map in your hands. That gives the player a simple way to check the rule. Pick a distant roof and watch it approach as the crease deepens. The creator shared the premise and left the number of prompt rounds open."
+        ],
+        [
+          "Keep an eye on the tram",
+          "Even the tram moves with its neighbourhood. A bit of scenery becomes a useful measuring stick. Watch the tram, the rails and the roof together and you can tell which part of town is moving and when the jump is within reach."
+        ],
+        [
+          "Let the landing do the work",
+          "Open the map once both feet are on the far roof. The building returns to its own bank and takes the courier with it. Delivering a single parcel gives you a reason to use the whole rule. The creator packed the town into one 8.47 MB HTML file. The demo shows the sequence, but the underlying coordinate math remains unverified."
+        ]
+      ],
+      "try": "Draw a roof at each end of a strip of paper. Pinch a concertina fold in the middle until a coin can hop one coin-width to the other roof. Slowly flatten the strip. The coin should ride its new roof across the river. If you have to push it the rest of the way, check whether the landing spot moved with the roof."
+    }
+  },
+  "little-city-a-hand-drawn-city-builder": {
+    "kind": "source",
+    "links": [
+      [
+        "sprezzyyy · Townscaper",
+        "https://x.com/sprezzyyy/status/2125321545665192054"
+      ],
+      [
+        "GitHub · Three.js prototype",
+        "https://github.com/yaoderek/littlecity.io/commit/91f5e247b658f40ad1224f2fa4f20b18eef6b896"
+      ],
+      [
+        "GitHub · 148 rules",
+        "https://github.com/yaoderek/littlecity.io/commit/fe209606e84dc1c4b694ca5db082fd62a12c513a"
+      ],
+      [
+        "kinds.ts · explainAuto",
+        "https://github.com/yaoderek/littlecity.io/blob/main/src/resolve/kinds.ts#L93-L115"
+      ]
+    ],
+    "zh": {
+      "title": "同样四块积木，搬到海边就多了一盏灯",
+      "lead": "同一个视角，同样往上叠四块。第三块落下时，草地和海边都立起一座尖顶塔。第四块才让两边分出区别，海边换上了红白条纹，塔顶亮起一盏灯。",
+      "steps": [
+        [
+          "先试一张能动的手绘小样",
+          "Derek Yao 说，他请 Claude Fable 5.2 参考 Townscaper 做一款沙盒造城游戏。仓库早期有个准备随时丢掉的单文件 Three.js 小样，专门测试几何体、分层明暗和墨线轮廓能不能画出手绘小镇的味道。"
+        ],
+        [
+          "再试邻居怎么改变建筑",
+          "第二轮小样开始看相邻的方块，让上下两根柱子连成一根，让并排的拱门变成高架桥。之后，团队才把完整设计和 148 条规则整理成文档。这些早期提交都把 Fable 5.2 列为共同作者。"
+        ],
+        [
+          "找到第四块改变结果的原因",
+          "在 kinds.ts 里，freeRun() 先数出上下连续、四面没有建筑紧贴的方块。explainAuto() 优先检查灯塔条件。四层起，顶部留空，四格内有海，就能变灯塔。河流和挖出的池塘不算海。普通塔只需三层。"
+        ]
+      ],
+      "try": "选 Auto 积木，在远离海岸的草地和紧靠海滩的空地各叠四块。第三块落下时两边都应成塔，第四块只让海边那座塔换上灯室。如果两边都还是普通塔，检查旁边有没有建筑贴着，水面是不是河道。"
+    },
+    "en": {
+      "title": "Four blocks inland, four blocks by the sea",
+      "lead": "From the same camera angle, stack the same blocks in two places. On the third tap, both towers get pointed roofs. On the fourth, the one by the sea trades its roof for a lantern room and grows red and white stripes.",
+      "steps": [
+        [
+          "Test the drawing style first",
+          "Derek Yao says he asked Claude Fable 5.2 for a sandbox city builder inspired by Townscaper. One of the first commits is a disposable, single-file Three.js mockup. It tests whether simple shapes, stepped shading and ink outlines can make a town feel hand-drawn."
+        ],
+        [
+          "See what happens when pieces meet",
+          "In a second prototype, pieces started checking their neighbors. Stacked pillars joined into one shaft and a row of arches became a viaduct. A later commit introduced the full design and a catalog of 148 rules. All three early commits credit Fable 5.2 as a co-author."
+        ],
+        [
+          "Find the rule behind the fourth block",
+          "In kinds.ts, freeRun() counts a vertical stack with no buildings touching its four sides. The explainAuto() function checks for a lighthouse first. It needs at least four blocks, an open top and sea within four tiles. Rivers and dug ponds don’t count. A regular tower only needs three blocks."
+        ]
+      ],
+      "try": "Use Auto blocks to build one four-story stack far inland and another right next to the beach. Both should become towers on the third tap. On the fourth, only the coastal one should get a lantern room. If both stay ordinary towers, check for neighboring buildings or a river mistaken for the sea."
+    }
+  },
+  "monaco-grand-prix": {
+    "kind": "source",
+    "links": [
+      [
+        "Monaco · README",
+        "https://github.com/diegocp01/experiments_and_benchmarks/blob/main/monaco/README.md#L3-L9"
+      ],
+      [
+        "initial-prompt.txt",
+        "https://github.com/diegocp01/experiments_and_benchmarks/blob/main/monaco/gpt-6.3-astra-persistent/initial-prompt.txt#L116-L152"
+      ],
+      [
+        "Astra · director.js",
+        "https://github.com/diegocp01/experiments_and_benchmarks/blob/main/monaco/gpt-6.3-astra-persistent/src/director.js#L172-L203"
+      ],
+      [
+        "Opus · Opening.ts",
+        "https://github.com/diegocp01/experiments_and_benchmarks/blob/main/monaco/opus-5.6-max-ultracode/src/cinematics/Opening.ts#L7-L37"
+      ]
+    ],
+    "zh": {
+      "title": "同一份赛车提示，两个模型怎样把你送进驾驶座？",
+      "lead": "前 18 秒你还站在露台上，身边的观众正举着手机拍车。几秒钟后，方向盘已经到了手里。你排第四，只剩两圈，得再超一辆车才能登上领奖台。",
+      "steps": [
+        [
+          "找到两版共用的起点",
+          "作者在仓库里明确写道，GPT-6.3 Astra Persistent 和 Opus 5.6 Max Ultracode 收到同一份初始提示。翻开 initial-prompt.txt，能看到杯壁的水珠、栏杆上的指纹，连观众拍照时短暂挡住视线都写进了要求。成片里有哪些，要对着画面逐项看。"
+        ],
+        [
+          "跟着红色赛车走",
+          "在 Astra 版的本地实录里，镜头从看台上方落到路面，贴着红色 27 号车掠过后轮，再迎向车手面罩。读 director.js 的 Director.update，会发现它用赛车当下的位置和朝向计算落点。第 23.3 秒，玩家接手。"
+        ],
+        [
+          "分开安排镜头和视线",
+          "Opus 版的 Opening.ts 里有两条路径。carCam 管镜头在哪儿，carAim 管它盯着哪儿。靠近赛车时，两条路径都随车移动。它同样在第 18 秒开始俯冲，交接安排在第 24 秒。"
+        ]
+      ],
+      "try": "在纸上画一辆向右开的车，每格前进两厘米。画三格，一次让镜头始终对准第一格的驾驶座，另一次每格都跟着驾驶座移动目标。第二次应始终对准车手。若还在瞄空路，检查目标有没有跟车一起更新。"
+    },
+    "en": {
+      "title": "One racing prompt, two routes into the driver’s seat",
+      "lead": "For 18 seconds you’re on a terrace beside a spectator filming the race. Seconds later, the wheel is in your hands. You’re fourth with two laps left and one place to gain for a podium finish.",
+      "steps": [
+        [
+          "Check the shared starting point",
+          "The repository says GPT-6.3 Astra Persistent and Opus 5.6 Max Ultracode received the same initial prompt. Open initial-prompt.txt and you’ll find condensation on a glass, fingerprints on a railing and a spectator briefly blocking the view to take a photo. You still have to watch each version to see which requests made it in."
+        ],
+        [
+          "Follow the red car",
+          "In our local recording of the Astra version, the camera drops toward the asphalt, sweeps past the rear wheel of the red number 27 and moves toward the driver’s visor. Director.update in director.js calculates the approach using the car’s current position and orientation. Control passes to the player at 23.3 seconds."
+        ],
+        [
+          "Separate where the camera is from where it looks",
+          "In the Opus version, Opening.ts gives carCam the camera position and carAim its target. Both paths move with the car during the approach. The dive also begins at 18 seconds, with the handoff scheduled for 24 seconds."
+        ]
+      ],
+      "try": "Draw three frames of a car moving two centimeters to the right each time. First, point your camera at the seat’s location in frame one. Then move the target with the seat in every frame. The second pass should stay on the driver. If the camera still points at empty road, check whether the target moved with the car."
+    }
+  }
+}
