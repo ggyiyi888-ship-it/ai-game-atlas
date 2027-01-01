@@ -72,5 +72,18 @@
       "archived": 0
     },
     "x_status": "skipped"
+  },
+  {
+    "run_at": "2027-01-01T21:30:31",
+    "published_added": 15,
+    "open_source_added": 1,
+    "skipped_no_video": 0,
+    "total_active": 810,
+    "patrol": {
+      "checked": 15,
+      "failed": 0,
+      "archived": 0
+    },
+    "x_status": "cdp_unreachable"
   }
 ]

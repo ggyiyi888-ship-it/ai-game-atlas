@@ -114,6 +114,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/openfrontio.html"/>
   </url>
   <url>
+    <loc>https://xiayxi.com/guides/hypersomnia.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/hypersomnia.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
+  </url>
+  <url>
     <loc>https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/tailfin-an-open-source-flight-sim-for-the-browse.html"/>
@@ -154,20 +168,6 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/worm-rider.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/worm-rider.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/worm-rider.html"/>
-  </url>
-  <url>
-    <loc>https://xiayxi.com/guides/hypersomnia.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
-  </url>
-  <url>
-    <loc>https://xiayxi.com/en/guides/hypersomnia.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/hypersomnia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/hypersomnia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/hypersomnia.html"/>
   </url>
   <url>
     <loc>https://xiayxi.com/guides/pacman.html</loc>
@@ -546,6 +546,20 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/i-made-a-point-and-click-adventure-to-attract-en.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/i-made-a-point-and-click-adventure-to-attract-en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/i-made-a-point-and-click-adventure-to-attract-en.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/guides/slipstream-orc-blood.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/slipstream-orc-blood.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/slipstream-orc-blood.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/slipstream-orc-blood.html"/>
+  </url>
+  <url>
+    <loc>https://xiayxi.com/en/guides/slipstream-orc-blood.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/slipstream-orc-blood.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/slipstream-orc-blood.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/slipstream-orc-blood.html"/>
   </url>
   <url>
     <loc>https://xiayxi.com/guides/vibe-gp.html</loc>

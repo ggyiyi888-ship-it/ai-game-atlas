@@ -318,6 +318,27 @@ footer {
   .grid { grid-template-columns: 1fr; }
   .brand-sub { display: none; }
 }
+
+@media (max-width: 1200px) {
+  .topbar-inner { position:relative; display:block; padding:8px 14px; }
+  .topbar .brand { min-height:32px; width:max-content; }
+  .brand-sub { display:none; }
+  .nav-links { margin-top:6px; gap:7px; overflow-x:auto; scrollbar-width:thin; }
+  .topbar .nav-btn { flex:none; white-space:nowrap; padding:6px 10px; }
+  .topbar .lang-group { position:absolute; top:8px; right:14px; }
+}
+.doc-article { overflow-wrap:anywhere; }
+.doc-article .tag { max-width:100%; white-space:normal; }
+@media (max-width:680px) {
+  .grid, .wrap .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  main.wrap:has(.doc-article) { padding:0 8px; }
+  main .doc-article { margin:16px auto 32px; padding:18px 12px; }
+  .doc-article .step-card { padding:14px 10px; }
+  .step-card .step-figure { margin:12px -10px; padding:2px; }
+  .step-card .step-img { height:auto; object-fit:contain; }
+  .step-card .step-figcaption { padding:0 6px 6px; }
+  .doc-article .code-copy-wrap pre { padding:42px 10px 12px; line-height:1.75; }
+}
 """
 
 APP_JS = r"""(function () {

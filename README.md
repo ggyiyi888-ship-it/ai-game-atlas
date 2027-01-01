@@ -2,9 +2,9 @@
 
 每天自动发现并整理的**浏览器可玩 AI 代码游戏**索引站，面向游戏开发爱好者：既能直接点开试玩，也重点整理 **GitHub 开源源码** 与 **制作思路/提示词拆解**。
 
-- **已收录可玩游戏**：795 款
-- **含 GitHub 开源源码**：37 款
-- **含制作方法/提示词拆解**：795 款
+- **已收录可玩游戏**：810 款
+- **含 GitHub 开源源码**：38 款
+- **含制作方法/提示词拆解**：810 款
 - **最近更新**：2027-01-01
 - **在线浏览（带检索与多维筛选）**：https://ggyiyi888-ship-it.github.io/ai-game-atlas/
 
@@ -13,7 +13,7 @@
 | 游戏 | 玩法 & 技术栈 | 制作思路摘要 | 链接 |
 | --- | --- | --- | --- |
 | **OpenFrontIO** `开源` | 策略/模拟 · HTML5 / JS | 开源项目（详见 GitHub README）：&lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;p | [试玩](https://openfront.io) · [源码](https://github.com/openfrontio/openfrontio) |
-| **Hypersomnia** `开源` | 射击 FPS · Canvas 2D | 基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://hypersomnia.io) · [源码](https://github.com/teamhypersomnia/hypersomnia) |
+| **Hypersomnia** `开源` | 射击 FPS · C++ · Box2D | 作者用 C++ 编写游戏，物理部分使用 Box2D。机器人把最后看见的位置与最新线索分开记录，听到脚步就能改道，同时保留先前的目击位置。 | [试玩](https://hypersomnia.io) · [源码](https://github.com/teamhypersomnia/hypersomnia) |
 | **pacman** `开源` | 动作/平台 · Canvas 2D | 基于 Canvas 2D 构建，借助 AI 辅助编程 生成核心玩法与场景代码。 | [试玩](https://passer-by.com/pacman) · [源码](https://github.com/mumuy/pacman) |
 | **leonida** `开源` | RPG/冒险 · Three.js · WebGL2 | 开源项目（详见 GitHub README）：# LEONIDA A GTA VI-style open-world crime sandbox that runs in the | [试玩](https://bridge-mind.github.io/leonida) · [源码](https://github.com/bridge-mind/leonida) |
 | **Claude-of-Tanks** `开源` | 射击 FPS · Three.js · WebGL2 | 开源项目（详见 GitHub 仓库）：A World of Tanks-style armored combat simulator built directly with Thr | [试玩](https://cot.kevinliu.studio) · [源码](https://github.com/kevin-liu-01/claude-of-tanks) |
