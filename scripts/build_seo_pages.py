@@ -21,7 +21,23 @@ GSC_VERIFY_FILE = "googleb99b62ce83ffcda8.html"
 GSC_META_CONTENT = "CFL3ahf1MtnJh3rjKu5_LpT8X9cNA8o67KQfEgE13gI"
 ADSENSE_CLIENT = "ca-pub-1175815813540648"
 ADSENSE_PUB_ID = "pub-1175815813540648"
+GA4_MEASUREMENT_ID = "G-PVL6QMBLYZ"
 _ACTIVE_CSS_VER = ""
+
+
+def render_ga4_head_snippet(measurement_id: str = GA4_MEASUREMENT_ID) -> str:
+    mid = html.escape(str(measurement_id or "").strip())
+    if not mid:
+        return ""
+    return (
+        f'  <script async src="https://www.googletagmanager.com/gtag/js?id={mid}"></script>\n'
+        f"  <script>\n"
+        f"    window.dataLayer = window.dataLayer || [];\n"
+        f"    function gtag(){{dataLayer.push(arguments);}}\n"
+        f"    gtag('js', new Date());\n"
+        f"    gtag('config', '{mid}');\n"
+        f"  </script>\n"
+    )
 
 # Hand-crafted flagship deep-dive engineering articles (zh-CN)
 FLAGSHIP_ARTICLES: dict[str, dict[str, Any]] = {
@@ -154,7 +170,7 @@ def _page_shell(
   <link rel="alternate" hreflang="zh-CN" href="{html.escape(alt_zh_url)}">
   <link rel="alternate" hreflang="en" href="{html.escape(alt_en_url)}">
   <link rel="alternate" hreflang="x-default" href="{html.escape(alt_zh_url)}">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+{render_ga4_head_snippet()}  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="{css_href_v}">
   <style>
     .doc-article {{ max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }}

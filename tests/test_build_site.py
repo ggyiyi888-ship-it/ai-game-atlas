@@ -279,6 +279,10 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("用 Three.js 写一个霓虹雨夜赛车游戏", zh_guide)
             en_no_switch = en_guide.replace("中文", "")
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_no_switch), "Chinese prompt leaked into EN guide!")
+            for rel in ("index.html", "en/index.html", "about.html", "en/about.html", "guides/prompt-game.html", "en/guides/prompt-game.html"):
+                page_html = (docs_dir / rel).read_text(encoding="utf-8")
+                self.assertIn("https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ", page_html, f"Missing GA4 tag in {rel}")
+                self.assertIn("gtag('config', 'G-PVL6QMBLYZ');", page_html, f"Missing GA4 config in {rel}")
 
 
 if __name__ == "__main__":

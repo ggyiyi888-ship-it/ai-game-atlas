@@ -8,7 +8,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from scripts.build_seo_pages import ADSENSE_CLIENT, CUSTOM_DOMAIN, GSC_META_CONTENT, build_seo_and_compliance_pages
+from scripts.build_seo_pages import (
+    ADSENSE_CLIENT,
+    CUSTOM_DOMAIN,
+    GA4_MEASUREMENT_ID,
+    GSC_META_CONTENT,
+    build_seo_and_compliance_pages,
+    render_ga4_head_snippet,
+)
 from scripts.common import PROJECT_ROOT, save_json
 from scripts.i18n_en import derive_english_fields
 
@@ -1255,7 +1262,7 @@ def _render_index_html(
   <link rel="alternate" hreflang="zh-CN" href="https://{html.escape(CUSTOM_DOMAIN)}/">
   <link rel="alternate" hreflang="en" href="https://{html.escape(CUSTOM_DOMAIN)}/en/">
   <link rel="alternate" hreflang="x-default" href="https://{html.escape(CUSTOM_DOMAIN)}/">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+{render_ga4_head_snippet(GA4_MEASUREMENT_ID)}  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
