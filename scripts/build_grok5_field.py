@@ -33,7 +33,7 @@ def _read(path: Path) -> list[dict]:
     if sorted(row["n"] for row in rows) != list(range(1, 21)):
         raise ValueError(f"{path} must cover the 20 numbered sources exactly once")
     for row in rows:
-        for key in ("source", "play", "more"):
+        for key in ("source", "play", "more", "author_video", "earlier_build"):
             url = row.get(key)
             if not url and key != "source":
                 continue
@@ -72,7 +72,13 @@ def _card(row: dict, en: bool, copy_pre) -> str:
         status = "Demo only" if en else "仅演示"
     else:
         status = "Visual study" if en else "互动与视觉"
-    actions = [_link(row["source"], "Original post" if en else "原帖")]
+    if row.get("author_video"):
+        actions = [_link(row["author_video"], "Creator video" if en else "作者原片"),
+                   _link(row["source"], "Shared clip" if en else "转发片段")]
+    else:
+        actions = [_link(row["source"], "Original post" if en else "原帖")]
+    if row.get("earlier_build"):
+        actions.append(_link(row["earlier_build"], "Play earlier Opus 5.5 version" if en else "试玩旧版 · Opus 5.5"))
     if play:
         label = ("Play" if en else "试玩") if game else ("Explore" if en else "体验")
         actions.insert(0, _link(play, label, "fn-play"))
@@ -230,7 +236,7 @@ _CSS = r"""
 .fn-card[data-playable="1"] .fn-status{background:var(--mint);color:#08252a}
 .fn-body{display:flex;flex:1;flex-direction:column;padding:16px 18px 0}
 .fn-meta{display:flex;gap:9px;align-items:baseline;color:#adc1d7;font-size:13px;line-height:1.4}
-.fn-meta b{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
+.fn-meta b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
 .fn-stamp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fn-body h2{font-size:21px;line-height:1.28;margin:9px 0}
 .fn-body p{margin:0 0 16px;color:#c5d1e3;line-height:1.72;font-size:14.5px}
@@ -276,11 +282,12 @@ _SCRIPT = r"""
                           (active === 'play' && card.dataset.playable === '1');
   function show(view) {
     active = view;
-    const term = search.value.trim().toLowerCase();
+    const normalized = value => value.toLowerCase().replace(/[’‘']/g, '');
+    const term = normalized(search.value.trim());
     let count = 0;
     filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.view === view));
     cards.forEach(card => {
-      const terms = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      const terms = normalized(card.dataset.search + ' ' + card.textContent);
       card.hidden = !(matches(card) && terms.includes(term));
       if (card.hidden) card.querySelector('video').pause();
       else count++;

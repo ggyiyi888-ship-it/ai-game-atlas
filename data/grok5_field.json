@@ -3,20 +3,20 @@
     "n": 1,
     "zh": {
       "title": "积木纽约",
-      "idea": "远看是整片曼哈顿，走到街口，连人行道上都能看见一排排积木凸点。两种尺度靠同一种细节连了起来。",
+      "idea": "按 V 从帝国大厦上空落到街头，再用 WASD 走进人群。远处像一整座曼哈顿，走近后连人行道上的积木凸点都能看见。",
       "method": "作者说，他把同一条提示词交给 100 个智能体，花了 6 小时探索把三维模型转换为积木的通用方法，并要求它们互相挑错。",
       "prompt": "用 Three.js 做一条虚构的积木街，先用长方体定义三栋楼，再写一个通用函数，按长宽高把楼拼成错缝的小砖。给顶层加凸点，允许拖动和缩放。验收时改一栋楼的高度，砖层应自动增减，另外两栋保持原样。"
     },
     "en": {
       "title": "Brick New York",
-      "idea": "Pull back and you see the Manhattan skyline. At street level, rows of studs on the sidewalk carry the same building-block idea down to your feet.",
+      "idea": "Press V to descend from the Empire State Building and use WASD to walk through the crowd. The blocks that form the Manhattan skyline become tiny studs on the sidewalk.",
       "method": "The creator reports giving 100 agents one prompt over six hours. Their task was to devise a general way to turn 3D models into bricks and challenge each design.",
       "prompt": "Build an imaginary street in Three.js. Define three buildings as boxes, then write one function that turns their dimensions into staggered courses of bricks. Add studs on top and enable orbit and zoom. Change one building’s height to test it. Only that building should gain or lose rows."
     },
     "creator": "@BrandonBark",
     "stamp": "00:00",
     "source": "https://x.com/BrandonBark/status/2138844046181453841",
-    "kind": "demo",
+    "kind": "game",
     "play": "https://brandonbarker.me/brick-nyc/",
     "more": "",
     "clip": "assets/media/field-grok5/01.mp4",
@@ -26,19 +26,21 @@
     "n": 2,
     "zh": {
       "title": "伸缩割草机",
-      "idea": "开阔地上，刀盘越宽越省事。到了花坛边上，原本占优势的宽度反而成了麻烦。",
-      "method": "这是 @VectorCactus07 发布的主播片段。画面里两侧刀盘可以翻起、放平，原帖未提供开发者、完整做法或试玩地址。",
+      "idea": "Max Blade 的《The Duke’s Grounds》能把两侧刀盘立起来，穿过树丛再放平。暂未找到这个 Grok 5 版本的公开试玩地址。",
+      "method": "Max Blade 在跨年直播中用 Grok 5 测试割草玩法，剪辑版从 01:17 开始。@VectorCactus07 转发的片段在第 4 秒显示主菜单，开场地点为 The South Lawn。下方练习根据画面整理。另附同一作者的 Opus 5.5 旧作《The Duke’s Lawn》，场景为 Wexcombe Park。",
       "prompt": "用俯视视角画一辆小车、两片草地和一条窄通道。按空格让两侧刀盘绕铰链收放，只有贴地部分能割草。展开时进不了通道，折叠后可以穿过，走过的草地要留下痕迹。"
     },
     "en": {
       "title": "Folding Mower",
-      "idea": "A wide deck clears open grass faster. The same width becomes a problem between the flower beds.",
-      "method": "The clip shared by @VectorCactus07 shows a streamer raising and lowering the side decks. The post does not identify the developer or provide a build or play link.",
+      "idea": "In Max Blade’s The Duke’s Grounds, fold the side decks up to pass between trees and lower them on open grass. No public play link has been verified for this Grok 5 build.",
+      "method": "Max Blade ran this test on his New Year’s Eve stream. His edit covers the mower at 01:17. The clip shared by @VectorCactus07 shows the title at 00:04 and opens on The South Lawn. The exercise below is based on that footage. The separate Opus 5.5 link opens his earlier game, The Duke’s Lawn, set in Wexcombe Park.",
       "prompt": "Make a top-down cart with two hinged cutters and two lawns connected by a narrow path. Toggle the wings with Space. Only the lowered parts should cut. The cart must fit through the gap when folded and leave a visible path in the grass."
     },
-    "creator": "@VectorCactus07",
+    "creator": "Max Blade · @_MaxBlade",
     "stamp": "00:24",
     "source": "https://x.com/VectorCactus07/status/2138864407962660935",
+    "author_video": "https://www.youtube.com/watch?v=iEWuTlNDLsU&t=77s",
+    "earlier_build": "https://slopmaxing.com/g/opus-mower/",
     "kind": "game",
     "play": "",
     "more": "",

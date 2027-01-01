@@ -370,7 +370,8 @@
   }
 
   function filterAndSort() {
-    const q = state.query.trim().toLowerCase();
+    const normalizeSearch = value => value.toLowerCase().replace(/[’‘']/g, '');
+    const q = normalizeSearch(state.query.trim());
     const list = state.games.filter(g => {
       if (state.onlyOpenSource && !g.is_open_source) return false;
       if (state.onlyPrompt && !String(g.prompt_excerpt || '').trim()) return false;
@@ -392,8 +393,8 @@
           sourceBucket(g), displaySource(sourceBucket(g)),
           ...(g.models || []), ...(g.tech_stack || []),
           ...(g.models || []).map(displayTag), ...(g.tech_stack || []).map(displayTag),
-        ].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
+        ].join(' ');
+        if (!normalizeSearch(hay).includes(q)) return false;
       }
       return true;
     });

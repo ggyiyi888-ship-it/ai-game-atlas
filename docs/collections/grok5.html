@@ -147,7 +147,7 @@
 .fn-card[data-playable="1"] .fn-status{background:var(--mint);color:#08252a}
 .fn-body{display:flex;flex:1;flex-direction:column;padding:16px 18px 0}
 .fn-meta{display:flex;gap:9px;align-items:baseline;color:#adc1d7;font-size:13px;line-height:1.4}
-.fn-meta b{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
+.fn-meta b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
 .fn-stamp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fn-body h2{font-size:21px;line-height:1.28;margin:9px 0}
 .fn-body p{margin:0 0 16px;color:#c5d1e3;line-height:1.72;font-size:14.5px}
@@ -195,12 +195,35 @@
         </a>
       </header>
       <div class="fn-controls" hidden>
-        <div class="fn-filters" role="group" aria-label="筛选"><button type="button" data-view="all" aria-pressed="true">全部 <span>20</span></button><button type="button" data-view="game" aria-pressed="false">游戏 <span>12</span></button><button type="button" data-view="play" aria-pressed="false">可试玩 <span>3</span></button><button type="button" data-view="demo" aria-pressed="false">互动与视觉 <span>8</span></button></div>
+        <div class="fn-filters" role="group" aria-label="筛选"><button type="button" data-view="all" aria-pressed="true">全部 <span>20</span></button><button type="button" data-view="game" aria-pressed="false">游戏 <span>13</span></button><button type="button" data-view="play" aria-pressed="false">可试玩 <span>4</span></button><button type="button" data-view="demo" aria-pressed="false">互动与视觉 <span>7</span></button></div>
         <input type="search" placeholder="搜索作品、作者或时间" aria-label="搜索作品、作者或时间">
       </div>
       <p class="fn-empty" hidden role="status">没有匹配的作品，换个关键词或分类试试。</p>
       <section class="fn-grid" aria-label="20 个创意项目">
 
+    <article class="fn-card" id="project-01" data-kind="game"
+             data-playable="1" data-search="Brick New York">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/01.webp"
+               src="../assets/media/field-grok5/01.mp4" aria-label="预览 · 积木纽约"></video>
+        <button type="button" class="fn-preview" hidden aria-label="预览 · 积木纽约" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">可试玩</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">原片 00:00 <span aria-hidden="true">↗</span></a></div>
+        <h2>积木纽约</h2>
+        <p>按 V 从帝国大厦上空落到街头，再用 WASD 走进人群。远处像一整座曼哈顿，走近后连人行道上的积木凸点都能看见。</p>
+        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">试玩 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>做法与练习提示词</summary>
+          <p>作者说，他把同一条提示词交给 100 个智能体，花了 6 小时探索把三维模型转换为积木的通用方法，并要求它们互相挑错。</p>
+          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Three.js 做一条虚构的积木街，先用长方体定义三栋楼，再写一个通用函数，按长宽高把楼拼成错缝的小砖。给顶层加凸点，允许拖动和缩放。验收时改一栋楼的高度，砖层应自动增减，另外两栋保持原样。</pre></div>
+        </details>
+      </div>
+    </article>
     <article class="fn-card" id="project-02" data-kind="game"
              data-playable="0" data-search="Folding Mower">
       <div class="fn-media">
@@ -212,13 +235,13 @@
         <span class="fn-status">仅演示</span>
       </div>
       <div class="fn-body">
-        <div class="fn-meta"><b>02</b><span>@VectorCactus07</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">原片 00:24 <span aria-hidden="true">↗</span></a></div>
+        <div class="fn-meta"><b>02</b><span>Max Blade · @_MaxBlade</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">原片 00:24 <span aria-hidden="true">↗</span></a></div>
         <h2>伸缩割草机</h2>
-        <p>开阔地上，刀盘越宽越省事。到了花坛边上，原本占优势的宽度反而成了麻烦。</p>
-        <div class="fn-links"><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
+        <p>Max Blade 的《The Duke’s Grounds》能把两侧刀盘立起来，穿过树丛再放平。暂未找到这个 Grok 5 版本的公开试玩地址。</p>
+        <div class="fn-links"><a class="" href="https://www.youtube.com/watch?v=iEWuTlNDLsU&amp;t=77s" target="_blank" rel="noopener noreferrer">作者原片 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">转发片段 <span aria-hidden="true">↗</span></a><a class="" href="https://slopmaxing.com/g/opus-mower/" target="_blank" rel="noopener noreferrer">试玩旧版 · Opus 5.5 <span aria-hidden="true">↗</span></a></div>
         <details>
           <summary>做法与练习提示词</summary>
-          <p>这是 @VectorCactus07 发布的主播片段。画面里两侧刀盘可以翻起、放平，原帖未提供开发者、完整做法或试玩地址。</p>
+          <p>Max Blade 在跨年直播中用 Grok 5 测试割草玩法，剪辑版从 01:17 开始。@VectorCactus07 转发的片段在第 4 秒显示主菜单，开场地点为 The South Lawn。下方练习根据画面整理。另附同一作者的 Opus 5.5 旧作《The Duke’s Lawn》，场景为 Wexcombe Park。</p>
           <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
           <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用俯视视角画一辆小车、两片草地和一条窄通道。按空格让两侧刀盘绕铰链收放，只有贴地部分能割草。展开时进不了通道，折叠后可以穿过，走过的草地要留下痕迹。</pre></div>
         </details>
@@ -477,29 +500,6 @@
         </details>
       </div>
     </article>
-    <article class="fn-card" id="project-01" data-kind="demo"
-             data-playable="0" data-search="Brick New York">
-      <div class="fn-media">
-        <video muted playsinline controls loop preload="none" poster="../assets/media/field-grok5/01.webp"
-               src="../assets/media/field-grok5/01.mp4" aria-label="预览 · 积木纽约"></video>
-        <button type="button" class="fn-preview" hidden aria-label="预览 · 积木纽约" aria-pressed="false">
-          <span aria-hidden="true"></span>
-        </button>
-        <span class="fn-status">互动与视觉</span>
-      </div>
-      <div class="fn-body">
-        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">原片 00:00 <span aria-hidden="true">↗</span></a></div>
-        <h2>积木纽约</h2>
-        <p>远看是整片曼哈顿，走到街口，连人行道上都能看见一排排积木凸点。两种尺度靠同一种细节连了起来。</p>
-        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">体验 <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">原帖 <span aria-hidden="true">↗</span></a></div>
-        <details>
-          <summary>做法与练习提示词</summary>
-          <p>作者说，他把同一条提示词交给 100 个智能体，花了 6 小时探索把三维模型转换为积木的通用方法，并要求它们互相挑错。</p>
-          <div class="fn-prompt">练习提示词 · AI Game Atlas 整理</div>
-          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用 Three.js 做一条虚构的积木街，先用长方体定义三栋楼，再写一个通用函数，按长宽高把楼拼成错缝的小砖。给顶层加凸点，允许拖动和缩放。验收时改一栋楼的高度，砖层应自动增减，另外两栋保持原样。</pre></div>
-        </details>
-      </div>
-    </article>
     <article class="fn-card" id="project-04" data-kind="demo"
              data-playable="0" data-search="AI Usage in Falling Sand">
       <div class="fn-media">
@@ -674,11 +674,12 @@
                           (active === 'play' && card.dataset.playable === '1');
   function show(view) {
     active = view;
-    const term = search.value.trim().toLowerCase();
+    const normalized = value => value.toLowerCase().replace(/[’‘']/g, '');
+    const term = normalized(search.value.trim());
     let count = 0;
     filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.view === view));
     cards.forEach(card => {
-      const terms = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      const terms = normalized(card.dataset.search + ' ' + card.textContent);
       card.hidden = !(matches(card) && terms.includes(term));
       if (card.hidden) card.querySelector('video').pause();
       else count++;

@@ -49,8 +49,14 @@
   "attribution": {
     "2138864407962660935": {
       "role": "relay",
-      "author": "",
-      "note": "主播片段转发，画面有可折叠刀盘的割草机。需核对原作者及原作入口。"
+      "author": "@_MaxBlade",
+      "title": "The Duke’s Grounds · Folding mower",
+      "evidence": [
+        "https://www.youtube.com/watch?v=iEWuTlNDLsU&t=77s",
+        "https://www.youtube.com/watch?v=LL05WGwV2u0",
+        "https://slopmaxing.com/games/"
+      ],
+      "note": "Max Blade 的 Grok 5 割草机，主菜单 The Duke’s Grounds，开场 The South Lawn。继续核对作者游戏库，旧作 The Duke’s Lawn 和 Saturday 要分开核验。"
     },
     "2138810850987389094": {
       "role": "relay",

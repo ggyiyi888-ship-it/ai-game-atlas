@@ -147,7 +147,7 @@
 .fn-card[data-playable="1"] .fn-status{background:var(--mint);color:#08252a}
 .fn-body{display:flex;flex:1;flex-direction:column;padding:16px 18px 0}
 .fn-meta{display:flex;gap:9px;align-items:baseline;color:#adc1d7;font-size:13px;line-height:1.4}
-.fn-meta b{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
+.fn-meta b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--mint);font-size:14px}
 .fn-stamp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fn-body h2{font-size:21px;line-height:1.28;margin:9px 0}
 .fn-body p{margin:0 0 16px;color:#c5d1e3;line-height:1.72;font-size:14.5px}
@@ -195,12 +195,35 @@
         </a>
       </header>
       <div class="fn-controls" hidden>
-        <div class="fn-filters" role="group" aria-label="Filter"><button type="button" data-view="all" aria-pressed="true">All <span>20</span></button><button type="button" data-view="game" aria-pressed="false">Games <span>12</span></button><button type="button" data-view="play" aria-pressed="false">Playable <span>3</span></button><button type="button" data-view="demo" aria-pressed="false">UI &amp; visuals <span>8</span></button></div>
+        <div class="fn-filters" role="group" aria-label="Filter"><button type="button" data-view="all" aria-pressed="true">All <span>20</span></button><button type="button" data-view="game" aria-pressed="false">Games <span>13</span></button><button type="button" data-view="play" aria-pressed="false">Playable <span>4</span></button><button type="button" data-view="demo" aria-pressed="false">UI &amp; visuals <span>7</span></button></div>
         <input type="search" placeholder="Find a title, creator or time" aria-label="Find a title, creator or time">
       </div>
       <p class="fn-empty" hidden role="status">No matches. Try a different title or filter.</p>
       <section class="fn-grid" aria-label="20 creator projects">
 
+    <article class="fn-card" id="project-01" data-kind="game"
+             data-playable="1" data-search="积木纽约">
+      <div class="fn-media">
+        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/01.webp"
+               src="../../assets/media/field-grok5/01.mp4" aria-label="Preview Brick New York"></video>
+        <button type="button" class="fn-preview" hidden aria-label="Preview Brick New York" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+        <span class="fn-status">Playable</span>
+      </div>
+      <div class="fn-body">
+        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">Video 00:00 <span aria-hidden="true">↗</span></a></div>
+        <h2>Brick New York</h2>
+        <p>Press V to descend from the Empire State Building and use WASD to walk through the crowd. The blocks that form the Manhattan skyline become tiny studs on the sidewalk.</p>
+        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">Play <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <details>
+          <summary>Build notes &amp; prompt</summary>
+          <p>The creator reports giving 100 agents one prompt over six hours. Their task was to devise a general way to turn 3D models into bricks and challenge each design.</p>
+          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
+          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build an imaginary street in Three.js. Define three buildings as boxes, then write one function that turns their dimensions into staggered courses of bricks. Add studs on top and enable orbit and zoom. Change one building’s height to test it. Only that building should gain or lose rows.</pre></div>
+        </details>
+      </div>
+    </article>
     <article class="fn-card" id="project-02" data-kind="game"
              data-playable="0" data-search="伸缩割草机">
       <div class="fn-media">
@@ -212,13 +235,13 @@
         <span class="fn-status">Demo only</span>
       </div>
       <div class="fn-body">
-        <div class="fn-meta"><b>02</b><span>@VectorCactus07</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">Video 00:24 <span aria-hidden="true">↗</span></a></div>
+        <div class="fn-meta"><b>02</b><span>Max Blade · @_MaxBlade</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=24s" target="_blank" rel="noopener noreferrer">Video 00:24 <span aria-hidden="true">↗</span></a></div>
         <h2>Folding Mower</h2>
-        <p>A wide deck clears open grass faster. The same width becomes a problem between the flower beds.</p>
-        <div class="fn-links"><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
+        <p>In Max Blade’s The Duke’s Grounds, fold the side decks up to pass between trees and lower them on open grass. No public play link has been verified for this Grok 5 build.</p>
+        <div class="fn-links"><a class="" href="https://www.youtube.com/watch?v=iEWuTlNDLsU&amp;t=77s" target="_blank" rel="noopener noreferrer">Creator video <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/VectorCactus07/status/2138864407962660935" target="_blank" rel="noopener noreferrer">Shared clip <span aria-hidden="true">↗</span></a><a class="" href="https://slopmaxing.com/g/opus-mower/" target="_blank" rel="noopener noreferrer">Play earlier Opus 5.5 version <span aria-hidden="true">↗</span></a></div>
         <details>
           <summary>Build notes &amp; prompt</summary>
-          <p>The clip shared by @VectorCactus07 shows a streamer raising and lowering the side decks. The post does not identify the developer or provide a build or play link.</p>
+          <p>Max Blade ran this test on his New Year’s Eve stream. His edit covers the mower at 01:17. The clip shared by @VectorCactus07 shows the title at 00:04 and opens on The South Lawn. The exercise below is based on that footage. The separate Opus 5.5 link opens his earlier game, The Duke’s Lawn, set in Wexcombe Park.</p>
           <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
           <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Make a top-down cart with two hinged cutters and two lawns connected by a narrow path. Toggle the wings with Space. Only the lowered parts should cut. The cart must fit through the gap when folded and leave a visible path in the grass.</pre></div>
         </details>
@@ -477,29 +500,6 @@
         </details>
       </div>
     </article>
-    <article class="fn-card" id="project-01" data-kind="demo"
-             data-playable="0" data-search="积木纽约">
-      <div class="fn-media">
-        <video muted playsinline controls loop preload="none" poster="../../assets/media/field-grok5/01.webp"
-               src="../../assets/media/field-grok5/01.mp4" aria-label="Preview Brick New York"></video>
-        <button type="button" class="fn-preview" hidden aria-label="Preview Brick New York" aria-pressed="false">
-          <span aria-hidden="true"></span>
-        </button>
-        <span class="fn-status">Visual study</span>
-      </div>
-      <div class="fn-body">
-        <div class="fn-meta"><b>01</b><span>@BrandonBark</span><a class="fn-stamp" href="https://www.youtube.com/watch?v=x6FGEYNgBDY&amp;t=0s" target="_blank" rel="noopener noreferrer">Video 00:00 <span aria-hidden="true">↗</span></a></div>
-        <h2>Brick New York</h2>
-        <p>Pull back and you see the Manhattan skyline. At street level, rows of studs on the sidewalk carry the same building-block idea down to your feet.</p>
-        <div class="fn-links"><a class="fn-play" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">Explore <span aria-hidden="true">↗</span></a><a class="" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">Original post <span aria-hidden="true">↗</span></a></div>
-        <details>
-          <summary>Build notes &amp; prompt</summary>
-          <p>The creator reports giving 100 agents one prompt over six hours. Their task was to devise a general way to turn 3D models into bricks and challenge each design.</p>
-          <div class="fn-prompt">Practice prompt by AI Game Atlas</div>
-          <div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build an imaginary street in Three.js. Define three buildings as boxes, then write one function that turns their dimensions into staggered courses of bricks. Add studs on top and enable orbit and zoom. Change one building’s height to test it. Only that building should gain or lose rows.</pre></div>
-        </details>
-      </div>
-    </article>
     <article class="fn-card" id="project-04" data-kind="demo"
              data-playable="0" data-search="用沙堆看 AI 用量">
       <div class="fn-media">
@@ -674,11 +674,12 @@
                           (active === 'play' && card.dataset.playable === '1');
   function show(view) {
     active = view;
-    const term = search.value.trim().toLowerCase();
+    const normalized = value => value.toLowerCase().replace(/[’‘']/g, '');
+    const term = normalized(search.value.trim());
     let count = 0;
     filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.view === view));
     cards.forEach(card => {
-      const terms = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+      const terms = normalized(card.dataset.search + ' ' + card.textContent);
       card.hidden = !(matches(card) && terms.includes(term));
       if (card.hidden) card.querySelector('video').pause();
       else count++;
