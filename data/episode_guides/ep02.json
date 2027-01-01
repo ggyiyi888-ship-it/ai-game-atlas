@@ -52,6 +52,95 @@
         ]
       ],
       "try": "Choose a documented event from local history. On the front of a card, write what the player must protect, what they have and what they must give up. Put the sources on the back. Ask a friend to name a first move and its cost. If they recall only a date, revise the objective."
+    },
+    "lab": {
+      "name": [
+        "Courier crossing",
+        "海岛送信"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Walk to the light",
+            "从营地出发"
+          ],
+          "prompt": [
+            "Draw an island, camp and lighthouse. Send a blue courier to the light in 5 seconds. Reach a marked crossing at 3 seconds.",
+            "画一座岛、营地和灯塔。蓝色信使从营地出发，3 秒时经过标记好的路口，5 秒到灯塔。"
+          ],
+          "test": [
+            "The courier passes the crossing at 3s and arrives at 5s.",
+            "第 3 秒经过路口，第 5 秒到灯塔。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nDraw an island, camp and lighthouse. Send a blue courier to the light in 5 seconds. Reach a marked crossing at 3 seconds.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n画一座岛、营地和灯塔。蓝色信使从营地出发，3 秒时经过标记好的路口，5 秒到灯塔。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Block the road",
+            "让两人相遇"
+          ],
+          "prompt": [
+            "Add a red guard crossing the same point at 3 seconds. If they meet, stop the courier and show “Caught”.",
+            "加一名红色守卫，让他在第 3 秒通过同一路口。两人碰面就让信使停住，显示「被抓」。"
+          ],
+          "test": [
+            "Without input, the courier stops at the crossing.",
+            "不点屏幕，信使在路口被截停。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nAdd a red guard crossing the same point at 3 seconds. If they meet, stop the courier and show “Caught”.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n加一名红色守卫，让他在第 3 秒通过同一路口。两人碰面就让信使停住，显示「被抓」。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Give the player a choice",
+            "只给一次等待机会"
+          ],
+          "prompt": [
+            "Allow one tap before the crossing. Pause only the courier for 2 seconds. Keep the guard and clock moving.",
+            "路口之前允许点一次。只让信使停 2 秒再继续走，守卫和时钟照常前进。"
+          ],
+          "test": [
+            "Tap at 1s. Cross safely at 5s and arrive at 7s.",
+            "第 1 秒点一下，第 5 秒安全通过，第 7 秒送达。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nAllow one tap before the crossing. Pause only the courier for 2 seconds. Keep the guard and clock moving.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n路口之前允许点一次。只让信使停 2 秒再继续走，守卫和时钟照常前进。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Test both endings",
+            "把输赢做完整"
+          ],
+          "prompt": [
+            "Stamp “Delivered” at the lighthouse. Keep the failure state. Add a restart button that resets both characters and the tap.",
+            "到灯塔盖「送达」章，保留失败状态。加重开按钮，恢复两人的位置、时间和点击次数。"
+          ],
+          "test": [
+            "Restart and try both routes. Only the early tap wins.",
+            "重开试两局。提前点击能赢，不点会输。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nStamp “Delivered” at the lighthouse. Keep the failure state. Add a restart button that resets both characters and the tap.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n到灯塔盖「送达」章，保留失败状态。加重开按钮，恢复两人的位置、时间和点击次数。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "If both freeze, give the courier a separate travel clock. Advance the guard using elapsed time even during the wait.",
+        "如果两人一起停了，给信使单独计算行走时间。即使信使在等，也按本局经过的总时间移动守卫。"
+      ],
+      "enable": 3,
+      "hint": [
+        "Tap the island before 3s to wait.",
+        "第 3 秒前点岛面，等待两秒。"
+      ]
     }
   },
   "sunwind-aurelia": {
@@ -103,6 +192,77 @@
         ]
       ],
       "try": "Track two settings on paper, cruise and display visibility. Start in manual mode with the display visible and press V twice. Repeat with cruise on and the display hidden. Each run should return to its own starting state. If both end in manual mode, check whether the old cruise setting was saved."
+    },
+    "lab": {
+      "name": [
+        "Borrow the wind",
+        "顺风骑行"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Meet the flower",
+            "把花放在路上"
+          ],
+          "prompt": [
+            "Draw a side view of a cyclist going 12 km/h past windmills. Add a speed gauge. Place a sunflower 3 seconds ahead.",
+            "侧面画出骑车人和风车，车速 12 公里每小时。加速度表，在前方骑行 3 秒的位置放一朵向日葵。"
+          ],
+          "test": [
+            "The front wheel meets the flower at 3s.",
+            "第 3 秒车轮到达花的位置。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nDraw a side view of a cyclist going 12 km/h past windmills. Add a speed gauge. Place a sunflower 3 seconds ahead.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n侧面画出骑车人和风车，车速 12 公里每小时。加速度表，在前方骑行 3 秒的位置放一朵向日葵。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Add a burst of speed",
+            "给两秒顺风"
+          ],
+          "prompt": [
+            "Double the speed on contact for exactly 2 seconds, then return to 12 km/h. Show the change on the gauge.",
+            "碰到花就把车速翻倍，持续 2 秒整，再恢复到每小时 12 公里。速度表同步显示变化。"
+          ],
+          "test": [
+            "The gauge reads 24 from 3s to 5s.",
+            "第 3 至 5 秒，表上显示 24。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nDouble the speed on contact for exactly 2 seconds, then return to 12 km/h. Show the change on the gauge.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n碰到花就把车速翻倍，持续 2 秒整，再恢复到每小时 12 公里。速度表同步显示变化。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Race a ghost",
+            "用影子车对照"
+          ],
+          "prompt": [
+            "Remove the flower on pickup. Add a translucent cyclist who always rides at 12 km/h. Use the same starting line.",
+            "收集后移除花朵。增加一辆始终保持每小时 12 公里的半透明影子车，从同一起点出发。"
+          ],
+          "test": [
+            "After 5s the lead is constant.",
+            "第 5 秒后，两车的间距保持不变。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nRemove the flower on pickup. Add a translucent cyclist who always rides at 12 km/h. Use the same starting line.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n收集后移除花朵。增加一辆始终保持每小时 12 公里的半透明影子车，从同一起点出发。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "If the boost never ends, mark the flower as used immediately and set the end time once. Never reset it on later frames.",
+        "如果加速不停，碰花时立刻标记已收集，只在此刻记录一次结束时间。后续画面不要重设倒计时。"
+      ],
+      "enable": 99,
+      "hint": [
+        "Watch the speed gauge.",
+        "观察速度表。"
+      ]
     }
   },
   "duskward-cinder-warden-2": {
@@ -158,6 +318,77 @@
         ]
       ],
       "try": "Draw a 12-frame strip. Use an arrow for an attack, flash on frame 5 and reverse the arrow on frame 9. Have the afterglow cover the arrow through frame 10, then try ending it on frame 7. Ask a friend which way the second hit comes from. If both versions are confusing, increase the contrast between arrow and background."
+    },
+    "lab": {
+      "name": [
+        "One safe roll",
+        "滚出攻击圈"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Warn first",
+            "先预警"
+          ],
+          "prompt": [
+            "Draw a small robot in a circle of radius 160. Fill the circle from its center in 2 seconds. Do no damage yet.",
+            "让小机器人站在半径 160 像素的圆心。用 2 秒从中心向外填满圆，预警期间不扣血。"
+          ],
+          "test": [
+            "The fill reaches the edge after 2s.",
+            "恰好 2 秒时填到外沿。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nDraw a small robot in a circle of radius 160. Fill the circle from its center in 2 seconds. Do no damage yet.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n让小机器人站在半径 160 像素的圆心。用 2 秒从中心向外填满圆，预警期间不扣血。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Resolve one hit",
+            "只判定一次"
+          ],
+          "prompt": [
+            "Give the robot 3 hearts. When the circle first fills, remove 1 heart if its center is on or inside the rim. Check once.",
+            "机器人有 3 颗心。圆刚填满时，只判断一次机器人中心是否在圆内或边界上。若是，扣 1 颗心。"
+          ],
+          "test": [
+            "Stay still. Two hearts remain.",
+            "站着不动，最后应剩 2 颗心。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nGive the robot 3 hearts. When the circle first fills, remove 1 heart if its center is on or inside the rim. Check once.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n机器人有 3 颗心。圆刚填满时，只判断一次机器人中心是否在圆内或边界上。若是，扣 1 颗心。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Roll to safety",
+            "翻滚闪避"
+          ],
+          "prompt": [
+            "Tap once to roll 320 pixels in 0.6 seconds at constant speed. Check the center at 2 seconds, even mid-roll.",
+            "点击一次，让机器人在 0.6 秒内匀速翻滚 320 像素。即使还在滚，也按第 2 秒的中心位置判定。"
+          ],
+          "test": [
+            "Tap at 1.3s to dodge. At 1.9s, you still get hit.",
+            "第 1.3 秒点击能躲开，第 1.9 秒点仍会受伤。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nTap once to roll 320 pixels in 0.6 seconds at constant speed. Check the center at 2 seconds, even mid-roll.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n点击一次，让机器人在 0.6 秒内匀速翻滚 320 像素。即使还在滚，也按第 2 秒的中心位置判定。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "If you lose all hearts, set a resolved flag immediately after the first hit check. Clear it only on restart.",
+        "一次攻击扣光三颗心时，判定后立即标记这次攻击已结算。只在重开时清除标记。"
+      ],
+      "enable": 3,
+      "hint": [
+        "Tap to roll before the circle fills.",
+        "在攻击圈填满前点画面翻滚。"
+      ]
     }
   },
   "slopwater-2": {
@@ -217,6 +448,77 @@
         ]
       ],
       "try": "Draw a seabed map with a fork. Tell one reader that ruins lie to the left. Give another reader the same map, but say an empty house on the left is sending a reply. Ask what each person would do next and why. If they’re intrigued but still get lost, give the echo a clearer direction."
+    },
+    "lab": {
+      "name": [
+        "Echo hunt",
+        "声呐寻宝"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Send a ping",
+            "发出声呐"
+          ],
+          "prompt": [
+            "Draw a submarine on the left. Tap once to send a ring outward. Increase its radius by 150 pixels each second.",
+            "把潜艇画在左侧。点击一次发出圆环，半径每秒增加 150 像素。"
+          ],
+          "test": [
+            "A single ring expands from the submarine.",
+            "从潜艇向外只扩散一圈。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nDraw a submarine on the left. Tap once to send a ring outward. Increase its radius by 150 pixels each second.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n把潜艇画在左侧。点击一次发出圆环，半径每秒增加 150 像素。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Find the targets",
+            "让回波找到目标"
+          ],
+          "prompt": [
+            "Hide a shell 300 pixels away and a chest 625 pixels away. Flash each when the ring crosses its distance.",
+            "藏好贝壳与宝箱，分别距潜艇 300 和 625 像素。圆环越过各自距离时，让它们依次闪亮。"
+          ],
+          "test": [
+            "The shell flashes 2s after the tap, the chest about 4.17s after it.",
+            "点击 2 秒后贝壳亮起，约 4.17 秒后宝箱亮起。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nHide a shell 300 pixels away and a chest 625 pixels away. Flash each when the ring crosses its distance.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n藏好贝壳与宝箱，分别距潜艇 300 和 625 像素。圆环越过各自距离时，让它们依次闪亮。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Save the discoveries",
+            "记录扫描结果"
+          ],
+          "prompt": [
+            "Keep an ordered list of discoveries. Add each target only once. Keep the list visible when the ring fades.",
+            "按发现顺序记下目标。每个目标只允许录入一次，圆环消失后保留这张清单。"
+          ],
+          "test": [
+            "Exactly two entries, shell first.",
+            "只出现两条记录，贝壳排第一。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nKeep an ordered list of discoveries. Add each target only once. Keep the list visible when the ring fades.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n按发现顺序记下目标。每个目标只允许录入一次，圆环消失后保留这张清单。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "Do not wait for an exact radius. A hit occurs when the old radius was smaller than the target distance and the new radius reaches or exceeds it.",
+        "不要等待半径与距离刚好相等。只要上一帧半径比目标距离小，这一帧达到或超过，就算扫到。"
+      ],
+      "enable": 1,
+      "hint": [
+        "Tap to send a sonar pulse.",
+        "点画面发出声呐。"
+      ]
     }
   },
   "uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac": {
@@ -276,6 +578,59 @@
         ]
       ],
       "try": "In the Fable build, use keys 1 through 6 to find a good view of the roof. Then press F to watch a scripted lap. Both ladder rails should stay continuous in a turn. If a thin bar blinks in and out, note the corner and replay the same stretch."
+    },
+    "lab": {
+      "name": [
+        "Roof rack",
+        "会爬坡的货车"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Attach the ladder",
+            "装好梯子"
+          ],
+          "prompt": [
+            "Draw an orange truck from the side with two spoked wheels. Group a five-rung ladder with the truck body on its roof.",
+            "侧视画一辆橘色货车，用矩形拼车身，画两个有轮辐的车轮。把五档梯子固定在车顶，和车身放在同一组。"
+          ],
+          "test": [
+            "Count five rungs on the roof.",
+            "车顶能数出五根横档。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nDraw an orange truck from the side with two spoked wheels. Group a five-rung ladder with the truck body on its roof.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n侧视画一辆橘色货车，用矩形拼车身，画两个有轮辐的车轮。把五档梯子固定在车顶，和车身放在同一组。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Follow the hill",
+            "让车身跟着坡转"
+          ],
+          "prompt": [
+            "Move over hills. Sample the road under both wheels. Tilt the group along that line. Spin wheels by distance traveled.",
+            "让车驶过山坡。取前后轮下方的路面高度，按两点连线旋转车身和梯子。车轮按行进距离旋转。"
+          ],
+          "test": [
+            "The ladder stays parallel to the roof at the crest.",
+            "越过坡顶时，梯子始终与车顶平行。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nMove over hills. Sample the road under both wheels. Tilt the group along that line. Spin wheels by distance traveled.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n让车驶过山坡。取前后轮下方的路面高度，按两点连线旋转车身和梯子。车轮按行进距离旋转。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "Place the ladder in the truck’s own coordinates. Move and rotate the whole group once. Spin only the wheels around their own centers.",
+        "把梯子画在相对车身的坐标里。整组只平移旋转一次，只有轮子绕自己的轴心转。"
+      ],
+      "enable": 2,
+      "hint": [
+        "Tap to drive.",
+        "点画面启动车子。"
+      ]
     }
   },
   "no-flat-ground": {
@@ -327,6 +682,77 @@
         ]
       ],
       "try": "In Manual, pick a doorway or railing before a jump. Ride straight through once. Press R to retry and tap Space to brake just before your marker. Compare how much room you have to turn after landing. Fall short and you’ve slowed too much. Hit the outside wall and try braking a little earlier."
+    },
+    "lab": {
+      "name": [
+        "Bridge jump",
+        "断桥飞跃"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Make the gap",
+            "先试一次坠落"
+          ],
+          "prompt": [
+            "Roll a bike down a slope. Break the bridge with a 300-pixel gap. Let the bike fall at the edge. Draw the landing zone.",
+            "让自行车沿坡骑下，在桥面留出 300 像素缺口。到边缘直接下落，画出对面的安全区。"
+          ],
+          "test": [
+            "The fall starts at the lip, never before.",
+            "到断崖边才开始下落。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nRoll a bike down a slope. Break the bridge with a 300-pixel gap. Let the bike fall at the edge. Draw the landing zone.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n让自行车沿坡骑下，在桥面留出 300 像素缺口。到边缘直接下落，画出对面的安全区。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Change one variable",
+            "固定滞空时间"
+          ],
+          "prompt": [
+            "Launch at the lip. Keep the bike airborne for 1.5 seconds at 170 pixels per second. Mark where it falls short.",
+            "到边缘自动起跳，滞空 1.5 秒，水平速度固定每秒 170 像素。标出还差多少距离。"
+          ],
+          "test": [
+            "255 pixels traveled. Still 45 short.",
+            "水平飞出 255 像素，还差 45。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nLaunch at the lip. Keep the bike airborne for 1.5 seconds at 170 pixels per second. Mark where it falls short.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n到边缘自动起跳，滞空 1.5 秒，水平速度固定每秒 170 像素。标出还差多少距离。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Boost, then brake",
+            "加速后刹停"
+          ],
+          "prompt": [
+            "Tap before takeoff for 240 pixels per second. Lock speed in the air. Keep the 1.5-second jump. Brake on landing.",
+            "起跳前点一下，加速到每秒 240 像素。空中锁定速度，滞空仍为 1.5 秒。落地后刹车。"
+          ],
+          "test": [
+            "A 360-pixel jump lands 60 pixels past the gap.",
+            "飞出 360 像素，越过缺口 60 像素。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nTap before takeoff for 240 pixels per second. Lock speed in the air. Keep the 1.5-second jump. Brake on landing.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n起跳前点一下，加速到每秒 240 像素。空中锁定速度，滞空仍为 1.5 秒。落地后刹车。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "If late taps can rescue a failed jump, save the horizontal speed as the bike leaves the edge. Ignore all airborne taps.",
+        "如果掉下去才点也能过，在离开边缘的瞬间记录水平速度，腾空后忽略所有点击。"
+      ],
+      "enable": 3,
+      "hint": [
+        "Tap before the bike leaves the edge at 3.2s.",
+        "第 3.2 秒到达断口前点画面加速。"
+      ]
     }
   },
   "les-glaneuses-2": {
@@ -382,6 +808,77 @@
         ]
       ],
       "try": "Pick a slope in the wheat field. Press a second time just after takeoff on one attempt, then just before touchdown on the next. Watch the number that pops up. The later press should pay more. If it starts another jump, you may already have landed. Try a little earlier."
+    },
+    "lab": {
+      "name": [
+        "Harvest on landing",
+        "落地收麦"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Jump once",
+            "固定落地时刻"
+          ],
+          "prompt": [
+            "Make a field mouse jump in a wheat field. Take off at 2 seconds and land at 4. Award one ear of wheat on landing.",
+            "让田鼠在麦田里自动起跳一次。第 2 秒起跳，第 4 秒落地，落地获得 1 穗麦子。"
+          ],
+          "test": [
+            "With no tap, the score is 1.",
+            "不点屏幕，得 1 穗。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nMake a field mouse jump in a wheat field. Take off at 2 seconds and land at 4. Award one ear of wheat on landing.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n让田鼠在麦田里自动起跳一次。第 2 秒起跳，第 4 秒落地，落地获得 1 穗麦子。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Show the window",
+            "把时机画出来"
+          ],
+          "prompt": [
+            "Draw a timing bar with a moving marker. Color 3.8 to 4.2 seconds green. Mark the landing at 4 seconds.",
+            "画带移动标记的时间条。把 3.8 到 4.2 秒涂绿，单独标出第 4 秒的落地点。"
+          ],
+          "test": [
+            "The green zone extends past landing.",
+            "绿色区域在落地之后还延续 0.2 秒。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nDraw a timing bar with a moving marker. Color 3.8 to 4.2 seconds green. Mark the landing at 4 seconds.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n画带移动标记的时间条。把 3.8 到 4.2 秒涂绿，单独标出第 4 秒的落地点。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Reward the tap",
+            "结算额外奖励"
+          ],
+          "prompt": [
+            "Remember the first tap. When the window closes, add 3 bonus ears if it fell between 3.8 and 4.2 seconds, inclusive.",
+            "只记第一次点击的时间。窗口结束时，如果点击在 3.8 到 4.2 秒之间，含两端，再奖励 3 穗。"
+          ],
+          "test": [
+            "Both 3.9s and 4.1s earn 4. A tap at 3s earns 1.",
+            "第 3.9 秒和第 4.1 秒点都得 4 穗，第 3 秒点只得 1 穗。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nRemember the first tap. When the window closes, add 3 bonus ears if it fell between 3.8 and 4.2 seconds, inclusive.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n只记第一次点击的时间。窗口结束时，如果点击在 3.8 到 4.2 秒之间，含两端，再奖励 3 穗。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "Keep accepting taps for 0.2 seconds after landing. Decide the bonus only after the window closes. Count the landing point once.",
+        "落地后仍允许点击 0.2 秒，窗口结束才结算奖励，基础分只发一次。"
+      ],
+      "enable": 3,
+      "hint": [
+        "Tap once when the marker is green.",
+        "标记进入绿色范围时，点一次画面。"
+      ]
     }
   },
   "oil-paint-hand-painted-game": {
@@ -437,6 +934,77 @@
         ]
       ],
       "try": "In Autumn wood, find a patch of fallen leaves with a clear boundary between light and dark. Walk toward it with W and back away with S. Fine strokes should emerge and merge gradually. If a whole patch jumps sideways or overlapping marks flicker, slow down and watch that same spot again."
+    },
+    "lab": {
+      "name": [
+        "Paint that sticks",
+        "让颜料贴住树皮"
+      ],
+      "steps": [
+        {
+          "title": [
+            "Make it slip",
+            "故意做错"
+          ],
+          "prompt": [
+            "Pan across a painted forest. Clip short brush marks to a tree trunk but keep their positions fixed on the screen.",
+            "画一片油画树林，让镜头左右平移。把短笔触裁在树干轮廓内，但让它们固定在屏幕坐标上。"
+          ],
+          "test": [
+            "The trunk slides under the paint.",
+            "树干在颜料下滑动，笔触没有跟树走。"
+          ],
+          "full": [
+            "Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.\nPan across a painted forest. Clip short brush marks to a tree trunk but keep their positions fixed on the screen.\nScale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.",
+            "请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。\n画一片油画树林，让镜头左右平移。把短笔触裁在树干轮廓内，但让它们固定在屏幕坐标上。\n让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。"
+          ]
+        },
+        {
+          "title": [
+            "Anchor the paint",
+            "让笔触跟树走"
+          ],
+          "prompt": [
+            "Pick each brush mark once in the tree’s local coordinates. Keep the random seed fixed. Move every mark with its tree.",
+            "在相对树干的坐标里一次性确定笔触位置。固定随机种子，让每笔都跟着树一起移动。"
+          ],
+          "test": [
+            "A mark stays beside the same knot as the camera moves.",
+            "移动镜头时，笔触始终跟着同一个树结。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nPick each brush mark once in the tree’s local coordinates. Keep the random seed fixed. Move every mark with its tree.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n在相对树干的坐标里一次性确定笔触位置。固定随机种子，让每笔都跟着树一起移动。\n返回修改后的完整 index.html。"
+          ]
+        },
+        {
+          "title": [
+            "Thin distant marks",
+            "简化远处地面"
+          ],
+          "prompt": [
+            "Keep every ground stroke up close. In the distance keep every fourth stroke and double its width and length.",
+            "近处地面保留全部笔触。远处每四笔只保留一笔，把剩下笔触的宽度和长度都加倍。"
+          ],
+          "test": [
+            "Far ground uses one quarter of the marks.",
+            "远处地面只用原来四分之一的笔触。"
+          ],
+          "full": [
+            "Edit the previous file. Keep the earlier features.\nKeep every ground stroke up close. In the distance keep every fourth stroke and double its width and length.\nReturn the complete updated index.html.",
+            "接着改上一版文件，保留已经实现的功能。\n近处地面保留全部笔触。远处每四笔只保留一笔，把剩下笔触的宽度和长度都加倍。\n返回修改后的完整 index.html。"
+          ]
+        }
+      ],
+      "fix": [
+        "If the bark still shimmers, generate the positions once at startup. Reuse them during every camera move, even when the camera turns back.",
+        "如果树皮仍闪烁，只在启动时生成一次笔触位置。镜头移动或折返时都要复用它们。"
+      ],
+      "enable": 99,
+      "hint": [
+        "Watch the bark.",
+        "观察树皮。"
+      ]
     }
   },
   "vespers-of-the-drowned": {

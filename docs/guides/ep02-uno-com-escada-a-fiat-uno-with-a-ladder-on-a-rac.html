@@ -104,13 +104,46 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #05 · 02:14</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #05 · 04:24</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@ViktorKav · Claude Fable 5.2 / GPT-6.3 Astra</span></div>
       <h1>Uno com Escada · 车顶那把梯子，怎么成了 AI 画质考题？</h1>
       <div class="doc-lead">为了比较几个模型做的赛车游戏，ViktorKav 把考题缩到一辆车。1996 年的双门 Fiat Uno Mille，车顶绑一把铝梯，整个赛道装进一个离线 HTML 文件。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://viktorkav.com.br/apoio/uno-com-escada/fable" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-05" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">跟做提示词与可运行示例 ↓</a><a class="btn btn-primary" href="https://viktorkav.com.br/apoio/uno-com-escada/fable" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-05" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.webp" src="../assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.mp4"></video></div>
-      <h2>01 · 把细节写到能数出来</h2><p>原始要求把画质排第一，车像不像照片排第二，文件大小排最后。梯子要看得清两根边梁、中间的横档和绑带。翻到 Fable 版 index.html 的 carLadder()，能看到 11 根横档，两端还装了橡胶帽。</p><h2>02 · 让评审只看车，不看解释</h2><p>提示词要求每轮换一个独立的 AI 评审，只给参考图和渲染画面。六个固定机位检查车形，再从一分钟的跑圈录像里挑连续帧。静止时清楚的梯子，转过弯会不会闪？单张截图很难回答。</p><h2>03 · 对照两次测试的条件</h2><p>作者记录的 Fable 5.2 测试用了 7 小时 12 分、8 轮评审，加上声音和菜单后为 603 KB。后来 GPT-6.3 Astra 限时 3 小时，做了 17 轮，桌面版 174 KB。由于准备出了差错，后者到第 99 分钟才拿到参考图。</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>跟着视频做一遍 · 会爬坡的货车</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存、刷新并对照示例。这里的提示词与练习为本站教学原创，作者原作与资料见下文。</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#2" target="_blank" rel="noopener">运行完成版 ↗</a>
+        <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html" download="uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html">下载单文件源码 ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 装好梯子</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。
+侧视画一辆橘色货车，用矩形拼车身，画两个有轮辐的车轮。把五档梯子固定在车顶，和车身放在同一组。
+让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>车顶能数出五根横档。</p>
+          <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#1" target="_blank" rel="noopener">运行第 1 步 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 让车身跟着坡转</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">接着改上一版文件，保留已经实现的功能。
+让车驶过山坡。取前后轮下方的路面高度，按两点连线旋转车身和梯子。车轮按行进距离旋转。
+返回修改后的完整 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>越过坡顶时，梯子始终与车顶平行。</p>
+          <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#2" target="_blank" rel="noopener">运行第 2 步 ↗</a>
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">把梯子画在相对车身的坐标里。整组只平移旋转一次，只有轮子绕自己的轴心转。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+      <h2>再看原作怎么做</h2>
+    </section><h2>01 · 把细节写到能数出来</h2><p>原始要求把画质排第一，车像不像照片排第二，文件大小排最后。梯子要看得清两根边梁、中间的横档和绑带。翻到 Fable 版 index.html 的 carLadder()，能看到 11 根横档，两端还装了橡胶帽。</p><h2>02 · 让评审只看车，不看解释</h2><p>提示词要求每轮换一个独立的 AI 评审，只给参考图和渲染画面。六个固定机位检查车形，再从一分钟的跑圈录像里挑连续帧。静止时清楚的梯子，转过弯会不会闪？单张截图很难回答。</p><h2>03 · 对照两次测试的条件</h2><p>作者记录的 Fable 5.2 测试用了 7 小时 12 分、8 轮评审，加上声音和菜单后为 603 KB。后来 GPT-6.3 Astra 限时 3 小时，做了 17 轮，桌面版 174 KB。由于准备出了差错，后者到第 99 分钟才拿到参考图。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>打开 Fable 版，用数字键 1 到 6 找到看得清车顶的角度，再按 F 看自动跑圈。盯住梯子的外沿。转弯时，两根边梁应保持连贯。如果细杆在相邻画面里忽隐忽现，记下弯道位置，回放同一段核对。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://viktorkav.com.br/apoio/uno-com-escada/" target="_blank" rel="noopener noreferrer">ViktorKav · 5 builds ↗</a><a class="btn" href="https://github.com/viktorkav/uno-com-escada/blob/main/pedidos/01-circuito.txt" target="_blank" rel="noopener noreferrer">01-circuito.txt ↗</a><a class="btn" href="https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654" target="_blank" rel="noopener noreferrer">fable/index.html · carLadder ↗</a><a class="btn" href="https://viktorkav.com.br/apoio/uno-com-escada/astra-6-3" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra · Serra do Sol ↗</a></div>

@@ -104,17 +104,17 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #09 · 04:34</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Vespers of the Drowned · 一件披风为什么要用 35 根骨骼？</h1>
       <div class="doc-lead">骑士站在积水里，前面是两座巨像和一整面发亮的教堂花窗。可在背后跟着他跑的时候，占据视野中央的恰好是那件红披风。尤其是突然转身时，布料得比肩膀慢上一拍。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-09" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/vespers-of-the-drowned.webp" src="../assets/media/vespers-of-the-drowned.mp4"></video></div>
       <h2>01 · 把需要活动的地方说清楚</h2><p>Token Gremlin 请 GPT-6.3 Astra 用 Three.js 做一款黑暗奇幻游戏。除了哥特式教堂、积水庭院和巨像，他还点名要能活动的盔甲和动态披风。作者称用了不到一小时。发布的单个 HTML 文件约 9.3 MB，浏览器能读到实现，未查到项目复用许可。</p><h2>02 · 从肩膀垂下五条链</h2><p>查看网页源代码，搜索 makeMantle()。它从肩背排出五列，每列向下连七节，合起来就是 35 根骨骼。布面上的点会受附近四节骨骼共同牵动，跑步和转身时，各段根据风和身体动作分别调整，下摆会晚一点跟上。</p><h2>03 · 翻滚时单独照看下摆</h2><p>骑士翻滚或摔倒，肩膀离地面突然近了许多。函数会检查布料末端往下伸有多远。如果下一节可能钻进地里，就把它往旁边带，让下摆顺着地面铺开。这个处理专门照顾角色压低身子的那一瞬间。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>用手机从侧面录一段短跑、急转和空格翻滚，慢放时分别盯肩扣和下摆。预期肩膀先转，布尾随后甩过来，落地时向旁边收。如果整片布像硬板一样同时转动，或布尾突然消失在地面下，就找到了值得逐帧细看的地方。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">Token Gremlin · X ↗</a><a class="btn" href="https://vespers-requiem.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Vespers · HTML / makeMantle() ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-oil-paint-hand-painted-game.html">← Oil Paint</a><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
     </article>
   </main>
   <footer>

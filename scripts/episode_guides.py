@@ -3,6 +3,7 @@
 from html import escape as esc
 from pathlib import Path
 import json
+from scripts.tutorial_labs import lesson, render_demo
 import re
 from urllib.parse import urlsplit
 
@@ -25,13 +26,14 @@ def load_episodes(collections, path):
         if not src.is_file():
             continue
         guides = json.loads(src.read_text(encoding="utf-8"))
-        items = col["items"]
+        items = col["items"] + col.get("further_reading", [])
         if not items or len(items) != len(guides) or {it["game_id"] for it in items} != set(guides):
             raise ValueError(f"{slug} game list and companion guides disagree")
         for it in items:
             gid = it["game_id"]
             it["guide_file"] = filename(slug, gid)
             it["guide"] = guides[gid]
+        col["_lab_sources"] = src.parent / slug
         yield col
 
 
@@ -55,6 +57,13 @@ def hub(episodes, en):
             )
         link = 'All games and breakdowns →' if en else '本期游戏与拆解 →'
         title = col['title_en' if en else 'title_zh']
+        related = "".join(
+            f'<a class="btn" href="./{it["guide_file"]}">{esc(it["title"])}</a>'
+            for it in col.get("further_reading", [])
+        )
+        if related:
+            caption = "Further reading" if en else "延伸阅读"
+            related = f'<details style="margin-top:18px"><summary style="cursor:pointer;color:var(--accent)">{caption}</summary><div class="doc-actions">{related}</div></details>'
         blocks.append(f"""
         <section class="guide-quickstart" id="{slug}" style="scroll-margin-top:98px">
           <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:16px">
@@ -62,15 +71,16 @@ def hub(episodes, en):
             <a style="color:var(--mint)" href="../collections/{slug}.html">{link}</a>
           </div>
           <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(268px,100%),1fr))">{''.join(chips)}</div>
-        </section>""")
+        {related}</section>""")
     if blocks:
         blocks.append("<h2>" + ("Open-source projects" if en else "开源项目深度拆解") + "</h2>")
     return "".join(blocks).strip()
 
 
-def article(shell, col, idx, game, repo_url, en):
+def article(shell, col, idx, game, repo_url, en, related=False):
     slug = col["slug"]
-    it = col["items"][idx]
+    sequence = col["further_reading"] if related else col["items"]
+    it = sequence[idx]
     guide = it["guide"]
     tr = guide["en" if en else "zh"]
     name = it["guide_file"]
@@ -94,22 +104,30 @@ def article(shell, col, idx, game, repo_url, en):
     refs = "".join(chip_link(url,label) for label,url in guide["links"])
     heading = "Try it yourself" if en else "动手验证"
     back = f'<a href="../collections/{slug}.html#game-{it["num"]:02d}" class="btn">{slug.upper()} · {cols_label}</a>'
+    meta = ("Further reading" if en else "延伸阅读") if related else f'#{it["num"]:02d} · {esc(it["timestamp"])}'
+    if related:
+        back = f'<a href="./index.html#{slug}" class="btn">{index_label}</a>'
+    tutorial = lesson(it,en)
+    jump = ""
+    if tutorial:
+        lab_label = "Prompts & working example ↓" if en else "跟做提示词与可运行示例 ↓"
+        jump = f'<a href="#practice" class="btn btn-os">{lab_label}</a>'
     nav = []
     for j in (idx - 1, idx + 1):
-        if 0 <= j < len(col["items"]):
-            nxt = col["items"][j]
+        if 0 <= j < len(sequence):
+            nxt = sequence[j]
             label = ("← " if j < idx else "") + nxt["title"] + (" →" if j > idx else "")
             nav.append(f'<a class="btn" href="./{nxt["guide_file"]}">{esc(label)}</a>')
     models = " / ".join(it["models"])
     body = f"""
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#{slug}">{index_label}</a> / <a href="../collections/{slug}.html">{slug.upper()}</a> / #{it["num"]:02d} · {esc(it['timestamp'])}</div>
+      <div class="bread"><a href="./index.html#{slug}">{index_label}</a> / <a href="../collections/{slug}.html">{slug.upper()}</a> / {meta}</div>
       <div class="doc-meta"><span class="tag model">{category}</span><span>{esc(it['author'])} · {esc(models)}</span></div>
       <h1>{esc(it["title"])} · {esc(tr["title"])}</h1>
       <div class="doc-lead">{esc(tr['lead'])}</div>
-      <div class="doc-actions">{chip_link(play, play_label, True)}{back}</div>
+      <div class="doc-actions">{jump}{chip_link(play, play_label, True)}{back}</div>
       <div class="doc-media">{img}</div>
-      {steps}
+      {tutorial}{steps}
       <section class="guide-quickstart"><h3>{heading}</h3><p>{esc(tr['try'])}</p></section>
       <h2>{ref_label}</h2>
       <div class="doc-actions">{refs}</div>
@@ -128,9 +146,16 @@ def article(shell, col, idx, game, repo_url, en):
 def publish(shell, episodes, games, repo_url, zh_dir, en_dir):
     by_id = {g["id"]: g for g in games if g.get("id")}
     for col in episodes:
-        for idx, it in enumerate(col["items"]):
+        for pos, it in enumerate(col["items"] + col.get("further_reading", [])):
+            related = pos >= len(col["items"])
+            idx = pos - len(col["items"]) if related else pos
             name = it["guide_file"]
             for en, folder in ((False, zh_dir), (True, en_dir)):
-                page = article(shell, col, idx, by_id.get(it["game_id"], {}), repo_url, en)
+                if it["guide"].get("lab"):
+                    labs = folder / "labs"
+                    labs.mkdir(exist_ok=True)
+                    demo = render_demo(it, en, col["_lab_sources"])
+                    (labs / name).write_text(demo, encoding="utf8")
+                page = article(shell, col, idx, by_id.get(it["game_id"], {}), repo_url, en, related)
                 (folder / name).write_text(page, encoding="utf-8")
             yield "/guides/" + name, "/en/guides/" + name

@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #07 · 03:32</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #07 · 06:19</div>
       <div class="doc-meta"><span class="tag model">Build breakdown</span><span>@nishiibe · Claude Opus 5.6</span></div>
       <h1>Les Glaneuses 2 · How a woman in a Millet painting learned to jump</h1>
       <div class="doc-lead">In the painting, a woman bends to gather wheat. In the game she slides right out of the field and across the sea. The scenery gets stranger, but the question stays simple. When should you press to gather the most wheat on landing?</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://game.nishiibe.com/ochibo2" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-07" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://game.nishiibe.com/ochibo2" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-07" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/les-glaneuses-2.webp" src="../../assets/media/les-glaneuses-2.mp4"></video></div>
-      <h2>01 · Try a new model with the same painting</h2><p>In a development note, nishiibe says they’d just made the first game with Astra 6.3 when they heard about Claude Opus 5.6. They decided to try it on a sequel. Both games take their cue from Jean-François Millet’s The Gleaners. This time the journey goes well beyond the field.</p><h2>02 · Keep the character recognizable</h2><p>The game’s credits say the women and wheat field were adapted into 3D from an image of the painting published by Google Art Project. The gleaner moves from the field to the sea, dives underwater and ends up in the night sky. The counter still measures ears of wheat.</p><h2>03 · Give the same button two jobs</h2><p>Press Space while sliding to launch her. Press again in the air, as close as possible to touchdown, to gather more wheat. A tap does both jobs on a phone. The shipped play.js includes prompts under jump and land. The author’s note doesn’t give an exact scoring formula.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · Harvest on landing</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-les-glaneuses-2.html#3" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-les-glaneuses-2.html" download="les-glaneuses-2.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Jump once</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Make a field mouse jump in a wheat field. Take off at 2 seconds and land at 4. Award one ear of wheat on landing.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>With no tap, the score is 1.</p>
+          <a class="btn" href="./labs/ep02-les-glaneuses-2.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Show the window</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Draw a timing bar with a moving marker. Color 3.8 to 4.2 seconds green. Mark the landing at 4 seconds.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The green zone extends past landing.</p>
+          <a class="btn" href="./labs/ep02-les-glaneuses-2.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Reward the tap</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Remember the first tap. When the window closes, add 3 bonus ears if it fell between 3.8 and 4.2 seconds, inclusive.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Both 3.9s and 4.1s earn 4. A tap at 3s earns 1.</p>
+          <a class="btn" href="./labs/ep02-les-glaneuses-2.html#3" target="_blank" rel="noopener">Run step 3 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">Keep accepting taps for 0.2 seconds after landing. Decide the bonus only after the window closes. Count the landing point once.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Try a new model with the same painting</h2><p>In a development note, nishiibe says they’d just made the first game with Astra 6.3 when they heard about Claude Opus 5.6. They decided to try it on a sequel. Both games take their cue from Jean-François Millet’s The Gleaners. This time the journey goes well beyond the field.</p><h2>02 · Keep the character recognizable</h2><p>The game’s credits say the women and wheat field were adapted into 3D from an image of the painting published by Google Art Project. The gleaner moves from the field to the sea, dives underwater and ends up in the night sky. The counter still measures ears of wheat.</p><h2>03 · Give the same button two jobs</h2><p>Press Space while sliding to launch her. Press again in the air, as close as possible to touchdown, to gather more wheat. A tap does both jobs on a phone. The shipped play.js includes prompts under jump and land. The author’s note doesn’t give an exact scoring formula.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Pick a slope in the wheat field. Press a second time just after takeoff on one attempt, then just before touchdown on the next. Watch the number that pops up. The later press should pay more. If it starts another jump, you may already have landed. Try a little earlier.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://note.com/nishiibe_k/n/n5ef2f1cfa8a0" target="_blank" rel="noopener noreferrer">nishiibe · Making The Gleaners 2 ↗</a><a class="btn" href="https://game.nishiibe.com/ochibo2/" target="_blank" rel="noopener noreferrer">The Gleaners 2 · Play ↗</a><a class="btn" href="https://game.nishiibe.com/ochibo2/play.js?v=1230c" target="_blank" rel="noopener noreferrer">play.js · About &amp; Controls ↗</a></div>

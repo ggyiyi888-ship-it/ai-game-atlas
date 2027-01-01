@@ -104,13 +104,46 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #05 · 02:14</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #05 · 04:24</div>
       <div class="doc-meta"><span class="tag model">Code walkthrough</span><span>@ViktorKav · Claude Fable 5.2 / GPT-6.3 Astra</span></div>
       <h1>Uno com Escada · A roof ladder makes a surprisingly good graphics test</h1>
       <div class="doc-lead">Give several AI models a racing game to build and you might get very different cars. ViktorKav specified the car right down to the roof rack. A two-door 1996 Fiat Uno Mille had to carry an aluminum ladder around a circuit, all inside one offline HTML file.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://viktorkav.com.br/apoio/uno-com-escada/fable" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-05" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://viktorkav.com.br/apoio/uno-com-escada/fable" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-05" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.webp" src="../../assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.mp4"></video></div>
-      <h2>01 · Specify something you can count</h2><p>The original brief put image quality first, resemblance to the reference car second and file size last. Both ladder rails, the rungs and the straps had to be visible. Open carLadder() in the Fable build’s index.html and you’ll find eleven rungs and rubber caps on the ends of the rails.</p><h2>02 · Keep the reviewer blind to the code</h2><p>The brief called for a fresh AI reviewer each round. It got the reference images and renders, with no explanation from the builder. Six fixed views would reveal problems with the shape. Bursts of consecutive frames from a one-minute lap could show whether those thin rails flickered in a turn.</p><h2>03 · Read the conditions alongside the sizes</h2><p>ViktorKav reports 7 hours and 12 minutes and eight reviews for Fable 5.2. Sound and menus brought it to 603 KB. The later GPT-6.3 Astra run had a three-hour limit and 17 reviews. Its desktop build came to 174 KB. A setup mistake delayed its reference photos until minute 99.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · Roof rack</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#2" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html" download="uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Attach the ladder</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Draw an orange truck from the side with two spoked wheels. Group a five-rung ladder with the truck body on its roof.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Count five rungs on the roof.</p>
+          <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Follow the hill</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Move over hills. Sample the road under both wheels. Tilt the group along that line. Spin wheels by distance traveled.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The ladder stays parallel to the roof at the crest.</p>
+          <a class="btn" href="./labs/ep02-uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">Place the ladder in the truck’s own coordinates. Move and rotate the whole group once. Spin only the wheels around their own centers.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Specify something you can count</h2><p>The original brief put image quality first, resemblance to the reference car second and file size last. Both ladder rails, the rungs and the straps had to be visible. Open carLadder() in the Fable build’s index.html and you’ll find eleven rungs and rubber caps on the ends of the rails.</p><h2>02 · Keep the reviewer blind to the code</h2><p>The brief called for a fresh AI reviewer each round. It got the reference images and renders, with no explanation from the builder. Six fixed views would reveal problems with the shape. Bursts of consecutive frames from a one-minute lap could show whether those thin rails flickered in a turn.</p><h2>03 · Read the conditions alongside the sizes</h2><p>ViktorKav reports 7 hours and 12 minutes and eight reviews for Fable 5.2. Sound and menus brought it to 603 KB. The later GPT-6.3 Astra run had a three-hour limit and 17 reviews. Its desktop build came to 174 KB. A setup mistake delayed its reference photos until minute 99.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>In the Fable build, use keys 1 through 6 to find a good view of the roof. Then press F to watch a scripted lap. Both ladder rails should stay continuous in a turn. If a thin bar blinks in and out, note the corner and replay the same stretch.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://viktorkav.com.br/apoio/uno-com-escada/" target="_blank" rel="noopener noreferrer">ViktorKav · 5 builds ↗</a><a class="btn" href="https://github.com/viktorkav/uno-com-escada/blob/main/pedidos/01-circuito.txt" target="_blank" rel="noopener noreferrer">01-circuito.txt ↗</a><a class="btn" href="https://github.com/viktorkav/uno-com-escada/blob/main/fable/index.html#L4654" target="_blank" rel="noopener noreferrer">fable/index.html · carLadder ↗</a><a class="btn" href="https://viktorkav.com.br/apoio/uno-com-escada/astra-6-3" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra · Serra do Sol ↗</a></div>

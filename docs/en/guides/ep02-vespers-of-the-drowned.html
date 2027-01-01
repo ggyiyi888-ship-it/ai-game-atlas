@@ -104,17 +104,17 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #09 · 04:34</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / Further reading</div>
       <div class="doc-meta"><span class="tag model">Code walkthrough</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Vespers of the Drowned · Why give one cape 35 bones?</h1>
       <div class="doc-lead">Two huge statues and a glowing cathedral window greet the knight across a flooded courtyard. Once you start running, the red cape fills the middle of the view. Watch what happens when the knight turns sharply. The cloth needs a moment to catch up.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-09" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://vespers-requiem.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="./index.html#ep02" class="btn">Source Guides</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/vespers-of-the-drowned.webp" src="../../assets/media/vespers-of-the-drowned.mp4"></video></div>
       <h2>01 · Tell the model what has to move</h2><p>Token Gremlin asked GPT-6.3 Astra to build a dark fantasy game in Three.js. The brief called for a Gothic cathedral, flooded courtyards and colossal statues, plus articulated armour and a moving cape. The creator reports spending under an hour. The roughly 9.3 MB HTML file exposes the implementation. We found no license granting reuse.</p><h2>02 · Hang five chains from the shoulders</h2><p>View the page source and search for makeMantle(). Five chains hang down the back, each seven joints long. That&#x27;s 35 bones. Four nearby bones share control of each point on the cloth. Each section responds separately to wind and body motion, so the hem follows a turn a little late.</p><h2>03 · Give the hem somewhere to go</h2><p>A roll or a fall brings the shoulders much closer to the floor. The function checks how far down the next segment would reach. If it&#x27;s about to go underground, the code steers it sideways so the hem can spread along the floor. A few lines deal specifically with those moments when the knight gets low.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Record a short run, a sharp turn and a roll with Space. In slow motion, track the shoulder and the lower edge separately. The shoulder should turn first, the hem should follow, then sweep aside on contact. Look for a rigid turn or a hem that suddenly disappears through the floor.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131539183445446770" target="_blank" rel="noopener noreferrer">Token Gremlin · X ↗</a><a class="btn" href="https://vespers-requiem.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Vespers · HTML / makeMantle() ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-oil-paint-hand-painted-game.html">← Oil Paint</a><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-small-magic-wizard-sandbox.html">Small Magic →</a></nav>
     </article>
   </main>
   <footer>

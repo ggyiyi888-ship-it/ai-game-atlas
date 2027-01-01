@@ -104,11 +104,11 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #14 · 07:23</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@sprezzyyy · Claude Fable 5.2</span></div>
       <h1>Little City · 同样四块积木，搬到海边就多了一盏灯</h1>
       <div class="doc-lead">同一个视角，同样往上叠四块。第三块落下时，草地和海边都立起一座尖顶塔。第四块才让两边分出区别，海边换上了红白条纹，塔顶亮起一盏灯。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://littlecity.io" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-14" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://littlecity.io" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/little-city-a-hand-drawn-city-builder.webp" src="../assets/media/little-city-a-hand-drawn-city-builder.mp4"></video></div>
       <h2>01 · 先试一张能动的手绘小样</h2><p>Derek Yao 说，他请 Claude Fable 5.2 参考 Townscaper 做一款沙盒造城游戏。仓库早期有个准备随时丢掉的单文件 Three.js 小样，专门测试几何体、分层明暗和墨线轮廓能不能画出手绘小镇的味道。</p><h2>02 · 再试邻居怎么改变建筑</h2><p>第二轮小样开始看相邻的方块，让上下两根柱子连成一根，让并排的拱门变成高架桥。之后，团队才把完整设计和 148 条规则整理成文档。这些早期提交都把 Fable 5.2 列为共同作者。</p><h2>03 · 找到第四块改变结果的原因</h2><p>在 kinds.ts 里，freeRun() 先数出上下连续、四面没有建筑紧贴的方块。explainAuto() 优先检查灯塔条件。四层起，顶部留空，四格内有海，就能变灯塔。河流和挖出的池塘不算海。普通塔只需三层。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>选 Auto 积木，在远离海岸的草地和紧靠海滩的空地各叠四块。第三块落下时两边都应成塔，第四块只让海边那座塔换上灯室。如果两边都还是普通塔，检查旁边有没有建筑贴着，水面是不是河道。</p></section>

@@ -14,8 +14,10 @@ class TestEpisodeGuides(unittest.TestCase):
         cols = json.loads(path.read_text("utf-8"))
         col = next(c for c in load_episodes(cols, path) if c["slug"] == "ep02")
         items = col["items"]
-        self.assertEqual([x["num"] for x in items], list(range(1, 16)))
-        self.assertEqual(len({x["game_id"] for x in items}), 15)
+        self.assertEqual([x["num"] for x in items], list(range(1, 9)))
+        self.assertEqual(len({x["game_id"] for x in items}), 8)
+        self.assertEqual(len(col["further_reading"]), 7)
+        self.assertEqual(sum(len(x["guide"]["lab"]["steps"]) for x in items), 24)
         times = [x["timestamp"] for x in items]
         self.assertEqual(times[0], "00:00")
         self.assertEqual(times, sorted(set(times)))
@@ -27,6 +29,11 @@ class TestEpisodeGuides(unittest.TestCase):
                 listing = (base / "collections/ep02.html").read_text("utf8")
                 hub = (base / "guides/index.html").read_text("utf8")
                 self.assertIn('id="ep02"', hub)
+                for extra in col["further_reading"]:
+                    self.assertNotIn("timestamp",extra)
+                    self.assertIn(extra["guide_file"],hub)
+                    self.assertNotIn(extra["guide_file"],listing)
+                    self.assertTrue((base/"guides"/extra["guide_file"]).exists())
                 idx = 0
                 for item in items:
                     name = item["guide_file"]
@@ -37,6 +44,15 @@ class TestEpisodeGuides(unittest.TestCase):
                     self.assertIn(f'ep02.html#game-{item["num"]:02d}', page)
                     self.assertIn(f"/guides/{name}", sitemap)
                     self.assertIn(f"/en/guides/{name}", sitemap)
+                    lab = item["guide"]["lab"]
+                    self.assertEqual(page.count('class="copy-code-btn"'), len(lab["steps"]))
+                    self.assertIn(f'./labs/{name}#1',page)
+                    self.assertIn(' download="',page)
+                    demo = (base / "guides" / "labs" / name).read_text("utf8")
+                    self.assertIn("function draw(",demo)
+                    self.assertIn("requestAnimationFrame",demo)
+                    self.assertNotIn("@@",demo)
+                    self.assertNotIn("<script src=",demo)
                     for tr in ("zh", "en"):
                         self.assertEqual(len(item["guide"][tr]["steps"]), 3)
                         self.assertTrue(item["guide"][tr]["try"])

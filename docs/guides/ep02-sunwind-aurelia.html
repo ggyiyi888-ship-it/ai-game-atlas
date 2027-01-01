@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 00:37</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 01:46</div>
       <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Sunwind · Aurelia · 骑车看风景时，谁来替你握车把？</h1>
       <div class="doc-lead">山谷里的风景刚好，想转头多看一眼。可一分神，自行车就容易冲出小路。这款游戏把这个小麻烦做成了一个随时能按下的按钮。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">跟做提示词与可运行示例 ↓</a><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/sunwind-aurelia.webp" src="../assets/media/sunwind-aurelia.mp4"></video></div>
-      <h2>01 · 先核对作者的体积承诺</h2><p>TokenGremlin 说，他用 GPT-6.3 Astra 花了 1 小时 11 分钟，把世界放进单个 HTML 文件，没有使用外部素材。此次读取公开页面，HTML 正文占 14,845,796 字节，确实不到 15 MB。制作时长来自作者自述。</p><h2>02 · 让骑行和看风景分开</h2><p>页面操作说明里，W 踩踏，A 和 D 转向，空格让车沿路巡航。按 C 能在四种视角间切换。想仔细看风景，可以把循路交给巡航，自己拖动画面四处看。</p><h2>03 · 看电影结束后，记得把车还给玩家</h2><p>公开页面的内嵌脚本里有个 director 函数。按 V 进入电影模式时，它先记下巡航是否开启、界面是否隐藏，再按需打开巡航并藏起界面。退出时它会恢复先前的选择，原本就在巡航的玩家不用再按一次空格。</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>跟着视频做一遍 · 顺风骑行</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存、刷新并对照示例。这里的提示词与练习为本站教学原创，作者原作与资料见下文。</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-sunwind-aurelia.html#3" target="_blank" rel="noopener">运行完成版 ↗</a>
+        <a class="btn" href="./labs/ep02-sunwind-aurelia.html" download="sunwind-aurelia.html">下载单文件源码 ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 把花放在路上</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。
+侧面画出骑车人和风车，车速 12 公里每小时。加速度表，在前方骑行 3 秒的位置放一朵向日葵。
+让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>第 3 秒车轮到达花的位置。</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#1" target="_blank" rel="noopener">运行第 1 步 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 给两秒顺风</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">接着改上一版文件，保留已经实现的功能。
+碰到花就把车速翻倍，持续 2 秒整，再恢复到每小时 12 公里。速度表同步显示变化。
+返回修改后的完整 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>第 3 至 5 秒，表上显示 24。</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#2" target="_blank" rel="noopener">运行第 2 步 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · 用影子车对照</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">接着改上一版文件，保留已经实现的功能。
+收集后移除花朵。增加一辆始终保持每小时 12 公里的半透明影子车，从同一起点出发。
+返回修改后的完整 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>第 5 秒后，两车的间距保持不变。</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#3" target="_blank" rel="noopener">运行第 3 步 ↗</a>
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">如果加速不停，碰花时立刻标记已收集，只在此刻记录一次结束时间。后续画面不要重设倒计时。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+      <h2>再看原作怎么做</h2>
+    </section><h2>01 · 先核对作者的体积承诺</h2><p>TokenGremlin 说，他用 GPT-6.3 Astra 花了 1 小时 11 分钟，把世界放进单个 HTML 文件，没有使用外部素材。此次读取公开页面，HTML 正文占 14,845,796 字节，确实不到 15 MB。制作时长来自作者自述。</p><h2>02 · 让骑行和看风景分开</h2><p>页面操作说明里，W 踩踏，A 和 D 转向，空格让车沿路巡航。按 C 能在四种视角间切换。想仔细看风景，可以把循路交给巡航，自己拖动画面四处看。</p><h2>03 · 看电影结束后，记得把车还给玩家</h2><p>公开页面的内嵌脚本里有个 director 函数。按 V 进入电影模式时，它先记下巡航是否开启、界面是否隐藏，再按需打开巡航并藏起界面。退出时它会恢复先前的选择，原本就在巡航的玩家不用再按一次空格。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画两列，分别记录巡航开关和界面显隐。先从手动骑行、显示界面开始，按两次 V。再从自动巡航、隐藏界面开始，重复操作。每次退出都应回到该行的初始状态。若两次退出后都变成手动，检查是否忘了保存原状态。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131553197080576035" target="_blank" rel="noopener noreferrer">TokenGremlin · X ↗</a><a class="btn" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Sunwind · Aurelia ↗</a></div>

@@ -104,17 +104,61 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #08 · 04:06</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #08 · 07:14</div>
       <div class="doc-meta"><span class="tag model">Code walkthrough</span><span>@BlendiByl · Claude Fable 5.2</span></div>
       <h1>Oil Paint · Why the paint stays on the tree when you move</h1>
       <div class="doc-lead">Pick a tree in the autumn wood and take two steps sideways. The view changes, yet a bright mark on the bark stays exactly where it was. Moving the camera is a good way to catch an oil painting giving away its secrets.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://patch.gg/blendi/oil-paint" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-08" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://patch.gg/blendi/oil-paint" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-08" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/oil-paint-hand-painted-game.webp" src="../../assets/media/oil-paint-hand-painted-game.mp4"></video></div>
-      <h2>01 · Give each mark a place in the world</h2><p>Blendi says the first demo took under an hour with Claude Fable 5.2 and reports roughly 1.5 million strokes per frame at 200 fps in a browser. Those numbers describe the creator’s setup. The trick you can reuse is in the project notes. Each stroke gets a 3D position and a direction, so paint can follow the grain of a trunk.</p><h2>02 · Carry the paint with the coat</h2><p>In src/oilpaint/brush.js, createBrushSheet() generates eight brush marks. The pinDabs() function in pins.js distributes marks across a model’s surface. Call paint.update() after moving the character and the strokes on the clothes travel with the body.</p><h2>03 · Let smaller strokes grow back</h2><p>The ground.js system enlarges one mark out of every four in the distance. As you approach, that mark shrinks and its neighbors grow back around it. The overlap order stays fixed, keeping neighboring strokes from flickering as the camera turns.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · Paint that sticks</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-oil-paint-hand-painted-game.html#3" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-oil-paint-hand-painted-game.html" download="oil-paint-hand-painted-game.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Make it slip</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Pan across a painted forest. Clip short brush marks to a tree trunk but keep their positions fixed on the screen.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The trunk slides under the paint.</p>
+          <a class="btn" href="./labs/ep02-oil-paint-hand-painted-game.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Anchor the paint</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Pick each brush mark once in the tree’s local coordinates. Keep the random seed fixed. Move every mark with its tree.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>A mark stays beside the same knot as the camera moves.</p>
+          <a class="btn" href="./labs/ep02-oil-paint-hand-painted-game.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Thin distant marks</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Keep every ground stroke up close. In the distance keep every fourth stroke and double its width and length.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Far ground uses one quarter of the marks.</p>
+          <a class="btn" href="./labs/ep02-oil-paint-hand-painted-game.html#3" target="_blank" rel="noopener">Run step 3 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">If the bark still shimmers, generate the positions once at startup. Reuse them during every camera move, even when the camera turns back.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Give each mark a place in the world</h2><p>Blendi says the first demo took under an hour with Claude Fable 5.2 and reports roughly 1.5 million strokes per frame at 200 fps in a browser. Those numbers describe the creator’s setup. The trick you can reuse is in the project notes. Each stroke gets a 3D position and a direction, so paint can follow the grain of a trunk.</p><h2>02 · Carry the paint with the coat</h2><p>In src/oilpaint/brush.js, createBrushSheet() generates eight brush marks. The pinDabs() function in pins.js distributes marks across a model’s surface. Call paint.update() after moving the character and the strokes on the clothes travel with the body.</p><h2>03 · Let smaller strokes grow back</h2><p>The ground.js system enlarges one mark out of every four in the distance. As you approach, that mark shrinks and its neighbors grow back around it. The overlap order stays fixed, keeping neighboring strokes from flickering as the camera turns.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>In Autumn wood, find a patch of fallen leaves with a clear boundary between light and dark. Walk toward it with W and back away with S. Fine strokes should emerge and merge gradually. If a whole patch jumps sideways or overlapping marks flicker, slow down and watch that same spot again.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/BlendiByl/status/2120341251178594532" target="_blank" rel="noopener noreferrer">Blendi · Oil Paint ↗</a><a class="btn" href="https://patch.gg/blendi/oil-paint" target="_blank" rel="noopener noreferrer">Patch · Demo &amp; README ↗</a><a class="btn" href="https://patch.gg/blendi/oil-paint/files" target="_blank" rel="noopener noreferrer">Patch · Source files ↗</a></div>
-      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-les-glaneuses-2.html">← Les Glaneuses 2</a><a class="btn" href="./ep02-vespers-of-the-drowned.html">Vespers of the Drowned →</a></nav>
+      <nav class="doc-actions" style="border-top:1px solid var(--border);padding-top:20px"><a class="btn" href="./ep02-les-glaneuses-2.html">← Les Glaneuses 2</a></nav>
     </article>
   </main>
   <footer>

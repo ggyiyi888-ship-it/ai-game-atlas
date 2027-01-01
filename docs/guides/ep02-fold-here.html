@@ -104,11 +104,11 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #13 · 06:52</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
       <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@superalesha · GPT-6.3 Astra</span></div>
       <h1>Fold Here · 跳过两米六，怎么就到了河对岸？</h1>
       <div class="doc-lead">送件员站在屋顶，离河对岸还有 45.72 米。他把手里的纸地图折了一下，脚下的城市跟着合拢，两座屋顶之间只剩 2.6 米。真正有意思的时刻，发生在他跳过去以后。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://bench-portal.pages.dev/games/fold-here-astra63" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-13" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://bench-portal.pages.dev/games/fold-here-astra63" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/fold-here.webp" src="../assets/media/fold-here.mp4"></video></div>
       <h2>01 · 给地图定一条规矩</h2><p>据 superalesha 自述，他请 GPT-6.3 Astra 做一款游戏，手里的纸地图怎么折，真实的城市就跟着怎么折。这个要求给了玩家一个很具体的判断标准。盯住远处的屋顶，看它会不会随着手里的折痕靠近。作者公开了这个想法，没交代用了几轮提示。</p><h2>02 · 盯住那辆电车</h2><p>演示里，连电车都跟着街区挪了位置。它原本只是街景，这时却成了一把好用的尺子。对照车、轨道和屋顶的距离，玩家能看清到底是哪一片街区在移动，也能判断什么时候起跳。</p><h2>03 · 把过河留给展开的那一刻</h2><p>落在对面屋顶之后再摊平地图，楼房回到河对岸，站在上面的人也被带过去了。送一个包裹就足够让人试完整套规则。作者把这个小城装进了一个约 8.47 MB 的 HTML 文件。这里按演示拆解动作，未核实内部坐标算法。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>在纸条两端各画一座屋顶，中间捏一道手风琴褶。让硬币只跳一个币宽，落到另一座屋顶，再缓慢摊平纸条。硬币应随新屋顶过河。若还得用手把它推到终点，就检查展开时有没有让落脚点跟着屋顶走。</p></section>

@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #06 · 02:56</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #06 · 05:08</div>
       <div class="doc-meta"><span class="tag model">Build breakdown</span><span>@Split82 · GPT-6.3 Astra</span></div>
       <h1>No Flat Ground · Clear the gap. Now make the turn.</h1>
       <div class="doc-lead">You’re rattling down stone steps on a mountain bike. There’s a gap ahead, so you pedal hard. Halfway across, you realize the alley on the other side is already turning. That’s the problem Split82 built into a 427-meter course.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://split82.itch.io/no-flat-ground" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-06" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://split82.itch.io/no-flat-ground" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-06" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/no-flat-ground.webp" src="../../assets/media/no-flat-ground.mp4"></video></div>
-      <h2>01 · Find a decision in the reference footage</h2><p>Split82 says his second experiment with GPT-6.3 Astra took about two days and drew on urban downhill races on YouTube. He set the course in a fictional version of Genoa, Italy. Looking over the handlebars in first person, you have to judge how much road is left to brake.</p><h2>02 · See who did what</h2><p>The itch.io page credits Split82 with game design and art direction and Astra with most of the development. The tools included Three.js, Blender and Vite, with some textures generated using Nano Banana. The release page gives no project repository, so the course design is easier to study here than the tire physics.</p><h2>03 · Make the landing matter</h2><p>There are two gaps on the route. Too little speed and you fall short. Carry too much into the landing and you can run out of room before the next turn. Assisted mode helps brake into corners. Manual leaves that decision to you. Each has its own leaderboards.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · Bridge jump</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-no-flat-ground.html#3" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-no-flat-ground.html" download="no-flat-ground.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Make the gap</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Roll a bike down a slope. Break the bridge with a 300-pixel gap. Let the bike fall at the edge. Draw the landing zone.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The fall starts at the lip, never before.</p>
+          <a class="btn" href="./labs/ep02-no-flat-ground.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Change one variable</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Launch at the lip. Keep the bike airborne for 1.5 seconds at 170 pixels per second. Mark where it falls short.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>255 pixels traveled. Still 45 short.</p>
+          <a class="btn" href="./labs/ep02-no-flat-ground.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Boost, then brake</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Tap before takeoff for 240 pixels per second. Lock speed in the air. Keep the 1.5-second jump. Brake on landing.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>A 360-pixel jump lands 60 pixels past the gap.</p>
+          <a class="btn" href="./labs/ep02-no-flat-ground.html#3" target="_blank" rel="noopener">Run step 3 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">If late taps can rescue a failed jump, save the horizontal speed as the bike leaves the edge. Ignore all airborne taps.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Find a decision in the reference footage</h2><p>Split82 says his second experiment with GPT-6.3 Astra took about two days and drew on urban downhill races on YouTube. He set the course in a fictional version of Genoa, Italy. Looking over the handlebars in first person, you have to judge how much road is left to brake.</p><h2>02 · See who did what</h2><p>The itch.io page credits Split82 with game design and art direction and Astra with most of the development. The tools included Three.js, Blender and Vite, with some textures generated using Nano Banana. The release page gives no project repository, so the course design is easier to study here than the tire physics.</p><h2>03 · Make the landing matter</h2><p>There are two gaps on the route. Too little speed and you fall short. Carry too much into the landing and you can run out of room before the next turn. Assisted mode helps brake into corners. Manual leaves that decision to you. Each has its own leaderboards.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>In Manual, pick a doorway or railing before a jump. Ride straight through once. Press R to retry and tap Space to brake just before your marker. Compare how much room you have to turn after landing. Fall short and you’ve slowed too much. Hit the outside wall and try braking a little earlier.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/Split82/status/2133258388536701074" target="_blank" rel="noopener noreferrer">Split82 · Development ↗</a><a class="btn" href="https://split82.itch.io/no-flat-ground" target="_blank" rel="noopener noreferrer">itch.io · No Flat Ground ↗</a></div>

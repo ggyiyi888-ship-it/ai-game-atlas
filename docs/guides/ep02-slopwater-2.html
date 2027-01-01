@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #04 · 01:37</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #04 · 03:27</div>
       <div class="doc-meta"><span class="tag model">创作过程拆解</span><span>@theo · GPT-6.3 Astra / Claude Opus 5.6</span></div>
       <h1>Slopwater · 给鲸鱼发声呐，回信的却是一栋房子</h1>
       <div class="doc-lead">在两款同名游戏里，你都驾驶一艘小潜艇，面对比自己大得多的生物。作者 Theo 给它们写的两句介绍却把人引向了不同的地方。一边是结交怪鱼，另一边是查明海底的房子为什么会回应你。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://games.tslop.org/slopwater" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-04" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">跟做提示词与可运行示例 ↓</a><a class="btn btn-primary" href="https://games.tslop.org/slopwater" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-04" class="btn">EP02 · 本期合集</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/slopwater-2.webp" src="../assets/media/slopwater-2.mp4"></video></div>
-      <h2>01 · 上一款太容易，下一款加什么？</h2><p>Theo 在发布帖里说，先前的 Fishslop 对 GPT-6.3 Astra 太容易了，于是他又做了这款潜艇游戏，自己也玩了好几个小时。后来他又发布了 Opus 5.6 版。官网保留着两个入口，可以比较同一题材的两种做法。</p><h2>02 · 看第一次回声把你引向哪里</h2><p>Astra 版的公开介绍让玩家跟着声呐寻找沉没的遗迹。键盘操作表里，E 键发声呐，W 键向前。把这两个动作连起来，就能形成一个小目标。先探出方向，再开过去看看发现了什么。</p><h2>03 · 让回应出乎意料</h2><p>Opus 版的介绍先让你想到鲸鱼，再告诉你回应来自房子。想知道房子里有什么，就有了继续下潜的理由。两版的发布页没有给出相同的起始提示，单凭这个差异无法判断哪个模型更擅长做游戏。</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>跟着视频做一遍 · 声呐寻宝</h2>
+      <p>每个练习单独开一个 AI 对话。复制第一条提示词发给编程助手，只把返回的代码复制到记事本，不要复制代码块外的反引号。另存为 index.html，文件类型选「所有文件」，双击用浏览器打开。</p><p>后续提示词逐条发在同一对话。每步先备份能运行的文件，再替换全部代码，保存、刷新并对照示例。这里的提示词与练习为本站教学原创，作者原作与资料见下文。</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-slopwater-2.html#3" target="_blank" rel="noopener">运行完成版 ↗</a>
+        <a class="btn" href="./labs/ep02-slopwater-2.html" download="slopwater-2.html">下载单文件源码 ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · 发出声呐</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">请写一个可离线打开的 index.html，把 HTML、CSS 和 JavaScript 放在同一个文件中。用 1000 × 720 的画布和原创图形，不加载外部资源，返回完整代码。
+把潜艇画在左侧。点击一次发出圆环，半径每秒增加 150 像素。
+让画布自适应屏幕。加重开按钮，兼容鼠标和触屏，按实际秒数计算动作。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>从潜艇向外只扩散一圈。</p>
+          <a class="btn" href="./labs/ep02-slopwater-2.html#1" target="_blank" rel="noopener">运行第 1 步 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · 让回波找到目标</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">接着改上一版文件，保留已经实现的功能。
+藏好贝壳与宝箱，分别距潜艇 300 和 625 像素。圆环越过各自距离时，让它们依次闪亮。
+返回修改后的完整 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>点击 2 秒后贝壳亮起，约 4.17 秒后宝箱亮起。</p>
+          <a class="btn" href="./labs/ep02-slopwater-2.html#2" target="_blank" rel="noopener">运行第 2 步 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · 记录扫描结果</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="已复制">复制提示词</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">接着改上一版文件，保留已经实现的功能。
+按发现顺序记下目标。每个目标只允许录入一次，圆环消失后保留这张清单。
+返回修改后的完整 index.html。</pre>
+          </div>
+          <p><strong style="color:var(--mint)">检查结果　</strong>只出现两条记录，贝壳排第一。</p>
+          <a class="btn" href="./labs/ep02-slopwater-2.html#3" target="_blank" rel="noopener">运行第 3 步 ↗</a>
+        </section>
+      <h2>没做对怎么改</h2>
+      <div class="doc-lead">不要等待半径与距离刚好相等。只要上一帧半径比目标距离小，这一帧达到或超过，就算扫到。</div>
+      <p>把你所在的步骤、预期现象和实际结果一起发回原对话，每次只修一个问题。</p>
+      <h2>再看原作怎么做</h2>
+    </section><h2>01 · 上一款太容易，下一款加什么？</h2><p>Theo 在发布帖里说，先前的 Fishslop 对 GPT-6.3 Astra 太容易了，于是他又做了这款潜艇游戏，自己也玩了好几个小时。后来他又发布了 Opus 5.6 版。官网保留着两个入口，可以比较同一题材的两种做法。</p><h2>02 · 看第一次回声把你引向哪里</h2><p>Astra 版的公开介绍让玩家跟着声呐寻找沉没的遗迹。键盘操作表里，E 键发声呐，W 键向前。把这两个动作连起来，就能形成一个小目标。先探出方向，再开过去看看发现了什么。</p><h2>03 · 让回应出乎意料</h2><p>Opus 版的介绍先让你想到鲸鱼，再告诉你回应来自房子。想知道房子里有什么，就有了继续下潜的理由。两版的发布页没有给出相同的起始提示，单凭这个差异无法判断哪个模型更擅长做游戏。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>画一张有两条岔路的海底图。给第一位读者一张提示卡，写明左侧有遗迹。给第二位读者同一张图，提示改成左边的空屋正在回信。请两人说出下一步和原因。若只有悬念却没人知道往哪走，就给回声加上方向。</p></section>
       <h2>参考资料</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/theo/status/2131472985521607127" target="_blank" rel="noopener noreferrer">Theo · Fishslop → Slopwater ↗</a><a class="btn" href="https://games.tslop.org/" target="_blank" rel="noopener noreferrer">TSlop Games ↗</a><a class="btn" href="https://games.tslop.org/slopwater/" target="_blank" rel="noopener noreferrer">Slopwater · Astra ↗</a><a class="btn" href="https://games.tslop.org/slopwater-opus/" target="_blank" rel="noopener noreferrer">Slopwater · Opus 5.6 ↗</a></div>

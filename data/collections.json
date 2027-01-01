@@ -3,10 +3,10 @@
     "slug": "ep02",
     "published_at": "2027-01-01",
     "youtube_url": "",
-    "title_en": "EP02 · How 15 AI Games Were Made",
-    "title_zh": "第 2 期 · 15 款 AI 游戏是怎么做出来的",
-    "lead_en": "From a strategy game directed from a phone to two takes on the same Monaco race. Find a game by timestamp, open its breakdown, and try the idea yourself.",
-    "lead_zh": "从用手机指挥 AI 制作历史策略游戏，到两个模型拍出不同的摩纳哥赛车开场。按视频时间码找游戏，点「查看拆解」就能读制作过程、查原始资料、动手验证。",
+    "title_en": "EP02 · Build 8 Game Mechanics with AI",
+    "title_zh": "第 2 期 · 用 AI 跟做 8 个游戏机制",
+    "lead_en": "Start with a blank HTML file. Follow 24 prompts, run each step, and compare the results with eight working examples. Select “Read breakdown” for the tutorial and downloadable code.",
+    "lead_zh": "从一个空的 HTML 文件开始，跟着 24 条提示词做出 8 个可运行的游戏机制。点「查看拆解」逐步复制、运行和检查，也能直接下载单文件源码。",
     "items": [
       {
         "num": 1,
@@ -20,12 +20,12 @@
         ],
         "play_url": "https://elgritosagrado.com",
         "preview_poster": "assets/media/el-grito-sagrado.webp",
-        "highlight_en": "Watching Mom play at five, designing 15 missions at 26",
-        "highlight_zh": "五岁看妈妈玩策略游戏，长大后做了十五关"
+        "highlight_en": "Courier crossing · 4 prompts",
+        "highlight_zh": "海岛送信 · 4 条跟做提示词"
       },
       {
         "num": 2,
-        "timestamp": "00:37",
+        "timestamp": "01:46",
         "game_id": "sunwind-aurelia",
         "title": "Sunwind · Aurelia",
         "title_zh": "Sunwind · Aurelia",
@@ -35,12 +35,12 @@
         ],
         "play_url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site",
         "preview_poster": "assets/media/sunwind-aurelia.webp",
-        "highlight_en": "Who steers while you look at the scenery?",
-        "highlight_zh": "骑车看风景时，谁来替你握车把？"
+        "highlight_en": "Borrow the wind · 3 prompts",
+        "highlight_zh": "顺风骑行 · 3 条跟做提示词"
       },
       {
         "num": 3,
-        "timestamp": "01:10",
+        "timestamp": "02:34",
         "game_id": "duskward-cinder-warden-2",
         "title": "Duskward · Cinder Warden",
         "title_zh": "Duskward · Cinder Warden",
@@ -50,12 +50,12 @@
         ],
         "play_url": "https://playduskward.com",
         "preview_poster": "assets/media/duskward-cinder-warden-2.webp",
-        "highlight_en": "Same opponent, different rhythm",
-        "highlight_zh": "同一个对手，换一套出招节奏"
+        "highlight_en": "One safe roll · 3 prompts",
+        "highlight_zh": "滚出攻击圈 · 3 条跟做提示词"
       },
       {
         "num": 4,
-        "timestamp": "01:37",
+        "timestamp": "03:27",
         "game_id": "slopwater-2",
         "title": "Slopwater",
         "title_zh": "Slopwater",
@@ -66,12 +66,12 @@
         ],
         "play_url": "https://games.tslop.org/slopwater",
         "preview_poster": "assets/media/slopwater-2.webp",
-        "highlight_en": "Why did a house answer the submarine’s call?",
-        "highlight_zh": "给鲸鱼发声呐，回信的却是一栋房子"
+        "highlight_en": "Echo hunt · 3 prompts",
+        "highlight_zh": "声呐寻宝 · 3 条跟做提示词"
       },
       {
         "num": 5,
-        "timestamp": "02:14",
+        "timestamp": "04:24",
         "game_id": "uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac",
         "title": "Uno com Escada",
         "title_zh": "Uno com Escada",
@@ -82,12 +82,12 @@
         ],
         "play_url": "https://viktorkav.com.br/apoio/uno-com-escada/fable",
         "preview_poster": "assets/media/uno-com-escada-a-fiat-uno-with-a-ladder-on-a-rac.webp",
-        "highlight_en": "A roof ladder makes a surprisingly good graphics test",
-        "highlight_zh": "车顶那把梯子，怎么成了 AI 画质考题？"
+        "highlight_en": "Roof rack · 2 prompts",
+        "highlight_zh": "会爬坡的货车 · 2 条跟做提示词"
       },
       {
         "num": 6,
-        "timestamp": "02:56",
+        "timestamp": "05:08",
         "game_id": "no-flat-ground",
         "title": "No Flat Ground",
         "title_zh": "No Flat Ground",
@@ -97,12 +97,12 @@
         ],
         "play_url": "https://split82.itch.io/no-flat-ground",
         "preview_poster": "assets/media/no-flat-ground.webp",
-        "highlight_en": "Clear the gap. Now make the turn.",
-        "highlight_zh": "飞得过断层，还得拐得过下一个弯"
+        "highlight_en": "Bridge jump · 3 prompts",
+        "highlight_zh": "断桥飞跃 · 3 条跟做提示词"
       },
       {
         "num": 7,
-        "timestamp": "03:32",
+        "timestamp": "06:19",
         "game_id": "les-glaneuses-2",
         "title": "Les Glaneuses 2",
         "title_zh": "Les Glaneuses 2",
@@ -112,12 +112,12 @@
         ],
         "play_url": "https://game.nishiibe.com/ochibo2",
         "preview_poster": "assets/media/les-glaneuses-2.webp",
-        "highlight_en": "How a woman in a Millet painting learned to jump",
-        "highlight_zh": "让米勒画里的农妇跳出画框，靠落地时机拾穗"
+        "highlight_en": "Harvest on landing · 3 prompts",
+        "highlight_zh": "落地收麦 · 3 条跟做提示词"
       },
       {
         "num": 8,
-        "timestamp": "04:06",
+        "timestamp": "07:14",
         "game_id": "oil-paint-hand-painted-game",
         "title": "Oil Paint",
         "title_zh": "Oil Paint",
@@ -127,12 +127,13 @@
         ],
         "play_url": "https://patch.gg/blendi/oil-paint",
         "preview_poster": "assets/media/oil-paint-hand-painted-game.webp",
-        "highlight_en": "Why the paint stays on the tree when you move",
-        "highlight_zh": "走进油画，树上的笔触为什么不会滑走？"
-      },
+        "highlight_en": "Paint that sticks · 3 prompts",
+        "highlight_zh": "让颜料贴住树皮 · 3 条跟做提示词"
+      }
+    ],
+    "further_reading": [
       {
         "num": 9,
-        "timestamp": "04:34",
         "game_id": "vespers-of-the-drowned",
         "title": "Vespers of the Drowned",
         "title_zh": "Vespers of the Drowned",
@@ -147,7 +148,6 @@
       },
       {
         "num": 10,
-        "timestamp": "05:14",
         "game_id": "small-magic-wizard-sandbox",
         "title": "Small Magic",
         "title_zh": "Small Magic",
@@ -162,7 +162,6 @@
       },
       {
         "num": 11,
-        "timestamp": "05:44",
         "game_id": "wildbrush",
         "title": "Wildbrush",
         "title_zh": "Wildbrush",
@@ -177,7 +176,6 @@
       },
       {
         "num": 12,
-        "timestamp": "06:19",
         "game_id": "ruhrside-open-world-sandbox",
         "title": "Ruhrside",
         "title_zh": "Ruhrside",
@@ -192,7 +190,6 @@
       },
       {
         "num": 13,
-        "timestamp": "06:52",
         "game_id": "fold-here",
         "title": "Fold Here",
         "title_zh": "Fold Here",
@@ -207,7 +204,6 @@
       },
       {
         "num": 14,
-        "timestamp": "07:23",
         "game_id": "little-city-a-hand-drawn-city-builder",
         "title": "Little City",
         "title_zh": "Little City",
@@ -222,7 +218,6 @@
       },
       {
         "num": 15,
-        "timestamp": "07:53",
         "game_id": "monaco-grand-prix",
         "title": "Monaco Grand Prix",
         "title_zh": "Monaco Grand Prix",

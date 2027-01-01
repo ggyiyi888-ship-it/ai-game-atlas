@@ -104,11 +104,11 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #15 · 07:53</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@diegocabezas01 · GPT-6.3 Astra / Claude Opus 5.6</span></div>
       <h1>Monaco Grand Prix · 同一份赛车提示，两个模型怎样把你送进驾驶座？</h1>
       <div class="doc-lead">前 18 秒你还站在露台上，身边的观众正举着手机拍车。几秒钟后，方向盘已经到了手里。你排第四，只剩两圈，得再超一辆车才能登上领奖台。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/diegocp01/experiments_and_benchmarks/tree/main/monaco/opus-5.6-max-ultracode" target="_blank" rel="noopener noreferrer">打开项目 ↗</a><a href="../collections/ep02.html#game-15" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://github.com/diegocp01/experiments_and_benchmarks/tree/main/monaco/opus-5.6-max-ultracode" target="_blank" rel="noopener noreferrer">打开项目 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/monaco-grand-prix.webp" src="../assets/media/monaco-grand-prix.mp4"></video></div>
       <h2>01 · 找到两版共用的起点</h2><p>作者在仓库里明确写道，GPT-6.3 Astra Persistent 和 Opus 5.6 Max Ultracode 收到同一份初始提示。翻开 initial-prompt.txt，能看到杯壁的水珠、栏杆上的指纹，连观众拍照时短暂挡住视线都写进了要求。成片里有哪些，要对着画面逐项看。</p><h2>02 · 跟着红色赛车走</h2><p>在 Astra 版的本地实录里，镜头从看台上方落到路面，贴着红色 27 号车掠过后轮，再迎向车手面罩。读 director.js 的 Director.update，会发现它用赛车当下的位置和朝向计算落点。第 23.3 秒，玩家接手。</p><h2>03 · 分开安排镜头和视线</h2><p>Opus 版的 Opening.ts 里有两条路径。carCam 管镜头在哪儿，carAim 管它盯着哪儿。靠近赛车时，两条路径都随车移动。它同样在第 18 秒开始俯冲，交接安排在第 24 秒。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>在纸上画一辆向右开的车，每格前进两厘米。画三格，一次让镜头始终对准第一格的驾驶座，另一次每格都跟着驾驶座移动目标。第二次应始终对准车手。若还在瞄空路，检查目标有没有跟车一起更新。</p></section>

@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #03 · 01:10</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #03 · 02:34</div>
       <div class="doc-meta"><span class="tag model">Build breakdown</span><span>@MohammedAshraf · GPT-6.3 Astra</span></div>
       <h1>Duskward · Cinder Warden · Same opponent, different rhythm</h1>
       <div class="doc-lead">Keep the boss and player model, then change the combat, effects, camera and music. How different can the fight feel? Two posts by Mohamed Ashraf suggest a way to look at an action game.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://playduskward.com" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-03" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://playduskward.com" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-03" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/duskward-cinder-warden-2.webp" src="../../assets/media/duskward-cinder-warden-2.mp4"></video></div>
-      <h2>01 · Keep the two figures in place</h2><p>In his first post, Ashraf says he gave GPT-6.3 Astra an existing Three.js boss encounter. He kept the boss and player model while rebuilding what happened between them. In a second post, he singled out the challenge of pushing effects in a browser. Neither post supplies a full production prompt.</p><h2>02 · Pick one strike from a combo</h2><p>The public demo lists ground and aerial skills, with controls for building and previewing combos. Pick a strike and mark the first instant you can tell which way it’s coming. Then find the moment of contact. That separates a flash that warns you to dodge from one that confirms a hit.</p><h2>03 · Make room for the next attack</h2><p>Watch what happens just after contact. Can you still spot the next windup while the last sparks drift away? This is a way to judge readability. The public menu confirms there’s a combo preview, but it doesn’t tell us how the developer times each effect.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · One safe roll</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-duskward-cinder-warden-2.html#3" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-duskward-cinder-warden-2.html" download="duskward-cinder-warden-2.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Warn first</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Draw a small robot in a circle of radius 160. Fill the circle from its center in 2 seconds. Do no damage yet.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The fill reaches the edge after 2s.</p>
+          <a class="btn" href="./labs/ep02-duskward-cinder-warden-2.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Resolve one hit</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Give the robot 3 hearts. When the circle first fills, remove 1 heart if its center is on or inside the rim. Check once.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Stay still. Two hearts remain.</p>
+          <a class="btn" href="./labs/ep02-duskward-cinder-warden-2.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Roll to safety</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Tap once to roll 320 pixels in 0.6 seconds at constant speed. Check the center at 2 seconds, even mid-roll.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>Tap at 1.3s to dodge. At 1.9s, you still get hit.</p>
+          <a class="btn" href="./labs/ep02-duskward-cinder-warden-2.html#3" target="_blank" rel="noopener">Run step 3 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">If you lose all hearts, set a resolved flag immediately after the first hit check. Clear it only on restart.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Keep the two figures in place</h2><p>In his first post, Ashraf says he gave GPT-6.3 Astra an existing Three.js boss encounter. He kept the boss and player model while rebuilding what happened between them. In a second post, he singled out the challenge of pushing effects in a browser. Neither post supplies a full production prompt.</p><h2>02 · Pick one strike from a combo</h2><p>The public demo lists ground and aerial skills, with controls for building and previewing combos. Pick a strike and mark the first instant you can tell which way it’s coming. Then find the moment of contact. That separates a flash that warns you to dodge from one that confirms a hit.</p><h2>03 · Make room for the next attack</h2><p>Watch what happens just after contact. Can you still spot the next windup while the last sparks drift away? This is a way to judge readability. The public menu confirms there’s a combo preview, but it doesn’t tell us how the developer times each effect.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Draw a 12-frame strip. Use an arrow for an attack, flash on frame 5 and reverse the arrow on frame 9. Have the afterglow cover the arrow through frame 10, then try ending it on frame 7. Ask a friend which way the second hit comes from. If both versions are confusing, increase the contrast between arrow and background.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/MohammedAshraf/status/2131510340601233874" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 1 ↗</a><a class="btn" href="https://x.com/MohammedAshraf/status/2132580143944319407" target="_blank" rel="noopener noreferrer">Mohamed Ashraf · 2 ↗</a><a class="btn" href="https://playduskward.com/" target="_blank" rel="noopener noreferrer">Duskward · Preview combo ↗</a></div>

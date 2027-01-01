@@ -104,11 +104,11 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / #10 · 05:14</div>
+      <div class="bread"><a href="./index.html#ep02">源码拆解专栏</a> / <a href="../collections/ep02.html">EP02</a> / 延伸阅读</div>
       <div class="doc-meta"><span class="tag model">源码实读</span><span>@BlendiByl · Claude Fable 5.2</span></div>
       <h1>Small Magic · 炸掉一座房子，再走进停在空中的碎石</h1>
       <div class="doc-lead">一块石头从墙上飞出来，停在半空。你可以绕到它背后，再让它沿原路回到墙上。这个巫师沙盒里最值得拆开的地方，是同一块石头怎么接连参与两种法术。</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://patch.gg/play/blendi/small-magic" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="../collections/ep02.html#game-10" class="btn">EP02 · 本期合集</a></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://patch.gg/play/blendi/small-magic" target="_blank" rel="noopener noreferrer">打开游戏 ↗</a><a href="./index.html#ep02" class="btn">源码拆解专栏</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../assets/media/small-magic-wizard-sandbox.webp" src="../assets/media/small-magic-wizard-sandbox.mp4"></video></div>
       <h2>01 · 先让房子有东西可拆</h2><p>Blendi 最初发帖时说，自己用 Claude Fable 5.2 做了一天，已有七种法术和约 1800 个可破坏的物理部件。那一版的画面靠代码生成。如今的项目说明把村庄搭建指向 src/structures.js，石块、木梁和瓦片分开摆，砸中哪一块就从哪里开始散架。</p><h2>02 · 把爆炸前的等待做成提示</h2><p>按当前法术书，按下鼠标那一刻便定好爆炸位置。接近三秒的蓄力里，六道圆环由低到高依次出现，地上的圈也越张越大。提前松手就取消。想让人知道还要按多久，看看天上还差几圈就够了。</p><h2>03 · 让世界倒退，玩家照样能走</h2><p>项目说明把记录和还原世界交给 src/time.js。沙盒里落石、火星和草叶都能停下，施法者仍可换角度观察。源码可读，项目注明 2.2.1 及以前版本按 MIT 发布，现行版本在 Patch 上署名改编，带离平台须另获许可。</p>
       <section class="guide-quickstart"><h3>动手验证</h3><p>进沙盒，按 Tab 选 Explosion，瞄准屋角按住左键直到引爆。换 Time，短按左键停住碎石，走到侧面再长按回溯。墙应在眼前复原，你仍留在侧面。若圆环消失却没爆炸，先查是不是提前松了手。</p></section>

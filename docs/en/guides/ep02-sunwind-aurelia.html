@@ -104,13 +104,57 @@
   </header>
   <main class="wrap">
     <article class="doc-article" style="overflow-wrap:anywhere">
-      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 00:37</div>
+      <div class="bread"><a href="./index.html#ep02">Source Guides</a> / <a href="../collections/ep02.html">EP02</a> / #02 · 01:46</div>
       <div class="doc-meta"><span class="tag model">Build breakdown</span><span>@TokenGremlin · GPT-6.3 Astra</span></div>
       <h1>Sunwind · Aurelia · Who steers while you look at the scenery?</h1>
       <div class="doc-lead">A valley opens up beside the trail. Turn to take in the view and you risk riding off the path. This cycling game gives that small dilemma its own button.</div>
-      <div class="doc-actions"><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · All games</a></div>
+      <div class="doc-actions"><a href="#practice" class="btn btn-os">Prompts & working example ↓</a><a class="btn btn-primary" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site" target="_blank" rel="noopener noreferrer">Play game ↗</a><a href="../collections/ep02.html#game-02" class="btn">EP02 · All games</a></div>
       <div class="doc-media"><video controls muted playsinline preload="none" poster="../../assets/media/sunwind-aurelia.webp" src="../../assets/media/sunwind-aurelia.mp4"></video></div>
-      <h2>01 · Check the claim about file size</h2><p>TokenGremlin says GPT-6.3 Astra helped build the world in one hour and eleven minutes, in a single HTML file with no outside assets. The public page returned 14,845,796 bytes of HTML when we checked, just under 15 MB. The development time is the creator’s own account.</p><h2>02 · Separate riding from sightseeing</h2><p>The controls assign pedaling to W, steering to A and D, and trail following to Space. C switches between four views. Let cruise mode follow the route and drag the view around to take in the landscape.</p><h2>03 · Give the rider their controls back</h2><p>Look for director in the script embedded in the public page. Pressing V for a cinematic ride records whether cruise was already on and whether the display was hidden. It then enables cruise if necessary and hides the display. On exit it restores the earlier choices, so riders who were already cruising can keep going.</p>
+      <section id="practice" style="scroll-margin-top:94px">
+      <h2>Build it step by step · Borrow the wind</h2>
+      <p>Use a new chat for each exercise. Copy the first prompt into a coding assistant. Copy the returned code into a plain text editor without the backticks. Save as index.html, select All files, and double-click to open it in your browser.</p><p>Continue in that chat, one prompt at a time. Keep a copy of each working file. Replace the contents, save and refresh. Compare with the example before continuing. These are original exercises and teaching prompts, independent of the creator’s production files.</p>
+      <div class="doc-actions">
+        <a class="btn btn-os" href="./labs/ep02-sunwind-aurelia.html#3" target="_blank" rel="noopener">Run the finished exercise ↗</a>
+        <a class="btn" href="./labs/ep02-sunwind-aurelia.html" download="sunwind-aurelia.html">Download single-file source ↓</a>
+      </div>
+      <section class="guide-quickstart" id="step-1" style="scroll-margin-top:96px">
+          <h3>01 · Meet the flower</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Write one offline index.html file with HTML, CSS and JavaScript. Use a 1000 × 720 canvas. Draw original shapes. No external files. Return the complete code.
+Draw a side view of a cyclist going 12 km/h past windmills. Add a speed gauge. Place a sunflower 3 seconds ahead.
+Scale the canvas to fit the screen. Add a restart button and support mouse and touch. Use elapsed seconds for motion.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The front wheel meets the flower at 3s.</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#1" target="_blank" rel="noopener">Run step 1 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-2" style="scroll-margin-top:96px">
+          <h3>02 · Add a burst of speed</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Double the speed on contact for exactly 2 seconds, then return to 12 km/h. Show the change on the gauge.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>The gauge reads 24 from 3s to 5s.</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#2" target="_blank" rel="noopener">Run step 2 ↗</a>
+        </section>
+        <section class="guide-quickstart" id="step-3" style="scroll-margin-top:96px">
+          <h3>03 · Race a ghost</h3>
+          <div class="code-copy-wrap">
+            <button type="button" class="copy-code-btn" data-done-label="Copied">Copy prompt</button>
+            <pre style="font:inherit;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:52px 16px 16px">Edit the previous file. Keep the earlier features.
+Remove the flower on pickup. Add a translucent cyclist who always rides at 12 km/h. Use the same starting line.
+Return the complete updated index.html.</pre>
+          </div>
+          <p><strong style="color:var(--mint)">Check　</strong>After 5s the lead is constant.</p>
+          <a class="btn" href="./labs/ep02-sunwind-aurelia.html#3" target="_blank" rel="noopener">Run step 3 ↗</a>
+        </section>
+      <h2>If it goes wrong</h2>
+      <div class="doc-lead">If the boost never ends, mark the flower as used immediately and set the end time once. Never reset it on later frames.</div>
+      <p>Tell the assistant what you expected, what actually happened and which step failed. Ask for one correction at a time.</p>
+      <h2>Inside the original game</h2>
+    </section><h2>01 · Check the claim about file size</h2><p>TokenGremlin says GPT-6.3 Astra helped build the world in one hour and eleven minutes, in a single HTML file with no outside assets. The public page returned 14,845,796 bytes of HTML when we checked, just under 15 MB. The development time is the creator’s own account.</p><h2>02 · Separate riding from sightseeing</h2><p>The controls assign pedaling to W, steering to A and D, and trail following to Space. C switches between four views. Let cruise mode follow the route and drag the view around to take in the landscape.</p><h2>03 · Give the rider their controls back</h2><p>Look for director in the script embedded in the public page. Pressing V for a cinematic ride records whether cruise was already on and whether the display was hidden. It then enables cruise if necessary and hides the display. On exit it restores the earlier choices, so riders who were already cruising can keep going.</p>
       <section class="guide-quickstart"><h3>Try it yourself</h3><p>Track two settings on paper, cruise and display visibility. Start in manual mode with the display visible and press V twice. Repeat with cruise on and the display hidden. Each run should return to its own starting state. If both end in manual mode, check whether the old cruise setting was saved.</p></section>
       <h2>Sources and further reading</h2>
       <div class="doc-actions"><a class="btn" href="https://x.com/TokenGremlin/status/2131553197080576035" target="_blank" rel="noopener noreferrer">TokenGremlin · X ↗</a><a class="btn" href="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/" target="_blank" rel="noopener noreferrer">Sunwind · Aurelia ↗</a></div>

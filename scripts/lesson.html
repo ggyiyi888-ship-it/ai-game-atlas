@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · AI Game Atlas</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#08101b;color:#e9f3fa;font:16px/1.4 system-ui,sans-serif}
+body{max-width:min(980px,calc(128vh - 185px));min-width:min(100vw,480px);margin:0 auto;padding:14px}
+header,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;margin:0 0 12px}
+header small{color:#65eac5;letter-spacing:.1em;font-weight:700}
+h1{font-size:clamp(16px,2.6vw,23px);margin:4px 0}
+nav{margin:0 0 10px}
+button{font:inherit;font-weight:650;font-size:14px;cursor:pointer;min-height:42px;padding:8px 14px;border-radius:10px;color:#eaf4fc;background:#142836;border:1px solid #2f465b}
+button:hover,button:focus-visible{border-color:#69eed2}
+button[aria-pressed="true"]{background:#72f5cc;color:#092724}
+canvas{display:block;width:100%;aspect-ratio:25/18;border-radius:12px;touch-action:manipulation}
+footer{margin-top:10px;color:#b6c9db;display:flex;gap:12px;align-items:baseline}
+time{color:#7ff7c9;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:600px){body{padding:10px;max-width:100%}button{padding:7px 10px;font-size:13px}nav{gap:5px}}
+</style>
+</head>
+<body>
+<header><div><small>AI GAME ATLAS　/　EP02</small><h1>@@TITLE@@</h1></div><nav id="mode"></nav></header>
+<nav id="steps"></nav>
+<canvas width="1000" height="720" tabindex="0" aria-label="@@TITLE@@"></canvas>
+<footer><time>0.00 s</time><span id="hint"></span></footer>
+<script>
+// Original exercise. All positions use logical canvas pixels.
+@@DRAW@@
+</script>
+<script>
+const config=@@CONFIG@@;
+const board=document.querySelector('canvas'), ctx=board.getContext('2d');
+const mode=document.getElementById('mode'), steps=document.getElementById('steps');
+const clock=document.querySelector('time'),hint=document.getElementById('hint');
+let step=1, manual=false, action=null, start=0;
+function control(parent,text,fn){
+ const b=document.createElement('button');
+ b.textContent=text;
+ b.onclick=fn;
+ parent.appendChild(b);
+ return b;
+}
+const watch=control(mode,config.watch,()=>{manual=false;reset()});
+const play=control(mode,config.play,()=>{manual=true;reset()});
+control(mode,config.restart,()=>reset());
+const tabs=config.labels.map((name,i)=>control(steps,(i+1)+' · '+name,()=>{
+ if(location.hash==='#'+(i+1))reset();else location.hash=String(i+1);
+}));
+function readStep(){
+ const n=Number(location.hash.slice(1));
+ step=Number.isInteger(n)&&n>=1&&n<=tabs.length?n:1;
+ manual=false;
+ reset();
+}
+function reset(){
+ start=performance.now();
+ play.hidden=step<config.enabled;
+ if(play.hidden)manual=false;
+ action=manual?-1:null;
+ for(let i=0;i<tabs.length;i++)tabs[i].setAttribute('aria-pressed',String(i===step-1));
+ watch.setAttribute('aria-pressed',String(!manual));
+ play.setAttribute('aria-pressed',String(manual));
+ hint.textContent=manual?config.hint:config.checks[step-1];
+}
+function tap(){
+ if(play.hidden)return;
+ if(!manual){manual=true;reset()}
+ if(action!==-1)return;
+ const t=(performance.now()-start)/1000;
+ if(t>=8)return;
+ action=t;
+ hint.textContent=config.tap+' '+action.toFixed(2)+' s · '+config.checks[step-1];
+}
+board.addEventListener('pointerdown',tap);
+board.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();tap()}});
+function frame(now){
+ const elapsed=Math.max(0,(now-start)/1000);
+ const t=manual?Math.min(7.999,elapsed):elapsed%8;
+ ctx.save();ctx.clearRect(0,0,1000,720);draw(ctx,step,t,action);ctx.restore();
+ clock.textContent=t.toFixed(2)+' s';
+ requestAnimationFrame(frame);
+}
+window.addEventListener('hashchange',readStep);
+readStep();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
