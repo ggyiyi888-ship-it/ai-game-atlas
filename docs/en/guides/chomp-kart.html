@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Putting Agar.io onto a race track: inside Chomp Kart&#x27;s mass-scaling and split-lunge loop - AI Game Atlas</title>
+  <meta name="description" content="The viral Grok 5 hit Chomp Kart fuses kart racing with mass-absorption combat: scoop up dots to grow, hit Space to split and lunge at fleeing rivals, and r">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Putting Agar.io onto a race track: inside Chomp Kart&#x27;s mass-scaling and split-lunge loop - AI Game Atlas">
+  <meta property="og:description" content="The viral Grok 5 hit Chomp Kart fuses kart racing with mass-absorption combat: scoop up dots to grow, hit Space to split and lunge at fleeing rivals, and r">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/chomp-kart.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Putting Agar.io onto a race track: inside Chomp Kart&#x27;s mass-scaling and split-lunge loop - AI Game Atlas">
+  <meta name="twitter:description" content="The viral Grok 5 hit Chomp Kart fuses kart racing with mass-absorption combat: scoop up dots to grow, hit Space to split and lunge at fleeing rivals, and r">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/chomp-kart.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/chomp-kart.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/chomp-kart.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/chomp-kart.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/chomp-kart.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / Chomp Kart</div>
+      <h1>Putting Agar.io onto a race track: inside Chomp Kart&#x27;s mass-scaling and split-lunge loop</h1>
+      <div class="doc-meta"><span>Creator: @xQc</span><span>·</span><span>Genre: Racing &amp; Physics</span><span>·</span><span>Model: Grok 5</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGL2</span></div>
+      <div class="doc-lead">The viral Grok 5 hit Chomp Kart fuses kart racing with mass-absorption combat: scoop up dots to grow, hit Space to split and lunge at fleeing rivals, and risk turning yourself into prey if your halves end up smaller than the target. These five progressive steps build the full loop from scratch in one HTML file.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/field-grok5/13.mp4" poster="../../assets/media/field-grok5/13.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://chomp-kart.apps.grok.bot/" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/konemuted/status/2138810850987389094" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Beginner to Intermediate (single-file Canvas 2D)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">25-40 min (5 playable checkpoints)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open directly in any browser</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>TrackLoop</code></td><td>Closed loop &amp; pickups</td><td>Draws the oval circuit, clamps karts to the track, and respawns 20 colored dots.</td></tr><tr><td><code>KartEntity</code></td><td>Mass &amp; sqrt radius model</td><td>Tracks mass, radius = k * sqrt(mass), velocity, and weight-scaled turning.</td></tr><tr><td><code>resolveChomp()</code></td><td>1.15x chomp referee</td><td>Applies engulfment when mass ratio &gt;= 1.15 or elastic separation otherwise.</td></tr><tr><td><code>splitAndMerge()</code></td><td>Split lunge &amp; merge timer</td><td>Handles Space mass halving, forward impulse, and the 5-second re-merge cooldown.</td></tr></tbody></table><h2>Why kart radius must scale with the square root of mass</h2><p>Mapping radius linearly to mass makes a kart swallow the entire track after ten pickups. Because 2D area scales with radius squared, setting radius = k * Math.sqrt(mass) gives punchy early growth while keeping late-game arenas readable and naturally making heavier karts feel weightier in corners.</p><h2>The 1.15x chomp threshold eliminates unfair coin-flip kills</h2><p>When a mass-31 kart instantly deletes a mass-30 rival on a grazing touch, chases feel arbitrary. Requiring the larger kart to exceed 1.15x the smaller kart&#x27;s mass turns every encounter into legible risk math: near-equal karts bounce off each other until one collects enough dots to cross the line.</p><h2>Split-lunge as a double-edged sword</h2><p>Pressing Space halves your mass and launches the front half forward to catch a fleeing target. Yet splitting a mass-60 kart into two 30s against a mass-35 rival instantly flips who is hunter and who is prey. That single rule drives all of Chomp Kart&#x27;s highlight moments.</p><h2>Closing the tactical loop with Shift drift and merge cooldowns</h2><p>Giving smaller karts a tight Shift drift lets skilled drivers hug the apex and escape giants. Pairing splits with a five-second merge cooldown ensures a missed lunge leaves you genuinely vulnerable before your halves reunite into a heavyweight again.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Draw a closed loop track and 20 dots</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Establish responsive kart steering and a steady stream of pickups.</div><p class="step-exp">A closed loop guarantees repeated encounters without needing complex level streaming. Focus first on smooth steering and clean dot respawning.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/chomp-kart-en-1.svg" alt="Draw a loop track and dots - verify smooth driving and respawns"><figcaption class="step-figcaption">Draw a loop track and dots - verify smooth driving and respawns</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Build a single-file Canvas 2D top-down exercise called Chomp Kart in index.html. Draw a wide dark oval loop track with a dashed centerline, one cyan player kart controlled with WASD or arrow keys with gentle momentum, and 20 colored dots scattered along the road. Eating a dot increments a top counter and respawns the dot at a random point on the track.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>The kart drives smoothly around the loop without leaving the road, eating dots increments the score, and 20 dots remain active on track.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Scale radius by the square root of mass</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Drive kart size from radius = k * Math.sqrt(mass) and add a roaming AI rival.</div><p class="step-exp">Keep mass and visual radius separate, and render each kart&#x27;s numeric mass right on its body so every size comparison is effortless to verify.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/chomp-kart-en-2.svg" alt="Scale radius by sqrt of mass - readable growth at every size"><figcaption class="step-figcaption">Scale radius by sqrt of mass - readable growth at every size</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Add a mass property (starting at 10; +2 per dot) and compute radius = 5.5 * Math.sqrt(mass). Draw the live mass number inside each kart. Slightly reduce turn rate as mass grows while keeping handling snappy. Add one red AI rival (starting at mass 18) that follows the loop and collects dots.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Eating 10 dots raises player mass to 30 with clear visual growth that still fits comfortably on the road, while the red AI kart also grows.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Enforce the 1.15x chomp threshold</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Allow engulfment only when one kart clearly outweighs the other.</div><p class="step-exp">Displaying the live mass ratio in the HUD lets you verify both sides of the 1.15x boundary by hand.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/chomp-kart-en-3.svg" alt="Enforce a 1.15x chomp rule - clear advantage engulfs, near-equal bounces"><figcaption class="step-figcaption">Enforce a 1.15x chomp rule - clear advantage engulfs, near-equal bounces</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html with resolveChomp(a, b). When two karts overlap and the heavier kart has mass &gt;= 1.15 * lighter.mass, the heavier kart engulfs the lighter one, gains 80% of its mass, and the eaten kart respawns after 2 seconds at mass 10 across the track. Below 1.15x, bounce both karts apart and show a &#x27;Too close&#x27; badge. Display the current mass ratio in the HUD.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>A mass-20 player colliding with a mass-18 rival bounces off; growing to mass 22 (22/18 &gt;= 1.15) lets the player chomp the rival cleanly.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Add Space split-lunge and test reversal</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Halve mass to lunge ahead and prove a mistimed split reverses the advantage.</div><p class="step-exp">Adding a dedicated preset button lets you immediately test the classic mass-60 splitting into two 30s against a mass-35 rival.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/chomp-kart-en-4.svg" alt="Split to lunge, risk reversal - 60 becomes 30+30 against a 35 rival"><figcaption class="step-figcaption">Split to lunge, risk reversal - 60 becomes 30+30 against a 35 rival</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html so the player can control up to 2 split karts. When mass &gt;= 24, pressing Space halves mass into two karts and launches the front half forward with a burst of speed. Add a &#x27;Reversal Test&#x27; button that sets player mass to 60 and rival mass to 35 nearby. Verify that splitting into two 30s lets the 35 rival chomp a half.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>In Reversal Test, ramming without splitting chomps the 35 rival, whereas pressing Space splits you into 30+30 and lets the rival turn the tables.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Add Shift drift escape and 5-second merge</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Give smaller karts a tight drift turn and reunite split halves after cooldown.</div><p class="step-exp">Drifting rewards sharp cornering when outsized, while the five-second merge timer defines the exact vulnerability window after every lunge.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/chomp-kart-en-5.svg" alt="Add drift escape and re-merge - completes the 5s risk-reward loop"><figcaption class="step-figcaption">Add drift escape and re-merge - completes the 5s risk-reward loop</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html. Holding Shift activates drift mode: increase turn rate by 1.8x and leave brief skid marks so smaller karts can cut inside giants. Give split halves a 5.0-second merge cooldown shown in the HUD; once it hits zero, pull the halves together and merge their mass back into one kart. Add Pause and Reset buttons.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Holding Shift tightens turns with visible skid trails; after splitting, the HUD counts down from 5.0s and automatically merges both halves at zero.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Karts grow too large after a few dots</div><div class="pitfall-fix">🔧 Use Math.sqrt(mass) scaled by a modest constant instead of linear mass-to-radius mapping.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Split halves immediately eat each other or merge on frame one</div><div class="pitfall-fix">🔧 Skip friendly chomp checks and enforce a 5.0-second mergeCooldown before re-merging.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Lunge impulse launches karts off the track</div><div class="pitfall-fix">🔧 Clamp each kart&#x27;s position against inner and outer track bounds every frame after integrating velocity.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Near-equal karts jitter and lock together</div><div class="pitfall-fix">🔧 Push overlapping karts outside the sum of their radii along the collision normal when bouncing.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>Scale kart radius by k * sqrt(mass) so growth feels rewarding without choking the track.</li><li>Enforce a 1.15x mass advantage before allowing a chomp; bounce near-equal karts apart.</li><li>Split-lunging halves mass to burst forward, creating instant hunter-to-prey reversals.</li><li>Shift drifting and a 5-second merge timer balance offense, defense, and recovery.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

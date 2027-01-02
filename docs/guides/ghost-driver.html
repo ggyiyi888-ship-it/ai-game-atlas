@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>警车为什么会被隐身跑车甩掉？拆解 Ghost Driver 的记忆坐标与穿墙状态机 - AI Game Atlas</title>
+  <meta name="description" content="Geoffrey Huntley 把一句推特创意直接喂给 Grok 5，做出了在太平洋海岸公路上飙车甩警的《Ghost Driver》。它最有意思的不是画红跑车，而是两个极简却严谨的状态设计：警车只追“最后看见的坐标”，以及“隐身持续时间”与“可用次数充能”必须拆开记账。">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="警车为什么会被隐身跑车甩掉？拆解 Ghost Driver 的记忆坐标与穿墙状态机 - AI Game Atlas">
+  <meta property="og:description" content="Geoffrey Huntley 把一句推特创意直接喂给 Grok 5，做出了在太平洋海岸公路上飙车甩警的《Ghost Driver》。它最有意思的不是画红跑车，而是两个极简却严谨的状态设计：警车只追“最后看见的坐标”，以及“隐身持续时间”与“可用次数充能”必须拆开记账。">
+  <meta property="og:url" content="https://xiayxi.com/guides/ghost-driver.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="警车为什么会被隐身跑车甩掉？拆解 Ghost Driver 的记忆坐标与穿墙状态机 - AI Game Atlas">
+  <meta name="twitter:description" content="Geoffrey Huntley 把一句推特创意直接喂给 Grok 5，做出了在太平洋海岸公路上飙车甩警的《Ghost Driver》。它最有意思的不是画红跑车，而是两个极简却严谨的状态设计：警车只追“最后看见的坐标”，以及“隐身持续时间”与“可用次数充能”必须拆开记账。">
+  <link rel="canonical" href="https://xiayxi.com/guides/ghost-driver.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/ghost-driver.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/ghost-driver.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/ghost-driver.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 提示词库</a>
+        <a class="nav-btn" href="../collections/index.html">📺 视频合集</a>
+        <a class="nav-btn" href="./index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="../en/guides/ghost-driver.html" hreflang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Ghost Driver · 幽灵车手</div>
+      <h1>警车为什么会被隐身跑车甩掉？拆解 Ghost Driver 的记忆坐标与穿墙状态机</h1>
+      <div class="doc-meta"><span>作者：@GeoffreyHuntley</span><span>·</span><span>品类：竞速/物理</span><span>·</span><span>模型：Grok 5</span><span>·</span><span>更新：2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGL2</span></div>
+      <div class="doc-lead">Geoffrey Huntley 把一句推特创意直接喂给 Grok 5，做出了在太平洋海岸公路上飙车甩警的《Ghost Driver》。它最有意思的不是画红跑车，而是两个极简却严谨的状态设计：警车只追“最后看见的坐标”，以及“隐身持续时间”与“可用次数充能”必须拆开记账。</div>
+      
+      <div class="doc-media"><video src="../assets/media/ghost-driver.mp4" poster="../assets/media/ghost-driver.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://labs.ghuntley.com/games/ghost-driver/" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn btn-os" href="https://github.com/ghuntley/labs/tree/trunk/games/ghost-driver" target="_blank" rel="noopener noreferrer">&lt;/&gt; 查看 GitHub 开源源码</a><a class="btn" href="https://x.com/GeoffreyHuntley/status/2138850781558415855" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      <h2>📝 原作者原始提示词</h2><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>Ghost driver in a red ferrari testarosa evading the police on the pacific coast highway that can travel at supernatural speeds.</pre></div>
+      <h2>🎬 实机关键帧分解（开工前先看目标画面）</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/ghost-driver_f1.webp" alt="Ghost Driver · 幽灵车手 - 实机画面 1 · 场景光影基调"><figcaption>实机画面 1 · 场景光影基调</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/ghost-driver_f2.webp" alt="Ghost Driver · 幽灵车手 - 实机画面 2 · 核心交互动态"><figcaption>实机画面 2 · 核心交互动态</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/ghost-driver_f3.webp" alt="Ghost Driver · 幽灵车手 - 实机画面 3 · 细节与氛围效果"><figcaption>实机画面 3 · 细节与氛围效果</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">入门到中级（单文件 Canvas 即可完整复现逻辑）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">25–35 分钟（5 步逐项验收）</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">现代浏览器 + 任意 AI 编程助手</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>单文件 index.html，浏览器直接打开即可运行</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>HighwayScroller</code></td><td>三车道公路与封锁线</td><td>控制三车道变线、Shift 超速滚动与定时刷新的警车路障。</td></tr><tr><td><code>PursuerMemory</code></td><td>最后可见位置记忆</td><td>维护 lastVisiblePos 黄点，仅在玩家非隐身时刷新目标坐标。</td></tr><tr><td><code>GhostPhase</code></td><td>隐身相位与穿墙判定</td><td>管理 ghostTimer 倒计时、半透明虚线外观及路障碰撞豁免。</td></tr><tr><td><code>ChargeSystem</code></td><td>充能槽与冷却恢复</td><td>独立管理 3 格隐身次数与自动充能进度条，防止无脑连按。</td></tr></tbody></table><h2>给追兵装上“记忆坐标”，而不是直接读玩家坐标</h2><p>如果警车每帧直接读取 player.x，那不管你隐身多久，警车都像开了透视挂一样紧贴变道。正确做法是维护独立的 lastVisiblePos：玩家可见时每帧同步更新，一旦按空格隐身就冻结该坐标，并把它画成一颗黄色圆点——你一眼就能验证警车是不是老老实实扑向旧位置。</p><h2>隐身穿路障：用一个计时器干净地开关碰撞</h2><p>面对横跨车道的封锁线，按空格不仅能让警车丢失视野，还能让车体进入短暂的“幽灵相位”。只要 ghostTimer &gt; 0，就跳过路障碰撞检测并把车身渲染为半透明虚线轮廓；计时归零瞬间立刻恢复实体碰撞，容错与爽感都精确可控。</p><h2>把“持续时长”和“充能次数”彻底拆开</h2><p>在开源版本 sim.js 里，隐身时长和可用次数是两条独立变量。持续时长决定你单次能穿过几道封锁线（例如 2 秒），充能次数（例如上限 3 格、每 6 秒回 1 格）则防止玩家无限连按空格。两条槽分开显示在 HUD 上，节奏张力立竿见影。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>搭出三车道海岸公路、红色跑车与路障</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>先跑通 A/D 三车道变线、Shift 加速和路障碰撞判定。</div><p class="step-exp">先把最基础的公路纵卷轴和车道切换做利落，确保撞到路障会明确提示碰撞，后面加隐身穿墙才看得出对比。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/ghost-driver-zh-1.svg" alt="三车道公路与封锁线 · 先跑通变线、加速与碰撞"><figcaption class="step-figcaption">三车道公路与封锁线 · 先跑通变线、加速与碰撞</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用单文件 HTML 和 Canvas 2D 做一个俯视三车道公路练习《幽灵车手》。画三条清晰分道线和高速向后滚动的路面，一辆红色跑车位于下方，按 A/D 或左右键丝滑切换三车道，按住 Shift 提速并拉出尾焰。每隔 2 秒在上方随机 1 到 2 条车道生成红色封锁线向下移动，撞上时屏幕闪红并使碰撞计数加 1。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>红车可在三条车道间顺滑切换，按住 Shift 路面明显提速，主动撞上封锁线时碰撞计数准确加 1。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>加入追击警车，并用黄点画出它的记忆坐标</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>让警车只追踪独立的 lastVisiblePos，而不是直接读玩家坐标。</div><p class="step-exp">先把警车的“大脑”画在屏幕上。当玩家正常行驶时，黄点紧跟红车，警车持续向黄点所在车道靠拢。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/ghost-driver-zh-2.svg" alt="警车追踪记忆坐标 · 黄点实时标出 lastVisiblePos"><figcaption class="step-figcaption">警车追踪记忆坐标 · 黄点实时标出 lastVisiblePos</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。在红车后方加入一辆青色警车，维护一个独立对象 lastVisiblePos = { x, y }。只要玩家处于可见状态，每帧把玩家坐标复制给 lastVisiblePos，并在画布上把 lastVisiblePos 画成一个醒目的黄色圆点，用虚线连接警车和黄点。警车每帧只朝 lastVisiblePos.x 靠拢。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>红车左右变道时，黄点紧跟着红车移动，后方警车立刻沿虚线跟进同一条车道。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>按空格隐身 2 秒，验证变道时黄点留在原地</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>隐身期间冻结记忆坐标，让警车扑向你刚刚离开的旧车道。</div><p class="step-exp">这是甩掉警车的核心一招：按空格隐身后迅速换道，你会亲眼看到黄点死死钉在旧车道上，警车傻傻开向空车道。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/ghost-driver-zh-3.svg" alt="空格隐身甩尾 · 换道后黄点停在旧车道不动"><figcaption class="step-figcaption">空格隐身甩尾 · 换道后黄点停在旧车道不动</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。按空格触发 2.0 秒隐身（ghostTimer = 2.0）。当 ghostTimer &gt; 0 时，红车变成半透明紫色虚线轮廓，并且停止更新 lastVisiblePos。顶部显示当前隐身剩余秒数；隐身结束后立即恢复可见并重新刷新黄点。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>按空格隐身后立刻从中间车道切到最右车道，黄点仍停在中间车道不动，警车继续驶向中间车道；2 秒后现身，黄点才跳到最右车道。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>让隐身计时内可以直接穿过封锁线</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>用 ghostTimer &gt; 0 豁免路障碰撞，并在倒计时结束瞬间恢复实体。</div><p class="step-exp">把视野丢失和物理穿墙统一绑在同一个 ghostTimer 上，眼看要撞上三车道全封路障时按空格穿过去，瞬间做出爽快的超自然逃生感。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/ghost-driver-zh-4.svg" alt="隐身穿墙豁免 · ghostTimer &gt; 0 安全穿过全封锁线"><figcaption class="step-figcaption">隐身穿墙豁免 · ghostTimer &gt; 0 安全穿过全封锁线</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。修改路障碰撞检测：当 ghostTimer &gt; 0 时跳过路障伤害，并在穿过路障瞬间触发“幽灵穿墙 +1”绿色浮动提示；一旦 ghostTimer &lt;= 0 立刻恢复正常碰撞。偶尔生成横跨全部三条车道的“全封锁路障”，逼玩家必须靠隐身穿过。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>面对全封锁路障时按空格穿过，碰撞计数不变且弹出穿墙提示；不按空格硬撞则碰撞计数照常加 1。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>拆开“持续时长”与“3 格充能次数”并加上 HUD</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>防止无限隐身，构建有节奏的资源管理。</div><p class="step-exp">单次持续时间决定你能穿多长，充能格数决定你能连用几次。两条槽分开渲染后，玩家必须权衡是留着穿封锁线还是用来甩警车。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/ghost-driver-zh-5.svg" alt="持续时长与充能分离 · 3 格次数自动恢复保持紧张感"><figcaption class="step-figcaption">持续时长与充能分离 · 3 格次数自动恢复保持紧张感</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。在左下角绘制双层仪表盘：上层是紫色“隐身持续槽”（单次 2.0 秒），下层是 3 格青色“充能次数”（初始 3/3）。每次按空格消耗 1 格且要求当前未在隐身中；当次数小于 3 时，每 6.0 秒自动回复 1 格并用虚线进度条提示下一格充能进度。次数为 0 时按空格闪烁提示“充能中”。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>连用 3 次隐身后次数归零，此时按空格无法隐身并提示充能中；等待 6 秒自动恢复 1 格后可再次触发隐身。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 隐身换道后黄点还是跟着红车走</div><div class="pitfall-fix">🔧 检查是不是把 player 对象直接赋给了 lastVisiblePos 引用；必须按值复制 { x: player.x, y: player.y }。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 还在隐身中连按空格把 3 格次数瞬间烧光</div><div class="pitfall-fix">🔧 触发条件必须同时检查 charges &gt; 0 &amp;&amp; ghostTimer &lt;= 0。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 隐身最后一瞬间刚好卡在路障里被判撞死</div><div class="pitfall-fix">🔧 穿过路障时可以给该路障标记 passedByGhost = true，避免在车身刚出路障边缘的 1 帧误判。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 重置游戏后旧的充能计时器还在跑</div><div class="pitfall-fix">🔧 用主循环的 deltaTime 累加 rechargeTimer，不要用游离的 setInterval。</div></div></div><h2>可复用的开发启发</h2><ul><li>追兵只能追踪独立的 lastVisiblePos，隐身时冻结旧坐标，才能做出真实的“声东击西”甩尾。</li><li>把 lastVisiblePos 可视化成屏幕上的小黄点，能一秒揪出隐身时坐标被偷偷覆盖的 Bug。</li><li>用单一 ghostTimer &gt; 0 统一驱动半透明视觉、视野丢失与路障穿墙，避免状态不同步。</li><li>将单次隐身时长（timer）与使用次数（charges）分开记账，避免无限隐身破坏追逐紧张感。</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="../collections/index.html">📺 视频合集</a>
+        <a href="./index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

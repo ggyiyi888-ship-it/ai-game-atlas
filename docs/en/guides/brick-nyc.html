@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to build a general 3D brick converter that scales from skyline to sidewalk studs - AI Game Atlas</title>
+  <meta name="description" content="In Brandon Barker&#x27;s Brick New York built with Grok 5 and 100 agents, Manhattan reads as a sweeping skyline from above and dissolves into crisp sidewalk stu">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to build a general 3D brick converter that scales from skyline to sidewalk studs - AI Game Atlas">
+  <meta property="og:description" content="In Brandon Barker&#x27;s Brick New York built with Grok 5 and 100 agents, Manhattan reads as a sweeping skyline from above and dissolves into crisp sidewalk stu">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/brick-nyc.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to build a general 3D brick converter that scales from skyline to sidewalk studs - AI Game Atlas">
+  <meta name="twitter:description" content="In Brandon Barker&#x27;s Brick New York built with Grok 5 and 100 agents, Manhattan reads as a sweeping skyline from above and dissolves into crisp sidewalk stu">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/brick-nyc.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/brick-nyc.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / Brick New York</div>
+      <h1>How to build a general 3D brick converter that scales from skyline to sidewalk studs</h1>
+      <div class="doc-meta"><span>Creator: @BrandonBark</span><span>·</span><span>Genre: Sandbox &amp; 3D World</span><span>·</span><span>Model: Grok 5</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">OpenStreetMap</span><span class="tag">3D</span></div>
+      <div class="doc-lead">In Brandon Barker&#x27;s Brick New York built with Grok 5 and 100 agents, Manhattan reads as a sweeping skyline from above and dissolves into crisp sidewalk studs the moment you press V. The engineering secret is not placing thousands of blocks by hand, but writing one parametric converter that turns any building box into staggered brick courses, instanced studs, and a dual-scale camera.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/brick-nyc.mp4" poster="../../assets/media/brick-nyc.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <h2>🎬 Real Gameplay Keyframes (Visual Reference)</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/brick-nyc_f1.webp" alt="Brick New York - Frame 1 · Opening Atmosphere"><figcaption>Frame 1 · Opening Atmosphere</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/brick-nyc_f2.webp" alt="Brick New York - Frame 2 · Core Gameplay Action"><figcaption>Frame 2 · Core Gameplay Action</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/brick-nyc_f3.webp" alt="Brick New York - Frame 3 · Visual & HUD Detail"><figcaption>Frame 3 · Visual & HUD Detail</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Intermediate (basic HTML/JS &amp; Three.js)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">30-45 min (5 progressive steps in one file)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant + Three.js CDN</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open via python -m http.server</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>buildings[] spec list</code></td><td>Parametric tower data</td><td>Holds id, coordinates, dimensions, and colors cleanly decoupled from rendering.</td></tr><tr><td><code>buildBrickBuilding(spec)</code></td><td>Staggered wall converter</td><td>Iterates perimeter rows, shifting odd courses by half a brick and trimming corners.</td></tr><tr><td><code>StudInstancer</code></td><td>InstancedMesh batcher</td><td>Packs every top-row stud transform into one GPU instanced draw call.</td></tr><tr><td><code>CameraRig (AIR / STREET)</code></td><td>Dual-scale camera</td><td>Smoothly switches between aerial orbit and ground-level WASD exploration via V.</td></tr></tbody></table><h2>Decouple building dimensions from brick geometry</h2><p>Never hard-code individual brick coordinates. Represent each tower as a clean specification object holding position (x, z), width, depth, height, and palette. Once data is separated from mesh generation, editing a tower height or adding an entire city block reuses the exact same converter without touching scene layout code.</p><h2>Offset odd rows by half a brick for true interlocking walls</h2><p>What separates a real LEGO wall from a plain voxel cube is staggered masonry. Even courses start flush at zero, while odd courses shift by half a brick and trim both ends into half-bricks so corners remain crisp. Those few lines of parity math turn flat boxes into tactile architecture.</p><h2>Batch thousands of top studs into one InstancedMesh draw call</h2><p>Spawning an individual Three.js Mesh for every stud quickly stalls the browser. Instead, share a single CylinderGeometry and material inside one THREE.InstancedMesh, writing each stud&#x27;s matrix in a loop. The GPU draws thousands of studs in a single draw call at a steady 60 fps.</p><h2>Verify both macro skyline and micro detail with a V-key camera rig</h2><p>Brick New York&#x27;s signature moment is dropping from above the Empire State Building onto the sidewalk. Pairing an aerial OrbitControls overview with a street-level WASD walk mode lets you test silhouette readability from afar and stud density up close inside the same scene.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Block out three parametric towers</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Separate tower dimensions from rendering and set up lighting plus orbit controls.</div><p class="step-exp">Start with plain wireframe boxes driven by a spec array. Keeping width, depth, and height as clean numbers ensures the brick converter drops in cleanly next.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/brick-nyc-en-1.svg" alt="Block out three buildings first - independent B1 / B2 / B3 specs"><figcaption class="step-figcaption">Block out three buildings first - independent B1 / B2 / B3 specs</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create a single-file Three.js exercise called Brick Block in index.html (loading Three.js and OrbitControls from CDN). Define three buildings in an array: B1(4x4x6), B2(6x5x12), and B3(4x4x8). Render them first as translucent wireframe boxes on a dark ground plane with directional and ambient light, orbit/zoom controls, and a top-right HUD listing each tower&#x27;s dimensions.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Three wireframe boxes of different heights appear on screen, orbit and zoom work smoothly, and the HUD lists exact dimensions for B1, B2, and B3.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Write one converter for staggered brick rows</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Replace wireframes with hollow perimeter brick walls where odd courses shift by half a brick.</div><p class="step-exp">Only build exterior walls to save geometry. Starting odd rows with a half-brick creates classic running-bond masonry while keeping every corner flush.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/brick-nyc-en-2.svg" alt="Stagger brick rows by half - flush corners with one shared builder"><figcaption class="step-figcaption">Stagger brick rows by half - flush corners with one shared builder</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Write one reusable function buildBrickBuilding(spec) that converts any tower&#x27;s width, depth, and height into layered perimeter bricks (unit width 1, height 0.6, depth 0.5). Keep even rows aligned and offset odd rows by 0.5 width, trimming corner bricks so nothing overhangs, with a subtle seam gap between bricks.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>All three towers render as solid brick walls; zooming in clearly reveals staggered even/odd rows and flush corners with zero overhanging bricks.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Add top-row studs with a single InstancedMesh</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Render hundreds of cylindrical studs in one draw call for crisp close-ups.</div><p class="step-exp">Studs instantly sell the brick illusion. Batching them into one InstancedMesh keeps frame times flat even when you scale up to dozens of towers.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/brick-nyc-en-3.svg" alt="Add top studs via instancing - single draw call at 60 fps"><figcaption class="step-figcaption">Add top studs via instancing - single draw call at 60 fps</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html. Place cylindrical studs across the top face of the top course on every building using one shared CylinderGeometry and a single THREE.InstancedMesh (never create a separate Mesh per stud). Add a top-left HUD displaying total bricks, total studs, and renderer.info.render.calls.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Zooming to any roof shows crisp rows of studs, and the HUD reports over 100 studs while draw calls stay in single digits.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Toggle aerial overview and street WASD with V</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Verify skyline proportions from the air and brick seams from the sidewalk.</div><p class="step-exp">A single key press transitions the camera from bird&#x27;s-eye orbit to eye-level walking so you can inspect the street like Brick New York.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/brick-nyc-en-4.svg" alt="Press V for aerial to street - test both skyline and sidewalk"><figcaption class="step-figcaption">Press V for aerial to street - test both skyline and sidewalk</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to support two camera modes. Default to AIR orbit view; pressing V smoothly transitions to STREET mode at eye height y=1.2 with WASD walking, Shift sprint, and mouse-drag look. Pressing V again returns to AIR mode, and the HUD displays the active mode.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Pressing V drops the camera smoothly to street level, WASD walks right up to the staggered walls, and pressing V again restores the aerial skyline.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Rebuild one tower parametrically without touching others</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Prove the converter is isolated and dynamic by resizing only B2 at runtime.</div><p class="step-exp">Changing B2&#x27;s height live tests both memory cleanup and modular design: B2 gains or loses rows and moves its roof studs while B1 and B3 stay untouched.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/brick-nyc-en-5.svg" alt="Rebuild one tower parametrically - B2 updates while B1 and B3 stay intact"><figcaption class="step-figcaption">Rebuild one tower parametrically - B2 updates while B1 and B3 stay intact</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to add a height slider (4 to 20 rows) and +4 / -4 buttons for B2 only. When adjusted, properly remove and dispose B2&#x27;s previous group, rebuild only B2 via buildBrickBuilding, update its top studs, leave B1 and B3 untouched, and show per-building rebuild counters in the HUD.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Clicking +4 on B2 immediately adds four staggered courses and lifts its studs; B2&#x27;s rebuild counter increments while B1 and B3 remain at 1.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Overhanging bricks at corners on odd rows</div><div class="pitfall-fix">🔧 Start and end odd perimeter runs with half-bricks so the total course length matches the exact wall dimension.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Frame rate drops as stud count grows</div><div class="pitfall-fix">🔧 Verify you are writing transforms into one InstancedMesh and setting instanceMatrix.needsUpdate = true instead of creating individual Meshes.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ WASD stops responding in street mode</div><div class="pitfall-fix">🔧 Attach key listeners to window and disable OrbitControls while STREET mode is active.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Ghost meshes remain after resizing B2</div><div class="pitfall-fix">🔧 Remove the old tower group from the scene and call dispose() on its geometries before adding the rebuilt mesh.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>Store buildings as parametric box specs so a single converter function generates every wall and roof.</li><li>Stagger odd courses by 0.5 brick width and trim corners to achieve authentic interlocking seams.</li><li>Use THREE.InstancedMesh for repeating studs so detail scales to thousands of pieces in one draw call.</li><li>Toggle between aerial orbit and street WASD with V to verify both skyline composition and close-up craft.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

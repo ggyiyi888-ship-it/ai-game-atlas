@@ -1301,7 +1301,10 @@ def build_seo_and_compliance_pages(
     guides_zh_dir.mkdir(parents=True, exist_ok=True)
     guides_en_dir.mkdir(parents=True, exist_ok=True)
 
-    os_games = [g for g in active_games if g.get("is_open_source") and g.get("repo_url")]
+    os_games = [
+        g for g in active_games
+        if (g.get("is_open_source") and g.get("repo_url")) or (str(g.get("id") or "") in deep_zh)
+    ]
     os_games.sort(
         key=lambda g: (
             1 if g.get("id") in deep_zh else 0,

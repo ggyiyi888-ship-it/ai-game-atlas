@@ -84,6 +84,12 @@ def _card(row: dict, en: bool, copy_pre) -> str:
     if play:
         label = ("Play" if en else "试玩") if game else ("Explore" if en else "体验")
         actions.insert(0, _link(play, label, "fn-play"))
+    if row.get("guide_id"):
+        glabel = "5-Step Guide" if en else "5 步拆解教程"
+        actions.insert(
+            1 if play else 0,
+            f'<a class="fn-guide" href="../guides/{escape(str(row["guide_id"]))}.html">{glabel} <span aria-hidden="true">→</span></a>',
+        )
     if row.get("more") and row["more"] not in (play, row["source"]):
         repo = urlsplit(row["more"]).hostname == "github.com"
         label = ("GitHub" if en else "代码仓库") if repo else ("Project" if en else "项目链接")
@@ -251,6 +257,8 @@ _CSS = r"""
 .fn-links{margin-top:auto;padding-bottom:14px;gap:6px 16px;min-height:47px}
 .fn-links a,.fn-body summary{font-size:14px;font-weight:600;color:var(--accent)}
 .fn-links .fn-play{background:var(--mint-soft);color:var(--mint);border-radius:8px;padding:5px 14px}
+.fn-links .fn-guide{background:#182a42;color:#8cdcff;border:1px solid #355d86;border-radius:8px;padding:4px 12px}
+.fn-links .fn-guide:hover{border-color:#8cdcff;text-decoration:none}
 .fn-links a:hover,.fn-stamp:hover,.fn-intro div a:hover{text-decoration:underline}
 .fn-body details{border-top:1px solid var(--border)}
 .fn-body summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;color:#eef3fb}

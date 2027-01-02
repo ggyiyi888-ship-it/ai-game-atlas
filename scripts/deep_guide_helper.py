@@ -284,18 +284,23 @@ def _validate_locale_article(block: dict[str, Any], locale: str) -> dict[str, An
         st_exp = str(st.get("explanation") or "").strip()
         st_prompt = str(st.get("prompt") or "").strip()
         st_verify = str(st.get("verify") or "").strip()
+        st_img = str(st.get("image") or "").strip()
+        st_cap = str(st.get("image_caption") or "").strip()
         if not st_title or not st_exp:
             raise ValueError(f"{locale}.build_steps entry missing title or explanation")
-        clean_steps.append(
-            {
-                "title": st_title,
-                "goal": st_goal,
-                "explanation": st_exp,
-                "prompt": st_prompt,
-                "verify": st_verify,
-            }
-        )
-        extra_texts.extend([st_title, st_goal, st_exp, st_prompt, st_verify])
+        step_obj: dict[str, str] = {
+            "title": st_title,
+            "goal": st_goal,
+            "explanation": st_exp,
+            "prompt": st_prompt,
+            "verify": st_verify,
+        }
+        if st_img:
+            step_obj["image"] = st_img
+        if st_cap:
+            step_obj["image_caption"] = st_cap
+        clean_steps.append(step_obj)
+        extra_texts.extend([st_title, st_goal, st_exp, st_prompt, st_verify, st_cap])
 
     clean_pitfalls: list[list[str]] = []
     for pf in block.get("pitfalls") or []:

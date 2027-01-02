@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>如何用通用积木算法，把整座曼哈顿拼成可走近看凸点的 3D 乐高世界？ - AI Game Atlas</title>
+  <meta name="description" content="在 Brandon Barker 用 Grok 5 与 100 个智能体打造的《积木纽约》里，高空俯瞰是一整片曼哈顿天际线，按 V 落到街头后，连人行道上的微小积木凸点都清晰可见。它真正的难点不是堆几千个方块，而是写出一个通用转换函数：给定任意建筑长宽高，自动生成错缝砖层、顶部凸点与高空/街头双视角。">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="如何用通用积木算法，把整座曼哈顿拼成可走近看凸点的 3D 乐高世界？ - AI Game Atlas">
+  <meta property="og:description" content="在 Brandon Barker 用 Grok 5 与 100 个智能体打造的《积木纽约》里，高空俯瞰是一整片曼哈顿天际线，按 V 落到街头后，连人行道上的微小积木凸点都清晰可见。它真正的难点不是堆几千个方块，而是写出一个通用转换函数：给定任意建筑长宽高，自动生成错缝砖层、顶部凸点与高空/街头双视角。">
+  <meta property="og:url" content="https://xiayxi.com/guides/brick-nyc.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何用通用积木算法，把整座曼哈顿拼成可走近看凸点的 3D 乐高世界？ - AI Game Atlas">
+  <meta name="twitter:description" content="在 Brandon Barker 用 Grok 5 与 100 个智能体打造的《积木纽约》里，高空俯瞰是一整片曼哈顿天际线，按 V 落到街头后，连人行道上的微小积木凸点都清晰可见。它真正的难点不是堆几千个方块，而是写出一个通用转换函数：给定任意建筑长宽高，自动生成错缝砖层、顶部凸点与高空/街头双视角。">
+  <link rel="canonical" href="https://xiayxi.com/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/brick-nyc.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/brick-nyc.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 提示词库</a>
+        <a class="nav-btn" href="../collections/index.html">📺 视频合集</a>
+        <a class="nav-btn" href="./index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="../en/guides/brick-nyc.html" hreflang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / 积木纽约 · 曼哈顿漫游</div>
+      <h1>如何用通用积木算法，把整座曼哈顿拼成可走近看凸点的 3D 乐高世界？</h1>
+      <div class="doc-meta"><span>作者：@BrandonBark</span><span>·</span><span>品类：沙盒/3D 探索</span><span>·</span><span>模型：Grok 5</span><span>·</span><span>更新：2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">OpenStreetMap</span><span class="tag">3D</span></div>
+      <div class="doc-lead">在 Brandon Barker 用 Grok 5 与 100 个智能体打造的《积木纽约》里，高空俯瞰是一整片曼哈顿天际线，按 V 落到街头后，连人行道上的微小积木凸点都清晰可见。它真正的难点不是堆几千个方块，而是写出一个通用转换函数：给定任意建筑长宽高，自动生成错缝砖层、顶部凸点与高空/街头双视角。</div>
+      
+      <div class="doc-media"><video src="../assets/media/brick-nyc.mp4" poster="../assets/media/brick-nyc.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://brandonbarker.me/brick-nyc/" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn" href="https://x.com/BrandonBark/status/2138844046181453841" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      
+      <h2>🎬 实机关键帧分解（开工前先看目标画面）</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/brick-nyc_f1.webp" alt="积木纽约 · 曼哈顿漫游 - 实机画面 1 · 场景光影基调"><figcaption>实机画面 1 · 场景光影基调</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/brick-nyc_f2.webp" alt="积木纽约 · 曼哈顿漫游 - 实机画面 2 · 核心交互动态"><figcaption>实机画面 2 · 核心交互动态</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/brick-nyc_f3.webp" alt="积木纽约 · 曼哈顿漫游 - 实机画面 3 · 细节与氛围效果"><figcaption>实机画面 3 · 细节与氛围效果</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">中级（适合学过基础 HTML/JS 的开发者）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">30–45 分钟（5 步递进完成单文件原型）</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">现代浏览器 + 任意 AI 编程助手 + Three.js CDN</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>单文件 index.html，双击或用 python -m http.server 打开即可</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>buildings[] 数据表</code></td><td>建筑参数定义</td><td>存储每栋楼的 id、坐标、长宽高与配色，与渲染解耦。</td></tr><tr><td><code>buildBrickTower(spec)</code></td><td>核心错缝转换函数</td><td>按层高遍历外墙，偶数层齐平、奇数层错开半砖并裁齐转角。</td></tr><tr><td><code>StudInstancer</code></td><td>顶部凸点合批器</td><td>用单个 InstancedMesh 收集所有顶面凸点矩阵并一次提交 GPU。</td></tr><tr><td><code>CameraRig (AIR / WASD)</code></td><td>双视角控制器</td><td>按 V 平滑切换高空轨道视角与街头第一人称行走视角。</td></tr></tbody></table><h2>先抽象建筑体块，再写通用转积木函数</h2><p>不要一开始就试图硬编码每块积木的坐标。先把每栋楼抽象成最干净的参数对象：位置 (x, z)、宽 w、深 d、高 h 和主色。只要建筑数据与积木网格彻底解耦，后面改高一栋楼、增删建筑或导入真实街区轮廓时，转换函数就能无痛复用，不会牵一发而动全身。</p><h2>奇数层错开半砖：让立体块瞬间像真实积木</h2><p>真实乐高墙面之所以有咬合感，秘诀在于“错缝”。偶数层从 0 开始按标准砖长平铺，奇数层整体偏移半块砖，并在墙角自动截断为半砖。只加这几行奇偶分支，远看轮廓依然规整，近看立刻出现手工拼砌的真实质感。</p><h2>用 InstancedMesh 把上千颗凸点压成 1 次绘制调用</h2><p>如果给每颗积木凸点都单独 new 一个 Three.js Mesh，几栋楼就能把浏览器帧率拖垮。正确做法是只创建 1 份圆柱几何体和 1 份材质，再用 THREE.InstancedMesh 一次性写入所有凸点的变换矩阵，GPU 单次 Draw Call 就能渲染成千上万颗凸点。</p><h2>双相机尺度感：高空看轮廓，街头看凸点</h2><p>《积木纽约》最惊艳的瞬间是按 V 从帝国大厦上空降落到人行道。高空使用轨道相机（OrbitControls）俯瞰天际线，街头则切换为第一人称高度并启用 WASD 漫游。同一个场景在两种尺度下都成立，说明几何比例和细节密度都经得起检验。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>先用参数化长方体搭出三栋楼</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>把建筑尺寸抽成独立数据，搭好基础 Three.js 场景与光照。</div><p class="step-exp">先把“数据”和“积木化渲染”拆开。只要三栋楼各自拥有独立的长宽高参数，后续替换成积木墙时就不需要重写场景布局。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/brick-nyc-zh-1.svg" alt="先用长方体搭出三栋楼 · B1 / B2 / B3 尺寸独立"><figcaption class="step-figcaption">先用长方体搭出三栋楼 · B1 / B2 / B3 尺寸独立</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>做一个单文件 Three.js 网页练习《积木街区》，所有代码写在 index.html（通过 CDN 引入 Three.js 和 OrbitControls）。在深色地面上用数组定义三栋楼 B1(4x4x6)、B2(6x5x12)、B3(4x4x8)，先用半透明长方体线框渲染它们的包围盒，配上平行光、环境光和鼠标拖动/缩放控制，右上角显示每栋楼的当前高度参数。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>打开页面能看到三栋不同高度的半透明线框楼房，鼠标可以自由旋转和缩放，右上角清楚列出 B1/B2/B3 的长宽高数值。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>写出通用函数，把楼房拼成错缝砖层</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>按层高生成外墙积木，奇数层自动错开半砖且墙角不悬空。</div><p class="step-exp">只给每栋楼的四面外墙铺砖，内部留空省性能。偶数层从起点整砖排布，奇数层先放半砖再铺整砖，墙面立刻出现真实的积木咬合感。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/brick-nyc-zh-2.svg" alt="按层错缝拼出积木墙 · 奇数层自动错开半砖"><figcaption class="step-figcaption">按层错缝拼出积木墙 · 奇数层自动错开半砖</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个 index.html。写一个通用函数 buildBrickBuilding(spec)，接收任意建筑的宽高深参数，把原来的线框替换成一层层实体积木外墙。标准砖宽 1、高 0.6、深 0.5；偶数层齐平排列，奇数层横向错开 0.5 砖宽并在墙角自动补半砖，砖块之间保留极细缝隙以便看清边界。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>三栋楼都变成实体积木墙，拉近镜头能清楚看到奇数层与偶数层错缝咬合，所有转角对齐且没有砖块伸出墙外。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>用 InstancedMesh 给所有顶层铺上积木凸点</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>一次 Draw Call 渲染全部顶部凸点，保证拉近看细节也流畅。</div><p class="step-exp">凸点是乐高辨识度的灵魂，但数量动辄上千。用 InstancedMesh 把全部圆柱凸点合并成一次绘制，性能和细节兼得。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/brick-nyc-zh-3.svg" alt="InstancedMesh 合批凸点 · 千颗细节仅 1 次绘制"><figcaption class="step-figcaption">InstancedMesh 合批凸点 · 千颗细节仅 1 次绘制</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改 index.html。给每栋楼最顶层的所有积木顶面添加圆柱形积木凸点，全部凸点必须共用一个 CylinderGeometry 和一个 THREE.InstancedMesh（不要为单个凸点创建独立 Mesh）。在左上角叠加一个小 HUD，实时显示总砖块数、凸点总数和当前 Draw Call 次数。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>缩放靠近楼顶时每个砖块上都有整齐的圆形凸点，左上角 HUD 显示凸点数超过 100 但整体 Draw Call 始终保持在个位数。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>按 V 从高空俯瞰切到街头 WASD 漫游</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>同时验证天际线轮廓和人行道近景两种尺度。</div><p class="step-exp">高空视角用来检查城市天际线，街头视角把相机降到人眼高度，让你像在《积木纽约》里一样贴着积木墙穿行。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/brick-nyc-zh-4.svg" alt="按 V 切换双视角 · 高空天际线到街头漫游"><figcaption class="step-figcaption">按 V 切换双视角 · 高空天际线到街头漫游</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改 index.html。增加双相机模式：默认 AIR 轨道俯瞰模式；按 V 键平滑过渡到 STREET 街头模式，相机落到地面高度 y=1.2，支持 WASD 前后左右行走和鼠标拖拽环视，按 Shift 加快移动速度。再次按 V 切回高空俯瞰，并在 HUD 显示当前模式。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>按 V 后镜头顺滑落到街道高度，用 WASD 可以走到任意楼下抬头看错缝砖墙，再按 V 能顺利回到高空全景。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>加高度滑杆，验证改一栋楼只重算这一栋</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>通过运行时改参数，证明转换函数完全通用且各建筑互不干扰。</div><p class="step-exp">最好的验收方法不是肉眼看，而是动态修改 B2 的层数：只有 B2 的砖层和顶面凸点自动增减，B1 和 B3 纹丝不动。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/brick-nyc-zh-5.svg" alt="单栋参数化重建 · 改 B2 高度不影响另两栋"><figcaption class="step-figcaption">单栋参数化重建 · 改 B2 高度不影响另两栋</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改 index.html。在右上角给 B2 加上一个“高度层数”滑杆（范围 4 到 20 层）和“+4 层 / -4 层”按钮。调整时先正确 dispose 旧网格，只调用 buildBrickBuilding 重新生成 B2 的砖墙和顶面凸点，不得重建 B1 和 B3，并在 HUD 记录 B1/B2/B3 各自的重建次数。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>点击 B2 的 +4 层按钮，B2 立刻向上多出 4 层错缝积木且凸点同步上移，HUD 显示 B2 重建次数加 1，而 B1 和 B3 重建次数保持为 1。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 转角处砖块重叠或悬空一截</div><div class="pitfall-fix">🔧 奇数层起始偏移 0.5 砖宽时，首尾必须单独裁成半砖，确保墙体总长度严格等于建筑宽或深。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 凸点太多导致页面掉帧卡顿</div><div class="pitfall-fix">🔧 检查循环里是否不小心 new THREE.Mesh；所有凸点必须写入同一个 InstancedMesh 并标记 instanceMatrix.needsUpdate = true。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 切到街头模式后键盘 WASD 失灵</div><div class="pitfall-fix">🔧 确保监听 window 的 keydown/keyup，并在街头模式禁用 OrbitControls 的键盘拦截。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 调高度滑杆后旧楼残留重影</div><div class="pitfall-fix">🔧 重建单栋楼前必须先把旧的 Group 从 scene.remove，并调用几何体与实例网格的 dispose()。</div></div></div><h2>可复用的开发启发</h2><ul><li>先用参数化长方体定义建筑数据，再通过纯函数转成积木网格，改动单栋楼高绝不影响其他建筑。</li><li>砖层奇偶错缝（+0.5 砖宽）加墙角裁齐，是 3D 体素从“像素块”升级成“乐高积木”的分水岭。</li><li>大量重复小零件（积木凸点、窗户）必须使用 THREE.InstancedMesh 合批，避免 Draw Call 爆炸。</li><li>用 V 键切换高空俯瞰与街头 WASD 漫游，一套场景即可验证宏观轮廓与微观细节。</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="../collections/index.html">📺 视频合集</a>
+        <a href="./index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>
