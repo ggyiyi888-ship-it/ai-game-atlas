@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Walking 360 degrees around miniature worlds: radial gravity in The Little Prince - AI Game Atlas</title>
+  <meta name="description" content="With 17.2K likes, The Little Prince: Across the Stars turns every tiny planet from the book into a walkable 3D diorama. To build that storybook loop where ">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Walking 360 degrees around miniature worlds: radial gravity in The Little Prince - AI Game Atlas">
+  <meta property="og:description" content="With 17.2K likes, The Little Prince: Across the Stars turns every tiny planet from the book into a walkable 3D diorama. To build that storybook loop where ">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/the-little-prince-across-the-stars.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Walking 360 degrees around miniature worlds: radial gravity in The Little Prince - AI Game Atlas">
+  <meta name="twitter:description" content="With 17.2K likes, The Little Prince: Across the Stars turns every tiny planet from the book into a walkable 3D diorama. To build that storybook loop where ">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/the-little-prince-across-the-stars.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/the-little-prince-across-the-stars.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/the-little-prince-across-the-stars.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/the-little-prince-across-the-stars.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/the-little-prince-across-the-stars.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / The Little Prince: Across the Stars</div>
+      <h1>Walking 360 degrees around miniature worlds: radial gravity in The Little Prince</h1>
+      <div class="doc-meta"><span>Creator: @Saccc_c</span><span>·</span><span>Genre: RPG &amp; Adventure</span><span>·</span><span>Model: Claude Opus 5.5</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">WebGL2</span><span class="tag">3D Narrative</span></div>
+      <div class="doc-lead">With 17.2K likes, The Little Prince: Across the Stars turns every tiny planet from the book into a walkable 3D diorama. To build that storybook loop where walking straight ahead brings you right back to your rose, you only need to flip one assumption: replace downward gravity with a pull toward the planet&#x27;s center.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/the-little-prince-across-the-stars.mp4" poster="../../assets/media/the-little-prince-across-the-stars.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://littleprince.dev" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/Saccc_c/status/2109962425512734739" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <h2>🎬 Real Gameplay Keyframes (Visual Reference)</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars_f1.webp" alt="The Little Prince: Across the Stars - Frame 1 · Opening Atmosphere"><figcaption>Frame 1 · Opening Atmosphere</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars_f2.webp" alt="The Little Prince: Across the Stars - Frame 2 · Core Gameplay Action"><figcaption>Frame 2 · Core Gameplay Action</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars_f3.webp" alt="The Little Prince: Across the Stars - Frame 3 · Visual & HUD Detail"><figcaption>Frame 3 · Visual & HUD Detail</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Beginner to Intermediate (cozy single-file Canvas 2D build)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">25-35 min (5 charming checkpoints)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open directly in any browser</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>RadialGravity</code></td><td>Center-seeking gravity</td><td>Pulls the player toward the active planet core and clamps landing radius.</td></tr><tr><td><code>PolarWalker</code></td><td>360-degree surface walk</td><td>Advances polar angle with A/D while keeping head aligned to outward normal.</td></tr><tr><td><code>SurfaceProps</code></td><td>Normal-aligned diorama</td><td>Places the rose, volcano, and street lamp perpendicular to the surface.</td></tr><tr><td><code>PlanetHopper</code></td><td>Orb switching &amp; story</td><td>Handles outward-normal jumps, nearest-orb capture, and E-key dialogues.</td></tr></tbody></table><h2>Replace downward gravity with a radial vector toward the core</h2><p>Miniature planets have no universal &#x27;down.&#x27; Computing gravity as normalize(planetCenter - playerPos) keeps the Little Prince grounded at every point around the circumference—even upside-down at the bottom of the orb.</p><h2>Polar angle walking keeps characters and props aligned to normals</h2><p>Representing surface objects with one polar angle theta maps directly to (cx + R*cos(theta), cy + R*sin(theta)) with rotation theta + PI/2. Roses, volcanoes, and street lamps stand perpendicular automatically while A/D walks cleanly around the globe.</p><h2>Mid-air planet hopping via nearest-surface switching</h2><p>Jumping launches the player along the outward surface normal. In mid-air, checking the distance to each planet&#x27;s surface switches the active gravity hub the moment you cross the midpoint—delivering effortless Super Mario Galaxy-style planet hops.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Draw a miniature planet with center-seeking gravity</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Pull the character smoothly onto the planet surface from any direction.</div><p class="step-exp">Letting clicks drop the character anywhere around the orb immediately proves radial gravity works 360 degrees.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars-en-1.svg" alt="Point gravity toward planet core - land from any angle"><figcaption class="step-figcaption">Point gravity toward planet core - land from any angle</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create a single-file Canvas 2D exercise called Little Prince Orb in index.html. Draw a starry midnight sky with a teal planet (radius 110px) at the center. Place a tiny character with a yellow scarf above it, apply radial gravity toward the planet center, and land cleanly at radius R. Clicking anywhere teleports the character there to test radial pull from every side.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Clicking below, left, or right of the planet pulls the character smoothly straight onto the surface.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Walk 360 degrees around the globe aligned to normals</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Move smoothly with A/D while keeping the character upright relative to the surface.</div><p class="step-exp">Orienting the sprite to theta + 90 degrees lets the player circle the entire planet seamlessly.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars-en-2.svg" alt="Walk 360 degrees by polar angle - upright normal alignment"><figcaption class="step-figcaption">Walk 360 degrees by polar angle - upright normal alignment</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Let A/D (or Left/Right arrows) walk the character smoothly 360 degrees around the planet surface with their head always pointing along the outward normal and a fluttering scarf trailing behind. Display current polar angle (0-360 deg) at the top.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Holding D circles the entire planet smoothly from 0 to 360 degrees while staying upright on the crust.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Plant a rose, volcano, and street lamp on surface normals</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Use one reusable polar placement helper to populate the planet.</div><p class="step-exp">A single helper function guarantees every prop stands flush on the curved crust.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars-en-3.svg" alt="Plant roses &amp; lamps on normals - instant storybook charm"><figcaption class="step-figcaption">Plant roses &amp; lamps on normals - instant storybook charm</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html with a reusable helper drawOnPlanet(planet, theta, drawFn). Place a glass-domed red rose at 0 deg, a tiny smoking volcano at 120 deg, and a warm glowing street lamp at 240 deg—all standing perpendicular to the planet surface.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>All three props sit flush on the planet curve as the character walks past each one.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Add a second planet and switch gravity mid-jump</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Hop across empty space and land cleanly on a neighboring orb.</div><p class="step-exp">Launching along the outward normal and binding to whichever planet surface is closest makes hopping intuitive.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars-en-4.svg" alt="Jump between planets mid-air - dynamic nearest-orb gravity"><figcaption class="step-figcaption">Jump between planets mid-air - dynamic nearest-orb gravity</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to add a second purple planet (radius 85px) in the upper right with a little fox silhouette on it. Pressing Space leaps along the current outward normal; while airborne, switch active gravity to whichever planet surface is closer and draw a faint dashed tether line to the active core.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Jumping from the side facing the purple planet arcs across space, flips smoothly, and lands on the fox&#x27;s planet.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Add E-key interactions and a 3-task storybook ending</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Complete the cozy loop with warm dialogue cards and a meteor shower finale.</div><p class="step-exp">Tending the rose, sweeping the volcano, and greeting the fox give exploration a gentle heart.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/the-little-prince-across-the-stars-en-5.svg" alt="Add warm dialogues &amp; rose care - cozy narrative adventure"><figcaption class="step-figcaption">Add warm dialogues &amp; rose care - cozy narrative adventure</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html so approaching the rose, volcano, or fox shows a floating &#x27;Press E&#x27; prompt. Pressing E opens a warm translucent dialogue card and checks off that task (0/3 to 3/3 in the HUD). Completing all three triggers a gentle meteor shower and a Play Again button.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Interacting with all three props across both planets reaches 3/3 and triggers the starry finale.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Character oscillates rapidly between two planets</div><div class="pitfall-fix">🔧 Add 15px hysteresis before switching active planet gravity.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Character snaps upside-down abruptly on orb switch</div><div class="pitfall-fix">🔧 Smoothly interpolate rotation via shortest-angle lerp over 0.2 seconds.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Landing embeds feet inside the circle</div><div class="pitfall-fix">🔧 Clamp radial distance strictly to planet.r + playerHalfHeight on touchdown.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Character keeps running while dialogue is open</div><div class="pitfall-fix">🔧 Pause movement input while a dialogue card is active and close it on E or Space.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>Aim gravity along normalize(planetCenter - playerPos) so players can stand anywhere on a sphere.</li><li>Place props and characters by polar angle theta so everything aligns cleanly to the surface normal.</li><li>Jump along the outward normal and dynamically bind to the nearest planet surface mid-flight.</li><li>Proximity E-key prompts and gentle dialogue cards turn a physics toy into a cozy storybook.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

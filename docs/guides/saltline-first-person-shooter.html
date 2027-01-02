@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>0 张贴图、0 个音频文件，全代码跑出第一人称射击：Saltline 极客原理拆解 - AI Game Atlas</title>
+  <meta name="description" content="1.5 万赞的《Saltline》是 Anthropic 工程师用零人工干预连续迭代 8 小时跑出来的全代码 FPS——里面没有下载一张外部贴图，也没有一个 MP3 枪声。它怎么在纯代码里做出扎实射击手感？靠四招极客绝活：光线投射 3D 走廊、准星即时射线命中、Canvas 程序化贴图和 Web Audio ">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="0 张贴图、0 个音频文件，全代码跑出第一人称射击：Saltline 极客原理拆解 - AI Game Atlas">
+  <meta property="og:description" content="1.5 万赞的《Saltline》是 Anthropic 工程师用零人工干预连续迭代 8 小时跑出来的全代码 FPS——里面没有下载一张外部贴图，也没有一个 MP3 枪声。它怎么在纯代码里做出扎实射击手感？靠四招极客绝活：光线投射 3D 走廊、准星即时射线命中、Canvas 程序化贴图和 Web Audio ">
+  <meta property="og:url" content="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="0 张贴图、0 个音频文件，全代码跑出第一人称射击：Saltline 极客原理拆解 - AI Game Atlas">
+  <meta name="twitter:description" content="1.5 万赞的《Saltline》是 Anthropic 工程师用零人工干预连续迭代 8 小时跑出来的全代码 FPS——里面没有下载一张外部贴图，也没有一个 MP3 枪声。它怎么在纯代码里做出扎实射击手感？靠四招极客绝活：光线投射 3D 走廊、准星即时射线命中、Canvas 程序化贴图和 Web Audio ">
+  <link rel="canonical" href="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 提示词库</a>
+        <a class="nav-btn" href="../collections/index.html">📺 视频合集</a>
+        <a class="nav-btn" href="./index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="../en/guides/saltline-first-person-shooter.html" hreflang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Saltline · 全代码生成第一人称射击</div>
+      <h1>0 张贴图、0 个音频文件，全代码跑出第一人称射击：Saltline 极客原理拆解</h1>
+      <div class="doc-meta"><span>作者：@felixrieseberg</span><span>·</span><span>品类：射击 FPS</span><span>·</span><span>模型：Claude Fable 5.2</span><span>·</span><span>更新：2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">纯代码无素材</span><span class="tag">Web Audio</span></div>
+      <div class="doc-lead">1.5 万赞的《Saltline》是 Anthropic 工程师用零人工干预连续迭代 8 小时跑出来的全代码 FPS——里面没有下载一张外部贴图，也没有一个 MP3 枪声。它怎么在纯代码里做出扎实射击手感？靠四招极客绝活：光线投射 3D 走廊、准星即时射线命中、Canvas 程序化贴图和 Web Audio 合成枪声。</div>
+      
+      <div class="doc-media"><video src="../assets/media/saltline-first-person-shooter.mp4" poster="../assets/media/saltline-first-person-shooter.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn" href="https://x.com/felixrieseberg/status/2119925633564463609" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      
+      <h2>🎬 实机关键帧分解（开工前先看目标画面）</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/saltline-first-person-shooter_f1.webp" alt="Saltline · 全代码生成第一人称射击 - 实机画面 1 · 场景光影基调"><figcaption>实机画面 1 · 场景光影基调</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/saltline-first-person-shooter_f2.webp" alt="Saltline · 全代码生成第一人称射击 - 实机画面 2 · 核心交互动态"><figcaption>实机画面 2 · 核心交互动态</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/saltline-first-person-shooter_f3.webp" alt="Saltline · 全代码生成第一人称射击 - 实机画面 3 · 细节与氛围效果"><figcaption>实机画面 3 · 细节与氛围效果</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">中级（适合想从零搞懂 FPS 渲染与音效合成的开发者）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">35–45 分钟（5 步做出零外部素材的纯代码 FPS）</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">现代浏览器 + 任意 AI 编程助手</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>单文件 index.html，直接用浏览器打开即可开火</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>RaycastRenderer</code></td><td>光线投射 3D 渲染器</td><td>从 2D 网格地图发射视锥射线，按距离透视绘制墙面与阴影衰减。</td></tr><tr><td><code>HitscanWeapon</code></td><td>准星射线与打击反馈</td><td>检测中心准星命中、触发 X 击中标、枪口火光与后坐力动画。</td></tr><tr><td><code>ProceduralTex</code></td><td>离屏程序化贴图生成器</td><td>用纯 Canvas 代码绘制金属板与砖墙纹理并按墙面 UV 采样。</td></tr><tr><td><code>WebAudioGun</code></td><td>纯代码枪声合成器</td><td>实时合成白噪声冲击波与低频击发声，零外部音频依赖。</td></tr></tbody></table><h2>光线投射（Raycasting）：用 2D 格子数组秒出 3D 第一人称走廊</h2><p>不需要庞大 3D 模型加载器，只要一张 12×12 的二维数字地图（1 代表墙，0 代表空地）。每帧从玩家眼睛向左到右发射 160 条射线，记录每条射线撞墙的距离 dist，再在屏幕上按 1/dist 画出对应高度的竖条——《德军总部 3D》式的流畅第一人称走廊就诞生了。</p><h2>准星即时命中（Hitscan）与打击反馈三件套</h2><p>FPS 射击爽不爽，80% 取决于开火瞬间的反馈：准星发射一条中心射线检测目标碰撞，命中瞬间同时触发三件事——准星弹出 0.12 秒红色 X 形击中标、敌人闪白、枪口亮起火光并微微上抬后坐力。</p><h2>零外部素材：Canvas 代码画砖墙 + Web Audio 代码合成枪声</h2><p>《Saltline》最硬核的地方在于全流程零外部资源。墙面材质在离屏 64×64 Canvas 里用循环画出铆钉钢板与水泥纹理；枪声则在浏览器 Web Audio API 里把 0.12 秒白噪声穿过低通滤波器，叠加一个从 180Hz 速降到 40Hz 的低频振荡器——一开枪拳拳到肉！</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>用 2D 网格光线投射搭出第一人称 3D 走廊</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>实现 WASD 移动、左右转身和带距离暗角的 3D 墙面渲染。</div><p class="step-exp">右上角同时画一张 2D 小地图和扇形视野射线，让你一眼看懂“2D 射线怎么变成 3D 墙面”。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/saltline-first-person-shooter-zh-1.svg" alt="光线投射 3D 走廊 · 2D 网格实时变第一人称"><figcaption class="step-figcaption">光线投射 3D 走廊 · 2D 网格实时变第一人称</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用单文件 HTML 和 Canvas 2D 做一个零依赖 FPS 练习《Saltline 原型》。定义一张 10×10 网格地图（外圈与若干掩体为 1），用光线投射（Raycasting）渲染 3D 第一人称走廊（包含天花板、地面与随距离变暗的墙面，记得做 cos 鱼眼校正）。支持 WASD 移动与左右方向键/鼠标转身，右上角附带 2D 小地图与视野射线。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>可以在 3D 走廊中流畅行走和转身，墙面笔直无鱼眼弯曲，右上角小地图实时同步位置与朝向。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>加上中心准星、枪口火光与即时命中反馈</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>点击鼠标开火发射中心射线，命中标靶瞬间弹出 X 形击中标。</div><p class="step-exp">先在走廊里放 3 个醒目的红色立体标靶，开火命中立刻给准星加 X 闪红反馈，手感瞬间立起来。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/saltline-first-person-shooter-zh-2.svg" alt="准星射线与击中反馈 · 杜绝穿墙误判"><figcaption class="step-figcaption">准星射线与击中反馈 · 杜绝穿墙误判</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。在屏幕中央画青色十字准星，下方画一把极简科幻手枪。在地图空地放置 3 个按深度排序渲染的红色标靶精灵。左键或空格开火时枪口闪出火光并轻微后坐力上抬，沿准星方向做命中检测：若击中未遮挡的标靶，准星弹出 0.15 秒红色 X 击中标且命中数加 1。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>瞄准红色标靶开火时枪口闪光、准星弹出红色 X 击中标且计数加 1；隔着墙开火不会误判穿墙命中。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>用离屏 Canvas 代码生成墙面程序化贴图</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>零外部 PNG 图片，把单色墙升级为带铆钉接缝的工业钢板墙。</div><p class="step-exp">在内存里画一张 64×64 的金属板图案，射线撞墙时按命中偏移量采样对应像素列，质感直接翻倍。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/saltline-first-person-shooter-zh-3.svg" alt="纯代码程序化贴图 · 零外部 PNG 做出金属质感"><figcaption class="step-figcaption">纯代码程序化贴图 · 零外部 PNG 做出金属质感</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。不加载任何外部图片，在初始化时用离屏 64×64 Canvas 绘制一张带接缝、铆钉和轻微噪点的工业金属墙贴图。修改光线投射渲染器，按每条射线撞墙的水平小数位采样对应贴图列，再叠加距离阴影。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>走廊墙面从纯色块变成清晰的工业金属面板，走近能看到接缝和铆钉，且帧率依然流畅 60 帧。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>用 Web Audio API 纯代码合成枪声与命中提示音</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>0 KB 外部音频文件，开火有干脆枪声、命中带清脆“叮”声。</div><p class="step-exp">声音是射击手感的半条命。用滤波白噪声做枪口爆裂感，高频短正弦波做命中反馈，完全零资源依赖。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/saltline-first-person-shooter-zh-4.svg" alt="Web Audio 合成枪声 · 0 KB 音频文件即开即响"><figcaption class="step-figcaption">Web Audio 合成枪声 · 0 KB 音频文件即开即响</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。用原生 Web Audio API 编写两个纯代码音效函数：playGunshot()（0.12 秒带通白噪声叠加 180Hz 速降至 45Hz 的短促低频）和 playHitTick()（0.06 秒 1400Hz 清脆命中提示音）。开火和命中标靶时分别触发，并在左上角加一个静音开关。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>点击开火能听到干脆有力的合成枪声，打中标靶额外响起清脆高音提示，静音开关可随时关闭声音。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>加入标靶血条、巡逻移动与波次通关闭环</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>把静态靶场升级为有血量、会移动、分波次的完整 FPS 小游戏。</div><p class="step-exp">每个目标 3 枪击破，清空当前波次自动刷新更快的下一波，整套零素材 FPS 闭环就齐活了。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/saltline-first-person-shooter-zh-5.svg" alt="血条、巡逻与波次升级 · 完整零素材 FPS 闭环"><figcaption class="step-figcaption">血条、巡逻与波次升级 · 完整零素材 FPS 闭环</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。给每个红色标靶加上 3 点血量（头顶画迷你血条）、缓慢左右巡逻移动和受击闪白效果；血量归零时爆开碎片消失。顶部 HUD 显示当前波次、剩余目标数、弹药/装弹（按 R 装弹），清空当前波次后自动进入下一波并略微加快目标移速。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>标靶在走廊里移动，打中 1 枪血条减一并闪白，打满 3 枪击毁；清光 3 个目标后顺利提示进入第 2 波。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 正对墙面看过去墙变成圆弧鱼眼畸变</div><div class="pitfall-fix">🔧 计算墙高时必须用垂直距离 perpDist = rawDist * Math.cos(rayAngle - playerAngle)。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 躲在墙后的标靶还是画在了墙前面</div><div class="pitfall-fix">🔧 射线渲染时把每一列的墙距存入 zBuffer[]，画标靶每一竖条前先比对 spriteDist &lt; zBuffer[x]。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 浏览器初次打开没有声音</div><div class="pitfall-fix">🔧 Web Audio Context 必须在用户第一次点击鼠标或按键事件里调用 resume() 解锁。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 走近墙角时穿墙卡进地图网格里</div><div class="pitfall-fix">🔧 移动碰撞检测保留 0.25 格安全半径，并分别对 X 和 Y 轴独立检测以便沿墙滑动。</div></div></div><h2>可复用的开发启发</h2><ul><li>用 2D 网格 + 射线投射（Raycasting）即可零依赖跑出 60 帧第一人称 3D 走廊。</li><li>开火瞬间的 X 形击中标、敌人闪白与枪口后坐力三件套，是射击打击感的核心来源。</li><li>用离屏 Canvas 生成 64×64 程序化贴图，彻底摆脱外部 PNG 加载与跨域烦恼。</li><li>用 Web Audio API 混合滤波白噪声与速降正弦波，0 KB 外部音频即可合成清脆枪声。</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="../collections/index.html">📺 视频合集</a>
+        <a href="./index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

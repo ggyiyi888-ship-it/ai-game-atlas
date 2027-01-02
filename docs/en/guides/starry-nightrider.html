@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cycling straight through Van Gogh&#x27;s Starry Night: slope physics and swirl flow fields - AI Game Atlas</title>
+  <meta name="description" content="With 17.9K likes, Starry Nightrider won the internet with a single line: Van Gogh riding a bicycle through The Starry Night. Using zero painted PNGs, its m">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Cycling straight through Van Gogh&#x27;s Starry Night: slope physics and swirl flow fields - AI Game Atlas">
+  <meta property="og:description" content="With 17.9K likes, Starry Nightrider won the internet with a single line: Van Gogh riding a bicycle through The Starry Night. Using zero painted PNGs, its m">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/starry-nightrider.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cycling straight through Van Gogh&#x27;s Starry Night: slope physics and swirl flow fields - AI Game Atlas">
+  <meta name="twitter:description" content="With 17.9K likes, Starry Nightrider won the internet with a single line: Van Gogh riding a bicycle through The Starry Night. Using zero painted PNGs, its m">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/starry-nightrider.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/starry-nightrider.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / Starry Nightrider</div>
+      <h1>Cycling straight through Van Gogh&#x27;s Starry Night: slope physics and swirl flow fields</h1>
+      <div class="doc-meta"><span>Creator: @ebbyamir</span><span>·</span><span>Genre: Racing &amp; Physics</span><span>·</span><span>Model: Claude Fable 5.2</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">HTML5 / JS</span></div>
+      <div class="doc-lead">With 17.9K likes, Starry Nightrider won the internet with a single line: Van Gogh riding a bicycle through The Starry Night. Using zero painted PNGs, its magic comes from layered sine hills, tangent-aligned bike momentum, and hundreds of orbiting brush-stroke arcs painted live in code.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/starry-nightrider.mp4" poster="../../assets/media/starry-nightrider.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://starrynightrider.com" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/ebbyamir/status/2120284261089673376" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <h2>🎬 Real Gameplay Keyframes (Visual Reference)</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/starry-nightrider_f1.webp" alt="Starry Nightrider - Frame 1 · Opening Atmosphere"><figcaption>Frame 1 · Opening Atmosphere</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/starry-nightrider_f2.webp" alt="Starry Nightrider - Frame 2 · Core Gameplay Action"><figcaption>Frame 2 · Core Gameplay Action</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/starry-nightrider_f3.webp" alt="Starry Nightrider - Frame 3 · Visual & HUD Detail"><figcaption>Frame 3 · Visual & HUD Detail</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Beginner to Intermediate (pure Canvas 2D painterly demo)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">30-40 min (5 progressive steps in one file)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open directly in any browser</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>TerrainMath</code></td><td>Layered sine-wave hills</td><td>Computes exact ground height and tangent angle at any horizontal coordinate.</td></tr><tr><td><code>BikePhysics</code></td><td>Slope momentum &amp; flight</td><td>Drives downhill acceleration, crest launches, and clean-landing speed boosts.</td></tr><tr><td><code>StarrySkyField</code></td><td>Animated brush swirls</td><td>Renders rotating golden and indigo brush-stroke arcs around four star hubs.</td></tr><tr><td><code>ParallaxLayers</code></td><td>3-layer depth scroller</td><td>Scrolls distant hills, iconic cypress silhouettes, and foreground road at distinct speeds.</td></tr></tbody></table><h2>Layered sine waves create endless, rhythm-friendly hills</h2><p>Writing one pure function getTerrainY(x) that sums two sine frequencies lets you query ground height and exact slope angle at any X in O(1) time—giving you infinite scrolling hills with zero level-array allocations.</p><h2>Slope tangents and gravity make every crest launch feel effortless</h2><p>Like Tiny Wings or Alto&#x27;s Odyssey, great side-scrolling momentum hinges on slope projection: gravity accelerates you down slopes, fast crests launch the bike along the tangent vector, and matching a downhill landing awards a crisp speed boost.</p><h2>Painting an animated Starry Night sky with zero image assets</h2><p>Van Gogh&#x27;s signature movement comes from concentric, broken brush strokes. Placing four nebula centers and rotating short golden and cerulean arc segments around each center every frame recreates the living oil-painting aura at a locked 60 fps.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Generate endless rolling hills with layered sine waves</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Implement getTerrainY(x) and smooth infinite camera scrolling.</div><p class="step-exp">A deterministic terrain function guarantees smooth hills forever and makes exact slope queries trivial.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/starry-nightrider-en-1.svg" alt="Generate rolling hills with math - exact height and slope"><figcaption class="step-figcaption">Generate rolling hills with math - exact height and slope</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create a single-file Canvas 2D side-scrolling exercise called Starry Nightrider in index.html. Define getTerrainY(x) by summing two sine waves of different frequencies to draw continuous rolling hills filled in deep indigo with a glowing cyan-gold rim. Scroll the camera smoothly rightward and display live X position and slope angle at the top.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Smooth hills scroll endlessly with zero seams, and the top slope readout flips smoothly between positive and negative.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Align the bicycle to ground slope and gravity</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Rotate the bike along the terrain tangent and build momentum on downhills.</div><p class="step-exp">Letting players hold a dive key on downhills creates the classic pump-and-launch rhythm.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/starry-nightrider-en-2.svg" alt="Align bike to slope &amp; gravity - natural pump-and-coast feel"><figcaption class="step-figcaption">Align bike to slope &amp; gravity - natural pump-and-coast feel</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Draw a silhouette bicycle and rider on the hills whose angle tracks the exact terrain tangent. Drive horizontal speed with slope gravity (faster downhill, slower uphill) and let holding Right arrow or mouse button tuck in for extra downhill acceleration. Show live speed in the HUD.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Both wheels hug the hills, speed surges on downhills, slows on climbs, and holding dive noticeably boosts momentum.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Paint an animated Starry Night swirl sky in code</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Render four rotating brush-stroke nebulae and a glowing crescent moon with zero PNGs.</div><p class="step-exp">Keeping stroke counts around 160 short arcs delivers lush painterly motion at a steady 60 fps.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/starry-nightrider-en-3.svg" alt="Paint animated Starry Night sky - pure-code brush flow field"><figcaption class="step-figcaption">Paint animated Starry Night sky - pure-code brush flow field</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to paint a deep midnight-blue sky with four star-swirl centers and a glowing crescent moon. Around each center, draw 40 short golden and light-blue brush-stroke arcs at staggered radii that slowly orbit their hub every frame, plus subtle shimmering sky dashes.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>The sky swirls smoothly like a living Van Gogh canvas while frame rate stays crisp and responsive.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Launch off hill crests to collect floating stars</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Enable tangent takeoff arcs, collectible star clusters, and clean-landing boosts.</div><p class="step-exp">Rewarding smooth downhill landings with a golden burst ties the whole flow loop together.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/starry-nightrider-en-4.svg" alt="Launch off crests to grab stars - clean landings boost speed"><figcaption class="step-figcaption">Launch off crests to grab stars - clean landings boost speed</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html so high speed over crests (or pressing Space) launches the bike into parabolic flight along the slope tangent. On landing, if the bike angle aligns with a downhill slope, trigger a golden &#x27;Smooth Landing +20%&#x27; speed boost. Place collectible golden stars above valleys that burst into sparkles and add score.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Cresting at speed launches smoothly into the sky to grab stars, and clean downhill landings trigger a visible boost.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Add 3-layer parallax with mountains and cypress trees</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Create cinematic storybook depth with distant mountains and iconic cypress silhouettes.</div><p class="step-exp">Scrolling background hills at 0.2x and cypress silhouettes at 0.45x instantly gives the flat canvas depth.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/starry-nightrider-en-5.svg" alt="Add 3-layer parallax at 60 fps - cinematic painterly depth"><figcaption class="step-figcaption">Add 3-layer parallax at 60 fps - cinematic painterly depth</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to insert two parallax layers behind the foreground hills: distant indigo mountains scrolling at 0.2x camera speed, and mid-ground flame-shaped dark cypress silhouettes plus a tiny village steeple scrolling at 0.45x. Add a minimal translucent HUD for Distance, Stars, and Reset.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Sky swirls, distant peaks, cypress mid-ground, and foreground hills glide at distinct speeds at 60 fps.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Fast downhills push the bike underground</div><div class="pitfall-fix">🔧 Clamp bike y to terrainY every frame and project velocity onto the ground tangent.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Too many canvas shadowBlur calls drop FPS</div><div class="pitfall-fix">🔧 Keep swirl strokes under 200 arcs and fake glow with layered semi-transparent strokes instead of shadowBlur.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Landings abruptly kill horizontal speed</div><div class="pitfall-fix">🔧 Preserve momentum using the dot product of velocity and the landing slope tangent.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Cypress trees float above mid-ground hills</div><div class="pitfall-fix">🔧 Anchor each cypress base directly to the mid-ground terrain wave function.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>A two-frequency sine function generates endless rolling terrain and exact slope tangents on demand.</li><li>Aligning bike rotation to ground slope and projecting velocity on landing creates addictive pump-and-fly rhythm.</li><li>Orbiting short colored arcs around nebula hubs achieves a living Van Gogh sky without a single PNG.</li><li>Adding 0.2x distant mountains and 0.45x cypress silhouettes gives instant three-layer parallax depth.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

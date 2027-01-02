@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mapping 31 real US datasets onto a Civ-style hex grid: inside usaciv&#x27;s supply-line engine - AI Game Atlas</title>
+  <meta name="description" content="The highest-voted game on the site, usaciv, unified 31 public datasets—census, GDP, power plants, and ports—onto a 25 km hexagonal map of the United States">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Mapping 31 real US datasets onto a Civ-style hex grid: inside usaciv&#x27;s supply-line engine - AI Game Atlas">
+  <meta property="og:description" content="The highest-voted game on the site, usaciv, unified 31 public datasets—census, GDP, power plants, and ports—onto a 25 km hexagonal map of the United States">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/usaciv-the-united-states-as-a-strategy-game.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mapping 31 real US datasets onto a Civ-style hex grid: inside usaciv&#x27;s supply-line engine - AI Game Atlas">
+  <meta name="twitter:description" content="The highest-voted game on the site, usaciv, unified 31 public datasets—census, GDP, power plants, and ports—onto a 25 km hexagonal map of the United States">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/usaciv-the-united-states-as-a-strategy-game.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/usaciv-the-united-states-as-a-strategy-game.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/usaciv-the-united-states-as-a-strategy-game.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/usaciv-the-united-states-as-a-strategy-game.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/usaciv-the-united-states-as-a-strategy-game.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / usaciv: the United States as a strategy game</div>
+      <h1>Mapping 31 real US datasets onto a Civ-style hex grid: inside usaciv&#x27;s supply-line engine</h1>
+      <div class="doc-meta"><span>Creator: @karpathy</span><span>·</span><span>Genre: Strategy &amp; Sim</span><span>·</span><span>Model: Claude Opus 5.5</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">HTML5 / JS</span></div>
+      <div class="doc-lead">The highest-voted game on the site, usaciv, unified 31 public datasets—census, GDP, power plants, and ports—onto a 25 km hexagonal map of the United States. Strip away the massive dataset ingestion and the playable core boils down to three elegant systems: axial hex coordinates, pixel-to-hex picking, and BFS port supply routes.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/usaciv-the-united-states-as-a-strategy-game.mp4" poster="../../assets/media/usaciv-the-united-states-as-a-strategy-game.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://karpathy.ai/usaciv" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/karpathy/status/2125779541952246039" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <h2>🎬 Real Gameplay Keyframes (Visual Reference)</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game_f1.webp" alt="usaciv: the United States as a strategy game - Frame 1 · Opening Atmosphere"><figcaption>Frame 1 · Opening Atmosphere</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game_f2.webp" alt="usaciv: the United States as a strategy game - Frame 2 · Core Gameplay Action"><figcaption>Frame 2 · Core Gameplay Action</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game_f3.webp" alt="usaciv: the United States as a strategy game - Frame 3 · Visual & HUD Detail"><figcaption>Frame 3 · Visual & HUD Detail</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Intermediate (ideal for strategy &amp; data-viz builders)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">35-45 min (5 playable steps in one HTML file)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open directly in any browser</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>HexGrid (q, r)</code></td><td>Axial hex layout</td><td>Handles pointy-top hex centers, 6-neighbor lookups, and pixel-to-hex picking.</td></tr><tr><td><code>TileDataStore</code></td><td>Multi-layer data model</td><td>Stores pop, GDP, power, and port flags per hex for instant overlay switching.</td></tr><tr><td><code>SupplyBFS</code></td><td>Port supply finder</td><td>Runs BFS across rail tiles to verify port access and draw glowing trade routes.</td></tr><tr><td><code>TurnEconomy</code></td><td>Turn settlement loop</td><td>Totals gold, applies port bonuses and power deficit penalties each turn.</td></tr></tbody></table><h2>Why strategy maps use axial (q, r) hexes instead of squares</h2><p>On a square grid, diagonal moves stretch distance by 1.414x and warp territory math. Every neighbor on a hex grid sits at the exact same center-to-center distance. Storing axial (q, r) coordinates lets six constant offset vectors resolve neighbors cleanly for both heat maps and supply pathfinding.</p><h2>Decouple multi-layer data from hex rendering</h2><p>usaciv juggles 31 datasets cleanly because each hex is a self-contained record—population, GDP, power, and port flags. Switching overlays simply remaps a different numeric field onto a color ramp without rebuilding the map geometry.</p><h2>Turning a heat map into a game with BFS port supply &amp; power deficits</h2><p>Static data looks cool; connected infrastructure feels addictive. Running Breadth-First Search from each city across rail tiles to coastal ports triggers a 1.5x trade bonus, while letting total power dip below demand halves income—creating classic Civ-style trade-offs every turn.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Render an axial (q, r) pointy-top hex grid</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Draw an 8x6 interlocking hex board with live hover highlighting and visible coordinates.</div><p class="step-exp">Printing (q, r) directly inside each hex makes verifying odd-row offsets and neighbor alignment effortless before adding data.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game-en-1.svg" alt="Draw an axial hex grid first - clean 6-neighbor geometry"><figcaption class="step-figcaption">Draw an axial hex grid first - clean 6-neighbor geometry</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create a single-file Canvas 2D strategy exercise called Mini Civ Map in index.html. Draw an 8-column by 6-row pointy-top hex grid (radius 38px) with flush borders and axial coordinates (q,r) centered in each tile. Color the leftmost column deep ocean blue and the rest dark slate land, highlighting whichever hex the mouse hovers over.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>An 8x6 interlocking hex grid renders cleanly with zero gaps, and hovering any tile highlights its exact outline.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Bind pop, GDP, and power stats with overlay toggles</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Drive multiple heat-map views from one per-hex data schema.</div><p class="step-exp">Separating data fields from color ramps lets players inspect population, GDP, and power without cluttering the board.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game-en-2.svg" alt="Attach GDP, pop &amp; power data - one board, three heat maps"><figcaption class="step-figcaption">Attach GDP, pop &amp; power data - one board, three heat maps</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Give every land hex a data object { pop, gdp, power, isPort }, placing 2 coastal ports on the shoreline and 2 high-pop inland cities. Add three top toggle buttons: Population, GDP, and Power. Switching modes recolors hexes by intensity and prints that layer&#x27;s value inside each tile.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Clicking each overlay toggle immediately updates tile colors and numeric labels, clearly distinguishing ports and high-GDP cities.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Add click-to-select picking and a build inspector</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Select any hex with a gold outline and let players construct power plants or rails.</div><p class="step-exp">Displaying tile stats alongside build buttons turns a passive map viewer into an interactive strategy toy.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game-en-3.svg" alt="Pick hexes &amp; show live HUD - build plants and rails directly"><figcaption class="step-figcaption">Pick hexes &amp; show live HUD - build plants and rails directly</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html so clicking any hex locks a thick gold highlight on it and shows its coordinates, pop, GDP, power, and buildings in a right sidebar. Add two buttons: &#x27;Build Power Plant (40 Gold, +5 Power)&#x27; and &#x27;Build Rail (20 Gold)&#x27;. Disable buttons when Gold is insufficient.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Clicking a tile populates the inspector; clicking Build Power Plant deducts 40 Gold and raises that tile&#x27;s power by 5.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Connect inland cities to ports via BFS supply lines</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Draw glowing cyan trade routes whenever rail tiles link a city to any coastal port.</div><p class="step-exp">BFS guarantees the shortest supply route and gives instant visual reward the moment the final rail segment snaps into place.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game-en-4.svg" alt="Connect cities to port supply - BFS unlocks 1.5x trade routes"><figcaption class="step-figcaption">Connect cities to port supply - BFS unlocks 1.5x trade routes</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html with a BFS supply check. A city is &#x27;Connected&#x27; if it can reach any port hex traversing only cities, ports, or rail hexes. Draw the shortest connected path as a glowing cyan polyline and award that city a 1.5x GDP trade bonus; show &#x27;Isolated&#x27; otherwise.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Inland cities start Isolated; building rail tiles to a port immediately lights up a cyan supply line and flips the badge to Connected (1.5x).</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Wire the Next Turn economy and power-deficit penalty</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Complete the build-settle-expand strategy loop with meaningful resource tension.</div><p class="step-exp">Penalizing output whenever power demand outstrips supply forces players to balance rail expansion against power-plant investment.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/usaciv-the-united-states-as-a-strategy-game-en-5.svg" alt="Wire Next Turn resource loop - power vs trade strategy"><figcaption class="step-figcaption">Wire Next Turn resource loop - power vs trade strategy</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to show Turn, Total Gold, and Power Supply/Demand in the top HUD alongside a &#x27;Next Turn&#x27; button. Each turn sums city gold output (including 1.5x port bonuses), but if total power is below total demand, cut gold income by 50% and flash a red &#x27;Power Deficit&#x27; warning. Add a Reset button.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Clicking Next Turn adds exact gold; under a Power Deficit income halves with a warning, and building a power plant restores full income.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Clicks select the wrong neighboring hex</div><div class="pitfall-fix">🔧 Double-check pointy-top vs flat-top axial conversion and ensure odd rows offset by hexWidth / 2.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ BFS supply lines cut straight across ocean tiles</div><div class="pitfall-fix">🔧 Restrict BFS traversal strictly to city, port, and built-rail tiles.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Rapid clicks drive Gold negative</div><div class="pitfall-fix">🔧 Validate gold &gt;= cost inside the click handler as well as disabling the button.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Gold selection border gets buried under heat-map fills</div><div class="pitfall-fix">🔧 Draw all hex fills first, then stroke the selected hex outline in a final pass.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>Use axial (q, r) hex coordinates so every adjacent step has uniform distance and clean neighbor math.</li><li>Attach multi-dimensional stats to each hex object so one board powers multiple heat-map lenses.</li><li>Convert mouse pixels back to hex coordinates mathematically instead of brute-forcing polygons.</li><li>Pair BFS port connectivity with a global power balance check to create meaningful turn-by-turn decisions.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

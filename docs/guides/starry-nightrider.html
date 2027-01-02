@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>骑着单车冲进梵高《星夜》：Starry Nightrider 坡度物理与漩涡流场拆解 - AI Game Atlas</title>
+  <meta name="description" content="1.79 万赞的《Starry Nightrider》用一句话就征服了所有人——“梵高骑车穿过他的《星夜》”。它既没有用一张油画贴图，也没有笨重引擎，而是靠双正弦波山丘、切线坡度惯性，外加纯代码旋转笔触流场，把诗意油画和丝滑飞坡合二为一。">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="骑着单车冲进梵高《星夜》：Starry Nightrider 坡度物理与漩涡流场拆解 - AI Game Atlas">
+  <meta property="og:description" content="1.79 万赞的《Starry Nightrider》用一句话就征服了所有人——“梵高骑车穿过他的《星夜》”。它既没有用一张油画贴图，也没有笨重引擎，而是靠双正弦波山丘、切线坡度惯性，外加纯代码旋转笔触流场，把诗意油画和丝滑飞坡合二为一。">
+  <meta property="og:url" content="https://xiayxi.com/guides/starry-nightrider.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="骑着单车冲进梵高《星夜》：Starry Nightrider 坡度物理与漩涡流场拆解 - AI Game Atlas">
+  <meta name="twitter:description" content="1.79 万赞的《Starry Nightrider》用一句话就征服了所有人——“梵高骑车穿过他的《星夜》”。它既没有用一张油画贴图，也没有笨重引擎，而是靠双正弦波山丘、切线坡度惯性，外加纯代码旋转笔触流场，把诗意油画和丝滑飞坡合二为一。">
+  <link rel="canonical" href="https://xiayxi.com/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/starry-nightrider.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/starry-nightrider.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">AI 代码游戏灵感与学习库</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">全部游戏</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 提示词库</a>
+        <a class="nav-btn" href="../collections/index.html">📺 视频合集</a>
+        <a class="nav-btn" href="./index.html">源码拆解专栏</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="语言"><span class="lang-opt active" aria-current="page">中文</span><a class="lang-opt lang-switch" href="../en/guides/starry-nightrider.html" hreflang="en">EN</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">首页</a> / <a href="./index.html">开源源码拆解专栏</a> / Starry Nightrider 星夜骑行</div>
+      <h1>骑着单车冲进梵高《星夜》：Starry Nightrider 坡度物理与漩涡流场拆解</h1>
+      <div class="doc-meta"><span>作者：@ebbyamir</span><span>·</span><span>品类：竞速/物理</span><span>·</span><span>模型：Claude Fable 5.2</span><span>·</span><span>更新：2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">HTML5 / JS</span></div>
+      <div class="doc-lead">1.79 万赞的《Starry Nightrider》用一句话就征服了所有人——“梵高骑车穿过他的《星夜》”。它既没有用一张油画贴图，也没有笨重引擎，而是靠双正弦波山丘、切线坡度惯性，外加纯代码旋转笔触流场，把诗意油画和丝滑飞坡合二为一。</div>
+      
+      <div class="doc-media"><video src="../assets/media/starry-nightrider.mp4" poster="../assets/media/starry-nightrider.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://starrynightrider.com" target="_blank" rel="noopener noreferrer">▶ 直接在线试玩</a><a class="btn" href="https://x.com/ebbyamir/status/2120284261089673376" target="_blank" rel="noopener noreferrer">查看原作者发布页 ↗</a></div>
+      
+      <h2>🎬 实机关键帧分解（开工前先看目标画面）</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/starry-nightrider_f1.webp" alt="Starry Nightrider 星夜骑行 - 实机画面 1 · 场景光影基调"><figcaption>实机画面 1 · 场景光影基调</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/starry-nightrider_f2.webp" alt="Starry Nightrider 星夜骑行 - 实机画面 2 · 核心交互动态"><figcaption>实机画面 2 · 核心交互动态</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../assets/media/guides/starry-nightrider_f3.webp" alt="Starry Nightrider 星夜骑行 - 实机画面 3 · 细节与氛围效果"><figcaption>实机画面 3 · 细节与氛围效果</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 零基础开工准备清单</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">上手难度</div><div class="qs-val">入门到中级（纯 Canvas 2D 即可做出惊艳油画动态）</div></div><div class="qs-item"><div class="qs-label">预计耗时</div><div class="qs-val">30–40 分钟（5 步从空画布到星夜飞车）</div></div><div class="qs-item"><div class="qs-label">准备工具</div><div class="qs-val">现代浏览器 + 任意 AI 编程助手</div></div></div><div class="qs-label" style="margin-top:8px;">一键把原作者源码拉到本地运行：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>单文件 index.html，浏览器直接打开即可运行</pre></div></section><h2>🗂️ 核心文件地图（小白打开仓库先看这几个文件）</h2><table class="file-map-table"><thead><tr><th>文件路径</th><th>它负责什么</th><th>小白重点看哪里</th></tr></thead><tbody><tr><td><code>TerrainMath</code></td><td>双正弦波地形函数</td><td>提供 getTerrainY(x) 高度与 getSlope(x) 切线角度，支持无限滚动。</td></tr><tr><td><code>BikePhysics</code></td><td>坡度惯性与腾空跳跃</td><td>处理下坡加速、坡顶离地抛物线与顺坡落地加速反馈。</td></tr><tr><td><code>StarrySkyField</code></td><td>梵高漩涡笔触流场</td><td>用旋转短弧段与金色星晕纯代码绘制动态《星夜》天空。</td></tr><tr><td><code>ParallaxLayers</code></td><td>三层景深视差系统</td><td>按不同倍速滚动星夜远山、标志性柏树剪影与近景骑行山坡。</td></tr></tbody></table><h2>用两段正弦波叠出既连绵又有节奏的骑行山丘</h2><p>只要写一个纯函数 getTerrainY(x) = base + sin(x*0.008)*55 + sin(x*0.021)*22，就能在 O(1) 时间内查出任意横坐标的地面高度和切线斜率。地图可以无限向右延伸，完全不用预先生成大数组。</p><h2>下坡蓄力、上坡飞跃：用坡度切线做出上瘾手感</h2><p>横版骑行游戏的灵魂（类似《Tiny Wings》和《Alto&#x27;s Odyssey》）在于重力与斜率的配合：下坡时顺坡加速，冲到坡顶速度超过阈值就沿切线方向腾空起飞，落地角度贴合坡面时再给一段顺滑加速奖励。</p><h2>不用一张 PNG：用短弧笔触画出会呼吸的《星夜》天空</h2><p>梵高《星夜》的辨识度来自围绕星辰旋转的短粗油画笔触。在深蓝夜空中放 4 个星云漩涡中心，每帧让数百条短弧线段绕各自圆心缓慢公转并带轻微色相明暗变化，纯代码就能画出令人起鸡皮疙瘩的动态油画。</p><h2>🛠️ 手把手从零做出来：小白分步实战教程（每步配可复制提示词）</h2><p>切忌把整款游戏一次喂给 AI，那样极易写崩。请按顺序把下面每一步的提示词复制发给 Cursor / Claude / ChatGPT，每做完一步就在浏览器打开验收通过，再进入下一步：</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">第 1 步</span><h3>用双正弦波画出无限向右滚动的起伏山丘</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>实现纯函数地形 getTerrainY(x) 与流畅的相机跟随滚动。</div><p class="step-exp">先把地形写成确定性数学函数，确保任意位置都能秒算高度和斜率，后面放单车和星星全靠它。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/starry-nightrider-zh-1.svg" alt="双正弦波无限地形 · O(1) 查出任意点高度与斜率"><figcaption class="step-figcaption">双正弦波无限地形 · O(1) 查出任意点高度与斜率</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>用单文件 HTML 和 Canvas 2D 做一个横版骑行练习《星夜骑行》。用纯函数 getTerrainY(x) 叠加两个不同频率的正弦波生成连绵山丘，填充深靛蓝色并勾勒青金色坡顶边线。让相机匀速向右滚动，顶部实时显示当前横坐标 x 和地面坡度角。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>连绵起伏的山丘平滑向左无限滚动，无任何接缝或闪烁，顶部坡度角随上下坡实时正负变化。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 2 步</span><h3>放上单车，让车身贴合坡度并实现下坡加速</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>用坡度切线控制车身旋转与重力加减速，做出真实的“冲坡手感”。</div><p class="step-exp">下坡时重力分量推着车往前冲，按住空格或右键压车俯冲能进一步提速，手感立刻像经典滑雪/骑行神作。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/starry-nightrider-zh-2.svg" alt="坡度切线与重力惯性 · 做出丝滑冲坡节奏"><figcaption class="step-figcaption">坡度切线与重力惯性 · 做出丝滑冲坡节奏</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。在山丘上画一辆带前后双轮和骑手剪影的复古单车，车身自动旋转对齐当前地形切线角。引入水平速度 vx：下坡时受重力自然加速，上坡时减速；按住右方向键或鼠标左键可压低重心加速下冲，左上角显示实时车速。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>单车双轮紧贴山坡起伏旋转，下坡车速明显飙升、上坡自然放缓，按住俯冲键冲坡更有爆发力。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 3 步</span><h3>用漩涡短弧笔触画出会呼吸的《星夜》夜空</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>纯代码渲染 4 个旋转星云漩涡与金色新月，零外部图片。</div><p class="step-exp">不要画死板的圆点星星，用一圈圈错落旋转的短粗金色/青蓝油画笔触，瞬间抓住梵高神韵。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/starry-nightrider-zh-3.svg" alt="纯代码《星夜》漩涡流场 · 零贴图复刻油画氛围"><figcaption class="step-figcaption">纯代码《星夜》漩涡流场 · 零贴图复刻油画氛围</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。把背景升级为深蓝夜空，在天空中放置 4 颗发光星云中心和一轮弯月。每个星云周围生成 40 条不同半径、略带粗细变化的金色与浅蓝短弧线笔触，每帧绕各自星心缓慢旋转，同时在夜空中点缀微弱闪烁的笔触短横线。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>整个天空像流动的梵高油画一样缓慢旋转发光，帧率依然保持流畅 60 帧。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 4 步</span><h3>冲坡腾空飞跃，在空中收集漂浮的金色星光</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>实现沿切线起飞的抛物线跳跃、空中收集星光与完美落地加速。</div><p class="step-exp">高速冲上坡顶时自动（或按空格）沿坡面切线飞进星空，吃掉半空中的星团再顺着下一个下坡完美着陆，爽感爆棚。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/starry-nightrider-zh-4.svg" alt="坡顶飞跃收集星光 · 完美落地触发加速反馈"><figcaption class="step-figcaption">坡顶飞跃收集星光 · 完美落地触发加速反馈</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。允许单车在坡顶高速离地（或按空格主动起跳），离地后按重力抛物线飞行，落地时若车身角度与下坡切线接近则触发“完美着陆 +20% 加速”金色光效。在山谷与坡顶上方生成可收集的金色星光，吃掉星光爆发星尘粒子并计分。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>高速冲上坡顶可优雅飞向夜空吃到金色星光，顺着下坡着陆时弹出金色光效并明显提速。</div></div><div class="step-card"><div class="step-head"><span class="step-num">第 5 步</span><h3>叠加远山与柏树三层视差，完善 HUD 与重开</h3></div><div class="step-goal"><strong>🎯 本步目标：</strong>用三层景深视差拉满电影氛围，补齐里程与星光计数。</div><p class="step-exp">《星夜》里标志性的深色柏树剪影放在中景层以 0.45 倍速掠过，瞬间把 2D 横版做出立体层次。</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../assets/media/guides/starry-nightrider-zh-5.svg" alt="三层视差电影纵深 · 单文件 60 帧油画漫游"><figcaption class="step-figcaption">三层视差电影纵深 · 单文件 60 帧油画漫游</figcaption></figure><div class="step-prompt-lbl">💬 本步可直接复制发给 AI 的提示词：</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ 已复制">📋 复制</button><pre>继续修改同一个文件。在星空与近景山坡之间加入两层视差背景：远景暗蓝连绵山脉（0.2 倍速滚动）和中景梵高标志性的火焰状深色柏树剪影与小镇尖塔（0.45 倍速滚动）。顶部显示极简半透明 HUD：骑行距离、星光得分与重置按钮。</pre></div><div class="step-verify"><strong>✅ 验收标准：</strong>骑行时星空、远山、柏树中景和近景山坡呈现清晰的层次视差，全程稳跑 60 帧。</div></div></div><h2>⚠️ 小白最容易踩的坑与救火方案</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ 单车下坡太快时直接穿入山坡地下</div><div class="pitfall-fix">🔧 每帧更新 y 后强制检测 if (y &gt;= terrainY)，将 y 钳回 terrainY 并把竖直速度投影到切线方向。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 星空笔触太多导致低配电脑掉帧</div><div class="pitfall-fix">🔧 把笔触总数控制在 160–220 条短弧内，并避免在每条笔触上开启昂贵的 shadowBlur。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 飞跃落地总是卡顿掉速</div><div class="pitfall-fix">🔧 着陆时取速度向量在地形切线上的点积，而不是直接把 vx 重置为常量。</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ 柏树剪影飘在空中不贴地</div><div class="pitfall-fix">🔧 中景视差层的树基座 y 坐标直接绑定中景山丘函数，确保严丝合缝。</div></div></div><h2>可复用的开发启发</h2><ul><li>双频率正弦波函数 getTerrainY(x) 可无限生成流畅起伏地形，并直接提供精确斜率。</li><li>将车身旋转角与地形切线对齐，下坡加速、坡顶按切线离地，就能做出极佳的飞坡韵律。</li><li>用数百条绕星心缓慢旋转的短弧笔触，零图片素材即可复刻《星夜》流动笔触。</li><li>远山、柏树剪影与近景山坡按 0.2x / 0.5x / 1.0x 分层视差滚动，画面瞬间具备电影纵深。</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · 面向 AI 游戏开发爱好者的开源索引与技术拆解学习站</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">首页</a>
+        <a href="../collections/index.html">📺 视频合集</a>
+        <a href="./index.html">源码拆解专栏</a>
+        <a href="../about.html">关于我们</a>
+        <a href="../privacy.html">隐私政策</a>
+        <a href="../disclaimer.html">免责声明</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>

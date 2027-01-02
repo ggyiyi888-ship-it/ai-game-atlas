@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zero PNGs, zero MP3s, 100% code: inside Saltline&#x27;s procedural first-person shooter - AI Game Atlas</title>
+  <meta name="description" content="Built autonomously over 8 hours of zero-intervention iteration by an Anthropic engineer, Saltline proved an entire FPS can live in pure code—no downloaded ">
+  <meta name="google-adsense-account" content="ca-pub-1175815813540648">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Zero PNGs, zero MP3s, 100% code: inside Saltline&#x27;s procedural first-person shooter - AI Game Atlas">
+  <meta property="og:description" content="Built autonomously over 8 hours of zero-intervention iteration by an Anthropic engineer, Saltline proved an entire FPS can live in pure code—no downloaded ">
+  <meta property="og:url" content="https://xiayxi.com/en/guides/saltline-first-person-shooter.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zero PNGs, zero MP3s, 100% code: inside Saltline&#x27;s procedural first-person shooter - AI Game Atlas">
+  <meta name="twitter:description" content="Built autonomously over 8 hours of zero-intervention iteration by an Anthropic engineer, Saltline proved an entire FPS can live in pure code—no downloaded ">
+  <link rel="canonical" href="https://xiayxi.com/en/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="en" href="https://xiayxi.com/en/guides/saltline-first-person-shooter.html">
+  <link rel="alternate" hreflang="x-default" href="https://xiayxi.com/guides/saltline-first-person-shooter.html">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PVL6QMBLYZ');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1175815813540648" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../../styles.css?v=8b95d424">
+  <style>
+    .doc-article { max-width: 880px; margin: 34px auto 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px 36px; }
+    .doc-article h1 { margin: 0 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; }
+    .doc-article h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    .doc-article p, .doc-article li { color: #d5dfef; font-size: 15.5px; line-height: 1.8; }
+    .doc-article ul { padding-left: 20px; }
+    .doc-lead { font-size: 16.5px; color: #eef3fb; padding: 16px 18px; border-left: 3px solid var(--mint); background: rgba(46,230,166,0.06); border-radius: 0 10px 10px 0; margin: 16px 0 24px; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
+    .doc-media { margin: 20px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-hi); background: #0d111a; }
+    .doc-media video, .doc-media img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 24px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: 0.16s; }
+    .guide-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .guide-thumb { position: relative; aspect-ratio: 16 / 9; background: #0b111d; overflow: hidden; border-bottom: 1px solid var(--border); }
+    .guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .guide-card:hover .guide-thumb img { transform: scale(1.04); }
+    .guide-thumb-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; }
+    .guide-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .guide-card h3 { margin: 0; font-size: 16.5px; line-height: 1.42; color: #f1f6ff; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .bread { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .bread a { color: var(--accent); }
+    .guide-quickstart { background: rgba(76, 194, 255, 0.06); border: 1px solid rgba(76, 194, 255, 0.25); border-radius: 14px; padding: 18px 20px; margin: 20px 0 26px; }
+    .guide-quickstart h3 { margin: 0 0 12px; font-size: 16px; color: var(--accent); }
+    .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; margin-bottom: 12px; }
+    .qs-item { background: rgba(10, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .qs-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .qs-val { font-size: 13.5px; color: #eef3fb; font-weight: 600; }
+    .code-copy-wrap { position: relative; margin-top: 8px; }
+    .copy-code-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 7px;
+      border: 1px solid rgba(168, 127, 255, 0.45); background: rgba(24, 30, 44, 0.92);
+      color: #d8c2ff; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(168, 127, 255, 0.24); color: #fff; }
+    .code-copy-wrap pre { margin: 0; padding: 12px 92px 12px 14px; background: #0a0f18; border: 1px solid var(--border-hi); border-radius: 10px; font-size: 12.8px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: #dce7fa; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .file-map-table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .file-map-table th { text-align: left; background: rgba(255,255,255,0.04); color: var(--accent); padding: 10px 12px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .file-map-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #d5dfef; vertical-align: top; line-height: 1.6; }
+    .file-map-table code { background: rgba(76, 194, 255, 0.12); color: #9adfff; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; }
+    .step-list { display: flex; flex-direction: column; gap: 18px; margin: 16px 0 26px; }
+    .step-card { background: rgba(14, 20, 32, 0.72); border: 1px solid var(--border-hi); border-radius: 14px; padding: 18px 20px; }
+    .step-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; background: rgba(46, 230, 166, 0.15); border: 1px solid rgba(46, 230, 166, 0.4); color: var(--mint); font-size: 12px; font-weight: 700; }
+    .step-head h3 { margin: 0; font-size: 17px; color: #f3f7ff; line-height: 1.35; }
+    .step-goal { font-size: 13.5px; color: #9adfff; background: rgba(76, 194, 255, 0.08); border-radius: 8px; padding: 7px 11px; margin: 8px 0 10px; }
+    .step-exp { margin: 0 0 10px; font-size: 14.8px; color: #d5dfef; line-height: 1.78; }
+    .step-prompt-lbl { font-size: 12.5px; font-weight: 700; color: #d3b8ff; margin: 10px 0 4px; }
+    .step-verify { margin-top: 10px; font-size: 13.5px; color: #a7f3d0; background: rgba(46, 230, 166, 0.07); border-left: 3px solid var(--mint); border-radius: 0 8px 8px 0; padding: 7px 11px; }
+    .step-figure { margin: 12px 0 14px; background: #090f1b; border: 1px solid rgba(76, 194, 255, 0.24); border-radius: 12px; padding: 10px 10px 8px; overflow: hidden; }
+    .step-svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .step-img { width: 100%; max-height: 360px; object-fit: cover; display: block; border-radius: 8px; }
+    .step-figcaption { margin-top: 8px; font-size: 12.5px; color: #9fb2cf; text-align: center; line-height: 1.5; }
+    .keyframe-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 24px; }
+    .keyframe-card { margin: 0; background: #0b111d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .keyframe-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .keyframe-card figcaption { padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+    .pitfall-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+    .pitfall-item { background: rgba(255, 184, 77, 0.06); border: 1px solid rgba(255, 184, 77, 0.25); border-radius: 12px; padding: 13px 16px; }
+    .pitfall-prob { font-weight: 700; color: #ffd089; font-size: 14.5px; margin-bottom: 5px; }
+    .pitfall-fix { font-size: 14px; color: #e2e8f5; line-height: 1.7; }
+    @media (max-width: 680px) { .doc-article { padding: 22px 18px; } .file-map-table { display: block; overflow-x: auto; } .keyframe-strip { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot"></span>
+        <span>AI Game Atlas</span>
+        <span class="brand-sub">Playable AI-Coded Games &amp; Open-Source Lab</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../index.html">All Games</a>
+        <a class="nav-btn nav-prompt" href="../index.html#prompts">📝 Prompts</a>
+        <a class="nav-btn" href="../collections/index.html">📺 Video Picks</a>
+        <a class="nav-btn" href="./index.html">Source Guides</a>
+        <a class="nav-btn" href="https://github.com/ggyiyi888-ship-it/ai-game-atlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="lang-group" aria-label="Language"><a class="lang-opt lang-switch" href="../../guides/saltline-first-person-shooter.html" hreflang="zh-CN">中文</a><span class="lang-opt active" aria-current="page">EN</span></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    
+    <article class="doc-article">
+      <div class="bread"><a href="../index.html">Home</a> / <a href="./index.html">Source Guides</a> / Saltline — first-person shooter</div>
+      <h1>Zero PNGs, zero MP3s, 100% code: inside Saltline&#x27;s procedural first-person shooter</h1>
+      <div class="doc-meta"><span>Creator: @felixrieseberg</span><span>·</span><span>Genre: FPS &amp; Shooter</span><span>·</span><span>Model: Claude Fable 5.2</span><span>·</span><span>Updated: 2027-01-02</span></div>
+      <div class="tags" style="margin-bottom:14px;"><span class="tag">Three.js</span><span class="tag">Procedural / Zero-Asset</span><span class="tag">Web Audio</span></div>
+      <div class="doc-lead">Built autonomously over 8 hours of zero-intervention iteration by an Anthropic engineer, Saltline proved an entire FPS can live in pure code—no downloaded textures, no sound packs. Its punchy feel rests on four classic engineering tricks: 2D-grid raycasting, hitscan feedback, off-screen procedural textures, and Web Audio synthesized gunshots.</div>
+      
+      <div class="doc-media"><video src="../../assets/media/saltline-first-person-shooter.mp4" poster="../../assets/media/saltline-first-person-shooter.webp" autoplay loop muted playsinline controls></video></div>
+      <div class="doc-actions"><a class="btn btn-primary" href="https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp" target="_blank" rel="noopener noreferrer">▶ Play Live in Browser</a><a class="btn" href="https://x.com/felixrieseberg/status/2119925633564463609" target="_blank" rel="noopener noreferrer">Original Creator Post ↗</a></div>
+      
+      <h2>🎬 Real Gameplay Keyframes (Visual Reference)</h2><div class="keyframe-strip"><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter_f1.webp" alt="Saltline — first-person shooter - Frame 1 · Opening Atmosphere"><figcaption>Frame 1 · Opening Atmosphere</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter_f2.webp" alt="Saltline — first-person shooter - Frame 2 · Core Gameplay Action"><figcaption>Frame 2 · Core Gameplay Action</figcaption></figure><figure class="keyframe-card"><img loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter_f3.webp" alt="Saltline — first-person shooter - Frame 3 · Visual & HUD Detail"><figcaption>Frame 3 · Visual & HUD Detail</figcaption></figure></div><section class="guide-quickstart"><h3>🚀 Quick Start: What You Need Before Building</h3><div class="qs-grid"><div class="qs-item"><div class="qs-label">Difficulty</div><div class="qs-val">Intermediate (great deep dive into zero-asset FPS basics)</div></div><div class="qs-item"><div class="qs-label">Est. Time</div><div class="qs-val">35-45 min (5 progressive checkpoints in one file)</div></div><div class="qs-item"><div class="qs-label">Recommended Tools</div><div class="qs-val">Modern browser + AI coding assistant</div></div></div><div class="qs-label" style="margin-top:8px;">Clone &amp; run original repo locally:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Single index.html file, open directly in any browser</pre></div></section><h2>🗂️ Core File Map (Only Read These Files First)</h2><table class="file-map-table"><thead><tr><th>File Path</th><th>What It Does</th><th>Key Detail to Inspect</th></tr></thead><tbody><tr><td><code>RaycastRenderer</code></td><td>Raycasting 3D view</td><td>Casts FOV rays over a 2D map, corrects fisheye, and fills a column z-buffer.</td></tr><tr><td><code>HitscanWeapon</code></td><td>Crosshair &amp; impact FX</td><td>Tests center-ray hits against the z-buffer and triggers X hitmarkers + recoil.</td></tr><tr><td><code>ProceduralTex</code></td><td>Code-drawn wall panels</td><td>Paints 64x64 riveted steel textures onto an off-screen Canvas for UV slicing.</td></tr><tr><td><code>WebAudioGun</code></td><td>Procedural sound synth</td><td>Generates bandpass-noise gunshots and high-pitch hit ticks in Web Audio.</td></tr></tbody></table><h2>2D-grid raycasting projects a 3D corridor with zero 3D libraries</h2><p>Store the arena as a tiny 10x10 matrix of walls and floor tiles. Casting 160 rays across your field of view each frame and drawing vertical strips scaled by 1 / perpDist recreates crisp Wolfenstein-style 3D corridors at 60 fps.</p><h2>Hitscan accuracy plus the three-part impact triad</h2><p>Great gun feel is 80% feedback. Firing a center-screen ray that checks depth against the wall z-buffer prevents shooting through walls, while flashing an X hitmarker, whitening the target, and kicking the gun upward makes every shot feel snappy.</p><h2>Procedural Canvas textures and Web Audio gunshots replace external assets</h2><p>Drawing a 64x64 riveted steel panel onto an off-screen Canvas gives walls industrial grit with zero PNG fetches. Meanwhile, mixing 120ms of filtered white noise with a fast 180Hz-to-45Hz oscillator drop synthesizes crisp gunshots straight in the browser.</p><h2>🛠️ Step-by-Step Build Tutorial: Recreate This Game From Scratch With AI</h2><p>Do not dump the whole game into a single giant prompt. Copy each step's prompt into Cursor, Claude, or ChatGPT in order, test it in your browser, and move on only after the checkpoint passes.</p><div class="step-list"><div class="step-card"><div class="step-head"><span class="step-num">STEP 1</span><h3>Build a raycast 3D corridor from a 10x10 grid</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Render smooth, fisheye-free first-person walls with WASD movement and a 2D minimap.</div><p class="step-exp">Showing the 2D minimap and ray fan in the corner makes raycasting math crystal clear while you walk.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter-en-1.svg" alt="Build a raycast first-person arena - 2D grid to 3D view"><figcaption class="step-figcaption">Build a raycast first-person arena - 2D grid to 3D view</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Create a single-file Canvas 2D zero-dependency FPS exercise called Saltline Proto in index.html. Define a 10x10 grid map (outer border and cover blocks = 1) and render a 3D first-person corridor via raycasting with cosine fisheye correction and distance shading. Support WASD movement and arrow/mouse turning, with a top-right 2D minimap showing the ray fan.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Walking and turning feel smooth, straight walls show zero fisheye bending, and the minimap tracks position live.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 2</span><h3>Add crosshair, muzzle flash, and z-buffered hitscan</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Fire instant center rays at targets with crisp X hitmarkers and proper wall occlusion.</div><p class="step-exp">Comparing target distance against the wall z-buffer stops shots from hitting enemies behind cover.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter-en-2.svg" alt="Add crosshair &amp; hitscan feedback - proper wall occlusion"><figcaption class="step-figcaption">Add crosshair &amp; hitscan feedback - proper wall occlusion</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update the same index.html. Draw a cyan center crosshair and a minimal sci-fi blaster at the bottom. Place 3 red target sprites in open tiles sorted by depth and occluded via the column z-buffer. Clicking or pressing Space flashes the muzzle, kicks the gun upward, and if an unobstructed target is hit, flashes a 0.15s red X hitmarker and increments Hits.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Shooting visible targets flashes the red X hitmarker and increments Hits; shooting at a wall-blocked target does not register.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 3</span><h3>Paint procedural 64x64 metal wall textures in code</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Upgrade flat walls to riveted steel panels without loading a single PNG.</div><p class="step-exp">Sampling column slices from an off-screen Canvas texture transforms flat blocks into an atmospheric corridor.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter-en-3.svg" alt="Generate procedural wall textures - zero PNG assets"><figcaption class="step-figcaption">Generate procedural wall textures - zero PNG assets</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to generate a 64x64 industrial steel panel texture (seams, rivets, subtle grain) on an off-screen Canvas at startup—zero external images. Sample the matching texture column for each ray hit and multiply by distance shading.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Walls display crisp riveted steel panels up close while maintaining a smooth 60 fps.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 4</span><h3>Synthesize gunshots and hit ticks via Web Audio API</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Add punchy procedural sound effects at 0 KB asset cost.</div><p class="step-exp">Unlocking AudioContext on the first click lets filtered noise bursts and high-pitched hit ticks fire instantaneously.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter-en-4.svg" alt="Synthesize gunshots via Web Audio - 0 KB audio assets"><figcaption class="step-figcaption">Synthesize gunshots via Web Audio - 0 KB audio assets</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html with two pure Web Audio API functions: playGunshot() (120ms bandpass white noise plus a 180Hz-to-45Hz pitch drop) and playHitTick() (60ms crisp 1400Hz confirmation ping). Trigger them on fire and hit, and add a top-left Mute toggle.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Firing plays a punchy synthesized shot, landing a hit adds a crisp high tick, and Mute silences audio cleanly.</div></div><div class="step-card"><div class="step-head"><span class="step-num">STEP 5</span><h3>Add target HP bars, patrol movement, and waves</h3></div><div class="step-goal"><strong>🎯 Goal: </strong>Complete the playable FPS loop with moving targets, R reload, and escalating waves.</div><p class="step-exp">Three shots per target and automatic wave progression make the arena genuinely replayable.</p><figure class="step-figure"><img class="step-img" loading="lazy" src="../../assets/media/guides/saltline-first-person-shooter-en-5.svg" alt="Add target HP, patrol &amp; waves - complete all-code FPS"><figcaption class="step-figcaption">Add target HP, patrol &amp; waves - complete all-code FPS</figcaption></figure><div class="step-prompt-lbl">💬 Copy-Paste AI Prompt for This Step:</div><div class="code-copy-wrap"><button type="button" class="copy-code-btn" data-done-label="✅ Copied">📋 Copy</button><pre>Update index.html to give each target 3 HP (with a floating mini HP bar), slow patrol movement, and a white hit flash; defeating a target bursts debris particles. Add a HUD for Wave, Targets Left, and Ammo (press R to reload). Clearing all targets spawns the next faster wave.</pre></div><div class="step-verify"><strong>✅ Checkpoint: </strong>Targets patrol the hallway, flash white and lose HP per shot, shatter after 3 hits, and advance cleanly to Wave 2.</div></div></div><h2>⚠️ Common Beginner Pitfalls & Quick Fixes</h2><div class="pitfall-list"><div class="pitfall-item"><div class="pitfall-prob">⚠️ Flat walls bulge outward near screen edges</div><div class="pitfall-fix">🔧 Multiply raw ray distance by Math.cos(rayAngle - playerAngle) before computing wall height.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Targets behind walls render on top of walls</div><div class="pitfall-fix">🔧 Store perpendicular wall distance per screen column in zBuffer[] and test each sprite strip against it.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ No audio plays on first click</div><div class="pitfall-fix">🔧 Call audioCtx.resume() inside the first user click or keydown handler.</div></div><div class="pitfall-item"><div class="pitfall-prob">⚠️ Player clips through wall corners</div><div class="pitfall-fix">🔧 Keep a 0.25-tile collision margin and resolve X and Y movement axes separately for smooth wall sliding.</div></div></div><h2>Key Takeaways for AI Game Builders</h2><ul><li>Use cos-corrected raycasting over a 2D grid to render fast, zero-dependency 3D corridors.</li><li>Always keep a per-column z-buffer so sprites and hitscan shots never clip through walls.</li><li>Generate 64x64 procedural textures in an off-screen Canvas to eliminate external image assets.</li><li>Synthesize gunshots and hit ticks with Web Audio API so audio works instantaneously at 0 KB cost.</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© AI Game Atlas · Open-source index &amp; technical breakdowns for AI game creators</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="../index.html">Home</a>
+        <a href="../collections/index.html">📺 Video Picks</a>
+        <a href="./index.html">Source Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.copy-code-btn') : null;
+    if (!btn) return;
+    var wrap = btn.parentElement;
+    var pre = wrap ? wrap.querySelector('pre') : null;
+    if (!pre) return;
+    var text = pre.textContent || '';
+    var orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    var doneLabel = btn.dataset.doneLabel || 'Copied';
+    var ok = function () {
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () {});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+  });
+  </script>
+</body>
+</html>
