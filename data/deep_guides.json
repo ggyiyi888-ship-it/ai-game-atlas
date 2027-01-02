@@ -3618,5 +3618,244 @@
         ]
       ]
     }
+  },
+  "pacman": {
+    "created_at": "2027-01-02",
+    "repo_url": "https://github.com/mumuy/pacman",
+    "source_files_reviewed": [
+      "index.html",
+      "static/script/game.js",
+      "static/script/index.js"
+    ],
+    "zh": {
+      "headline": "零依赖纯 Canvas 复刻 12 关《吃豆人》：位掩码自动画墙与不扎堆的幽灵寻路",
+      "lead": "不用游戏引擎、不切墙体贴图，mumuy/pacman 只靠 426 行自研小引擎 static/script/game.js 和 1116 行关卡逻辑 static/script/index.js，就把 12 张 28×31 迷宫地图、像素缓存、能量豆反转追逃和四只互不撞车的幽灵搬进了浏览器。",
+      "sections": [
+        [
+          "1. 一套极轻量的 Stage-Map-Item 引擎，先把“高刷屏暴走”防住",
+          "打开 static/script/game.js，作者没有引入任何第三方库，而是手写了 Game、Stage、Map、Item 四个构造器。每当浏览器以 120Hz 或 144Hz 刷新时，游戏很容易跑成两倍速，因此 this.start() 在第 330 行专门做了 if(now-timestamp<16) 的帧间隔节流，把逻辑推进稳在每秒 60 帧以内。每个 Stage 管理一组地图（maps）和角色（items），并在全局窗口绑定 keydown 事件时用 's' + _index 做作用域隔离：标题页按回车切到第一关，关卡中按空格把 stage.status 在 1（运行）与 2（暂停）之间切换，结束页再一键重置 _SCORE 和 _LIFE。"
+        ],
+        [
+          "2. 不用贴图怎么画圆角迷宫？4 位邻接码 + getImageData 像素缓存",
+          "很多人做吃豆人会去切一堆拐角图片，而 static/script/index.js 用二维数组 _COIGIG（28 列 × 31 行，0 是路、1 是墙、2 是幽灵出生屋）直接“算”出整座迷宫。第 664–727 行的 map.draw 会检查每个墙格上下左右与对角格子，算出 4 位编码 code = [右, 下, 左, 上]：当编码是 '1100'、'0110'、'0011'、'1001' 时用 context.arc 画四分之一圆弧拐角，其余情况画半格直线。更巧妙的是，地图开启了 cache: true——game.js 只在首帧把迷宫描一遍，立刻用 _context.getImageData(0,0,_.width,_.height) 截成快照；之后每帧只调用 putImageData 贴回静态墙体，把算力留给闪烁的豆子（beans）和移动角色。"
+        ],
+        [
+          "3. 幽灵为什么不扎堆？动态“把队友标成墙”的 BFS 包抄术",
+          "普通寻路教程往往让四只幽灵（_COLOR 定义的红、橙、青、粉）直接用同一套最短路算法，结果四只鬼走着走着就叠成了一团。static/script/index.js 第 852–866 行的处理非常聪明：每次某只正常状态（status == 1）的幽灵走到格子正中心（!this.coord.offset）重新寻路前，都会深拷贝一份临时地图 new_map，把另外三只处于正常状态的幽灵当前坐标临时改成 1（墙），再调用 game.js 第 153 行的广度优先寻路器 map.finder！这样后算的幽灵会自动绕走别的岔路，自然形成左右夹击。同时 finder 还把越界坐标对 x_length / y_length 取模并打上 to.change = 1 标记，连第 14 行的左右传送隧道都能无缝穿行。"
+        ],
+        [
+          "4. 转弯不卡墙与能量豆反转：只在格子中心（offset 为 0）做决策",
+          "街机吃豆人手感好的秘诀叫“预输入转向”。在 index.js 第 980–996 行，玩家按下方向键或 WASD 时并不会立刻硬掰方向，而是先记入 player.control = {orientation}；等主角滑行到下一个格子的中心点（!coord.offset）时，再判断目标格 map.get(coord.x+_COS[dir], coord.y+_SIN[dir]) 是否为空路，通畅就顺滑拐弯。吃到 config['goods'] 里的四颗大能量豆后，所有正常幽灵会被置为 status = 3（虚弱）并倒计时 timeout = 450 帧：此时它们改用 finder(..., start: player.coord, end: this.coord, type: 'next') 朝远离玩家的方向逃窜、变灰闪烁；撞到它们就会变成只剩眼睛的 status = 4，由 BFS 引导自动飞回重生屋 coord {x:12+i, y:14} 复活。"
+        ]
+      ],
+      "takeaways": [
+        "静态矢量轮廓只画一次，用 getImageData/putImageData 做背景快照是 Canvas 2D 最省开销的优化手段之一。",
+        "让每个 NPC 寻路前把同伴坐标临时标成障碍物，只需 5 行代码就能把“一窝蜂追踪”升级成“分路围堵”。",
+        "“预输入缓存 + 格子中心对齐（!coord.offset）”是网格街机游戏保证转向丝滑、不卡墙角的核心手感公式。"
+      ],
+      "quick_start": {
+        "difficulty": "入门友好（会打开 HTML 就能跟着做）",
+        "time_estimate": "45–60 分钟完成 5 步纯网页复刻",
+        "tools": "现代浏览器 + 任意文本编辑器或 AI 编程助手",
+        "run_cmd": "git clone https://github.com/mumuy/pacman && python -m http.server 8000"
+      },
+      "file_map": [
+        [
+          "index.html",
+          "页面壳与 960×640 画布容器",
+          "挂载 <canvas id=\"canvas\" width=\"960\" height=\"640\">，引入样式与 static/script/game.js、index.js。"
+        ],
+        [
+          "static/script/game.js",
+          "426 行零依赖 Canvas 2D 小引擎",
+          "封装 Game、Stage（布景）、Map（网格与 BFS 寻路器 Map.prototype.finder）与 Item（活动角色），并用 16ms 限频稳住高刷屏速度。"
+        ],
+        [
+          "static/script/index.js",
+          "12 关迷宫数据与吃豆人/幽灵玩法",
+          "定义 _COIGIG 12 张 28×31 矩阵地图、四邻域位掩码圆角画墙、eatSound/dieSound 音效及四状态幽灵 AI。"
+        ],
+        [
+          "static/style/index.css",
+          "画布排版与街机面板样式",
+          "控制游戏主面板居中自适应与按空格暂停提示条样式。"
+        ],
+        [
+          "static/font/PressStart2P.ttf",
+          "像素街机字体与音频资源",
+          "加载 PressStart2P 像素字体后才调用 game.init() 启动，配合 eat.mp3 / die.mp3 还原街机反馈。"
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "第 1 步：搭建 960×640 画布与 60fps 节流循环",
+          "goal": "先把单页 HTML 与稳定帧率的主循环跑起来，屏幕能按格子居中画出黑底舞台。",
+          "explanation": "对照 index.html 与 static/script/game.js，先准备一块 960×640 的 Canvas，并在 requestAnimationFrame 里加入 16ms 节流阀，避免高刷显示器让角色飞出地图。",
+          "prompt": "请帮我创建一个单文件 index.html，里面放一个 960×640 的黑色居中 Canvas。用原生 JavaScript 写一个包含 Stage（舞台）、Map（网格）和 Item（角色）的轻量循环框架，在 requestAnimationFrame 中加入至少 16ms 的时间间隔限制来锁住逻辑帧率，并在舞台上预留标题、关卡、结束三个场景切换函数。",
+          "verify": "打开浏览器能看到 960×640 黑色画布居中显示，控制台无报错，且在 120Hz 屏幕上用 console.log 统计每秒渲染帧数稳定在 60 帧左右。"
+        },
+        {
+          "title": "第 2 步：用 28×31 矩阵画圆角迷宫并做像素缓存",
+          "goal": "用纯数据矩阵自动画出带圆角的街机蓝墙，并缓存静态画面提升性能。",
+          "explanation": "参考 static/script/index.js 的 _COIGIG[0] 与 map.draw，用 0 代表走廊、1 代表墙壁、2 代表幽灵屋；根据四邻接与对角格判断画 1/4 圆弧或直线，并用 getImageData/putImageData 缓存首帧。",
+          "prompt": "在刚才的 index.html 中加入一个 28×31 的吃豆人迷宫二维数组（0 为通道，1 为墙壁，2 为中央幽灵屋并留左右两处边界传送口）。编写自动轮廓绘制函数：检测墙格四周连接情况，转角画四分之一圆弧，直墙画线段；同时把首次绘制后的迷宫用 getImageData 缓存起来，后续帧直接 putImageData 重绘。",
+          "verify": "刷新页面后能看到完整的蓝色圆角迷宫、中央带白色入口的幽灵屋与左右缺口通道，且后续帧无需重复遍历 868 个网格。"
+        },
+        {
+          "title": "第 3 步：实现格子中心对齐、预输入转向与吃豆/传送",
+          "goal": "让黄色的吃豆人能张合嘴巴移动，转弯不卡墙角，左右边界能瞬间传送，吃光豆子过关。",
+          "explanation": "按照 game.js 的 position2coord 计算角色离格子中心的偏移 offset，仅在 offset 为 0 时采纳缓存的 WASD/方向键转向；吃掉普通豆加 1 分并把格子改写为 1，吃到四角大能量豆把分数和特效标志点亮。",
+          "prompt": "接着在 index.html 中加入吃豆人主角：用 20px 格子对齐逻辑，玩家按 WASD 或方向键时先存入控制缓存，等主角移动到格子正中心（offset 为 0）且前方不是墙时才转向；穿过左右第 14 行隧道时自动瞬移到另一侧；在所有 0 号通道格生成小豆子，并在四个角落设置闪烁的大能量豆，吃掉后右上角 SCORE 实时累加。",
+          "verify": "用 WASD 或方向键控制吃豆人，提前按拐弯键会在下一个路口自动顺滑拐入；穿过左隧道会从右隧道出来；豆子被吃掉后消失且分数增加。"
+        },
+        {
+          "title": "第 4 步：加入带隧道穿行的 BFS 寻路与四色幽灵围堵",
+          "goal": "让红、橙、青、粉四只幽灵走出中心屋，并且会分头包抄、不会挤在一起。",
+          "explanation": "复刻 game.js 的 Map.prototype.finder 广度优先搜索（支持隧道取模穿行），并在每只幽灵每次算路前，临时把其他正常状态幽灵所在格标记成墙（1），逼迫幽灵寻找不同路径。",
+          "prompt": "请给迷宫加入四只不同颜色（红、橙、青、粉）的幽灵和广度优先搜索（BFS）寻路函数，注意搜索邻格时要支持地图左右边界取模传送。每当正常追击的幽灵到达格子中心时，先复制地图并把另外三只正常幽灵的位置临时标成墙，再调用 BFS 算出通往玩家坐标的第一步方向，从而实现多路包抄。",
+          "verify": "开局后四只幽灵会陆续走出白色门框向吃豆人包抄，在分岔路口能明显看到它们分头绕路而不是全部重合成一个点。"
+        },
+        {
+          "title": "第 5 步：完成能量豆虚弱逃跑、眼珠回屋复活与多关卡循环",
+          "goal": "打通正常→虚弱→被吃变眼珠→复活的完整状态机，并加上生命值与通关/失败页。",
+          "explanation": "对照 index.js 的 status 1/3/4 状态切换：吃到能量豆把幽灵设为虚弱状态 450 帧、变灰闪烁并远离玩家；撞到虚弱幽灵加 10 分并变成只剩眼珠飞回出生屋；撞到正常幽灵扣一条命，按空格暂停。",
+          "prompt": "最后完善幽灵的四状态机与胜负流程：玩家吃到能量豆后，幽灵进入 450 帧虚弱状态（变灰并在最后 80 帧闪烁），改用反向 BFS 远离玩家；此时撞到幽灵得 10 分并使其变为只画眼珠的返回状态，用 BFS 自动飞回出生点复活；若被正常幽灵撞到则生命减 1 并重置位置；补上右侧 SCORE / LEVEL / TIME / 生命图标面板、空格暂停和 2 个不同配色关卡的切换。",
+          "verify": "吃到四角大能量豆后四只幽灵立即变灰四散，追上一只撞击后它只剩一双眼睛飞回中心小屋复活；撞到正常幽灵扣一命，吃光当前关全部豆子会自动切到第二关不同颜色的迷宫。"
+        }
+      ],
+      "pitfalls": [
+        [
+          "高刷新率屏幕上角色和幽灵速度快一倍",
+          "参考 static/script/game.js 第 330 行，在 requestAnimationFrame 回调里记录时间戳，若 now - timestamp < 16 则直接跳过本帧更新，确保游戏统一按 ~60fps 节奏运行。"
+        ],
+        [
+          "按方向键转弯老是撞墙卡住",
+          "不要一收到 keydown 就立刻改 orientation；把指令先存在 control 缓存里，等角色走到格子中心（!coord.offset）且目标方向非墙时再切换方向。"
+        ],
+        [
+          "幽灵过左右隧道时卡在边缘或寻路出错",
+          "参考 game.js 第 178 与 193 行，在地图网格和 BFS 的 _next/next 中遇到越界值 -1 时，用 (x + x_length) % x_length 取模回绕，并标记 change = 1 直接瞬移像素坐标。"
+        ],
+        [
+          "本地直接双击打开 index.html 导致字体或跳转异常",
+          "index.html 头部有按域名判断的防镜像跳转脚本（非 file: 且非 passer-by.com 时触发），本地学习测试建议改用 file:// 打开或删除该跳转脚本，并用 python -m http.server 启动以便加载 PressStart2P.ttf。"
+        ]
+      ]
+    },
+    "en": {
+      "headline": "Zero-Dependency HTML5 Pac-Man: Auto-Tiled Rounded Mazes and Flank-Routing Ghosts",
+      "lead": "Without any game framework or sprite sheets, mumuy/pacman packs 12 28x31 maze levels, ImageData wall caching, power-pellet reversals, and four non-clumping BFS ghosts into a 426-line mini engine (static/script/game.js) and a 1,116-line game script (static/script/index.js).",
+      "sections": [
+        [
+          "1. A Tiny Stage-Map-Item Engine with Built-In 60fps Throttling",
+          "In static/script/game.js, everything runs on four plain constructors: Game, Stage, Map, and Item. Because modern 120Hz or 144Hz monitors would otherwise double the speed of an animation-frame game, this.start() checks if (now - timestamp < 16) before advancing a tick, locking gameplay near 60fps. Each Stage owns its own maps, items, and scoped keyboard listener ('s' + _index) so the title screen, 12 playable levels, and Game Over screen never collide on input."
+        ],
+        [
+          "2. Rounded Arcade Walls Without Sprites: 4-Bit Masks Plus ImageData Caching",
+          "Instead of loading dozens of wall corner tiles, static/script/index.js defines each level in _COIGIG as a 28x31 grid of 0s (corridors), 1s (walls), and 2s (the ghost house). In map.draw, every wall tile inspects its orthogonal and diagonal neighbors to compute a 4-bit edge code [right, down, left, up]. Codes '1100', '0110', '0011', and '1001' stroke quarter-circle arcs, while other walls stroke half-cell lines. Setting cache: true lets game.js draw the maze once on frame 1, snapshot it with _context.getImageData(0, 0, _.width, _.height), and restore it via putImageData on every subsequent frame."
+        ],
+        [
+          "3. Why Ghosts Fan Out Instead of Stacking: Treating Teammates as Walls",
+          "Naive pathfinding tutorials send every ghost down the exact same shortest path, causing all four to overlap into a single dot. In static/script/index.js (lines 852-866), each chasing ghost (status == 1) waits until it hits a tile center (!this.coord.offset), clones map.data into new_map, replaces ghost-house 2s with 0s, and marks every OTHER active ghost's current tile as 1 (a temporary wall) before calling Map.prototype.finder. That simple trick forces trailing ghosts down parallel corridors to flank Pac-Man. The BFS finder also wraps out-of-bounds tunnel coordinates using modulo x_length and flags to.change = 1."
+        ],
+        [
+          "4. Snappy Input Buffering and Power-Pellet State Reversals",
+          "Arcade Pac-Man feels crisp because turns never snag on wall edges. Pressing WASD or Arrow keys stores a requested direction in player.control without forcing an immediate turn; only when !coord.offset is zero at a tile center does the player check map.get(coord.x + _COS[dir], coord.y + _SIN[dir]) and commit the turn. Eating a corner pellet from config['goods'] switches every active ghost to status = 3 (frightened) for 450 frames: ghosts run map.finder from player.coord toward their own coord with type: 'next' to pick random escape tiles and flash grey in the final 80 frames. Colliding with a frightened ghost awards 10 points and switches it to status = 4 (eyes only), routing it back to its spawn tile {x: 12+i, y: 14}."
+        ]
+      ],
+      "takeaways": [
+        "Rendering a procedural vector maze once and caching it with getImageData/putImageData is one of the highest-leverage Canvas 2D optimizations.",
+        "Marking teammate positions as temporary walls right before BFS runs turns clumped enemy pursuit into coordinated flanking in five lines of code.",
+        "Input buffering plus tile-center alignment (!coord.offset) is the secret behind crisp, frustration-free grid arcade controls."
+      ],
+      "quick_start": {
+        "difficulty": "Beginner-friendly (plain HTML + Canvas 2D)",
+        "time_estimate": "45-60 minutes for all 5 progressive prompts",
+        "tools": "Modern browser + text editor or AI coding assistant",
+        "run_cmd": "git clone https://github.com/mumuy/pacman && python -m http.server 8000"
+      },
+      "file_map": [
+        [
+          "index.html",
+          "Page shell and 960x640 canvas host",
+          "Mounts <canvas id=\"canvas\" width=\"960\" height=\"640\"> and loads static/style/index.css, static/script/game.js, and static/script/index.js."
+        ],
+        [
+          "static/script/game.js",
+          "426-line zero-dependency Canvas 2D engine",
+          "Implements Game, Stage, Map (with grid helpers and BFS Map.prototype.finder), Item entities, and a 16ms frame-rate cap."
+        ],
+        [
+          "static/script/index.js",
+          "12 maze configs and Pac-Man / ghost gameplay",
+          "Stores _COIGIG (12 28x31 maps), 4-bit neighbor corner drawing, eatSound/dieSound audio, and the 4-state ghost AI."
+        ],
+        [
+          "static/style/index.css",
+          "Canvas panel and arcade layout styles",
+          "Centers the 960x640 playfield and styles the Space-to-pause info bar."
+        ],
+        [
+          "static/font/PressStart2P.ttf",
+          "Pixel font and arcade sound effects",
+          "Waits for FontFace('PressStart2P') before calling game.init(), paired with eat.mp3 and die.mp3."
+        ]
+      ],
+      "build_steps": [
+        {
+          "title": "Step 1: Build the 960x640 Canvas and 60fps Throttled Stage Loop",
+          "goal": "Render a centered 960x640 black canvas with a throttled animation loop and clean scene switching.",
+          "explanation": "Following index.html and static/script/game.js, create a Game wrapper with Stage objects and a 16ms timestamp guard inside requestAnimationFrame so high-refresh displays run at steady speed.",
+          "prompt": "Create a single-file index.html containing a centered 960x640 black Canvas. Implement a lightweight vanilla JavaScript loop with Stage, Map, and Item constructors, a 16ms minimum delta guard in requestAnimationFrame to lock logic near 60fps, and helper methods to switch cleanly between a start screen, a playable level stage, and a game-over stage.",
+          "verify": "Open index.html in a browser: the 960x640 canvas stays centered with zero console errors, and logging frame ticks per second stays capped around 60fps even on high-refresh monitors."
+        },
+        {
+          "title": "Step 2: Draw Auto-Rounded Maze Walls from a 28x31 Grid and Cache Pixels",
+          "goal": "Render crisp rounded corridor walls straight from a number matrix and cache the static layer.",
+          "explanation": "Mirror _COIGIG[0] and map.draw from static/script/index.js: 0 is walkable path, 1 is wall, 2 is ghost house. Inspect neighbors to draw quarter-circle corners or straight segments, then snapshot with getImageData.",
+          "prompt": "Add a 28x31 Pac-Man maze matrix (0 for corridors, 1 for walls, 2 for the central ghost house, and open side tunnels on row 14) to index.html. Write an auto-tiling wall renderer that checks adjacent and diagonal neighbors to draw quarter-circle arc corners and straight wall lines, then cache the rendered maze once with getImageData and restore it with putImageData each frame.",
+          "verify": "Reload the page and confirm you see a complete blue rounded-corner maze with a white ghost-house gate and open side tunnels, without re-looping through all 868 tiles every frame."
+        },
+        {
+          "title": "Step 3: Add Grid-Aligned Input Buffering, Dots, Power Pellets, and Tunnel Wrap",
+          "goal": "Move a chomping yellow Pac-Man smoothly around corners, wrap across side tunnels, and score dots.",
+          "explanation": "Use position2coord to measure offset from each 20px tile center; apply buffered WASD/Arrow turns only when offset is zero, wrap row-14 out-of-bounds moves across the map width, and increment score on dot pickup.",
+          "prompt": "Add the yellow animated Pac-Man player on 20px grid alignment: buffer WASD and Arrow key directions into player.control and apply the turn only at a tile center (offset == 0) when the target tile is open. Wrap across the opposite edge when exiting the left or right tunnel. Draw small dots on every 0 tile and pulsing power pellets in the four corners, updating a live SCORE counter as Pac-Man eats them.",
+          "verify": "Steer with WASD or Arrow keys: pressing a turn slightly before an intersection glides smoothly into the lane, exiting the left tunnel wraps to the right side, and eaten dots disappear while SCORE increments."
+        },
+        {
+          "title": "Step 4: Implement Tunnel-Aware BFS Pathfinding and Non-Clumping Ghosts",
+          "goal": "Spawn four colored ghosts that exit the center house and flank Pac-Man along separate routes.",
+          "explanation": "Port Map.prototype.finder (BFS with modulo tunnel wrap) from game.js, and before each normal ghost plans its next tile, clone the grid and mark the other active ghosts' coordinates as walls (1).",
+          "prompt": "Add four colored ghosts (red, orange, cyan, pink) and a breadth-first search (BFS) pathfinder supporting modulo wrap-around through the side tunnels. Whenever a chasing ghost reaches a tile center, copy the map, treat the ghost-house tiles (2) as walkable, mark all other active ghosts' current coordinates as walls (1), and step toward the first tile of the BFS path to Pac-Man.",
+          "verify": "Start playing and watch all four ghosts leave the ghost house and split across different corridors instead of stacking onto the exact same path."
+        },
+        {
+          "title": "Step 5: Complete Frightened Escape, Returning Eyes, Lives, and Level Transitions",
+          "goal": "Wire up the full power-pellet reversal loop, returning ghost eyes, lives HUD, pause toggle, and multi-level progression.",
+          "explanation": "Implement the status 1/3/4 transitions from static/script/index.js: power pellets trigger 450 frames of grey flashing escape, colliding awards 10 points and sends eye-only ghosts home via BFS, and clearing all dots advances to a recolored level 2.",
+          "prompt": "Finish the 4-state ghost machine and HUD: eating a corner power pellet turns normal ghosts grey and frightened for 450 frames (flashing during the last 80) while running reverse BFS away from Pac-Man; colliding with a frightened ghost adds 10 points and switches it to an eyes-only return state that routes back to its spawn tile to revive. Colliding with a normal ghost costs 1 life and resets positions. Add the right-side SCORE/LEVEL/TIME/lives HUD, Spacebar pause, and a second differently colored maze when all dots are cleared.",
+          "verify": "Eat a corner power pellet and confirm ghosts turn grey and flee; catch one to see only its eyes fly back to the center house; pause with Space and verify clearing every dot advances to Level 2."
+        }
+      ],
+      "pitfalls": [
+        [
+          "Gameplay runs at 2x speed on 120Hz or 144Hz monitors",
+          "Keep the 16ms timestamp guard from static/script/game.js line 330 inside requestAnimationFrame so logic ticks stay capped around 60fps regardless of display refresh rate."
+        ],
+        [
+          "Pressing a turn key slightly early feels unresponsive or snags on walls",
+          "Store key presses in a control buffer and only switch orientation when !coord.offset is true at a tile center and the destination tile is open."
+        ],
+        [
+          "Ghosts get stuck or crash the BFS queue near side tunnels",
+          "Mirror game.js lines 178 and 193: when neighbor lookup returns -1 out of bounds, wrap coordinates modulo map width/height and mark change = 1 so pixel position teleports across the tunnel."
+        ],
+        [
+          "Hosting the original index.html on another domain triggers a redirect script",
+          "Note that index.html includes a hostname check that redirects after 3-18s if hosted outside passer-by.com (and not file://); remove that snippet when deploying your own fork and serve via python -m http.server for local font loading."
+        ]
+      ]
+    }
   }
 }

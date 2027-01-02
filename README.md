@@ -2,9 +2,9 @@
 
 每天自动发现并整理的**浏览器可玩 AI 代码游戏**索引站，面向游戏开发爱好者：既能直接点开试玩，也重点整理 **GitHub 开源源码** 与 **制作思路/提示词拆解**。
 
-- **已收录可玩游戏**：890 款
-- **含 GitHub 开源源码**：40 款
-- **含制作方法/提示词拆解**：890 款
+- **已收录可玩游戏**：905 款
+- **含 GitHub 开源源码**：47 款
+- **含制作方法/提示词拆解**：905 款
 - **最近更新**：2027-01-02
 - **在线浏览（带检索与多维筛选）**：https://ggyiyi888-ship-it.github.io/ai-game-atlas/
 
@@ -30,18 +30,18 @@
 | **Evenfall: The First Night** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：# EVENFALL: THE FIRST NIGHT **[Download for Windows, part 1](https: | [试玩](https://github.com/RezAIT00/evenfall) · [源码](https://github.com/rezait00/evenfall) · [原帖](https://x.com/RezAIT00/status/2136076932391333959) |
 | **Worm Rider · 沙虫骑士** `开源` | 动作/平台 · Three.js · 纯代码无素材 | 在 Claude Code 中用 10 条渐进式提示词迭代完成：先搭基础物理与沙丘网格，再逐步细化沙虫关节动画、粒子沙尘和镜头震动。 | [试玩](https://github.com/amirmushichge/worm-rider) · [源码](https://github.com/amirmushichge/worm-rider) · [原帖](https://x.com/AmirMushich/status/2119937977426338283) |
 | **Cryptbound Unity 一次成型试作** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：Cryptbound Cryptbound is a third-person dungeon crawler built | [试玩](https://github.com/keijiro/astra-cryptbound) · [源码](https://github.com/keijiro/astra-cryptbound) · [原帖](https://x.com/_kzr/status/2132026125111230725) |
+| **季风 · 捕获之岛** `开源` | 冒险/航海 · WebGL 2 · HTML5 / JS | 作者通过 GPT-6.3 Astra 制作并参加 YC Astra Games 展示，仓库开源并附带完整创作提示词与 MIT 许可。 | [试玩](https://gowtham0992.github.io/monsoon) · [源码](https://github.com/gowtham0992/monsoon) · [原帖](https://x.com/GothamSarves/status/2138436467546595400) |
+| **折纸卡丁车 · 立体书竞速** `开源` | 竞速/物理 · Three.js · WebGL | 作者在 README 标注由 Claude Code 驱动 Opus 5.5 完成，全部赛道地形、车辆与道具均用程序化纸艺效果构建。 | [试玩](https://burakerdemci.com/kagit-kart) · [源码](https://github.com/burakerdemci/kagit-kart) |
 | **Fly-In Kit · 真实街区咖啡豆飞行** `开源` | 竞速/物理 · Three.js · OSM 地理数据 | 用真实地图建筑轮廓数据自动挤出低模城市，再叠加简单易上手的收集-降落玩法循环，是『真实地理数据 + 轻玩法』的绝佳范本。 | [试玩](https://github.com/amirmushichge/fly-in-kit) · [源码](https://github.com/amirmushichge/fly-in-kit) · [原帖](https://x.com/AmirMushich/status/2122421769462284615) |
 | **snack-hole-game** `开源` | 动作/平台 · Three.js | 开源项目（详见 GitHub README）：# Snack Hole [](https://samadipour.github.io/snack-hole-game/) [](h | [试玩](https://samadipour.github.io/snack-hole-game) · [源码](https://github.com/samadipour/snack-hole-game) |
+| **回声 · 最后的信号** `开源` | 解谜/潜行 · HTML5 / JS · WebGL | 作者在 YC Astra Games 与 GitHub 开源源码及提示词，由 GPT-6.3 Astra 构建水淹街区声呐潜行机制。 | [试玩](https://echoes-radio-07.koitos.chatgpt.site) · [源码](https://github.com/builtbydonny/echoes) · [原帖](https://x.com/BuiltByDonny/status/2138135903075717516) |
+| **脂蜡深渊 · 单文件地牢** `开源` | Roguelike/地牢 · HTML5 / JS · 单文件 | 来自开源项目 Single HTML Game Bench，测试 Claude Code Opus 5.5 在一次生成条件下输出完整单文件游戏的能力。 | [试玩](https://chojondocho.github.io/single-html-game-bench/claudecode-opus-5-5-max.html) · [源码](https://github.com/chojondocho/single-html-game-bench) |
 | **Junkyard Titan Unreal 游戏** `开源` | 竞速/物理 · HTML5 / JS | 开源项目（详见 GitHub 仓库）：3.5 小时做出来的 Unreal 游戏，用到 Unreal、Tripo 和 Blender；里面的机器人、汽车和石头都是 Tripo 生成的 | [试玩](https://github.com/anstapnever/junkyard-titan) · [源码](https://github.com/anstapnever/junkyard-titan) · [原帖](https://x.com/anstapnever/status/2132548744600248796) |
 | **Paintfield** `开源` | 其他 · WebGPU | 基于 WebGPU 构建，借助 Claude Opus 5.6 生成核心玩法与场景代码。 | [试玩](https://github.com/loreandlag/paintfield) · [源码](https://github.com/loreandlag/paintfield) · [原帖](https://x.com/LoreAndLag/status/2137360520319750516) |
 | **Monaco Grand Prix · 摩纳哥 F1 竞速** `开源` | 竞速/物理 · Three.js · WebGL2 | 亮点在电影感运镜衔接：先做路径插值镜头俯冲，再无缝切到第一人称座舱视角与 AI 对手车路线追踪。 | [试玩](https://github.com/diegocp01/experiments_and_benchmarks/tree/main/monaco/opus-5.6-max-ultracode) · [源码](https://github.com/diegocp01/experiments_and_benchmarks) · [原帖](https://x.com/diegocabezas01/status/2136085484266766360) |
 | **Living Room Tennis 客厅网球** `开源` | 竞速/物理 · Three.js | 作者公开了制作说明/技术特点：A proof of concept that turns a living room into a tennis court: a projecto | [试玩](https://github.com/egebese/living-room-tennis) · [源码](https://github.com/egebese/living-room-tennis) · [原帖](https://x.com/egebese/status/2133929310671024302) |
 | **大屁股滑板 · 浴室特技** `开源` | 动作/平台 · Three.js · WebGL | 作者用 Opus 5.6 和 Three.js 做了两个独立的弹性部件。可以先让滑板落地时触发一次回弹，再给左右两边设置不同的恢复速度，观察转弯和落地的差别。项目采用 MIT 许可 | [试玩](https://vkhrystych.dev/ideas/big-butt-skateboarding/) · [源码](https://github.com/vkhrystych/big-butt-skateboarding) · [原帖](https://x.com/claudeyslav/status/2136032010581774847) |
 | **Minimal game with procedural graphics in JavaScript/GLSL** `开源` | 动作/平台 · WebGL2 · 纯代码无素材 | 作者公开了制作说明/技术特点：Minimal game with procedural graphics in JavaScript/GLSL | [试玩](https://github.com/westoncb/under-game) · [源码](https://github.com/westoncb/under-game) · [原帖](https://news.ycombinator.com/item?id=18650379) |
-| **海隙 Tidefall** `开源` | RPG/冒险 · HTML5 / JS | 开源项目（详见 GitHub README）：# 海隙 · Tidefall **AI超元域 制作** · 单人 3D 科幻冒险 · 中文配音与字幕 · 支持离线游玩 &gt; 勘测机坠 | [试玩](https://github.com/win4r/Tidefall) · [源码](https://github.com/win4r/tidefall) · [原帖](https://x.com/AISuperDomain/status/2133179750399320086) |
-| **Ashfall · 可破坏竞技场格斗** `开源` | 动作/平台 · Three.js · Godot | 非常稀缺的『同一玩法双引擎对照』仓库：可直接对比 AI 在 Three.js 网页原型和 Godot 正式工程里的架构组织差异。 | [试玩](https://github.com/duolahypercho/ashfall) · [源码](https://github.com/duolahypercho/ashfall) · [原帖](https://x.com/ziwenxu_/status/2135470236703117597) |
-| **Swalpa Adjust · 班加罗尔三轮车飙车** `开源` | 竞速/物理 · Three.js · HTML5 / JS | 用强地域题材包裹经典三线躲避/漂移街机核心循环，开源代码展示了轻量障碍物池化复用与节奏提速曲线。 | [试玩](https://github.com/ritikramuka/roadrash-bangalore) · [源码](https://github.com/ritikramuka/roadrash-bangalore) · [原帖](https://x.com/ritik_ramuka16/status/2136065761630446033) |
-| **Dustline 2D 越野赛车** `开源` | 动作/平台 · Canvas 2D | 开源项目（详见 GitHub README）：# Dustline An endless side-view rally for Windows x64. Cross the me | [试玩](https://github.com/w-ahmad/Dustline) · [源码](https://github.com/w-ahmad/dustline) · [原帖](https://x.com/_waheedahmad/status/2133179434199077363) |
 
 ## 免责声明与移除申请
 
