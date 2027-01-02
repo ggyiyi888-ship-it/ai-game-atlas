@@ -886,6 +886,11 @@ APP_JS = r"""(function () {
     const actions = el('div', 'card-actions');
     const isDemo = String(g.kind || 'game') === 'demo';
     if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatchFull : UI.btnPlayFull, g.play_url));
+    if (g.id) {
+      const detailLink = el('a', 'btn', IS_EN ? 'Game Detail Page →' : '独立详情页 →');
+      detailLink.href = './games/' + encodeURIComponent(String(g.id)) + '.html';
+      actions.appendChild(detailLink);
+    }
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSourceFull, g.repo_url));
     if (g.post_url && g.post_url !== g.play_url) actions.appendChild(makeLink('btn', postButtonLabel(g.post_url), g.post_url));
     els.modalBody.appendChild(actions);
@@ -1433,6 +1438,7 @@ def _render_index_html(
       <div>{html.escape(footer_copy)}</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="./collections/index.html">{html.escape(nav_collections)}</a>
+        <a href="./games/index.html">{html.escape("All Games Directory" if is_en else "全部游戏目录")}</a>
         <a href="./guides/index.html">{html.escape(f_guides)}</a>
         <a href="./about.html">{html.escape(f_about)}</a>
         <a href="./privacy.html">{html.escape(f_privacy)}</a>

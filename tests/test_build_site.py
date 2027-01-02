@@ -279,10 +279,18 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("用 Three.js 写一个霓虹雨夜赛车游戏", zh_guide)
             en_no_switch = en_guide.replace("中文", "")
             self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_no_switch), "Chinese prompt leaked into EN guide!")
-            for rel in ("index.html", "en/index.html", "about.html", "en/about.html", "guides/prompt-game.html", "en/guides/prompt-game.html"):
+            for rel in ("index.html", "en/index.html", "about.html", "en/about.html", "guides/prompt-game.html", "en/guides/prompt-game.html", "games/index.html", "en/games/index.html", "games/prompt-game.html", "en/games/prompt-game.html"):
                 page_html = (docs_dir / rel).read_text(encoding="utf-8")
                 self.assertIn("https://www.googletagmanager.com/gtag/js?id=G-PVL6QMBLYZ", page_html, f"Missing GA4 tag in {rel}")
                 self.assertIn("gtag('config', 'G-PVL6QMBLYZ');", page_html, f"Missing GA4 config in {rel}")
+            en_game_page = (docs_dir / "en/games/prompt-game.html").read_text(encoding="utf-8")
+            self.assertIn('"@type": "VideoGame"', en_game_page)
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_game_page.replace("中文", "")), "Chinese leaked into EN game page!")
+            en_games_dir = (docs_dir / "en/games/index.html").read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"[\u4e00-\u9fff]", en_games_dir.replace("中文", "")), "Chinese leaked into EN games index!")
+            sitemap = (docs_dir / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("<loc>https://xiayxi.com/games/prompt-game.html</loc>", sitemap)
+            self.assertIn("<loc>https://xiayxi.com/en/games/prompt-game.html</loc>", sitemap)
 
 
 if __name__ == "__main__":

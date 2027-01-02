@@ -131,6 +131,8 @@ def _page_shell(
     lang: str = "zh-CN",
     repo_url: str = "https://github.com/ggyiyi888-ship-it/ai-game-atlas",
     css_ver: str = "",
+    og_image: str = "",
+    extra_head: str = "",
 ) -> str:
     is_en = lang.lower().startswith("en")
     eff_css_ver = css_ver or _ACTIVE_CSS_VER
@@ -159,6 +161,12 @@ def _page_shell(
     f_disclaimer = "Disclaimer" if is_en else "免责声明"
 
     og_locale = "en_US" if is_en else "zh_CN"
+    og_img_tags = (
+        f'  <meta property="og:image" content="{html.escape(og_image)}">\n'
+        f'  <meta name="twitter:image" content="{html.escape(og_image)}">\n'
+        if og_image
+        else ""
+    )
 
     return f"""<!doctype html>
 <html lang="{html.escape(lang)}">
@@ -177,7 +185,7 @@ def _page_shell(
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(description)}">
-  <link rel="canonical" href="{html.escape(canonical)}">
+{og_img_tags}{extra_head}  <link rel="canonical" href="{html.escape(canonical)}">
   <link rel="alternate" hreflang="zh-CN" href="{html.escape(alt_zh_url)}">
   <link rel="alternate" hreflang="en" href="{html.escape(alt_en_url)}">
   <link rel="alternate" hreflang="x-default" href="{html.escape(alt_zh_url)}">
@@ -1548,7 +1556,21 @@ def build_seo_and_compliance_pages(
         encoding="utf-8",
     )
 
-    # 4. Custom 404.html to catch legacy domain URLs and guide visitors into active pages
+    # 4. Standalone bilingual game detail pages + directory (/games/<id>.html & /en/games/<id>.html)
+    from scripts.build_game_pages import build_game_detail_pages
+
+    guide_id_set = {Path(zh_p).stem for zh_p, _ in guide_pairs}
+    game_pairs = build_game_detail_pages(
+        active_games=active_games,
+        docs_dir=docs_dir,
+        guide_ids=guide_id_set,
+        page_shell=_page_shell,
+        updated_date=updated_date,
+        repo_url=repo_url,
+        css_ver=css_ver,
+    )
+
+    # 5. Custom 404.html to catch legacy domain URLs and guide visitors into active pages
     not_found_html = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -1597,6 +1619,7 @@ def build_seo_and_compliance_pages(
         ("/disclaimer.html", "/en/disclaimer.html"),
         *col_pairs,
         *guide_pairs,
+        *game_pairs,
     ]
     if has_field:
         url_pairs.append(build_grok5_field.PATHS)
@@ -1634,5 +1657,6 @@ def build_seo_and_compliance_pages(
         "en_guide_count": len(guide_pairs),
         "deep_guide_count": sum(1 for g in os_games[:guide_limit] if str(g["id"]) in deep_zh),
         "collection_count": len(col_pairs),
+        "game_page_count": len(game_pairs),
         "sitemap_urls": len(url_pairs) * 2,
     }

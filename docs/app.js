@@ -541,6 +541,11 @@
     const actions = el('div', 'card-actions');
     const isDemo = String(g.kind || 'game') === 'demo';
     if (g.play_url) actions.appendChild(makeLink('btn btn-primary', isDemo ? UI.btnWatchFull : UI.btnPlayFull, g.play_url));
+    if (g.id) {
+      const detailLink = el('a', 'btn', IS_EN ? 'Game Detail Page →' : '独立详情页 →');
+      detailLink.href = './games/' + encodeURIComponent(String(g.id)) + '.html';
+      actions.appendChild(detailLink);
+    }
     if (g.repo_url) actions.appendChild(makeLink('btn btn-os', UI.btnSourceFull, g.repo_url));
     if (g.post_url && g.post_url !== g.play_url) actions.appendChild(makeLink('btn', postButtonLabel(g.post_url), g.post_url));
     els.modalBody.appendChild(actions);
