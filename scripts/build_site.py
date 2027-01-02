@@ -1219,15 +1219,23 @@ def _render_index_html(
             f'href="./guides/index.html#{slug}">{label} · {title} →</a>'
         )
 
+    inline_games = games[:24]
+    og_image_rel = next(
+        (str(g.get("preview_poster") or g.get("gif") or "") for g in inline_games if g.get("preview_poster") or g.get("gif")),
+        "",
+    ).lstrip("./")
+    og_image_url = f"https://{CUSTOM_DOMAIN}/{og_image_rel}" if og_image_rel else ""
+
     if is_en:
         slim = [
             {k: v for k, v in g.items() if k not in ("title_zh", "summary_zh", "how_it_was_made")}
-            for g in games
+            for g in inline_games
         ]
         inline_json = json.dumps(slim, ensure_ascii=False).replace("</", "<\\/")
         title = "AI Game Atlas · Playable AI-Coded Browser Games & Open-Source Code"
         desc = f"Daily curated playable browser games built with AI coding models, featuring GitHub source code and technical breakdowns. Updated {updated_date}."
         canonical = f"https://{CUSTOM_DOMAIN}/en/"
+        og_locale = "en_US"
         css_href = "../styles.css" + (f"?v={css_ver}" if css_ver else "")
         js_href = "../app.js" + (f"?v={js_ver}" if js_ver else "")
         asset_base = ".."
@@ -1262,10 +1270,11 @@ def _render_index_html(
         footer_copy = "All game rights belong to their original creators. AI Game Atlas is an educational index with short previews and does not host third-party games."
         f_guides, f_about, f_privacy, f_disclaimer = "Source Guides", "About", "Privacy Policy", "Disclaimer"
     else:
-        inline_json = json.dumps(games, ensure_ascii=False).replace("</", "<\\/")
+        inline_json = json.dumps(inline_games, ensure_ascii=False).replace("</", "<\\/")
         title = "AI Game Atlas · AI 代码游戏灵感与学习库"
         desc = f"每日自动收集可玩 AI 代码游戏，聚焦 GitHub 开源源码与制作方法拆解。最近更新 {updated_date}。"
         canonical = f"https://{CUSTOM_DOMAIN}/"
+        og_locale = "zh_CN"
         css_href = "./styles.css" + (f"?v={css_ver}" if css_ver else "")
         js_href = "./app.js" + (f"?v={js_ver}" if js_ver else "")
         asset_base = "."
@@ -1300,6 +1309,24 @@ def _render_index_html(
         footer_copy = "所有游戏与创意版权均归原作者所有；本站仅做学习索引与短时预览，不托管游戏本体。"
         f_guides, f_about, f_privacy, f_disclaimer = "源码拆解专栏", "关于我们", "隐私政策", "免责声明"
 
+    og_image_tags = (
+        f'  <meta property="og:image" content="{html.escape(og_image_url)}">\n'
+        f'  <meta name="twitter:image" content="{html.escape(og_image_url)}">\n'
+        if og_image_url
+        else ""
+    )
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "AI Game Atlas",
+            "url": canonical,
+            "description": desc,
+            "inLanguage": lang,
+        },
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+
     return f"""<!doctype html>
 <html lang="{html.escape(lang)}">
 <head>
@@ -1309,10 +1336,20 @@ def _render_index_html(
   <meta name="description" content="{html.escape(desc)}">
   <meta name="google-site-verification" content="{html.escape(GSC_META_CONTENT)}">
   <meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
-  <link rel="canonical" href="{html.escape(canonical)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(desc)}">
+{og_image_tags}  <link rel="canonical" href="{html.escape(canonical)}">
   <link rel="alternate" hreflang="zh-CN" href="https://{html.escape(CUSTOM_DOMAIN)}/">
   <link rel="alternate" hreflang="en" href="https://{html.escape(CUSTOM_DOMAIN)}/en/">
   <link rel="alternate" hreflang="x-default" href="https://{html.escape(CUSTOM_DOMAIN)}/">
+  <script type="application/ld+json">{json_ld}</script>
 {render_ga4_head_snippet(GA4_MEASUREMENT_ID)}  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="{css_href}">
 </head>

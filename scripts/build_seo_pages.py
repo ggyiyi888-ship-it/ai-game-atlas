@@ -158,6 +158,8 @@ def _page_shell(
     f_privacy = "Privacy Policy" if is_en else "隐私政策"
     f_disclaimer = "Disclaimer" if is_en else "免责声明"
 
+    og_locale = "en_US" if is_en else "zh_CN"
+
     return f"""<!doctype html>
 <html lang="{html.escape(lang)}">
 <head>
@@ -166,6 +168,15 @@ def _page_shell(
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <meta name="google-adsense-account" content="{ADSENSE_CLIENT}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI Game Atlas">
+  <meta property="og:locale" content="{og_locale}">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(description)}">
   <link rel="canonical" href="{html.escape(canonical)}">
   <link rel="alternate" hreflang="zh-CN" href="{html.escape(alt_zh_url)}">
   <link rel="alternate" hreflang="en" href="{html.escape(alt_en_url)}">
@@ -1537,7 +1548,42 @@ def build_seo_and_compliance_pages(
         encoding="utf-8",
     )
 
-    # 4. robots.txt + bilingual hreflang sitemap.xml
+    # 4. Custom 404.html to catch legacy domain URLs and guide visitors into active pages
+    not_found_html = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>页面未找到 · Page Not Found · AI Game Atlas</title>
+  <meta name="robots" content="noindex,follow">
+{render_ga4_head_snippet()}  <style>
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0a0e16; color: #eef3fb; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }}
+    .box {{ max-width: 620px; width: 100%; background: #121826; border: 1px solid #243047; border-radius: 16px; padding: 32px; text-align: center; }}
+    h1 {{ margin: 0 0 10px; font-size: 26px; }}
+    p {{ color: #9fb0c9; line-height: 1.7; margin: 0 0 22px; }}
+    .links {{ display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }}
+    a {{ display: inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; background: #1b263b; color: #eef3fb; border: 1px solid #2f4263; }}
+    a.primary {{ background: #2ee6a6; color: #07131a; border-color: #2ee6a6; }}
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>404 · 页面已迁移或不存在</h1>
+    <p>你访问的链接可能是旧版路径。欢迎直接进入 AI Game Atlas 探索 890+ 款浏览器可玩的 AI 代码游戏与开源源码拆解。<br>This page has moved. Browse playable AI-coded browser games and open-source breakdowns below.</p>
+    <div class="links">
+      <a class="primary" href="{BASE_URL}/">中文首页</a>
+      <a class="primary" href="{BASE_URL}/en/">English Home</a>
+      <a href="{BASE_URL}/collections/max-blade.html">Max Blade 作品库</a>
+      <a href="{BASE_URL}/collections/grok5.html">Grok 5 创意观察</a>
+      <a href="{BASE_URL}/guides/index.html">源码拆解专栏</a>
+    </div>
+  </main>
+</body>
+</html>
+"""
+    (docs_dir / "404.html").write_text(not_found_html, encoding="utf-8")
+
+    # 5. robots.txt + bilingual hreflang sitemap.xml
     (docs_dir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n",
         encoding="utf-8",
