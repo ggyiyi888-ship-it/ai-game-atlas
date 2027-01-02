@@ -40,6 +40,11 @@ PLAYABLE_HOST_HINTS = (
     "huggingface.co",
     "hf.space",
     "rosebud.ai",
+    "opengame.io",
+    "chatgpt.site",
+    "arena.site",
+    "ai.studio",
+    "worldengine.space",
 )
 NON_PLAYABLE_HOSTS = (
     "x.com",
@@ -1080,6 +1085,520 @@ def collect_from_reddit(
     return results, errors
 
 
+def _post_json_fetch(url: str, payload: dict[str, Any], timeout: int = 20) -> str:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={
+            "User-Agent": "ai-game-atlas/1.0 (+https://github.com/ai-game-atlas)",
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def _parse_mcp_tool_json(raw: str) -> dict[str, Any]:
+    text = str(raw or "").strip()
+    if text.startswith("event:") or "\ndata:" in text:
+        for line in text.splitlines():
+            if line.startswith("data:"):
+                candidate = line[5:].strip()
+                if candidate.startswith("{"):
+                    text = candidate
+                    break
+    obj = json.loads(text)
+    if isinstance(obj, dict) and isinstance(obj.get("games"), list):
+        return obj
+    if isinstance(obj, dict) and isinstance(obj.get("result"), dict):
+        content = obj["result"].get("content") or []
+        if content and isinstance(content[0], dict) and content[0].get("text"):
+            inner = json.loads(str(content[0]["text"]))
+            if isinstance(inner, dict):
+                return inner
+    return {}
+
+
+def collect_from_astra_games(
+    mcp_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    post_fetcher: Callable[[str, dict[str, Any]], str] | None = None,
+    limit: int = 60,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not mcp_url:
+        return [], []
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    seen_urls: set[str] = set()
+    sorts = ("newest", "rising", "top") if limit > 80 else ("newest", "rising")
+
+    for idx, sort_mode in enumerate(sorts, 1):
+        if len(results) >= limit:
+            break
+        rpc_body = {
+            "jsonrpc": "2.0",
+            "id": idx,
+            "method": "tools/call",
+            "params": {"name": "list_games", "arguments": {"sort": sort_mode}},
+        }
+        try:
+            if post_fetcher is not None:
+                raw = post_fetcher(mcp_url, rpc_body)
+            elif fetcher is not None:
+                raw = fetcher(f"{mcp_url}?sort={sort_mode}")
+            else:
+                raw = _post_json_fetch(mcp_url, rpc_body)
+            data = _parse_mcp_tool_json(raw)
+        except Exception as exc:
+            errors.append(f"astra_games:{sort_mode}: {exc}")
+            continue
+
+        for g in data.get("games") or []:
+            if len(results) >= limit:
+                break
+            if not isinstance(g, dict):
+                continue
+            if str(g.get("kind") or "game").lower() != "game":
+                continue
+            play_url = normalize_url(g.get("play_url"))
+            if not play_url or play_url in seen_urls:
+                continue
+            seen_urls.add(play_url)
+            repo_url = extract_github_repo(g.get("source_url")) or extract_github_repo(play_url)
+            page_url = normalize_url(g.get("page_url"))
+            x_post_url = normalize_url(g.get("x_post_url"))
+            post_url = x_post_url or page_url
+            extra_links = [page_url] if (x_post_url and page_url and page_url != x_post_url) else []
+            maker = str(g.get("maker") or "").strip()
+            author = maker if (not maker or maker.startswith("@")) else f"@{maker}"
+            author_url = f"https://x.com/{author.lstrip('@')}" if (maker.startswith("@") and " " not in maker) else page_url
+            has_prompt = bool(g.get("has_prompt"))
+            parts = [
+                str(g.get("title") or "").strip(),
+                "Astra Games (YC) browser game",
+                "prompt available" if has_prompt else "",
+                f"page: {page_url}" if page_url else "",
+            ]
+            results.append(
+                {
+                    "title": str(g.get("title") or "").strip() or play_url,
+                    "title_zh": "",
+                    "play_url": play_url,
+                    "repo_url": repo_url,
+                    "post_url": post_url,
+                    "author": author,
+                    "author_url": author_url,
+                    "raw_text": " | ".join(p for p in parts if p),
+                    "video_url": "",
+                    "image_url": str(g.get("thumbnail_url") or "").strip(),
+                    "likes": int(g.get("likes") or 0),
+                    "stars": 0,
+                    "posted_at": "",
+                    "source_channel": "astra_games",
+                    "extra_links": extra_links,
+                    "models_hint": ["GPT-6.3 Astra"],
+                }
+            )
+    return results, errors
+
+
+def _normalize_frontier_model(raw: str) -> str:
+    slug = str(raw or "").strip().lower()
+    if not slug:
+        return "AI 辅助编程"
+    known = {
+        "claude-opus-5.5": "Claude Opus 5.5",
+        "claude-opus-5.6": "Claude Opus 5.6",
+        "claude-fable-5.2": "Claude Fable 5.2",
+        "claude-sonnet-5.5": "Claude Sonnet 5.5",
+        "claude-haiku-5.5": "Claude Haiku 5.5",
+        "gpt-6.3-astra": "GPT-6.3 Astra",
+        "gpt-6.2-astra": "GPT-6.2 Astra",
+        "gpt-6-astra": "GPT-6 Astra",
+        "grok-5": "Grok 5",
+        "grok-4.7": "Grok 4.7",
+        "gemini-4-neon": "Gemini 4 Neon",
+        "gemini-4-helium": "Gemini 4 Helium",
+        "gemini-4-carbon": "Gemini 4 Carbon",
+        "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+        "gemini-4-argon": "Gemini 4 Argon",
+    }
+    if slug in known:
+        return known[slug]
+    tokens = []
+    for part in re.split(r"[-_\s]+", slug):
+        if part == "gpt":
+            tokens.append("GPT")
+        elif part == "glm":
+            tokens.append("GLM")
+        elif part in ("ai", "llm"):
+            tokens.append(part.upper())
+        else:
+            tokens.append(part.capitalize())
+    return " ".join(tokens)
+
+
+def collect_from_frontier_games(
+    yaml_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 250,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not yaml_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    errors: list[str] = []
+    try:
+        import yaml
+
+        raw = fetch(yaml_url)
+        rows = yaml.safe_load(raw) or []
+    except Exception as exc:
+        return [], [f"frontier_games: {exc}"]
+
+    if not isinstance(rows, list):
+        return [], ["frontier_games: unexpected YAML root type"]
+
+    playable_rows = [
+        r for r in rows
+        if isinstance(r, dict) and str(r.get("tier") or "").strip().lower() == "play" and r.get("play_url")
+    ]
+    playable_rows.sort(
+        key=lambda r: (str(r.get("date") or r.get("added") or ""), int(r.get("post_likes") or 0)),
+        reverse=True,
+    )
+
+    seen_urls: set[str] = set()
+    for row in playable_rows:
+        if len(results) >= limit:
+            break
+        play_url = normalize_url(row.get("play_url"))
+        if not play_url or play_url in seen_urls:
+            continue
+        seen_urls.add(play_url)
+        repo_url = extract_github_repo(row.get("repo_url")) or extract_github_repo(play_url)
+        post_url = normalize_url(row.get("post_url") or row.get("credits_url") or "")
+        prompt_url = normalize_url(row.get("prompt_url") or "")
+        extra_links = [prompt_url] if (prompt_url and prompt_url not in (play_url, repo_url, post_url)) else []
+        handle = str(row.get("creator_handle") or row.get("creator_name") or "").strip()
+        author = handle if (not handle or handle.startswith("@")) else f"@{handle}"
+        author_url = f"https://x.com/{author.lstrip('@')}" if (author and " " not in author) else ""
+        post_video = str(row.get("post_video") or "").strip()
+        video_url = post_video if ".mp4" in post_video.lower() else ""
+        model_label = _normalize_frontier_model(str(row.get("model") or ""))
+        parts = [
+            str(row.get("description") or "").strip(),
+            f"Controls: {row['controls']}" if row.get("controls") else "",
+            str(row.get("model_evidence") or "").strip(),
+            f"Engine: {row['engine']}" if row.get("engine") else "",
+            f"Genre: {row['genre']}" if row.get("genre") else "",
+            f"Prompt: {prompt_url}" if prompt_url else "",
+        ]
+        results.append(
+            {
+                "title": str(row.get("title") or "").strip() or play_url,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": repo_url,
+                "post_url": post_url,
+                "author": author,
+                "author_url": author_url,
+                "raw_text": " | ".join(p for p in parts if p),
+                "video_url": video_url,
+                "image_url": "",
+                "likes": int(row.get("post_likes") or 0),
+                "stars": 0,
+                "posted_at": str(row.get("date") or row.get("added") or "")[:10],
+                "source_channel": "frontier_games",
+                "extra_links": extra_links,
+                "models_hint": [model_label],
+            }
+        )
+    return results, errors
+
+
+def _extract_models_from_text(text: str) -> list[str]:
+    low = str(text or "").lower()
+    found: list[str] = []
+    checks = [
+        ("claude", "Claude"),
+        ("gpt", "GPT / Codex"),
+        ("codex", "GPT / Codex"),
+        ("chatgpt", "GPT / Codex"),
+        ("astra", "GPT-6.3 Astra"),
+        ("gemini", "Gemini"),
+        ("grok", "Grok"),
+        ("cursor", "Cursor"),
+        ("antigravity", "Antigravity"),
+    ]
+    for tok, label in checks:
+        if tok in low and label not in found:
+            found.append(label)
+    return found or ["AI 辅助编程"]
+
+
+def collect_from_vibejam(
+    json_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 1500,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not json_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    try:
+        rows = json.loads(fetch(json_url))
+    except Exception as exc:
+        return [], [f"vibejam: {exc}"]
+
+    if not isinstance(rows, list):
+        return [], ["vibejam: unexpected JSON root type"]
+
+    valid_rows = [
+        r for r in rows
+        if isinstance(r, dict)
+        and r.get("is_up") is True
+        and str(r.get("ai_written") or "").strip().lower() == "yes"
+        and str(r.get("free_web_accessible") or "").strip().lower() == "yes"
+        and r.get("game_url")
+    ]
+    valid_rows.sort(
+        key=lambda r: (bool(str(r.get("made_with") or "").strip()), str(r.get("timestamp") or "")),
+        reverse=True,
+    )
+
+    seen_urls: set[str] = set()
+    for row in valid_rows:
+        if len(results) >= limit:
+            break
+        play_url = normalize_url(row.get("game_url"))
+        if not play_url or play_url in seen_urls:
+            continue
+        seen_urls.add(play_url)
+        repo_url = extract_github_repo(play_url)
+        raw_handle = str(row.get("x_username") or "").strip().lstrip("@")
+        clean_handle = re.sub(r"[^A-Za-z0-9_]", "", raw_handle)
+        author = f"@{clean_handle}" if clean_handle else ""
+        author_url = f"https://x.com/{clean_handle}" if clean_handle else ""
+        made_with = str(row.get("made_with") or "").strip()
+        engine = str(row.get("engine") or "").strip()
+        parts = [
+            str(row.get("pitch") or "").strip(),
+            f"Inspiration: {row['inspiration']}" if row.get("inspiration") else "",
+            f"Made with: {made_with}" if made_with else "",
+            f"Engine: {engine}" if engine else "",
+            f"Genre: {row['genre']}" if row.get("genre") else "",
+            "Vibe Jam competition entry",
+        ]
+        results.append(
+            {
+                "title": str(row.get("game_name") or "").strip() or play_url,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": repo_url,
+                "post_url": author_url,
+                "author": author,
+                "author_url": author_url,
+                "raw_text": " | ".join(p for p in parts if p),
+                "video_url": "",
+                "image_url": "",
+                "likes": 0,
+                "stars": 0,
+                "posted_at": str(row.get("timestamp") or "")[:10],
+                "source_channel": "vibejam",
+                "extra_links": [],
+                "models_hint": _extract_models_from_text(made_with),
+            }
+        )
+    return results, []
+
+
+def collect_from_opengame(
+    opengame_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 140,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not opengame_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    try:
+        raw = fetch(opengame_url)
+    except Exception as exc:
+        return [], [f"opengame: {exc}"]
+
+    base = opengame_url.rstrip("/")
+    seen_urls: set[str] = set()
+
+    # Pass 1: Grid game cards (<a class="og-case" ... href="/@user/slug">...</a>)
+    for m in re.finditer(r'<a\b[^>]*class="[^"]*og-case[^"]*"[^>]*>.*?</a>', raw, flags=re.S | re.I):
+        if len(results) >= limit:
+            break
+        block = m.group(0)
+        hm = re.search(r'href="(/@([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+))"', block)
+        if not hm:
+            continue
+        rel_path, user, slug = hm.group(1), hm.group(2), hm.group(3)
+        # Max Blade has its own dedicated verified creator pipeline (specs/maxblade.md)
+        if user.lower() == "maxblade":
+            continue
+        play_url = normalize_url(f"{base}{rel_path}")
+        if not play_url or play_url in seen_urls:
+            continue
+        seen_urls.add(play_url)
+        tm = re.search(r'data-admin-title="([^"]+)"', block)
+        title = html.unescape(tm.group(1)).strip() if tm else slug.replace("-", " ").title()
+        cm = re.search(r'data-clip="(https://[^"]+\.mp4[^"]*)"', block)
+        video_url = html.unescape(cm.group(1)).strip() if cm else ""
+        im = re.search(r'/_next/image\?url=([^&"\s]+)', block)
+        image_url = urllib.parse.unquote(im.group(1)) if im else ""
+        bm = re.search(r'<span[^>]*class="[^"]*og-badge__label[^"]*"[^>]*>([^<]+)</span>', block)
+        badge = html.unescape(bm.group(1)).strip() if bm else ""
+        parts = [f"OpenGame browser game by @{user}: {title}", f"Genre: {badge}" if badge else ""]
+        results.append(
+            {
+                "title": title,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": None,
+                "post_url": play_url,
+                "author": f"@{user}",
+                "author_url": f"{base}/@{user}",
+                "raw_text": " | ".join(p for p in parts if p),
+                "video_url": video_url,
+                "image_url": image_url,
+                "likes": 20,
+                "stars": 0,
+                "posted_at": "",
+                "source_channel": "opengame",
+                "extra_links": [],
+                "models_hint": ["AI 辅助编程"],
+            }
+        )
+
+    # Pass 2: Spotlight hero entries embedded in Next.js RSC payload
+    unescaped = raw.replace('\\"', '"')
+    for m in re.finditer(r'"href":"(/@([a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+))"[^}]{0,220}?"title":"([^"]+)"', unescaped):
+        if len(results) >= limit:
+            break
+        rel_path, user, slug, raw_title = m.group(1), m.group(2), m.group(3), m.group(4)
+        if user.lower() == "maxblade":
+            continue
+        play_url = normalize_url(f"{base}{rel_path}")
+        if not play_url or play_url in seen_urls:
+            continue
+        seen_urls.add(play_url)
+        window = unescaped[max(0, m.start() - 500) : m.end() + 400]
+        vm = re.search(r'(https://media\.opengamesandbox\.com/[^"\s\\]+\.mp4)', window)
+        pm = re.search(r'(https://media\.opengamesandbox\.com/[^"\s\\]+poster[^"\s\\]*\.jpg)', window)
+        plays_m = re.search(r'"plays":(\d+)', window)
+        plays_cnt = int(plays_m.group(1)) if plays_m else 0
+        title = html.unescape(raw_title).strip() or slug.replace("-", " ").title()
+        results.append(
+            {
+                "title": title,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": None,
+                "post_url": play_url,
+                "author": f"@{user}",
+                "author_url": f"{base}/@{user}",
+                "raw_text": f"OpenGame featured browser game by @{user}: {title}" + (f" ({plays_cnt} plays)" if plays_cnt else ""),
+                "video_url": vm.group(1) if vm else "",
+                "image_url": pm.group(1) if pm else "",
+                "likes": max(20, min(5000, plays_cnt // 10)) if plays_cnt else 20,
+                "stars": 0,
+                "posted_at": "",
+                "source_channel": "opengame",
+                "extra_links": [],
+                "models_hint": ["AI 辅助编程"],
+            }
+        )
+    return results, []
+
+
+def collect_from_roamhere(
+    news_url: str,
+    fetcher: Callable[[str], str] | None = None,
+    limit: int = 200,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    if not news_url:
+        return [], []
+    fetch = fetcher or default_http_fetch
+    results: list[dict[str, Any]] = []
+    try:
+        raw = fetch(news_url)
+    except Exception as exc:
+        return [], [f"roamhere: {exc}"]
+
+    seen_urls: set[str] = set()
+    for m in re.finditer(r'<li\s+class="story[^"]*"[^>]*>.*?</li>', raw, flags=re.S | re.I):
+        if len(results) >= limit:
+            break
+        block = m.group(0)
+        em = (
+            re.search(r'<a\b[^>]*class="[^"]*\benter\b[^"]*"[^>]*href="(https?://[^"]+)"', block, flags=re.I)
+            or re.search(r'<a\b[^>]*href="(https?://[^"]+)"[^>]*class="[^"]*\benter\b[^"]*"', block, flags=re.I)
+        )
+        if not em:
+            continue
+        play_url = normalize_url(html.unescape(em.group(1)))
+        if not play_url or play_url in seen_urls:
+            continue
+        seen_urls.add(play_url)
+
+        h3_m = re.search(r"<h3>(.*?)</h3>", block, flags=re.S | re.I)
+        headline = html.unescape(re.sub(r"<[^>]+>", "", h3_m.group(1))).strip() if h3_m else ""
+        from_m = re.search(r'<p\s+class="from">(.*?)</p>', block, flags=re.S | re.I)
+        from_html = from_m.group(1) if from_m else ""
+        from_plain = html.unescape(re.sub(r"<[^>]+>", "", from_html)).strip()
+        title = from_plain.split("·")[0].strip() if "·" in from_plain else (headline or play_url)
+        if not title:
+            title = headline or play_url
+
+        xm = re.search(r'href="(https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/\d+[^"]*)"', block, flags=re.I)
+        post_url = normalize_url(html.unescape(xm.group(1))) if xm else news_url
+        author = f"@{xm.group(2)}" if xm else ""
+        author_url = f"https://x.com/{xm.group(2)}" if xm else ""
+
+        tm = re.search(r'<time\s+datetime="(\d{4}-\d{2}-\d{2})"', block, flags=re.I)
+        posted_at = tm.group(1) if tm else ""
+
+        im = re.search(r'<img\b[^>]*src="([^"]+)"', block, flags=re.I)
+        image_url = urllib.parse.urljoin(news_url, html.unescape(im.group(1))) if im else ""
+
+        place_m = re.search(r'<p\s+class="when">.*?<b>(.*?)</b>', block, flags=re.S | re.I)
+        place = html.unescape(re.sub(r"<[^>]+>", "", place_m.group(1))).strip() if place_m else ""
+        desc_m = re.search(r"</h3>\s*<p>(.*?)</p>", block, flags=re.S | re.I)
+        desc = html.unescape(re.sub(r"<[^>]+>", "", desc_m.group(1))).strip() if desc_m else ""
+
+        parts = [headline, desc, f"Place: {place}" if place else "", "Roam Here open-world browser game"]
+        results.append(
+            {
+                "title": title,
+                "title_zh": "",
+                "play_url": play_url,
+                "repo_url": extract_github_repo(play_url),
+                "post_url": post_url,
+                "author": author,
+                "author_url": author_url,
+                "raw_text": " | ".join(p for p in parts if p),
+                "video_url": "",
+                "image_url": image_url,
+                "likes": 15,
+                "stars": 0,
+                "posted_at": posted_at,
+                "source_channel": "roamhere",
+                "extra_links": [],
+                "models_hint": ["AI 辅助编程"],
+            }
+        )
+    return results, []
+
+
 def collect_public_candidates(
     sources_cfg: dict[str, Any],
     queries_cfg: dict[str, Any],
@@ -1096,6 +1615,11 @@ def collect_public_candidates(
     devin_limit = 35 if bootstrap else 20
     hf_per_q = 15 if bootstrap else 10
     reddit_per_f = 20 if bootstrap else 12
+    astra_limit = 120 if bootstrap else 60
+    frontier_limit = 385 if bootstrap else 250
+    vibejam_limit = 1500 if bootstrap else 1500
+    opengame_limit = 160 if bootstrap else 140
+    roamhere_limit = 250 if bootstrap else 200
 
     source_jobs: list[tuple[str, Callable[[], tuple[list[dict[str, Any]], list[str]]]]] = [
         ("cc0", lambda: collect_from_cc0_lists(sources_cfg.get("cc0_lists") or [], fetcher=fetcher, limit_per_list=cc0_limit)),
@@ -1108,6 +1632,11 @@ def collect_public_candidates(
         ("devin_arcade", lambda: collect_from_devin_arcade(str(sources_cfg.get("devin_arcade_sitemap_url") or ""), fetcher=fetcher, limit=devin_limit)),
         ("hf_spaces", lambda: collect_from_hf_spaces(sources_cfg.get("hf_space_queries") or [], fetcher=fetcher, limit_per_query=hf_per_q)),
         ("reddit", lambda: collect_from_reddit(sources_cfg.get("reddit_feeds") or [], fetcher=fetcher, limit_per_feed=reddit_per_f)),
+        ("astra_games", lambda: collect_from_astra_games(str(sources_cfg.get("astra_games_mcp_url") or ""), fetcher=fetcher, limit=astra_limit)),
+        ("frontier_games", lambda: collect_from_frontier_games(str(sources_cfg.get("frontier_games_yaml_url") or ""), fetcher=fetcher, limit=frontier_limit)),
+        ("vibejam", lambda: collect_from_vibejam(str(sources_cfg.get("vibejam_json_url") or ""), fetcher=fetcher, limit=vibejam_limit)),
+        ("opengame", lambda: collect_from_opengame(str(sources_cfg.get("opengame_url") or ""), fetcher=fetcher, limit=opengame_limit)),
+        ("roamhere", lambda: collect_from_roamhere(str(sources_cfg.get("roamhere_news_url") or ""), fetcher=fetcher, limit=roamhere_limit)),
     ]
 
     results_map: dict[str, tuple[list[dict[str, Any]], list[str]]] = {}
@@ -1142,6 +1671,11 @@ def collect_public_candidates(
         "devin_arcade_found": len(results_map["devin_arcade"][0]),
         "hf_spaces_found": len(results_map["hf_spaces"][0]),
         "reddit_found": len(results_map["reddit"][0]),
+        "astra_games_found": len(results_map["astra_games"][0]),
+        "frontier_games_found": len(results_map["frontier_games"][0]),
+        "vibejam_found": len(results_map["vibejam"][0]),
+        "opengame_found": len(results_map["opengame"][0]),
+        "roamhere_found": len(results_map["roamhere"][0]),
         "total_found": len(combined),
         "errors": all_errors,
     }

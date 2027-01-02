@@ -301,7 +301,7 @@ def run_collect_stage(
         )
         print(f"[stage1] X done: status={x_report.get('status')} found={len(x_items)} msg={x_report.get('message','')}", file=sys.stderr, flush=True)
 
-    print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn + Patch.gg + Websim + Devin Arcade + HF Spaces + Reddit)...", file=sys.stderr, flush=True)
+    print("[stage1] collecting public sources (CC0 + GitHub + Show HN + itch.io + Spawn + Patch.gg + Websim + Devin Arcade + HF Spaces + Reddit + Astra Games + Frontier Games + Vibe Jam + OpenGame + Roam Here)...", file=sys.stderr, flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         creator = pool.submit(collect_maxblade, root)
         showcase = pool.submit(_showcase_review, root)
@@ -329,7 +329,9 @@ def run_collect_stage(
         f"hn={pub_report.get('show_hn_found')} itch={pub_report.get('itch_found')} spawn={pub_report.get('spawn_found')} "
         f"patch={pub_report.get('patch_gg_found')} websim={pub_report.get('websim_found')} "
         f"devin={pub_report.get('devin_arcade_found')} hf={pub_report.get('hf_spaces_found')} "
-        f"reddit={pub_report.get('reddit_found')} errs={len(pub_report.get('errors',[]))}",
+        f"reddit={pub_report.get('reddit_found')} astra={pub_report.get('astra_games_found')} "
+        f"frontier={pub_report.get('frontier_games_found')} vibejam={pub_report.get('vibejam_found')} "
+        f"og={pub_report.get('opengame_found')} roam={pub_report.get('roamhere_found')} errs={len(pub_report.get('errors',[]))}",
         file=sys.stderr,
         flush=True,
     )

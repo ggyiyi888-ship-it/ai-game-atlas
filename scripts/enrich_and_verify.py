@@ -165,7 +165,10 @@ def passes_quality_gate(
     if repo_url:
         return True, "open_source"
     src = str(candidate.get("source_channel") or "")
-    if src.startswith("itch:") or src in ("spawn", "patch_gg", "devin_arcade", "hf_spaces"):
+    if src.startswith("itch:") or src in (
+        "spawn", "patch_gg", "devin_arcade", "hf_spaces",
+        "astra_games", "frontier_games", "vibejam", "opengame", "roamhere",
+    ):
         return True, "curated_platform"
     if src.startswith("reddit:") and likes >= 1:
         return True, "reddit_playable"
@@ -252,6 +255,16 @@ def _source_family(c: dict[str, Any]) -> str:
         return "devin_arcade"
     if sc == "hf_spaces":
         return "hf_spaces"
+    if sc == "astra_games":
+        return "astra_games"
+    if sc == "frontier_games":
+        return "frontier_games"
+    if sc == "vibejam":
+        return "vibejam"
+    if sc == "opengame":
+        return "opengame"
+    if sc == "roamhere":
+        return "roamhere"
     if sc.startswith("reddit"):
         return "reddit"
     return "cc0"
@@ -265,7 +278,11 @@ def _stratify_by_source(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for fam in buckets:
         buckets[fam].sort(key=_priority_score, reverse=True)
     # Round-robin across sources so every platform contributes fairly each day
-    order = ["x", "github", "patch_gg", "websim", "devin_arcade", "hf_spaces", "reddit", "show_hn", "itch", "spawn", "cc0"]
+    order = [
+        "x", "astra_games", "frontier_games", "github", "opengame",
+        "patch_gg", "websim", "devin_arcade", "vibejam", "roamhere",
+        "hf_spaces", "reddit", "show_hn", "itch", "spawn", "cc0",
+    ]
     keys = [k for k in order if k in buckets] + [k for k in buckets if k not in order]
     out: list[dict[str, Any]] = []
     idx = 0

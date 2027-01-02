@@ -40,6 +40,12 @@
   };
 
   const SOURCE_EN_MAP = {
+    'Max Blade': 'Max Blade',
+    'Astra Games': 'Astra Games',
+    'Frontier Games': 'Frontier Games',
+    'Vibe Jam': 'Vibe Jam',
+    'OpenGame': 'OpenGame',
+    'Roam Here': 'Roam Here',
     'X / AI 榜单': 'X / AI Showcase',
     'GitHub 开源': 'GitHub OSS',
     'Show HN': 'Show HN',
@@ -235,6 +241,11 @@
   function sourceBucket(g) {
     const sc = String(g.source_channel || '').toLowerCase();
     if (sc === 'maxblade' || g.id === 'the-dukes-lawn') return 'Max Blade';
+    if (sc === 'astra_games') return 'Astra Games';
+    if (sc === 'frontier_games') return 'Frontier Games';
+    if (sc === 'vibejam') return 'Vibe Jam';
+    if (sc === 'opengame') return 'OpenGame';
+    if (sc === 'roamhere') return 'Roam Here';
     if (sc.startsWith('x_') || sc.startsWith('cc0:')) return 'X / AI 榜单';
     if (sc.startsWith('github')) return 'GitHub 开源';
     if (sc === 'show_hn') return 'Show HN';
@@ -258,6 +269,9 @@
     if (u.includes('patch.gg/')) return IS_EN ? 'Patch.gg' : 'Patch 页';
     if (u.includes('websim.com/')) return IS_EN ? 'Websim' : 'Websim 页';
     if (u.includes('devinarcade.com/')) return IS_EN ? 'Devin Arcade' : 'Devin 页';
+    if (u.includes('astra-games.ycombinator.com/')) return IS_EN ? 'Astra Games' : 'Astra 页';
+    if (u.includes('opengame.io/')) return IS_EN ? 'OpenGame' : 'OpenGame 页';
+    if (u.includes('roamhere.org/')) return IS_EN ? 'Roam Here' : 'Roam 页';
     if (u.includes('huggingface.co/spaces/')) return IS_EN ? 'HF Space' : 'HF 源码';
     return IS_EN ? 'Post' : '原帖';
   }

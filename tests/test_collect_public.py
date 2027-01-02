@@ -1,15 +1,20 @@
 import json
 import unittest
 from scripts.collect_public import (
+    collect_from_astra_games,
     collect_from_cc0_lists,
     collect_from_devin_arcade,
+    collect_from_frontier_games,
     collect_from_github_search,
     collect_from_hf_spaces,
     collect_from_itch_rss,
+    collect_from_opengame,
     collect_from_patch_gg,
     collect_from_reddit,
+    collect_from_roamhere,
     collect_from_show_hn,
     collect_from_spawn,
+    collect_from_vibejam,
     collect_from_websim,
     collect_public_candidates,
 )
@@ -403,6 +408,164 @@ class TestCollectPublic(unittest.TestCase):
         self.assertEqual(items[0]["video_url"], "https://v.redd.it/xyz123/DASH_720.mp4")
         self.assertEqual(items[0]["post_url"], "https://www.reddit.com/r/threejs/comments/abc/flight_game/")
         self.assertEqual(items[0]["source_channel"], "reddit:threejs")
+
+    def test_collect_from_astra_games_parses_mcp_and_filters_games(self):
+        mcp_resp = json.dumps(
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "result": {
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": json.dumps(
+                                {
+                                    "games": [
+                                        {
+                                            "id": 3908,
+                                            "title": "Hogwarts",
+                                            "kind": "game",
+                                            "maker": "Aryan Bedi",
+                                            "likes": 16,
+                                            "has_prompt": True,
+                                            "page_url": "https://astra-games.ycombinator.com/g/hogwarts-30k",
+                                            "play_url": "https://hogwarts-first-flight.vercel.app/",
+                                            "x_post_url": "https://x.com/aryan/status/123",
+                                            "source_url": "https://github.com/aryanbedi19/harry-potter-game",
+                                            "thumbnail_url": "https://astra-games.ycombinator.com/thumbnails/3908",
+                                        },
+                                        {
+                                            "id": 3909,
+                                            "title": "A 3D Video",
+                                            "kind": "video",
+                                            "maker": "Bob",
+                                            "play_url": "https://example.com/v",
+                                        },
+                                    ]
+                                }
+                            ),
+                        }
+                    ]
+                },
+            }
+        )
+        items, errs = collect_from_astra_games(
+            "https://astra-games.ycombinator.com/mcp/public",
+            post_fetcher=lambda u, body: mcp_resp,
+            limit=10,
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source_channel"], "astra_games")
+        self.assertEqual(items[0]["play_url"], "https://hogwarts-first-flight.vercel.app")
+        self.assertEqual(items[0]["repo_url"], "https://github.com/aryanbedi19/harry-potter-game")
+        self.assertEqual(items[0]["post_url"], "https://x.com/aryan/status/123")
+        self.assertIn("prompt available", items[0]["raw_text"])
+
+    def test_collect_from_frontier_games_filters_play_tier_and_extracts_meta(self):
+        yaml_sample = """
+- id: out-of-the-box
+  title: Out of the Box
+  model: claude-opus-5.5
+  tier: play
+  creator_name: tanuu5
+  date: '2026-09-26'
+  play_url: https://tanuu5.github.io/out-of-the-box/
+  repo_url: https://github.com/tanuu5/out-of-the-box
+  prompt_url: https://github.com/tanuu5/out-of-the-box#prompt
+  engine: Three.js
+  genre: Stealth
+  description: Stealth lab game.
+  post_likes: 88
+- id: watch-only
+  title: Watch Only Demo
+  model: grok-5
+  tier: watch
+  play_url: https://example.com/watch
+"""
+        items, errs = collect_from_frontier_games(
+            "https://raw.githubusercontent.com/theolundqvist/frontier-games/main/data/games.yaml",
+            fetcher=lambda u: yaml_sample,
+            limit=10,
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source_channel"], "frontier_games")
+        self.assertEqual(items[0]["models_hint"], ["Claude Opus 5.5"])
+        self.assertEqual(items[0]["repo_url"], "https://github.com/tanuu5/out-of-the-box")
+        self.assertEqual(items[0]["likes"], 88)
+
+    def test_collect_from_vibejam_filters_up_free_ai_entries(self):
+        payload = json.dumps(
+            [
+                {
+                    "timestamp": "2026-04-02T19:36:34+00:00",
+                    "x_username": "@op__nico",
+                    "game_name": "Slay the Spore",
+                    "made_with": "Gemini 3.1 and Codex",
+                    "game_url": "https://slaythespore.netlify.app",
+                    "pitch": "Slay the Spire meets Spore",
+                    "genre": "Strategy",
+                    "ai_written": "Yes",
+                    "free_web_accessible": "Yes",
+                    "engine": "ThreeJS",
+                    "is_up": True,
+                },
+                {
+                    "timestamp": "2026-04-02T19:36:34+00:00",
+                    "game_name": "Offline Game",
+                    "game_url": "https://offline.example.com",
+                    "ai_written": "Yes",
+                    "free_web_accessible": "Yes",
+                    "is_up": False,
+                },
+            ]
+        )
+        items, errs = collect_from_vibejam("https://vibejam.com/2026/games.json", fetcher=lambda u: payload, limit=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source_channel"], "vibejam")
+        self.assertEqual(items[0]["play_url"], "https://slaythespore.netlify.app")
+        self.assertEqual(items[0]["author"], "@op__nico")
+        self.assertIn("Gemini", items[0]["models_hint"])
+
+    def test_collect_from_opengame_parses_cards_and_skips_maxblade(self):
+        html_sample = (
+            '<a class="og-case" data-admin-title="Howdy, Mr. Bug" href="/@yukajii/howdy-mr-bug">'
+            '<span class="og-case__box" data-clip="https://media.opengamesandbox.com/a/hover.mp4">'
+            '<img srcSet="/_next/image?url=https%3A%2F%2Fmedia.opengamesandbox.com%2Fa%2Fstill.jpg&amp;w=384"/>'
+            '<span class="og-badge__label">Tower defense</span></span></a>'
+            '<a class="og-case" data-admin-title="Mayday" href="/@maxblade/mayday">'
+            '<span class="og-case__box" data-clip="https://media.opengamesandbox.com/b/hover.mp4"></span></a>'
+        )
+        items, errs = collect_from_opengame("https://opengame.io/", fetcher=lambda u: html_sample, limit=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source_channel"], "opengame")
+        self.assertEqual(items[0]["play_url"], "https://opengame.io/@yukajii/howdy-mr-bug")
+        self.assertEqual(items[0]["video_url"], "https://media.opengamesandbox.com/a/hover.mp4")
+        self.assertEqual(items[0]["image_url"], "https://media.opengamesandbox.com/a/still.jpg")
+
+    def test_collect_from_roamhere_extracts_playable_stories_only(self):
+        html_sample = (
+            '<li class="story story-normal">'
+            '<a class="shot" href="./#/minga"><img src="shots/minga.webp"></a>'
+            '<div class="words"><p class="when"><b>Munich</b> <time datetime="2027-01-02">2 Jan</time></p>'
+            '<h3>A pigeon over Munich</h3><p>Fly over Munich.</p>'
+            '<p class="from">Minga · <a href="https://x.com/agilofingr/status/2139002457581600890">On X</a></p>'
+            '<div class="go"><a class="enter" href="https://minga.city/" data-game="">Get in</a></div></div></li>'
+            '<li class="story brief"><div class="words"><h3>No direct play link</h3></div></li>'
+        )
+        items, errs = collect_from_roamhere("https://roamhere.org/news", fetcher=lambda u: html_sample, limit=10)
+        self.assertEqual(errs, [])
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source_channel"], "roamhere")
+        self.assertEqual(items[0]["title"], "Minga")
+        self.assertEqual(items[0]["play_url"], "https://minga.city")
+        self.assertEqual(items[0]["post_url"], "https://x.com/agilofingr/status/2139002457581600890")
+        self.assertEqual(items[0]["author"], "@agilofingr")
+        self.assertEqual(items[0]["image_url"], "https://roamhere.org/shots/minga.webp")
+        self.assertEqual(items[0]["posted_at"], "2027-01-02")
 
 
 if __name__ == "__main__":

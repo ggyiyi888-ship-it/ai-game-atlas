@@ -101,6 +101,11 @@
   "patch_url": "https://patch.gg/",
   "websim_feed_url": "https://websim.com/api/v1/feed/trending?limit=40",
   "devin_arcade_sitemap_url": "https://devinarcade.com/sitemap.xml",
+  "astra_games_mcp_url": "https://astra-games.ycombinator.com/mcp/public",
+  "frontier_games_yaml_url": "https://raw.githubusercontent.com/theolundqvist/frontier-games/main/data/games.yaml",
+  "vibejam_json_url": "https://vibejam.com/2026/games.json",
+  "opengame_url": "https://opengame.io/",
+  "roamhere_news_url": "https://roamhere.org/news",
   "hf_space_queries": [
     "browser game",
     "3d game",
@@ -148,7 +153,12 @@
     "devinarcade.com",
     "huggingface.co",
     "hf.space",
-    "rosebud.ai"
+    "rosebud.ai",
+    "opengame.io",
+    "chatgpt.site",
+    "arena.site",
+    "ai.studio",
+    "worldengine.space"
   ],
   "blocked_domains": [
     "x.com",
